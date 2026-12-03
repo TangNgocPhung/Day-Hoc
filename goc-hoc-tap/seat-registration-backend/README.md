@@ -70,4 +70,6 @@ Trang không có ô nhập mã: khi cô mở sổ bằng mật khẩu, trang g�
 
 Trang `bai-tap/kttx1-cong-diem-tin-hoc-10.html` gửi yêu cầu `kttxSubmit` khi học sinh nộp bài (dùng chung URL `/exec` trong `../diem-cong-config.js`). Mỗi lần nộp ghi một dòng vào trang tính `KTTX1_Tin10` của bảng tính sổ điểm cộng; trang tính tự tạo ở lần nộp đầu tiên, không cần chạy hàm setup nào.
 
+Cột `Cộng vào KTTX1 (× 0,2)` = `Tổng điểm` × 0,2 (hệ số `KTTX_SETTINGS.bonusFactor`), là số điểm cộng vào KTTX lần 1. Trang tính tạo trước khi có cột này sẽ được tự chèn cột và tính lại ở lần nộp kế tiếp.
+
 Cột `Lần nộp` đếm theo họ tên + lớp: nếu một em nộp nhiều lần (ví dụ xóa dữ liệu trình duyệt để làm lại), cô lấy dòng có `Lần nộp = 1`. Cột `Chi tiết trắc nghiệm` ghi dạng `3.B18#05:C✓` = câu 3 của đề là câu số 5 của Bài 18 trong ngân hàng, em chọn C, đúng.

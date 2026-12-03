@@ -533,7 +533,7 @@
               <p class="lesson-meta">04-09/01/2027  ·  Tiết 35, 36</p>
             </div>
           </div>
-          <span class="lesson-status lesson-status--pending">Sắp có</span>
+          <a class="lesson-status lesson-status--link" href="Bai25_K11.html" target="_blank" rel="noopener">Mở bài tương tác<svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
         </li>
         <li class="marker-row">
           <span>Ôn tập thực hành làm quen phần mềm chỉnh sửa ảnh (dự trữ)</span>
@@ -622,7 +622,7 @@
               <p class="lesson-meta">18-23/01/2027  ·  Tiết 37, 38</p>
             </div>
           </div>
-          <span class="lesson-status lesson-status--pending">Sắp có</span>
+          <a class="lesson-status lesson-status--link" href="Bai26_K11.html" target="_blank" rel="noopener">Mở bài tương tác<svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
         </li>
         <li class="lesson-row">
           <div class="lesson-row-main">
@@ -633,7 +633,7 @@
               <p class="lesson-meta">25-30/01/2027  ·  Tiết 39, 40</p>
             </div>
           </div>
-          <span class="lesson-status lesson-status--pending">Sắp có</span>
+          <a class="lesson-status lesson-status--link" href="Bai27_K11.html" target="_blank" rel="noopener">Mở bài tương tác<svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
         </li>
         <li class="marker-row">
           <span>Bài tập thực hành</span>
@@ -652,7 +652,7 @@
               <p class="lesson-meta">15-20/02/2027  ·  Tiết 43, 44</p>
             </div>
           </div>
-          <span class="lesson-status lesson-status--pending">Sắp có</span>
+          <a class="lesson-status lesson-status--link" href="Bai28_K11.html" target="_blank" rel="noopener">Mở bài tương tác<svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
         </li>
         <li class="lesson-row">
           <div class="lesson-row-main">
@@ -663,7 +663,7 @@
               <p class="lesson-meta">22-27/2/2027  ·  Tiết 45, 46</p>
             </div>
           </div>
-          <span class="lesson-status lesson-status--pending">Sắp có</span>
+          <a class="lesson-status lesson-status--link" href="Bai29_K11.html" target="_blank" rel="noopener">Mở bài tương tác<svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
         </li>
         <li class="lesson-row">
           <div class="lesson-row-main">
@@ -674,7 +674,7 @@
               <p class="lesson-meta">1-6/3/2027  ·  Tiết 47, 48</p>
             </div>
           </div>
-          <span class="lesson-status lesson-status--pending">Sắp có</span>
+          <a class="lesson-status lesson-status--link" href="Bai30_K11.html" target="_blank" rel="noopener">Mở bài tương tác<svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
         </li>
         <li class="exam-row">
           <span class="exam-row-label">Ôn tập và Kiểm tra giữa học kỳ 2</span>
@@ -689,7 +689,7 @@
               <p class="lesson-meta">15-20/03/2027  ·  Tiết 51, 52</p>
             </div>
           </div>
-          <span class="lesson-status lesson-status--pending">Sắp có</span>
+          <a class="lesson-status lesson-status--link" href="Bai31_K11.html" target="_blank" rel="noopener">Mở bài tương tác<svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
         </li>
         <li class="lesson-row">
           <div class="lesson-row-main">
@@ -927,7 +927,7 @@
 
 <script>
   const lessonRows = document.querySelectorAll('.lesson-row:not(.lesson-row--cd)');
-  const availableLessons = document.querySelectorAll('.lesson-row:not(.lesson-row--cd) .lesson-status--link');
+  const availableLessons = Array.from(lessonRows).filter(row => row.querySelector('.lesson-status--link'));
   document.getElementById('lesson-progress').textContent = `${availableLessons.length} / ${lessonRows.length}`;
 </script>
 

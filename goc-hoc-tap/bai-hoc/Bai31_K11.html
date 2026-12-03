@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16303c">
+<meta name="description" content="Bài 31: Thực hành tạo phim hoạt hình – Chủ đề 7: Phần mềm chỉnh sửa ảnh và làm video (Tin học 11 Kết nối tri thức).">
+<title>Bài 31: Thực hành tạo phim hoạt hình | Tin học 11</title>
+<style>
+
+:root{
+  --bg:#f5f3ec;
+  --paper:#fffefb;
+  --ink:#17323b;
+  --muted:#51666d;
+  --line:#d9dfd6;
+  --teal:#0e6f69;
+  --teal-dark:#0a534f;
+  --soft:#e5f1ee;
+  --navy:#16303c;
+  --coral:#cc4f32;
+  --amber:#f4c85d;
+  --studio:#1c242b;
+  --studio-2:#252f38;
+  --studio-line:#374652;
+  --studio-ink:#e7eff2;
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn{
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 15px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font-weight:650;text-decoration:none;line-height:1.35;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+button:hover:not(:disabled),.btn:hover{border-color:var(--teal);background:var(--soft)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.primary:hover:not(:disabled){background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.accent-btn{background:var(--coral);color:#fff;border-color:var(--coral)}
+.accent-btn:hover:not(:disabled){background:#a93d24;color:#fff;border-color:#a93d24}
+.small-btn{padding:6px 11px;font-size:.82rem;border-radius:8px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #e07a32;outline-offset:3px}
+.skip{position:fixed;top:-90px;left:12px;z-index:90;background:#fff;padding:10px 14px;border-radius:8px;border:2px solid var(--teal)}
+.skip:focus{top:10px}
+
+.topbar{
+  position:sticky;top:0;z-index:30;
+  border-bottom:1px solid var(--line);
+  background:#fffefbf2;backdrop-filter:blur(10px);
+}
+.topinner{
+  max-width:1420px;margin:auto;padding:11px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.86rem;letter-spacing:.03em;white-space:nowrap}
+.brandmark{
+  width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--amber);
+  display:grid;place-items:center;font-size:1rem;flex-shrink:0;
+}
+.toplinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toplinks a{
+  font-size:.79rem;font-weight:650;text-decoration:none;color:var(--muted);
+  padding:5px 9px;border-radius:7px;border:1px solid transparent;
+}
+.toplinks a:hover{background:var(--soft);color:var(--teal)}
+.toplinks a[aria-current="page"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.top-tools{display:flex;gap:6px;align-items:center}
+.top-tools button{padding:6px 10px;font-size:.78rem}
+
+.layout{
+  max-width:1420px;margin:auto;padding:28px 26px 64px;
+  display:grid;grid-template-columns:232px minmax(0,1fr);gap:34px;
+}
+.sidebar{position:sticky;top:82px;align-self:start}
+.eyebrow{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.course-name{font-size:1.08rem;font-weight:800;margin:8px 0 16px;line-height:1.3}
+.sidenav{display:grid;gap:4px}
+.sidenav a{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;
+  text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:500;
+}
+.sidenav a:hover,.sidenav a.active{background:#dfeee9;color:var(--teal);font-weight:650}
+.navnum{
+  font:700 .73rem Consolas,monospace;color:var(--teal);
+  min-width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+}
+.sidenav a.done .navnum{background:var(--teal);color:#fff}
+.progressbox{
+  padding:16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;margin:20px 0 10px;
+}
+.xp{font-size:1.55rem;letter-spacing:-.03em}
+.xp small{font-size:.82rem;color:var(--muted);font-weight:600}
+.progress{height:8px;background:#e4eae4;overflow:hidden;border-radius:10px;margin:10px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#21a69a);transition:width .3s}
+.hint,.small{font-size:.84rem}
+.muted,.hint{color:var(--muted)}
+.reset{border:0;background:none;padding:8px 0;font-size:.8rem;color:var(--muted);justify-content:flex-start}
+.reset:hover{background:none;color:var(--coral)}
+
+main{min-width:0}
+.hero{
+  border-radius:22px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) 235px;align-items:center;gap:24px;
+  background:linear-gradient(135deg,#152e3a 0%,#1d4b52 60%,#126963 100%);
+  color:#fff;padding:34px 36px;box-shadow:0 16px 40px -22px rgba(21,46,58,.45);
+}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(1.85rem,3.1vw,2.75rem);line-height:1.15;letter-spacing:-.03em;margin:12px 0 14px}
+.hero p{font-size:.98rem;color:#d6e9e7;margin:0;max-width:58ch}
+.hero .actions{margin-top:22px}
+.hero .btn-hero{background:var(--amber);border-color:var(--amber);color:#17323b;font-weight:750}
+.hero .btn-hero:hover{background:#ffd878;border-color:#ffd878}
+.hero .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;color:#b5d9d6;font-size:.76rem;margin-top:16px}
+.hero-art svg{width:100%;height:auto;display:block}
+
+.intro-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 28px}
+.intro-item{
+  display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:13px;background:var(--paper);font-size:.85rem;align-items:flex-start;
+}
+.intro-item b{font:800 1.15rem Consolas,monospace;color:var(--coral);line-height:1.2}
+
+.section{margin:34px 0;scroll-margin-top:84px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-size:1.52rem;line-height:1.28;letter-spacing:-.02em;margin:4px 0 0}
+.section-head p{font-size:.91rem;color:var(--muted);margin:6px 0 0;max-width:72ch}
+.points{
+  margin-top:6px;white-space:nowrap;font-size:.74rem;font-weight:750;
+  padding:4px 10px;border:1px solid #b9dacd;border-radius:20px;color:var(--teal);background:var(--soft);
+}
+
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin:13px 0;box-shadow:0 4px 18px -12px rgba(23,50,59,.14);
+}
+.card.tint{background:#eef5f2;border-color:#cde0d8}
+.card.warm{background:#fff8e8;border-color:#ecd7a7}
+.card h3{font-size:1.08rem;margin:0 0 10px;line-height:1.35}
+.card h4{font-size:.96rem;margin:14px 0 6px}
+.card p{margin:7px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2>.card,.grid3>.card{margin:0}
+
+.note{
+  padding:13px 16px;border:1px solid #e7d4a3;background:#fff8e1;
+  color:#5f4b18;border-radius:11px;margin:14px 0;font-size:.89rem;
+}
+.callout{
+  padding:15px 18px;background:var(--soft);border-left:4px solid var(--teal);
+  border-radius:0 11px 11px 0;margin:14px 0;font-size:.9rem;
+}
+.tag{
+  font-size:.71rem;padding:3px 9px;background:var(--soft);color:var(--teal);
+  border-radius:6px;display:inline-block;font-weight:750;letter-spacing:.03em;
+}
+.tag.coral{background:#fceae5;color:var(--coral)}
+kbd{
+  font:700 .8rem Consolas,monospace;border:1px solid #c3cfc8;border-bottom-width:3px;
+  border-radius:5px;padding:1px 6px;background:#f7f9f6;color:var(--ink);white-space:nowrap;
+}
+code{
+  font-family:Consolas,"Courier New",monospace;font-size:.92em;
+  background:#eaf2ee;color:var(--teal-dark);padding:1px 5px;border-radius:5px;
+}
+
+.row,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.actions{margin-top:14px}
+label{display:block;font-weight:650;font-size:.88rem;margin-bottom:5px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;min-width:0;padding:9px 11px;border:1px solid #b9c9c1;border-radius:8px;
+  min-height:42px;color:var(--ink);background:#fff;
+}
+textarea{min-height:110px;resize:vertical}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+input[type=color]{width:46px;height:36px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}
+
+.pair-row{
+  display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center;
+  padding:13px 0;border-bottom:1px solid var(--line);
+}
+.pair-row:last-of-type{border-bottom:0}
+.pair-row label{margin:0;font-weight:500;font-size:.92rem}
+.good{border-color:#2e8562!important;background:#ebf8f0!important}
+.bad{border-color:#c65646!important;background:#fff0ec!important}
+.feedback{
+  padding:12px 14px;border-radius:10px;background:#e9f2fa;color:#235271;
+  font-size:.89rem;margin-top:12px;overflow-wrap:anywhere;
+}
+.feedback:empty{display:none}
+.feedback.good{background:#e6f6ec;color:#145f42}
+.feedback.bad{background:#ffefeb;color:#933229}
+
+fieldset{min-width:0}
+fieldset.question{
+  padding:19px 21px;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);margin:13px 0;
+}
+legend{padding:0 6px;font-size:.98rem;font-weight:700;color:var(--ink)}
+.options{display:grid;gap:8px;margin-top:8px}
+.options button{width:100%;text-align:left;justify-content:flex-start;font-weight:500;font-size:.91rem;padding:10px 13px}
+.letter{
+  display:grid;place-items:center;width:27px;height:27px;flex-shrink:0;
+  font:700 .78rem Consolas,monospace;border:1px solid var(--line);border-radius:6px;background:#f7faf8;
+}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf4f0;font-size:.8rem;color:var(--muted);font-weight:700}
+
+/* Interactive Studio Shell (GIMP / VideoPad mockups) */
+.studio{
+  background:var(--studio);color:var(--studio-ink);border-radius:16px;
+  border:1px solid var(--studio-line);overflow:hidden;margin:14px 0;
+  box-shadow:0 12px 30px -16px rgba(10,20,28,.55);
+}
+.studio-bar{
+  background:#151b21;border-bottom:1px solid var(--studio-line);
+  padding:9px 14px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:.78rem;color:#b2c4ce;
+}
+.studio-dots{display:inline-flex;gap:6px;align-items:center}
+.studio-dots i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#506473}
+.studio-dots i:first-child{background:#e06b58}
+.studio-dots i:nth-child(2){background:#eab852}
+.studio-dots i:nth-child(3){background:#57b57c}
+.studio-body{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:16px;align-items:start}
+.studio-canvas-wrap{
+  background:repeating-conic-gradient(#2d3740 0% 25%,#232b33 0% 50%) 50%/18px 18px;
+  border:1px solid var(--studio-line);border-radius:11px;padding:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:280px;
+}
+.studio-canvas-wrap canvas{
+  max-width:100%;height:auto;border-radius:6px;display:block;
+  box-shadow:0 6px 20px rgba(0,0,0,.38);touch-action:none;
+}
+.studio-panel{
+  background:var(--studio-2);border:1px solid var(--studio-line);
+  border-radius:11px;padding:14px;font-size:.84rem;
+}
+.studio-panel h4{margin:0 0 10px;font-size:.88rem;color:#fff;letter-spacing:.02em}
+.studio-panel label{color:#c9d8e0;font-size:.8rem;margin:8px 0 3px}
+.studio-panel select,.studio-panel input[type=text],.studio-panel input[type=number]{
+  background:#182027;color:#eef5f7;border-color:#445564;min-height:36px;padding:6px 9px;font-size:.83rem;
+}
+.studio-panel button{
+  background:#2d3a45;color:#eef5f7;border-color:#495b6b;font-size:.8rem;padding:7px 11px;
+}
+.studio-panel button:hover:not(:disabled){background:#384957;border-color:#74c7bf}
+.studio-panel button.active,.studio-panel button.primary{
+  background:var(--teal);border-color:var(--teal);color:#fff;
+}
+.studio-panel .sval{float:right;font-family:Consolas,monospace;color:var(--amber);font-weight:700}
+.studio-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.studio-tabs button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.steps-list{list-style:none;padding:0;margin:10px 0;counter-reset:st}
+.steps-list li{
+  counter-increment:st;position:relative;padding:0 0 12px 36px;font-size:.91rem;
+}
+.steps-list li::before{
+  content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font:700 .75rem Consolas,monospace;padding:2px 6px;border-radius:6px;
+  background:var(--soft);color:var(--teal);
+}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:.89rem;font-weight:500;margin:8px 0;cursor:pointer}
+.checkline input{margin-top:3px}
+
+details.guide{
+  border:1px solid var(--line);border-radius:11px;padding:12px 15px;
+  background:#fbfcfa;margin:12px 0;
+}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:.9rem}
+details.guide .guide-body{margin-top:10px;font-size:.89rem;color:var(--ink)}
+
+.cert{
+  padding:26px;background:linear-gradient(135deg,#e4f4ee,#f7f5e6);
+  border:1px solid #a6d1c0;border-radius:18px;text-align:center;margin:26px 0;
+}
+.cert h2{margin:6px 0 8px}
+[hidden]{display:none!important}
+.toast{
+  position:fixed;z-index:60;bottom:22px;left:50%;transform:translateX(-50%);
+  padding:12px 20px;border-radius:12px;background:#143640;color:#fff;
+  box-shadow:0 10px 28px rgba(10,30,38,.38);font-size:.89rem;max-width:92vw;
+}
+.footer{
+  border-top:1px solid var(--line);padding:20px 0;margin-top:26px;
+  font-size:.8rem;color:var(--muted);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+dialog{
+  max-width:440px;width:calc(100% - 32px);border:1px solid var(--line);
+  padding:24px;border-radius:16px;color:var(--ink);background:var(--paper);
+}
+dialog::backdrop{background:rgba(15,34,42,.45)}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:198px minmax(0,1fr);gap:24px;padding:22px}
+  .hero{grid-template-columns:1fr 165px;padding:26px}
+  .studio-body{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .layout{display:block;padding:16px}
+  .sidebar{position:static}
+  .sidebar>.eyebrow,.course-name,.sidebar>.side-note{display:none}
+  .sidenav{display:flex;overflow-x:auto;gap:4px;padding-bottom:8px}
+  .sidenav a{white-space:nowrap;font-size:.8rem;padding:7px 10px}
+  .progressbox{display:flex;align-items:center;gap:14px;padding:10px 14px;margin:6px 0 10px}
+  .xp{font-size:1.15rem;white-space:nowrap}
+  .progressbox .progress{flex:1;min-width:45px;margin:0}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .topinner{padding:10px 16px}
+}
+@media(max-width:560px){
+  .hero{grid-template-columns:1fr;padding:22px}
+  .hero-art{display:none}
+  .intro-strip{grid-template-columns:1fr;gap:8px}
+  .card{padding:16px}
+  .pair-row{grid-template-columns:1fr;gap:7px}
+  .navnum{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.sidebar,.hero-art,button,.btn,.toast,dialog,.no-print{display:none!important}
+  .layout{display:block;padding:0}
+  .hero{background:#fff;color:#000;border:1px solid #bbb;display:block;padding:16px}
+  .hero p,.hero .eyebrow,.hero-meta{color:#444}
+  .card,.studio{break-inside:avoid;box-shadow:none}
+  .studio{background:#fff;color:#000;border-color:#bbb}
+  .grid2,.grid3{display:block}
+  .card{margin:10px 0}
+  details.guide:not([open])>*:not(summary){display:block}
+}
+
+
+.script-table input{min-height:36px;padding:6px 8px;font-size:.84rem}
+.rec-meter{height:38px;background:#131b21;border:1px solid #354754;border-radius:8px;overflow:hidden;margin:8px 0}
+.rec-btn{background:#c93d32!important;border-color:#c93d32!important;color:#fff!important}
+.rec-btn:hover:not(:disabled){background:#a82d23!important}
+.tl-sync-bar{display:flex;gap:4px;margin-top:8px;width:100%}
+.tl-sync-seg{border-radius:6px;padding:6px;font-size:.76rem;color:#fff;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+<header class="topbar">
+  <div class="topinner">
+    <div class="brand"><span class="brandmark" aria-hidden="true">◈</span>TIN HỌC 11 · CHỦ ĐỀ 7</div>
+    <nav class="toplinks" aria-label="Chuyển bài trong Chủ đề 7"><a href="tin-hoc-11.html">Thư viện ↗</a><a href="Bai25_K11.html">Bài 25</a><a href="Bai26_K11.html">Bài 26</a><a href="Bai27_K11.html">Bài 27</a><a href="Bai28_K11.html">Bài 28</a><a href="Bai29_K11.html">Bài 29</a><a href="Bai30_K11.html">Bài 30</a><a href="Bai31_K11.html" aria-current="page">Bài 31</a></nav>
+    <div class="top-tools no-print">
+      <button type="button" data-print>In bài</button>
+      <button type="button" id="full-btn" aria-label="Toàn màn hình">⛶</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">Chủ đề 7 · Ứng dụng tin học</div>
+    <div class="course-name">Tạo phim hoạt hình & Ghi thoại</div>
+    <nav class="sidenav" aria-label="Các phần trong bài"><a href="#batdau"><span class="navnum">00</span>Tổng quan</a><a href="#tram1" data-station="script31"><span class="navnum">01</span>NV1: Xưởng kịch bản</a><a href="#thuchanh" data-station="narrate31"><span class="navnum">02</span>NV2–3: Ghi âm Record Narration</a><a href="#tram3" data-station="flow31"><span class="navnum">03</span>Sắp xếp quy trình chuẩn</a><a href="#kiemtra" data-station="quiz31"><span class="navnum">04</span>Tự kiểm tra Bài 31</a><a href="#vandung"><span class="navnum">05</span>Dự án phim < 3 phút</a></nav>
+    <div class="progressbox">
+      <strong class="xp"><span id="xp-count">0</span><small> / 100 XP</small></strong>
+      <div class="progress" id="progressbar" role="progressbar" aria-label="Tiến độ hoàn thành" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-fill" style="width:0%"></span>
+      </div>
+      <div class="hint" id="progress-caption">0/4 trạm hoàn thành</div>
+    </div>
+    <div class="hint side-note" id="storage-status">Tự lưu trên trình duyệt này.</div>
+    <button type="button" class="reset" id="reset-open">↺ Bắt đầu lại bài này</button>
+    <div class="hint side-note">Mỗi trạm cộng điểm một lần.<br>Em có thể thử lại thoải mái.</div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="batdau">
+      <div>
+        <div class="eyebrow">Chủ đề 7 · Bài 31 · Trang 148–150</div>
+        <h1>Viết kịch bản sống động.<br>Lồng tiếng, dựng phim hoạt hình.</h1>
+        <p>Thực hành xây dựng kịch bản 4 cột (Bảng 31.1), tạo khung phim bằng Video Wizard, ghi âm lời thoại trực tiếp bằng Record Narration, khớp sóng âm trên Timeline và thêm phụ đề.</p>
+        <div class="actions">
+          <a class="btn btn-hero" href="#tram1">Bắt đầu khám phá ↗</a>
+          <a class="btn btn-ghost" href="#thuchanh">Tới xưởng thực hành</a>
+        </div>
+        <div class="hero-meta">
+          <span>4 trạm tích điểm</span>
+          <span>Mô phỏng trực tiếp trên trình duyệt</span>
+          <span>Dùng được ngoại tuyến</span>
+        </div>
+      </div>
+      <div class="hero-art"><svg viewBox="0 0 260 235" role="img" aria-label="Minh họa tạo phim hoạt hình có bóng thoại nhân vật, thu âm Record Narration và phụ đề">
+  <rect x="18" y="20" width="224" height="195" rx="18" fill="#1b3b45" stroke="#3c6e78" stroke-width="1.5"/>
+  <rect x="30" y="34" width="200" height="118" rx="10" fill="#e9e3d5" stroke="#9ad7cf" stroke-width="1.5"/>
+  <!-- Hai nhân vật hoạt hình -->
+  <circle cx="88" cy="96" r="14" fill="#f3c49d"/><rect x="76" y="110" width="24" height="32" rx="6" fill="#cc4f32"/>
+  <circle cx="172" cy="96" r="14" fill="#f3c49d"/><rect x="160" y="110" width="24" height="32" rx="6" fill="#2c7b74"/>
+  <!-- Bóng thoại -->
+  <rect x="44" y="44" width="112" height="34" rx="10" fill="#2b6cb0"/>
+  <text x="100" y="60" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="9" font-weight="700">Chào Nam! Sao giờ</text>
+  <text x="100" y="71" text-anchor="middle" fill="#fff" font-family="Segoe UI,sans-serif" font-size="9" font-weight="700">này cậu mới tới?</text>
+  <!-- Phụ đề -->
+  <rect x="40" y="132" width="180" height="16" rx="4" fill="rgba(20,30,36,0.85)"/>
+  <text x="130" y="143" text-anchor="middle" fill="#ffe873" font-family="Segoe UI,sans-serif" font-size="8.5">Trưa thứ 7, tại hành lang CLB ngoại khoá</text>
+  <!-- Thanh ghi âm -->
+  <rect x="30" y="164" width="200" height="36" rx="9" fill="#16232b" stroke="#445c6c"/>
+  <circle cx="52" cy="182" r="9" fill="#d9453a"/>
+  <text x="72" y="186" fill="#d9edf2" font-family="Consolas,monospace" font-size="10.5" font-weight="700">REC · Loi thoai-001.wav</text>
+</svg></div>
+    </section>
+
+    <div class="intro-strip"><div class="intro-item"><b>01</b><span>Xây dựng được kịch bản chi tiết cho phim hoạt hình gồm: Phân cảnh, Hình ảnh, Lời thoại/Âm thanh và Phụ đề.</span></div><div class="intro-item"><b>02</b><span>Sử dụng được hộp thoại Home → Record → Record Narration để ghi âm hội thoại và lưu tệp .wav.</span></div><div class="intro-item"><b>03</b><span>Căn chỉnh độ rộng băng hình trên Timeline khớp lời thoại, thêm phụ đề và xuất bản phim dưới 3 phút.</span></div></div>
+    <noscript><div class="note">Hãy bật JavaScript để sử dụng các phòng thí nghiệm mô phỏng và câu hỏi tương tác.</div></noscript>
+
+    
+<section class="section" id="tram1">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Nhiệm vụ 1 (SGK tr. 148–149) · Trạm 01</div>
+      <h2>Xưởng Xây dựng Kịch bản 4 cột (Bảng 31.1) &amp; Xem trước hoạt hình</h2>
+      <p>Chỉnh sửa hoặc bổ sung thêm phân cảnh (ít nhất <strong>3 phân cảnh</strong>) cho đoạn phim hoạt hình theo đúng mẫu Bảng 31.1 rồi bấm <strong>▶ Xem thử kịch bản</strong> để nhận +25 XP!</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="callout">
+    <strong>Chủ đề gợi ý trong SGK (tr. 149):</strong> Bảo vệ môi trường · Nếp sống văn minh · Văn hoá ứng xử nơi công cộng · Tấm gương đạo đức · Ca ngợi tình bạn. Kịch bản cần <em>khả thi</em> và phù hợp với các tính năng sẵn có của VideoPad.
+  </div>
+
+  <div class="card">
+    <div class="actions" style="margin-top:0;margin-bottom:10px">
+      <button type="button" id="tpl-nam" class="small-btn primary">Nạp mẫu SGK (Bạn Nam · Hình 31.1)</button>
+      <button type="button" id="tpl-env" class="small-btn">Nạp mẫu: Bảo vệ môi trường</button>
+      <button type="button" id="add-scene-btn" class="small-btn">+ Thêm phân cảnh</button>
+    </div>
+    <div class="tablewrap">
+      <table class="script-table">
+        <thead>
+          <tr><th style="width:72px">Cảnh</th><th>Hình ảnh / Nhân vật</th><th>Lời thoại / Âm thanh</th><th>Phụ đề</th><th style="width:76px">Giây</th><th style="width:62px">Xoá</th></tr>
+        </thead>
+        <tbody id="script-tbody"></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button type="button" id="preview-script-btn" class="primary">▶ Xem trước hoạt hình từ kịch bản</button>
+      <span class="small muted" id="script-total-lbl">Tổng thời lượng dự kiến: 0 giây</span>
+    </div>
+    <div class="feedback" id="script31-fb" role="status"></div>
+  </div>
+</section>
+
+<section class="section" id="thuchanh">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Nhiệm vụ 2 &amp; 3 (SGK tr. 149–150) · Trạm 02</div>
+      <h2>Giả lập Hộp thoại <code>Record Narration</code> &amp; Khớp sóng âm trên Timeline</h2>
+      <p>Thực hành đầy đủ thao tác Hình 31.2–31.5: đặt tên tệp âm thanh, bấm nút đỏ <strong>● Bắt đầu ghi âm</strong> vừa xem phim vừa đọc lời thoại, bấm <strong>■ Kết thúc</strong> để lưu thành <code>.wav</code> và kiểm tra khớp trên Timeline!</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="studio">
+    <div class="studio-bar">
+      <span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Home → Record → Record Narration (Hình 31.3–31.5)</strong></span>
+      <span id="rec31-state">Sẵn sàng ghi âm</span>
+    </div>
+    <div class="studio-body">
+      <div class="studio-canvas-wrap">
+        <canvas id="canvas31" width="500" height="270" aria-label="Khung xem đoạn phim hoạt hình khi ghi âm lời thoại"></canvas>
+        <div class="tl-sync-bar" id="tl31-bar" aria-label="Các phân cảnh trên Timeline"></div>
+        <div class="small" style="color:#b2c4ce" id="tl31-audio-note">Chưa có tệp ghi âm trong ngăn Tư liệu → Audio Files.</div>
+      </div>
+
+      <div class="studio-panel">
+        <h4>Hộp thoại Record Narration</h4>
+        <label for="rec-stop-mode">Recording options (Stop recording)</label>
+        <select id="rec-stop-mode">
+          <option value="end" selected>At the end of sequence (Dừng khi hết phim)</option>
+          <option value="manual">Manually (Tự bấm dừng thủ công)</option>
+        </select>
+        <label for="rec-fname">Audio filename (Đặt tên tệp lời thoại)</label>
+        <input id="rec-fname" type="text" value="Lời thoại">
+        <div class="rec-meter">
+          <canvas id="canvas31-meter" width="260" height="38" style="width:100%;height:38px;display:block;box-shadow:none" aria-label="Sóng âm lượng đang ghi âm"></canvas>
+        </div>
+        <div class="actions">
+          <button type="button" id="rec-start" class="rec-btn">● Ghi âm</button>
+          <button type="button" id="rec-pause" disabled>⏸ Tạm dừng</button>
+          <button type="button" id="rec-stop" disabled>■ Kết thúc</button>
+        </div>
+        <p class="small" style="color:#a9c2cc;margin-top:8px">Sau khi bấm <strong>■ Kết thúc</strong>, tệp <code>.wav</code> sẽ lưu vào <em>Ngăn Tư liệu → Audio Files</em> và hiện ngay trên <em>Timeline</em> (Hình 31.4–31.5). Em có thể kéo chỉnh thời lượng phân cảnh ở bảng kịch bản phía trên cho khớp lời thoại!</p>
+        <div class="feedback" id="rec31-fb" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram3">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Hệ thống hoá quy trình · Trạm 03</div>
+      <h2>Sắp xếp đúng 5 bước làm phim hoạt hình có hội thoại &amp; phụ đề</h2>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+  <div class="card"><div id="match-flow-31"></div></div>
+</section>
+
+<section class="section" id="kiemtra">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Củng cố · Trạm 04</div>
+      <h2>Tự kiểm tra Bài 31 &amp; Tổng kết Chủ đề 7</h2>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+  <div id="quiz31-box"></div>
+</section>
+
+<section class="section" id="vandung">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Luyện tập &amp; Vận dụng (SGK tr. 150)</div>
+      <h2>Rubric tự đánh giá Dự án Phim hoàn chỉnh (&lt; 3 phút)</h2>
+      <p>Chia sẻ đoạn phim với bạn bè, lắng nghe góp ý và tự rà soát các tiêu chí trước khi nộp bài.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Tiêu chí sản phẩm (SGK tr. 150)</th><th>Biểu hiện đạt chuẩn</th><th style="width:90px">Đã đạt</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Thời lượng</strong></td><td>Toàn bộ bộ phim gọn gàng, súc tích, <strong>dưới 3 phút</strong>.</td><td><input type="checkbox" data-check="b31_r1" aria-label="Đạt tiêu chí thời lượng"></td></tr>
+          <tr><td><strong>Tư liệu</strong></td><td>Phối hợp hợp lí ảnh, video clip và nhạc nền phù hợp chủ đề (tôn trọng bản quyền).</td><td><input type="checkbox" data-check="b31_r2" aria-label="Đạt tiêu chí tư liệu"></td></tr>
+          <tr><td><strong>Chuyển cảnh &amp; Thời gian</strong></td><td>Có hiệu ứng chuyển cảnh mượt mà; độ dài từng phân cảnh khớp lời thoại và phụ đề.</td><td><input type="checkbox" data-check="b31_r3" aria-label="Đạt tiêu chí chuyển cảnh"></td></tr>
+          <tr><td><strong>Hội thoại &amp; Phụ đề</strong></td><td>Lời thuyết minh/hội thoại rõ ràng, phụ đề dễ đọc, đúng chính tả.</td><td><input type="checkbox" data-check="b31_r4" aria-label="Đạt tiêu chí hội thoại và phụ đề"></td></tr>
+          <tr><td><strong>Chia sẻ &amp; Chỉnh sửa</strong></td><td>Đã cho bạn xem thử, ghi nhận góp ý và chỉnh sửa hoàn thiện (Luyện tập).</td><td><input type="checkbox" data-check="b31_r5" aria-label="Đạt tiêu chí góp ý chỉnh sửa"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <label for="vd31-note" style="margin-top:12px">Ghi nhận góp ý của bạn bè và điểm em tâm đắc nhất sau khi hoàn thành Chủ đề 7:</label>
+    <textarea id="vd31-note" data-draft placeholder="- Ý kiến góp ý từ bạn bè sau khi xem phim: ...&#10;- Điều em đã chỉnh sửa để phim tốt hơn: ..."></textarea>
+    <div class="actions">
+      <button type="button" class="primary" data-report>↓ Tải kịch bản &amp; báo cáo học tập</button>
+      <button type="button" data-print>In phiếu học tập</button>
+    </div>
+  </div>
+</section>
+
+
+    <div class="cert" id="certificate" hidden>
+      <div class="eyebrow">Hoàn thành bài học</div>
+      <h2>Chúc mừng! Em đã chinh phục đủ 4 trạm · 100 XP</h2>
+      <p>Em có thể tải tệp kết quả để lưu lại quá trình học hoặc chuyển sang bài tiếp theo trong Chủ đề 7.</p>
+      <div class="actions" style="justify-content:center">
+        <button type="button" class="primary" data-report>↓ Tải kết quả học tập</button>
+        <a class="btn" href="Bai30_K11.html">← Bài 30</a><a class="btn primary" href="tin-hoc-11.html">Về thư viện Tin học 11 →</a>
+      </div>
+    </div>
+
+    <div class="actions no-print" style="justify-content:space-between;margin-top:24px">
+      <a class="btn" href="Bai30_K11.html">← Bài 30</a><a class="btn primary" href="tin-hoc-11.html">Về thư viện Tin học 11 →</a>
+    </div>
+
+    <footer class="footer">
+      <span>GV Tăng Ngọc Phụng · Trường THPT Nguyễn Khuyến</span>
+      <span>Tin học 11 (Kết nối tri thức) · Chủ đề 7 · Bài 31 (tr. 148–150)</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title" style="margin-top:0">Bắt đầu lại bài học?</h2>
+  <p>Điểm, câu trả lời và ghi chú của bài này trên trình duyệt sẽ được xoá để em làm lại từ đầu.</p>
+  <button type="button" data-report>↓ Tải kết quả trước khi xoá</button>
+  <div class="actions">
+    <button type="button" id="reset-cancel">Giữ lại</button>
+    <button type="button" class="primary" id="reset-confirm">Bắt đầu lại</button>
+  </div>
+</dialog>
+
+<script>
+const CONFIG = {"key": "bai31", "title": "Bài 31: Thực hành tạo phim hoạt hình", "short": "Tạo phim hoạt hình & Ghi thoại", "label": "Chủ đề 7 · Bài 31 · Trang 148–150", "heading": "Viết kịch bản sống động.<br>Lồng tiếng, dựng phim hoạt hình.", "subtitle": "Thực hành xây dựng kịch bản 4 cột (Bảng 31.1), tạo khung phim bằng Video Wizard, ghi âm lời thoại trực tiếp bằng Record Narration, khớp sóng âm trên Timeline và thêm phụ đề.", "start": "tram1", "pages": "Bài 31 (tr. 148–150)", "goals": ["Xây dựng được kịch bản chi tiết cho phim hoạt hình gồm: Phân cảnh, Hình ảnh, Lời thoại/Âm thanh và Phụ đề.", "Sử dụng được hộp thoại Home → Record → Record Narration để ghi âm hội thoại và lưu tệp .wav.", "Căn chỉnh độ rộng băng hình trên Timeline khớp lời thoại, thêm phụ đề và xuất bản phim dưới 3 phút."], "stations": ["script31", "narrate31", "flow31", "quiz31"], "nav": [["batdau", "Tổng quan"], ["tram1", "NV1: Xưởng kịch bản", "script31"], ["thuchanh", "NV2–3: Ghi âm Record Narration", "narrate31"], ["tram3", "Sắp xếp quy trình chuẩn", "flow31"], ["kiemtra", "Tự kiểm tra Bài 31", "quiz31"], ["vandung", "Dự án phim < 3 phút"]], "activities": [{"type": "matching", "target": "match-flow-31", "station": "flow31", "label": "Trạm 03 · Thứ tự quy trình tạo phim hoạt hình", "rows": [{"id": "f31_1", "t": "Lên ý tưởng, lập bảng kịch bản 4 cột (Phân cảnh, Hình ảnh, Lời thoại, Phụ đề) và chuẩn bị ảnh.", "a": 0, "h": "Luôn bắt đầu bằng xây dựng kịch bản & chuẩn bị tư liệu (Nhiệm vụ 1)."}, {"id": "f31_2", "t": "Dùng Video Wizard tạo khung đoạn phim hoạt hình từ các tệp ảnh, đặt hiệu ứng chuyển cảnh.", "a": 1, "h": "Nhiệm vụ 2 tạo khung phim hoạt hình từ tư liệu theo kịch bản."}, {"id": "f31_3", "t": "Chọn Home → Record → Record Narration, đặt tên tệp lời thoại và thu âm khớp từng phân cảnh.", "a": 2, "h": "Nhiệm vụ 3 – Bước 1: Ghi âm lời thoại."}, {"id": "f31_4", "t": "Mở Timeline điều chỉnh độ rộng các phân cảnh hình ảnh khớp với sóng âm Loi thoai-001.wav.", "a": 3, "h": "Sau khi ghi âm xong, cần căn chỉnh phân cảnh trên Timeline khớp lời thoại."}, {"id": "f31_5", "t": "Mở Sequence → Subtitles bổ sung phụ đề, sau đó lưu dự án (.vpj) và xuất bản phim (.mp4).", "a": 4, "h": "Cuối cùng thêm phụ đề, lưu dự án và xuất bản sản phẩm."}], "options": ["Bước 1 · Xây dựng kịch bản & chuẩn bị ảnh", "Bước 2 · Dựng khung phim bằng Video Wizard", "Bước 3 · Ghi âm hội thoại (Record Narration)", "Bước 4 · Khớp thời lượng phân cảnh trên Timeline", "Bước 5 · Bổ sung phụ đề, lưu .vpj & xuất .mp4"]}, {"type": "quiz", "target": "quiz31-box", "station": "quiz31", "label": "Trạm 04 · Tự kiểm tra Bài 31 & Tổng kết Chủ đề 7", "rows": [{"id": "q31_1", "q": "Theo Bảng 31.1 (SGK tr. 148), một kịch bản chi tiết của đoạn phim hoạt hình gồm bốn cột thông tin nào?", "o": ["Phân cảnh · Hình ảnh · Lời thoại/Âm thanh · Phụ đề", "Width · Height · DPI · Format", "Red · Green · Blue · Alpha"], "a": 0, "why": "Bảng 31.1 thiết kế kịch bản rõ ràng với 4 cột: Phân cảnh, Hình ảnh, Lời thoại/Âm thanh và Phụ đề."}, {"id": "q31_2", "q": "Để mở hộp thoại ghi âm lời thoại (Record Narration) trong VideoPad, em thực hiện đường dẫn lệnh nào? (Hình 31.2)", "o": ["Sequence → Subtitles", "Home → Record → Record Narration", "File → Export Video"], "a": 1, "why": "SGK tr. 149: Trên dải lệnh Home → chọn lệnh Record → chọn lệnh Record Narration."}, {"id": "q31_3", "q": "Trong hộp thoại Record Narration (Hình 31.3), lựa chọn 'At the end of sequence' có tác dụng gì?", "o": ["Tự động dừng ghi âm khi kết thúc đoạn phim", "Xoá tệp âm thanh vừa ghi", "Tăng tốc độ đọc thoại lên gấp đôi"], "a": 0, "why": "SGK tr. 149: Chọn At the end of sequence để phần mềm tự dừng ghi âm đúng lúc kết thúc đoạn phim."}, {"id": "q31_4", "q": "Sau khi kết thúc ghi âm với tên đặt là 'Lời thoại', tệp âm thanh được lưu trong ngăn Tư liệu ở thẻ nào và định dạng nào? (Hình 31.4)", "o": ["Thẻ Images · .jpg", "Thẻ Audio Files · dạng .wav (VD: Loi thoai-001.wav)", "Thẻ Sequences · .vpj"], "a": 1, "why": "Hình 31.4 (tr. 150): Tệp ghi âm xuất hiện tại thẻ Audio Files trong Ngăn Tư liệu với tên dạng Loi thoai-001.wav và tự đặt vào Audio Track trên Timeline."}, {"id": "q31_5", "q": "Nếu lời thoại vừa ghi âm ở Phân cảnh 2 dài hơn thời lượng ảnh hiển thị của Phân cảnh 2, em khắc phục cách nào thuận tiện nhất?", "o": ["Kéo mở rộng độ rộng băng hình Phân cảnh 2 trên ngăn Timeline cho khớp đoạn sóng âm lời thoại", "Bỏ hẳn lời thoại đi", "Chuyển ảnh sang GIMP đổi sang 72 dpi"], "a": 0, "why": "SGK tr. 150: Tại ngăn Timeline, thay đổi độ rộng các băng hình phân cảnh để căn chỉnh thời lượng cho khớp với lời thoại đã ghi âm."}, {"id": "q31_6", "q": "Trong yêu cầu Vận dụng cuối Chủ đề 7 (SGK tr. 150), sản phẩm phim hoàn chỉnh phục vụ học tập hoặc giải trí cần đảm bảo thời lượng và yêu cầu nào?", "o": ["Thời lượng dưới 3 phút; có ảnh/video/nhạc nền, hiệu ứng chuyển cảnh, phụ đề và thuyết minh hoặc hội thoại", "Dài ít nhất 2 tiếng và không có âm thanh", "Chỉ gồm 1 bức ảnh tĩnh duy nhất"], "a": 0, "why": "Vận dụng tr. 150 yêu cầu bộ phim dưới 3 phút, đầy đủ cả tư liệu (ảnh, video clip, nhạc nền) lẫn kỹ thuật (chuyển cảnh, phụ đề, thuyết minh/hội thoại)."}]}]};
+
+'use strict';
+if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    const rad = Math.min(Number(r) || 0, Math.abs(w) / 2, Math.abs(h) / 2);
+    this.moveTo(x + rad, y);
+    this.arcTo(x + w, y, x + w, y + h, rad);
+    this.arcTo(x + w, y + h, x, y + h, rad);
+    this.arcTo(x, y + h, x, y, rad);
+    this.arcTo(x, y, x + w, y, rad);
+    this.closePath();
+    return this;
+  };
+}
+const $ = id => document.getElementById(id);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORAGE = 'tin11-' + CONFIG.key + '-v1';
+let data = {awards:[], answers:{}, drafts:{}, checks:{}}, storageOK = true;
+try {
+  const s = JSON.parse(localStorage.getItem(STORAGE) || 'null');
+  if (s && typeof s === 'object' && !Array.isArray(s)) {
+    for (const k of ['answers','drafts','checks']) {
+      if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k])) data[k] = s[k];
+    }
+    if (Array.isArray(s.awards)) {
+      data.awards = [...new Set(s.awards.filter(x => CONFIG.stations.includes(x)))];
+    }
+  }
+} catch(e) { storageOK = false; }
+
+function save() {
+  try { localStorage.setItem(STORAGE, JSON.stringify(data)); storageOK = true; }
+  catch(e) { storageOK = false; }
+  const st = $('storage-status');
+  if (st) st.textContent = storageOK ? 'Tự lưu trên trình duyệt này.' : 'Không lưu được: hãy tải kết quả trước khi đóng.';
+}
+let toastTimer;
+function toast(t) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = t; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
+}
+function feedback(id, text, ok = null) {
+  const el = $(id); if (!el) return;
+  el.textContent = text;
+  el.className = 'feedback' + (ok === true ? ' good' : ok === false ? ' bad' : '');
+}
+function updateProgress() {
+  const total = CONFIG.stations.length;
+  const n = data.awards.length;
+  const xp = Math.round((n / total) * 100);
+  if ($('xp-count')) $('xp-count').textContent = xp;
+  if ($('progress-fill')) $('progress-fill').style.width = xp + '%';
+  if ($('progressbar')) $('progressbar').setAttribute('aria-valuenow', xp);
+  if ($('progress-caption')) $('progress-caption').textContent = n + '/' + total + ' trạm hoàn thành';
+  $$('[data-station]').forEach(e => e.classList.toggle('done', data.awards.includes(e.dataset.station)));
+  if ($('certificate')) $('certificate').hidden = n !== total;
+}
+function award(station, label) {
+  if (!CONFIG.stations.includes(station) || data.awards.includes(station)) return;
+  data.awards.push(station);
+  save();
+  updateProgress();
+  toast('+25 XP · Hoàn thành ' + (label || 'một trạm') + '!');
+}
+function downloadFile(name, content, type = 'text/plain;charset=utf-8') {
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', content], {type}));
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function exportReport() {
+  const lines = [
+    CONFIG.title,
+    'Thời gian xuất: ' + new Date().toLocaleString('vi-VN'),
+    'Điểm tích luỹ: ' + Math.round((data.awards.length / CONFIG.stations.length) * 100) + '/100 XP',
+    'Các trạm hoàn thành: ' + (data.awards.join(', ') || '(chưa có)'),
+    ''
+  ];
+  $$('textarea[data-draft], input[data-draft]').forEach(el => {
+    const lbl = document.querySelector('label[for="' + el.id + '"]')?.textContent || el.id;
+    lines.push('--- ' + lbl + ' ---', el.value || '(chưa nhập)', '');
+  });
+  if (typeof window.EXTRA_REPORT === 'function') {
+    lines.push(window.EXTRA_REPORT());
+  }
+  lines.push('--- CHI TIẾT BÀI LÀM (JSON) ---', JSON.stringify(data, null, 2));
+  downloadFile(CONFIG.key + '-ket-qua.txt', lines.join('\n'));
+}
+
+function mountQuestions(target, list, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = list.map((q, i) =>
+    '<fieldset class="question"><legend>' + esc((i + 1) + '. ' + q.q) + '</legend>' +
+    '<div class="options">' +
+    q.o.map((o, j) =>
+      '<button type="button" aria-pressed="false" data-q="' + q.id + '" data-choice="' + j + '">' +
+      '<span class="letter">' + String.fromCharCode(65 + j) + '</span><span>' + esc(o) + '</span></button>'
+    ).join('') +
+    '</div><div id="f-' + q.id + '" class="feedback" role="status"></div></fieldset>'
+  ).join('');
+
+  function paint(q) {
+    const a = data.answers[q.id];
+    if (!Number.isInteger(a) || a < 0 || a >= q.o.length) return;
+    root.querySelectorAll('[data-q="' + q.id + '"]').forEach(b => {
+      const chosen = Number(b.dataset.choice) === a;
+      b.classList.toggle('good', chosen && a === q.a);
+      b.classList.toggle('bad', chosen && a !== q.a);
+      b.setAttribute('aria-pressed', String(chosen));
+    });
+    feedback('f-' + q.id, (a === q.a ? 'Chính xác! ' : 'Chưa đúng, em thử chọn lại nhé. ') + q.why, a === q.a);
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const q = list.find(x => x.id === b.dataset.q); if (!q) return;
+    data.answers[q.id] = Number(b.dataset.choice);
+    paint(q); save();
+    if (station && list.every(x => data.answers[x.id] === x.a)) award(station, label);
+  });
+  list.forEach(paint);
+}
+
+function mountMatching(target, rows, opts, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = rows.map((r, i) =>
+    '<div class="pair-row"><label for="m-' + r.id + '">' + esc((i + 1) + '. ' + r.t) + '</label>' +
+    '<select id="m-' + r.id + '"><option value="">Chọn đáp án…</option>' +
+    opts.map((o, j) => '<option value="' + j + '">' + esc(o) + '</option>').join('') +
+    '</select></div>'
+  ).join('') +
+  '<div class="actions"><button type="button" class="primary" id="check-' + target + '">Kiểm tra ghép nối</button></div>' +
+  '<div class="feedback" id="fb-' + target + '" role="status"></div>';
+
+  rows.forEach(r => {
+    const el = $('m-' + r.id);
+    el.value = String(data.drafts[el.id] ?? '');
+    el.addEventListener('change', () => {
+      data.drafts[el.id] = el.value;
+      el.classList.remove('good', 'bad');
+      feedback('fb-' + target, '');
+      save();
+    });
+  });
+  $('check-' + target).addEventListener('click', () => {
+    let n = 0; const hints = [];
+    rows.forEach(r => {
+      const el = $('m-' + r.id);
+      const ok = el.value === String(r.a);
+      el.classList.toggle('good', ok);
+      el.classList.toggle('bad', !ok);
+      if (ok) n++; else hints.push(r.h);
+    });
+    const ok = n === rows.length;
+    feedback('fb-' + target, n + '/' + rows.length + ' câu đúng. ' + (ok ? 'Em đã ghép chính xác toàn bộ!' : hints.slice(0, 3).join(' ')), ok);
+    if (ok && station) award(station, label);
+  });
+}
+
+(CONFIG.activities || []).forEach(a => {
+  if (a.type === 'matching') mountMatching(a.target, a.rows, a.options, a.station, a.label);
+  else mountQuestions(a.target, a.rows, a.station, a.label);
+});
+
+$$('[data-draft]').forEach(el => {
+  el.value = typeof data.drafts[el.id] === 'string' ? data.drafts[el.id] : '';
+  el.addEventListener('input', () => { data.drafts[el.id] = el.value; save(); });
+});
+$$('[data-check]').forEach(el => {
+  const k = el.dataset.check;
+  el.checked = data.checks[k] === true;
+  el.addEventListener('change', () => { data.checks[k] = el.checked; save(); });
+});
+$$('[data-report]').forEach(el => el.addEventListener('click', exportReport));
+$$('[data-print]').forEach(el => el.addEventListener('click', () => window.print()));
+
+if ($('full-btn')) {
+  $('full-btn').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+}
+if ($('reset-open')) {
+  $('reset-open').addEventListener('click', () => $('reset-dialog').showModal());
+  $('reset-cancel').addEventListener('click', () => $('reset-dialog').close());
+  $('reset-confirm').addEventListener('click', () => {
+    try { localStorage.removeItem(STORAGE); } catch(e) {}
+    location.reload();
+  });
+}
+if ('IntersectionObserver' in window) {
+  const ob = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        $$('.sidenav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    }
+  }, {rootMargin: '-12% 0px -65% 0px'});
+  $$('main > section[id]').forEach(s => ob.observe(s));
+}
+updateProgress();
+save();
+
+
+// --- Interactive Storyboard Script Builder + Animation Preview (Trạm 01 & 02) ---
+const TPL_NAM = [
+  {img: 'Tú và Lan ở hành lang', speech: 'Tú: Chào Nam! Sao giờ này cậu mới tới?', sub: 'Trưa thứ 7, tại hành lang câu lạc bộ ngoại khoá', dur: 4},
+  {img: 'Nam bước vào vui vẻ',   speech: 'Nam: Ừ! Vì tớ mải làm một món quà bất ngờ để đem tới cho các bạn', sub: '', dur: 4},
+  {img: 'Lan ngạc nhiên hỏi',    speech: 'Lan: Món quà gì vậy? Cậu bật mí đi!', sub: 'Cả nhóm háo hức đón xem', dur: 3.5},
+  {img: 'Nam mở phim Mùa hè',    speech: 'Nam: Tớ đã làm một đoạn phim về kì nghỉ hè của chúng mình nè!', sub: 'Chuyển tiếp vào phim Mùa hè đáng nhớ', dur: 4}
+];
+const TPL_ENV = [
+  {img: 'Sân trường giờ ra chơi', speech: 'Minh: Ôi, nhiều vỏ chai nhựa quá!', sub: 'Giờ ra chơi tại sân trường THPT', dur: 3.5},
+  {img: 'Hà cầm thùng phân loại', speech: 'Hà: Chúng mình cùng phân loại rác tái chế và rác hữu cơ nhé!', sub: 'Hành động nhỏ – Ý nghĩa lớn', dur: 4},
+  {img: 'Cả lớp cùng dọn sạch',   speech: 'Cả nhóm: Vì một ngôi trường xanh – sạch – đẹp!', sub: 'Hãy chung tay bảo vệ môi trường mỗi ngày', dur: 4}
+];
+
+let scenes31 = Array.isArray(data.drafts.scenes31) && data.drafts.scenes31.length
+  ? data.drafts.scenes31 : JSON.parse(JSON.stringify(TPL_NAM));
+
+const c31 = $('canvas31'), ctx31 = c31.getContext('2d');
+const cMeter = $('canvas31-meter'), mctx = cMeter.getContext('2d');
+
+function totalDur31() { return scenes31.reduce((s, x) => s + (Number(x.dur) || 3), 0); }
+
+function renderScriptTable() {
+  $('script-tbody').innerHTML = scenes31.map((sc, i) =>
+    '<tr>' +
+    '<td><strong>Cảnh ' + (i + 1) + '</strong></td>' +
+    '<td><input type="text" data-si="' + i + '" data-sf="img" value="' + esc(sc.img) + '"></td>' +
+    '<td><input type="text" data-si="' + i + '" data-sf="speech" value="' + esc(sc.speech) + '"></td>' +
+    '<td><input type="text" data-si="' + i + '" data-sf="sub" value="' + esc(sc.sub) + '" placeholder="Không có"></td>' +
+    '<td><input type="number" step="0.5" min="1" max="30" data-si="' + i + '" data-sf="dur" value="' + (Number(sc.dur) || 3) + '"></td>' +
+    '<td><button type="button" class="small-btn" data-sdel="' + i + '"' + (scenes31.length <= 1 ? ' disabled' : '') + '>✕</button></td>' +
+    '</tr>'
+  ).join('');
+  const tot = totalDur31();
+  $('script-total-lbl').textContent = 'Tổng thời lượng dự kiến: ' + tot.toFixed(1) + ' giây (' + scenes31.length + ' phân cảnh · ' + (tot <= 180 ? 'đạt yêu cầu < 3 phút' : 'vượt quá 3 phút!') + ')';
+  renderTimeline31();
+  data.drafts.scenes31 = scenes31; save();
+}
+
+function renderTimeline31() {
+  const colors = ['#35799e', '#32826e', '#9c6348', '#68599e', '#3d7c8a'];
+  $('tl31-bar').innerHTML = scenes31.map((sc, i) =>
+    '<div class="tl-sync-seg" style="flex:' + (Number(sc.dur) || 3) + ';background:' + colors[i % colors.length] + '">' +
+    'Cảnh ' + (i + 1) + ' (' + (Number(sc.dur) || 3) + 's)</div>'
+  ).join('');
+}
+
+$('script-tbody').addEventListener('input', e => {
+  const el = e.target; if (el.dataset.si == null) return;
+  const i = Number(el.dataset.si), f = el.dataset.sf;
+  scenes31[i][f] = f === 'dur' ? Math.max(1, Number(el.value) || 3) : el.value;
+  $('script-total-lbl').textContent = 'Tổng thời lượng dự kiến: ' + totalDur31().toFixed(1) + ' giây (' + scenes31.length + ' phân cảnh)';
+  renderTimeline31();
+  data.drafts.scenes31 = scenes31; save();
+});
+$('script-tbody').addEventListener('click', e => {
+  const b = e.target.closest('[data-sdel]'); if (!b) return;
+  scenes31.splice(Number(b.dataset.sdel), 1); renderScriptTable();
+});
+$('add-scene-btn').addEventListener('click', () => {
+  scenes31.push({img: 'Nhân vật trò chuyện', speech: 'Nhân vật: Lời thoại phân cảnh mới...', sub: '', dur: 3.5});
+  renderScriptTable();
+});
+$('tpl-nam').addEventListener('click', () => { scenes31 = JSON.parse(JSON.stringify(TPL_NAM)); renderScriptTable(); drawAnim31(0); });
+$('tpl-env').addEventListener('click', () => { scenes31 = JSON.parse(JSON.stringify(TPL_ENV)); renderScriptTable(); drawAnim31(0); });
+
+function wrapText(ctx, text, x, y, maxW, lineH) {
+  const words = text.split(/\s+/);
+  let line = '', cy = y;
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && line) {
+      ctx.fillText(line, x, cy); line = w; cy += lineH;
+    } else line = test;
+  }
+  if (line) ctx.fillText(line, x, cy);
+}
+
+function drawAnim31(t) {
+  const W = c31.width, H = c31.height;
+  let acc = 0, idx = 0;
+  for (let i = 0; i < scenes31.length; i++) {
+    const d = Number(scenes31[i].dur) || 3;
+    if (t < acc + d || i === scenes31.length - 1) { idx = i; break; }
+    acc += d;
+  }
+  const sc = scenes31[idx] || {img:'', speech:'', sub:''};
+  // Bối cảnh hành lang hoạt hình như Hình 31.1
+  ctx31.fillStyle = '#e5dccb'; ctx31.fillRect(0, 0, W, H);
+  ctx31.fillStyle = '#c8ba9f'; ctx31.fillRect(0, H * 0.68, W, H * 0.32);
+  ctx31.fillStyle = '#8b6f5c'; ctx31.fillRect(18, 26, 70, 155); ctx31.fillRect(W - 88, 26, 70, 155);
+  ctx31.fillStyle = '#b9d6e8'; ctx31.fillRect(120, 32, 260, 120);
+
+  // Vẽ nhân vật hoạt hình minh hoạ
+  const pal = ['#cc4f32', '#0e6f69', '#d49a2a', '#635399'];
+  const countChars = (idx % 2 === 0) ? 2 : 1;
+  for (let k = 0; k < countChars; k++) {
+    const cx = countChars === 2 ? (k === 0 ? 155 : 230) : 250;
+    const bounce = Math.sin(t * 6 + k) * 3;
+    ctx31.fillStyle = '#f2c399';
+    ctx31.beginPath(); ctx31.arc(cx, 138 + bounce, 18, 0, Math.PI*2); ctx31.fill();
+    ctx31.fillStyle = '#232823';
+    ctx31.beginPath(); ctx31.arc(cx - 5, 135 + bounce, 2.3, 0, Math.PI*2); ctx31.arc(cx + 5, 135 + bounce, 2.3, 0, Math.PI*2); ctx31.fill();
+    ctx31.fillStyle = pal[(idx + k) % pal.length];
+    ctx31.beginPath(); ctx31.roundRect(cx - 16, 156 + bounce, 32, 54, 8); ctx31.fill();
+  }
+
+  // Bóng thoại nhân vật
+  if (sc.speech) {
+    ctx31.fillStyle = '#245d9c';
+    ctx31.beginPath(); ctx31.roundRect(245, 22, 236, 72, 14); ctx31.fill();
+    ctx31.fillStyle = '#fff'; ctx31.font = 'bold 13px Segoe UI';
+    wrapText(ctx31, sc.speech, 258, 43, 212, 17);
+  }
+  // Nhãn phân cảnh góc trên trái
+  ctx31.fillStyle = 'rgba(20,38,46,0.78)'; ctx31.fillRect(10, 10, 210, 24);
+  ctx31.fillStyle = '#f4c85d'; ctx31.font = 'bold 11px Consolas,monospace';
+  ctx31.fillText('Cảnh ' + (idx + 1) + ': ' + sc.img.slice(0, 24), 16, 26);
+
+  // Thanh phụ đề phía dưới (nếu có)
+  if (sc.sub && sc.sub.trim() && sc.sub.trim().toLowerCase() !== 'không có') {
+    ctx31.fillStyle = 'rgba(12,20,26,0.85)'; ctx31.fillRect(24, H - 42, W - 48, 30);
+    ctx31.fillStyle = '#ffe873'; ctx31.font = 'bold 13px Segoe UI'; ctx31.textAlign = 'center';
+    ctx31.fillText(sc.sub, W / 2, H - 22);
+    ctx31.textAlign = 'left';
+  }
+}
+
+let prevTimer31 = null, prevT31 = 0;
+$('preview-script-btn').addEventListener('click', () => {
+  if (scenes31.length < 3 || scenes31.some(s => !s.img.trim() || !s.speech.trim())) {
+    feedback('script31-fb', 'Hãy đảm bảo kịch bản có ít nhất 3 phân cảnh và điền đầy đủ Hình ảnh + Lời thoại!', false);
+    return;
+  }
+  clearInterval(prevTimer31); prevT31 = 0;
+  const tot = totalDur31();
+  prevTimer31 = setInterval(() => {
+    prevT31 += 0.15;
+    if (prevT31 >= tot) { clearInterval(prevTimer31); prevTimer31 = null; prevT31 = 0; }
+    drawAnim31(prevT31);
+  }, 100);
+  feedback('script31-fb', 'Đang chạy xem trước hoạt hình từ kịch bản (' + scenes31.length + ' phân cảnh, ' + tot.toFixed(1) + 's) ở khung bên dưới! Hoàn thành Trạm 01.', true);
+  award('script31', 'Trạm 01 · Xây dựng kịch bản hoạt hình');
+});
+
+// --- Record Narration Simulator (Trạm 02) ---
+let recTimer = null, recPaused = false, recSec = 0, meterPhase = 0;
+function drawMeter(active) {
+  const W = cMeter.width, H = cMeter.height;
+  mctx.fillStyle = '#131b21'; mctx.fillRect(0, 0, W, H);
+  for (let x = 4; x < W - 4; x += 6) {
+    const h = active ? (4 + Math.abs(Math.sin(x * 0.2 + meterPhase)) * 14) : 2;
+    mctx.fillStyle = active ? '#56d6b0' : '#3a4e5c';
+    mctx.fillRect(x, H / 2 - h, 3, h * 2);
+  }
+}
+function finishRecording() {
+  clearInterval(recTimer); recTimer = null; recPaused = false;
+  $('rec-start').disabled = false; $('rec-pause').disabled = true; $('rec-stop').disabled = true;
+  drawMeter(false);
+  const baseName = ($('rec-fname').value.trim() || 'Loi thoai').replace(/[^a-zA-Z0-9À-ỹ _-]/g, '');
+  const wavName = baseName + '-001.wav';
+  $('rec31-state').textContent = 'Đã lưu: ' + wavName + ' (' + recSec.toFixed(1) + 's)';
+  $('tl31-audio-note').innerHTML = '🔊 <strong>Audio Files &amp; Timeline Audio Track 1:</strong> Đã lưu tệp <code>' + esc(wavName) + '</code> dài ' + recSec.toFixed(1) + ' giây (Hình 31.4 &amp; 31.5)!';
+  feedback('rec31-fb', 'Hoàn thành ghi âm! Tệp "' + wavName + '" đã xuất hiện trong Ngăn Tư liệu → Audio Files và nằm trên Audio Track 1 ở Timeline để em căn chỉnh khớp phân cảnh.', true);
+  award('narrate31', 'Trạm 02 · Ghi âm Record Narration');
+}
+$('rec-start').addEventListener('click', () => {
+  clearInterval(prevTimer31); clearInterval(recTimer);
+  recSec = 0; recPaused = false;
+  $('rec-start').disabled = true; $('rec-pause').disabled = false; $('rec-stop').disabled = false;
+  const tot = totalDur31();
+  recTimer = setInterval(() => {
+    if (recPaused) return;
+    recSec += 0.1; meterPhase += 0.6;
+    $('rec31-state').textContent = '● ĐANG GHI ÂM · 0:00:' + recSec.toFixed(1).padStart(4, '0');
+    drawAnim31(recSec); drawMeter(true);
+    if ($('rec-stop-mode').value === 'end' && recSec >= tot) finishRecording();
+  }, 100);
+});
+$('rec-pause').addEventListener('click', () => {
+  recPaused = !recPaused;
+  $('rec-pause').textContent = recPaused ? '▶ Tiếp tục ghi' : '⏸ Tạm dừng';
+  $('rec31-state').textContent = recPaused ? '⏸ TẠM DỪNG GHI ÂM' : '● ĐANG GHI ÂM';
+  drawMeter(!recPaused);
+});
+$('rec-stop').addEventListener('click', finishRecording);
+
+window.EXTRA_REPORT = () => {
+  return '--- KỊCH BẢN PHIM HOẠT HÌNH (BẢNG 31.1) ---\n' +
+    scenes31.map((s, i) => `Cảnh ${i+1} (${s.dur}s) | Ảnh: ${s.img} | Thoại: ${s.speech} | Phụ đề: ${s.sub || 'Không có'}`).join('\n') + '\n';
+};
+
+renderScriptTable();
+drawAnim31(0);
+drawMeter(false);
+
+</script>
+</body>
+</html>

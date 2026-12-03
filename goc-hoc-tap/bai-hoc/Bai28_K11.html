@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16303c">
+<meta name="description" content="Bài 28: Tạo ảnh động – Chủ đề 7: Phần mềm chỉnh sửa ảnh và làm video (Tin học 11 Kết nối tri thức).">
+<title>Bài 28: Tạo ảnh động | Tin học 11</title>
+<style>
+
+:root{
+  --bg:#f5f3ec;
+  --paper:#fffefb;
+  --ink:#17323b;
+  --muted:#51666d;
+  --line:#d9dfd6;
+  --teal:#0e6f69;
+  --teal-dark:#0a534f;
+  --soft:#e5f1ee;
+  --navy:#16303c;
+  --coral:#cc4f32;
+  --amber:#f4c85d;
+  --studio:#1c242b;
+  --studio-2:#252f38;
+  --studio-line:#374652;
+  --studio-ink:#e7eff2;
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn{
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 15px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font-weight:650;text-decoration:none;line-height:1.35;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+button:hover:not(:disabled),.btn:hover{border-color:var(--teal);background:var(--soft)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.primary:hover:not(:disabled){background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.accent-btn{background:var(--coral);color:#fff;border-color:var(--coral)}
+.accent-btn:hover:not(:disabled){background:#a93d24;color:#fff;border-color:#a93d24}
+.small-btn{padding:6px 11px;font-size:.82rem;border-radius:8px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #e07a32;outline-offset:3px}
+.skip{position:fixed;top:-90px;left:12px;z-index:90;background:#fff;padding:10px 14px;border-radius:8px;border:2px solid var(--teal)}
+.skip:focus{top:10px}
+
+.topbar{
+  position:sticky;top:0;z-index:30;
+  border-bottom:1px solid var(--line);
+  background:#fffefbf2;backdrop-filter:blur(10px);
+}
+.topinner{
+  max-width:1420px;margin:auto;padding:11px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.86rem;letter-spacing:.03em;white-space:nowrap}
+.brandmark{
+  width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--amber);
+  display:grid;place-items:center;font-size:1rem;flex-shrink:0;
+}
+.toplinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toplinks a{
+  font-size:.79rem;font-weight:650;text-decoration:none;color:var(--muted);
+  padding:5px 9px;border-radius:7px;border:1px solid transparent;
+}
+.toplinks a:hover{background:var(--soft);color:var(--teal)}
+.toplinks a[aria-current="page"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.top-tools{display:flex;gap:6px;align-items:center}
+.top-tools button{padding:6px 10px;font-size:.78rem}
+
+.layout{
+  max-width:1420px;margin:auto;padding:28px 26px 64px;
+  display:grid;grid-template-columns:232px minmax(0,1fr);gap:34px;
+}
+.sidebar{position:sticky;top:82px;align-self:start}
+.eyebrow{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.course-name{font-size:1.08rem;font-weight:800;margin:8px 0 16px;line-height:1.3}
+.sidenav{display:grid;gap:4px}
+.sidenav a{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;
+  text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:500;
+}
+.sidenav a:hover,.sidenav a.active{background:#dfeee9;color:var(--teal);font-weight:650}
+.navnum{
+  font:700 .73rem Consolas,monospace;color:var(--teal);
+  min-width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+}
+.sidenav a.done .navnum{background:var(--teal);color:#fff}
+.progressbox{
+  padding:16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;margin:20px 0 10px;
+}
+.xp{font-size:1.55rem;letter-spacing:-.03em}
+.xp small{font-size:.82rem;color:var(--muted);font-weight:600}
+.progress{height:8px;background:#e4eae4;overflow:hidden;border-radius:10px;margin:10px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#21a69a);transition:width .3s}
+.hint,.small{font-size:.84rem}
+.muted,.hint{color:var(--muted)}
+.reset{border:0;background:none;padding:8px 0;font-size:.8rem;color:var(--muted);justify-content:flex-start}
+.reset:hover{background:none;color:var(--coral)}
+
+main{min-width:0}
+.hero{
+  border-radius:22px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) 235px;align-items:center;gap:24px;
+  background:linear-gradient(135deg,#152e3a 0%,#1d4b52 60%,#126963 100%);
+  color:#fff;padding:34px 36px;box-shadow:0 16px 40px -22px rgba(21,46,58,.45);
+}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(1.85rem,3.1vw,2.75rem);line-height:1.15;letter-spacing:-.03em;margin:12px 0 14px}
+.hero p{font-size:.98rem;color:#d6e9e7;margin:0;max-width:58ch}
+.hero .actions{margin-top:22px}
+.hero .btn-hero{background:var(--amber);border-color:var(--amber);color:#17323b;font-weight:750}
+.hero .btn-hero:hover{background:#ffd878;border-color:#ffd878}
+.hero .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;color:#b5d9d6;font-size:.76rem;margin-top:16px}
+.hero-art svg{width:100%;height:auto;display:block}
+
+.intro-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 28px}
+.intro-item{
+  display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:13px;background:var(--paper);font-size:.85rem;align-items:flex-start;
+}
+.intro-item b{font:800 1.15rem Consolas,monospace;color:var(--coral);line-height:1.2}
+
+.section{margin:34px 0;scroll-margin-top:84px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-size:1.52rem;line-height:1.28;letter-spacing:-.02em;margin:4px 0 0}
+.section-head p{font-size:.91rem;color:var(--muted);margin:6px 0 0;max-width:72ch}
+.points{
+  margin-top:6px;white-space:nowrap;font-size:.74rem;font-weight:750;
+  padding:4px 10px;border:1px solid #b9dacd;border-radius:20px;color:var(--teal);background:var(--soft);
+}
+
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin:13px 0;box-shadow:0 4px 18px -12px rgba(23,50,59,.14);
+}
+.card.tint{background:#eef5f2;border-color:#cde0d8}
+.card.warm{background:#fff8e8;border-color:#ecd7a7}
+.card h3{font-size:1.08rem;margin:0 0 10px;line-height:1.35}
+.card h4{font-size:.96rem;margin:14px 0 6px}
+.card p{margin:7px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2>.card,.grid3>.card{margin:0}
+
+.note{
+  padding:13px 16px;border:1px solid #e7d4a3;background:#fff8e1;
+  color:#5f4b18;border-radius:11px;margin:14px 0;font-size:.89rem;
+}
+.callout{
+  padding:15px 18px;background:var(--soft);border-left:4px solid var(--teal);
+  border-radius:0 11px 11px 0;margin:14px 0;font-size:.9rem;
+}
+.tag{
+  font-size:.71rem;padding:3px 9px;background:var(--soft);color:var(--teal);
+  border-radius:6px;display:inline-block;font-weight:750;letter-spacing:.03em;
+}
+.tag.coral{background:#fceae5;color:var(--coral)}
+kbd{
+  font:700 .8rem Consolas,monospace;border:1px solid #c3cfc8;border-bottom-width:3px;
+  border-radius:5px;padding:1px 6px;background:#f7f9f6;color:var(--ink);white-space:nowrap;
+}
+code{
+  font-family:Consolas,"Courier New",monospace;font-size:.92em;
+  background:#eaf2ee;color:var(--teal-dark);padding:1px 5px;border-radius:5px;
+}
+
+.row,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.actions{margin-top:14px}
+label{display:block;font-weight:650;font-size:.88rem;margin-bottom:5px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;min-width:0;padding:9px 11px;border:1px solid #b9c9c1;border-radius:8px;
+  min-height:42px;color:var(--ink);background:#fff;
+}
+textarea{min-height:110px;resize:vertical}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+input[type=color]{width:46px;height:36px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}
+
+.pair-row{
+  display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center;
+  padding:13px 0;border-bottom:1px solid var(--line);
+}
+.pair-row:last-of-type{border-bottom:0}
+.pair-row label{margin:0;font-weight:500;font-size:.92rem}
+.good{border-color:#2e8562!important;background:#ebf8f0!important}
+.bad{border-color:#c65646!important;background:#fff0ec!important}
+.feedback{
+  padding:12px 14px;border-radius:10px;background:#e9f2fa;color:#235271;
+  font-size:.89rem;margin-top:12px;overflow-wrap:anywhere;
+}
+.feedback:empty{display:none}
+.feedback.good{background:#e6f6ec;color:#145f42}
+.feedback.bad{background:#ffefeb;color:#933229}
+
+fieldset{min-width:0}
+fieldset.question{
+  padding:19px 21px;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);margin:13px 0;
+}
+legend{padding:0 6px;font-size:.98rem;font-weight:700;color:var(--ink)}
+.options{display:grid;gap:8px;margin-top:8px}
+.options button{width:100%;text-align:left;justify-content:flex-start;font-weight:500;font-size:.91rem;padding:10px 13px}
+.letter{
+  display:grid;place-items:center;width:27px;height:27px;flex-shrink:0;
+  font:700 .78rem Consolas,monospace;border:1px solid var(--line);border-radius:6px;background:#f7faf8;
+}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf4f0;font-size:.8rem;color:var(--muted);font-weight:700}
+
+/* Interactive Studio Shell (GIMP / VideoPad mockups) */
+.studio{
+  background:var(--studio);color:var(--studio-ink);border-radius:16px;
+  border:1px solid var(--studio-line);overflow:hidden;margin:14px 0;
+  box-shadow:0 12px 30px -16px rgba(10,20,28,.55);
+}
+.studio-bar{
+  background:#151b21;border-bottom:1px solid var(--studio-line);
+  padding:9px 14px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:.78rem;color:#b2c4ce;
+}
+.studio-dots{display:inline-flex;gap:6px;align-items:center}
+.studio-dots i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#506473}
+.studio-dots i:first-child{background:#e06b58}
+.studio-dots i:nth-child(2){background:#eab852}
+.studio-dots i:nth-child(3){background:#57b57c}
+.studio-body{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:16px;align-items:start}
+.studio-canvas-wrap{
+  background:repeating-conic-gradient(#2d3740 0% 25%,#232b33 0% 50%) 50%/18px 18px;
+  border:1px solid var(--studio-line);border-radius:11px;padding:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:280px;
+}
+.studio-canvas-wrap canvas{
+  max-width:100%;height:auto;border-radius:6px;display:block;
+  box-shadow:0 6px 20px rgba(0,0,0,.38);touch-action:none;
+}
+.studio-panel{
+  background:var(--studio-2);border:1px solid var(--studio-line);
+  border-radius:11px;padding:14px;font-size:.84rem;
+}
+.studio-panel h4{margin:0 0 10px;font-size:.88rem;color:#fff;letter-spacing:.02em}
+.studio-panel label{color:#c9d8e0;font-size:.8rem;margin:8px 0 3px}
+.studio-panel select,.studio-panel input[type=text],.studio-panel input[type=number]{
+  background:#182027;color:#eef5f7;border-color:#445564;min-height:36px;padding:6px 9px;font-size:.83rem;
+}
+.studio-panel button{
+  background:#2d3a45;color:#eef5f7;border-color:#495b6b;font-size:.8rem;padding:7px 11px;
+}
+.studio-panel button:hover:not(:disabled){background:#384957;border-color:#74c7bf}
+.studio-panel button.active,.studio-panel button.primary{
+  background:var(--teal);border-color:var(--teal);color:#fff;
+}
+.studio-panel .sval{float:right;font-family:Consolas,monospace;color:var(--amber);font-weight:700}
+.studio-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.studio-tabs button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.steps-list{list-style:none;padding:0;margin:10px 0;counter-reset:st}
+.steps-list li{
+  counter-increment:st;position:relative;padding:0 0 12px 36px;font-size:.91rem;
+}
+.steps-list li::before{
+  content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font:700 .75rem Consolas,monospace;padding:2px 6px;border-radius:6px;
+  background:var(--soft);color:var(--teal);
+}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:.89rem;font-weight:500;margin:8px 0;cursor:pointer}
+.checkline input{margin-top:3px}
+
+details.guide{
+  border:1px solid var(--line);border-radius:11px;padding:12px 15px;
+  background:#fbfcfa;margin:12px 0;
+}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:.9rem}
+details.guide .guide-body{margin-top:10px;font-size:.89rem;color:var(--ink)}
+
+.cert{
+  padding:26px;background:linear-gradient(135deg,#e4f4ee,#f7f5e6);
+  border:1px solid #a6d1c0;border-radius:18px;text-align:center;margin:26px 0;
+}
+.cert h2{margin:6px 0 8px}
+[hidden]{display:none!important}
+.toast{
+  position:fixed;z-index:60;bottom:22px;left:50%;transform:translateX(-50%);
+  padding:12px 20px;border-radius:12px;background:#143640;color:#fff;
+  box-shadow:0 10px 28px rgba(10,30,38,.38);font-size:.89rem;max-width:92vw;
+}
+.footer{
+  border-top:1px solid var(--line);padding:20px 0;margin-top:26px;
+  font-size:.8rem;color:var(--muted);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+dialog{
+  max-width:440px;width:calc(100% - 32px);border:1px solid var(--line);
+  padding:24px;border-radius:16px;color:var(--ink);background:var(--paper);
+}
+dialog::backdrop{background:rgba(15,34,42,.45)}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:198px minmax(0,1fr);gap:24px;padding:22px}
+  .hero{grid-template-columns:1fr 165px;padding:26px}
+  .studio-body{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .layout{display:block;padding:16px}
+  .sidebar{position:static}
+  .sidebar>.eyebrow,.course-name,.sidebar>.side-note{display:none}
+  .sidenav{display:flex;overflow-x:auto;gap:4px;padding-bottom:8px}
+  .sidenav a{white-space:nowrap;font-size:.8rem;padding:7px 10px}
+  .progressbox{display:flex;align-items:center;gap:14px;padding:10px 14px;margin:6px 0 10px}
+  .xp{font-size:1.15rem;white-space:nowrap}
+  .progressbox .progress{flex:1;min-width:45px;margin:0}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .topinner{padding:10px 16px}
+}
+@media(max-width:560px){
+  .hero{grid-template-columns:1fr;padding:22px}
+  .hero-art{display:none}
+  .intro-strip{grid-template-columns:1fr;gap:8px}
+  .card{padding:16px}
+  .pair-row{grid-template-columns:1fr;gap:7px}
+  .navnum{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.sidebar,.hero-art,button,.btn,.toast,dialog,.no-print{display:none!important}
+  .layout{display:block;padding:0}
+  .hero{background:#fff;color:#000;border:1px solid #bbb;display:block;padding:16px}
+  .hero p,.hero .eyebrow,.hero-meta{color:#444}
+  .card,.studio{break-inside:avoid;box-shadow:none}
+  .studio{background:#fff;color:#000;border-color:#bbb}
+  .grid2,.grid3{display:block}
+  .card{margin:10px 0}
+  details.guide:not([open])>*:not(summary){display:block}
+}
+
+
+.frame-list{display:flex;flex-direction:column;gap:6px}
+.frame-row{
+  background:#182027;border:1px solid #3c4d5b;border-radius:8px;padding:7px 10px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;
+}
+.frame-row.playing{border-color:#f4c85d;background:#243542}
+.frame-strip{
+  display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:10px;
+}
+.frame-thumb{
+  background:#fff;border:2px solid #445664;border-radius:7px;padding:4px;text-align:center;color:#17323b;font-size:.7rem;
+}
+.frame-thumb.active{border-color:#f4c85d;box-shadow:0 0 0 2px #f4c85d55}
+.step-pills{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.step-pills button{min-width:34px;padding:4px 8px;font-size:.78rem}
+@media(max-width:680px){.frame-strip{grid-template-columns:repeat(4,1fr)}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+<header class="topbar">
+  <div class="topinner">
+    <div class="brand"><span class="brandmark" aria-hidden="true">◈</span>TIN HỌC 11 · CHỦ ĐỀ 7</div>
+    <nav class="toplinks" aria-label="Chuyển bài trong Chủ đề 7"><a href="tin-hoc-11.html">Thư viện ↗</a><a href="Bai25_K11.html">Bài 25</a><a href="Bai26_K11.html">Bài 26</a><a href="Bai27_K11.html">Bài 27</a><a href="Bai28_K11.html" aria-current="page">Bài 28</a><a href="Bai29_K11.html">Bài 29</a><a href="Bai30_K11.html">Bài 30</a><a href="Bai31_K11.html">Bài 31</a></nav>
+    <div class="top-tools no-print">
+      <button type="button" data-print>In bài</button>
+      <button type="button" id="full-btn" aria-label="Toàn màn hình">⛶</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">Chủ đề 7 · Ứng dụng tin học</div>
+    <div class="course-name">Ảnh động GIF từ lớp ảnh</div>
+    <nav class="sidenav" aria-label="Các phần trong bài"><a href="#batdau"><span class="navnum">00</span>Tổng quan</a><a href="#khoidong"><span class="navnum">01</span>Khởi động</a><a href="#tram1" data-station="layops28"><span class="navnum">02</span>Thao tác trên lớp ảnh</a><a href="#tram2" data-station="giftime28"><span class="navnum">03</span>Thiết lập GIF & Blend</a><a href="#thuchanh" data-station="waiting28"><span class="navnum">04</span>Xưởng Waiting.gif</a><a href="#kiemtra" data-station="quiz28"><span class="navnum">05</span>Luyện tập & Tự kiểm tra</a><a href="#vandung"><span class="navnum">06</span>Vận dụng: Quả bóng nảy</a></nav>
+    <div class="progressbox">
+      <strong class="xp"><span id="xp-count">0</span><small> / 100 XP</small></strong>
+      <div class="progress" id="progressbar" role="progressbar" aria-label="Tiến độ hoàn thành" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-fill" style="width:0%"></span>
+      </div>
+      <div class="hint" id="progress-caption">0/4 trạm hoàn thành</div>
+    </div>
+    <div class="hint side-note" id="storage-status">Tự lưu trên trình duyệt này.</div>
+    <button type="button" class="reset" id="reset-open">↺ Bắt đầu lại bài này</button>
+    <div class="hint side-note">Mỗi trạm cộng điểm một lần.<br>Em có thể thử lại thoải mái.</div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="batdau">
+      <div>
+        <div class="eyebrow">Chủ đề 7 · Bài 28 · Trang 133–136</div>
+        <h1>Nhiều lớp tĩnh.<br>Chuyển động thành ảnh GIF.</h1>
+        <p>Làm chủ các thao tác khoá, gom cụm, gộp lớp (Merge Down), thiết lập thời gian khung hình (Xms), hiệu ứng Blend và tạo biểu tượng chờ Waiting.gif.</p>
+        <div class="actions">
+          <a class="btn btn-hero" href="#tram1">Bắt đầu khám phá ↗</a>
+          <a class="btn btn-ghost" href="#thuchanh">Tới xưởng thực hành</a>
+        </div>
+        <div class="hero-meta">
+          <span>4 trạm tích điểm</span>
+          <span>Mô phỏng trực tiếp trên trình duyệt</span>
+          <span>Dùng được ngoại tuyến</span>
+        </div>
+      </div>
+      <div class="hero-art"><svg viewBox="0 0 260 235" role="img" aria-label="Minh họa ảnh động GIF từ chuỗi lớp ảnh và biểu tượng chờ Waiting.gif">
+  <rect x="18" y="20" width="224" height="195" rx="18" fill="#1b3b45" stroke="#3c6e78" stroke-width="1.5"/>
+  <g transform="translate(96 118)">
+    <g stroke="#d8e3e6" stroke-width="9" stroke-linecap="round">
+      <line x1="0" y1="-44" x2="0" y2="-24" stroke="#f4c85d"/>
+      <line x1="31" y1="-31" x2="17" y2="-17" stroke="#f4c85d" opacity="0.72"/>
+      <line x1="44" y1="0" x2="24" y2="0" opacity="0.5"/>
+      <line x1="31" y1="31" x2="17" y2="17" opacity="0.38"/>
+      <line x1="0" y1="44" x2="0" y2="24" opacity="0.3"/>
+      <line x1="-31" y1="31" x2="-17" y2="17" opacity="0.24"/>
+      <line x1="-44" y1="0" x2="-24" y2="0" opacity="0.2"/>
+      <line x1="-31" y1="-31" x2="-17" y2="-17" opacity="0.16"/>
+    </g>
+  </g>
+  <g transform="translate(166 64)" font-family="Consolas,monospace" font-size="9">
+    <rect x="0" y="0" width="66" height="22" rx="5" fill="#2a5763" stroke="#9ad7cf"/>
+    <text x="33" y="14" text-anchor="middle" fill="#fff">Frame 3</text>
+    <rect x="0" y="28" width="66" height="22" rx="5" fill="#2a5763" stroke="#f4c85d"/>
+    <text x="33" y="42" text-anchor="middle" fill="#f4c85d">Frame 2</text>
+    <rect x="0" y="56" width="66" height="22" rx="5" fill="#2a5763" stroke="#9ad7cf"/>
+    <text x="33" y="70" text-anchor="middle" fill="#fff">Frame 1</text>
+    <path d="M33 95 V84 M28 89 L33 84 L38 89" fill="none" stroke="#f4c85d" stroke-width="2"/>
+    <text x="33" y="109" text-anchor="middle" fill="#f4c85d">Dưới → Trên</text>
+  </g>
+  <rect x="28" y="30" width="96" height="22" rx="6" fill="#f4c85d"/>
+  <text x="76" y="45" text-anchor="middle" fill="#17323b" font-family="Consolas,monospace" font-size="10" font-weight="700">WAITING.GIF</text>
+</svg></div>
+    </section>
+
+    <div class="intro-strip"><div class="intro-item"><b>01</b><span>Thực hiện được các thao tác quản lí lớp ảnh: Open as Layers, Khoá lớp, Gom cụm, Merge Down.</span></div><div class="intro-item"><b>02</b><span>Thiết lập thời gian xuất hiện từng khung (Xms), hiệu ứng Blend và xuất tệp GIF (As animation, Loop forever).</span></div><div class="intro-item"><b>03</b><span>Thực hành vẽ vòng tròn 8 nét và tạo ảnh động Waiting.gif.</span></div></div>
+    <noscript><div class="note">Hãy bật JavaScript để sử dụng các phòng thí nghiệm mô phỏng và câu hỏi tương tác.</div></noscript>
+
+    
+<section class="section" id="khoidong">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Khởi động &amp; Hoạt động 1</div>
+      <h2>Ảnh chuyển động không phải video: Bí mật của ảnh GIF</h2>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card warm">
+      <span class="tag coral">KHỞI ĐỘNG</span>
+      <h3 style="margin-top:8px">Em gặp ảnh động ở đâu?</h3>
+      <p>Các nhãn dán (sticker) nhắn tin, biểu tượng vòng tròn đang tải (loading), đồng hồ cát hay banner quảng cáo nhẹ trên web đều là <strong>ảnh động (.gif)</strong> — thực chất là một chuỗi ảnh tĩnh hiển thị nối tiếp nhau thật nhanh!</p>
+    </div>
+    <div class="card">
+      <span class="tag">HOẠT ĐỘNG 1 · PHÂN TÍCH BIỂU TƯỢNG CHỜ</span>
+      <h3 style="margin-top:8px">Một vòng tròn quay cần bao nhiêu ảnh thành phần?</h3>
+      <p>Vòng tròn 8 nét gạch ở Hình 28.5 chỉ cần <strong>8 ảnh thành phần</strong> (8 lớp ảnh): mỗi lớp tô đậm 1 nét kế tiếp theo chiều kim đồng hồ. Khi chiếu lần lượt lặp lại, mắt người thấy điểm đậm đang xoay tròn liên tục!</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram1">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 1 · Trạm 01</div>
+      <h2>Các thao tác xử lí trên lớp ảnh (Hình 28.1 &amp; 28.2)</h2>
+      <p>Hoàn thành bảng ghép nối bên dưới và xem giải thích câu hỏi <code>Merge Down</code> ở Hình 28.2.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="card">
+    <div id="match-layer-28"></div>
+  </div>
+
+  <div class="card tint">
+    <h3>Giải đáp câu hỏi Hình 28.2 (SGK tr. 133): Lớp nào dùng được <code>Merge Down</code>?</h3>
+    <p>Trong Hình 28.2 có 4 lớp từ trên xuống: <strong>① FIG_11_5.jpg</strong> (đang hiện 👁), <strong>② FIG_11_7.jpg #1</strong> (bị ẩn), <strong>③ FIG_11_7.jpg</strong> (đang hiện 👁), <strong>④ layer 1</strong> (bị ẩn, dưới cùng).</p>
+    <details class="guide">
+      <summary>Xem giải thích chi tiết theo cơ chế GIMP</summary>
+      <div class="guide-body">
+        Trong GIMP, lệnh <strong>Merge Down</strong> chỉ thực hiện được khi lớp đang chọn <em>đang hiển thị</em> và có ít nhất một lớp <em>đang hiển thị</em> nằm bên dưới nó. Do đó:
+        <ul>
+          <li><strong>Lớp ①</strong> thực hiện được <code>Merge Down</code> (gộp xuống lớp hiển thị bên dưới là lớp ③).</li>
+          <li><strong>Lớp ② và Lớp ④</strong> đang bị ẩn (tắt biểu tượng con mắt) nên không dùng được <code>Merge Down</code>.</li>
+          <li><strong>Lớp ③</strong> không còn lớp nào đang hiển thị ở bên dưới (lớp ④ đã bị ẩn) nên cũng không gộp xuống được.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="tram2">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 2 · Trạm 02</div>
+      <h2>Thiết lập thời gian khung hình <code>(Xms)</code>, Xuất GIF &amp; Hiệu ứng Blend</h2>
+      <p>Chạy mô phỏng chuỗi 6 lớp của <strong>Hình 28.4</strong>, thay đổi thời gian mặc định (<code>Delay between frames where unspecified</code>) và bấm <strong>Play Playback</strong> để nhận +25 XP!</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="studio">
+    <div class="studio-bar">
+      <span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">GIF Animation &amp; Blend Simulator (Hình 28.3 &amp; 28.4)</strong></span>
+      <span id="gif28-now">Chưa phát</span>
+    </div>
+    <div class="studio-body">
+      <div>
+        <div class="studio-panel" style="margin-bottom:12px">
+          <h4>Danh sách lớp ảnh (Phát từ dưới lên trên: Frame 1 → Frame 6)</h4>
+          <div class="frame-list" id="frame-list-28"></div>
+        </div>
+        <div class="studio-panel">
+          <h4>Tính nhanh hiệu ứng Blend (Luyện tập 2 · SGK tr. 136)</h4>
+          <div class="grid2" style="gap:10px">
+            <div><label for="blend-layers">Tổng số lớp ảnh (≥ 3)</label><input id="blend-layers" type="number" min="3" max="15" value="5"></div>
+            <div><label for="blend-inter">Số khung trung gian (Intermediate frames)</label><input id="blend-inter" type="number" min="1" max="20" value="5"></div>
+          </div>
+          <p id="blend-calc-out" style="margin:10px 0 0;color:#7de2be"></p>
+        </div>
+      </div>
+
+      <div class="studio-panel">
+        <h4>Hộp thoại Export Image as GIF</h4>
+        <label class="checkline" style="color:#d6e4ea"><input type="checkbox" id="gif-as-anim" checked> As animation (Xuất ảnh động)</label>
+        <label class="checkline" style="color:#d6e4ea"><input type="checkbox" id="gif-loop" checked> Loop forever (Lặp vô hạn)</label>
+        <label for="gif-delay">Delay between frames where unspecified (ms)</label>
+        <input id="gif-delay" type="number" min="100" max="10000" step="100" value="2000">
+        <p class="small" style="color:#a9c2cc">Lưu ý: Nếu có lớp kích thước lớn hơn khung hình, khi xuất GIMP sẽ báo cảnh báo — hãy nhấn nút <strong>Crop</strong> để cắt vừa khung.</p>
+        <div class="actions">
+          <button type="button" id="gif-play" class="primary">▶ Playback (Xem thử)</button>
+          <button type="button" id="gif-stop">■ Dừng</button>
+        </div>
+        <div class="feedback" id="gif28-fb" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="thuchanh">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 3 · Thực hành · Trạm 03</div>
+      <h2>Xưởng Thực hành: Vẽ vòng tròn 8 nét (NV1) &amp; Tạo <code>Waiting.gif</code> (NV2)</h2>
+      <p>Xem minh hoạ từng bước Nhiệm vụ 1 (Hình 28.6) rồi khởi chạy vòng quay 8 khung hình <code>Waiting.gif</code> (Hình 28.7) để hoàn thành Trạm 03!</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="studio">
+    <div class="studio-bar">
+      <span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Waiting.gif Builder · Nhiệm vụ 1 &amp; 2 (Hình 28.5–28.7)</strong></span>
+      <span id="w28-mode-lbl">Chế độ: Nhiệm vụ 1 (Dựng 8 nét)</span>
+    </div>
+    <div class="studio-body">
+      <div class="studio-canvas-wrap">
+        <canvas id="canvas28-wait" width="320" height="320" aria-label="Minh họa vòng tròn 8 nét và ảnh động Waiting.gif"></canvas>
+        <div class="frame-strip" id="w28-strip" aria-label="8 lớp ảnh thành phần của Waiting.gif"></div>
+      </div>
+
+      <div class="studio-panel">
+        <h4>Nhiệm vụ 1: Dựng hình tròn 8 nét (500×500 px)</h4>
+        <div class="step-pills" id="w28-steps">
+          <button type="button" data-wstep="1" class="active">B1–6: Nét 12h</button>
+          <button type="button" data-wstep="2">B7–9: Flip dọc</button>
+          <button type="button" data-wstep="3">B10–12: Quay 45°</button>
+          <button type="button" data-wstep="4">B13: Quay 90° (Đủ 8 nét)</button>
+        </div>
+        <p class="small" id="w28-step-desc" style="color:#d6e5eb"></p>
+
+        <h4 style="margin-top:14px;border-top:1px solid #3c4d5b;padding-top:10px">Nhiệm vụ 2: Chạy ảnh động Waiting.gif</h4>
+        <label for="w28-speed">Tốc độ chuyển khung (ms/khung) <span class="sval" id="w28-speed-v">150 ms</span></label>
+        <input id="w28-speed" type="range" min="60" max="600" step="10" value="150">
+        <div class="actions">
+          <button type="button" id="w28-play" class="primary">▶ Chạy Waiting.gif</button>
+          <button type="button" id="w28-pause">⏸ Tạm dừng</button>
+        </div>
+        <div class="feedback" id="w28-fb" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kiemtra">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Củng cố · Trạm 04</div>
+      <h2>Luyện tập &amp; Tự kiểm tra Bài 28</h2>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+  <div id="quiz28-box"></div>
+</section>
+
+<section class="section" id="vandung">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Vận dụng (SGK tr. 136)</div>
+      <h2>Thiết kế ảnh động quả bóng đang nảy trên mặt đất</h2>
+      <p>Quan sát mô phỏng 8 khung hình quả bóng nảy bên dưới để thiết kế chuỗi lớp ảnh tương tự trên GIMP.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card" style="text-align:center">
+      <canvas id="canvas28-ball" width="320" height="200" style="border:1px solid var(--line);border-radius:12px;max-width:100%" aria-label="Minh họa ảnh động quả bóng nảy"></canvas>
+      <div class="actions" style="justify-content:center">
+        <button type="button" id="ball-toggle" class="primary">⏸ Tạm dừng / Chạy</button>
+      </div>
+    </div>
+    <div class="card">
+      <label for="vd28-note">Lập kế hoạch các lớp ảnh cho GIF quả bóng nảy của em:</label>
+      <textarea id="vd28-note" data-draft placeholder="- Số khung hình dự kiến (VD: 8 khung: rơi xuống → chạm đất hơi dẹt → bật lên cao):&#10;- Thời gian delay mỗi khung (VD: 100ms, riêng khung chạm đất 80ms):&#10;- Có bật Loop forever không?"></textarea>
+      <div class="actions">
+        <button type="button" class="primary" data-report>↓ Tải kết quả học tập</button>
+        <button type="button" data-print>In bài học</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <div class="cert" id="certificate" hidden>
+      <div class="eyebrow">Hoàn thành bài học</div>
+      <h2>Chúc mừng! Em đã chinh phục đủ 4 trạm · 100 XP</h2>
+      <p>Em có thể tải tệp kết quả để lưu lại quá trình học hoặc chuyển sang bài tiếp theo trong Chủ đề 7.</p>
+      <div class="actions" style="justify-content:center">
+        <button type="button" class="primary" data-report>↓ Tải kết quả học tập</button>
+        <a class="btn" href="Bai27_K11.html">← Bài 27</a><a class="btn primary" href="Bai29_K11.html">Sang Bài 29 →</a>
+      </div>
+    </div>
+
+    <div class="actions no-print" style="justify-content:space-between;margin-top:24px">
+      <a class="btn" href="Bai27_K11.html">← Bài 27</a><a class="btn primary" href="Bai29_K11.html">Sang Bài 29 →</a>
+    </div>
+
+    <footer class="footer">
+      <span>GV Tăng Ngọc Phụng · Trường THPT Nguyễn Khuyến</span>
+      <span>Tin học 11 (Kết nối tri thức) · Chủ đề 7 · Bài 28 (tr. 133–136)</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title" style="margin-top:0">Bắt đầu lại bài học?</h2>
+  <p>Điểm, câu trả lời và ghi chú của bài này trên trình duyệt sẽ được xoá để em làm lại từ đầu.</p>
+  <button type="button" data-report>↓ Tải kết quả trước khi xoá</button>
+  <div class="actions">
+    <button type="button" id="reset-cancel">Giữ lại</button>
+    <button type="button" class="primary" id="reset-confirm">Bắt đầu lại</button>
+  </div>
+</dialog>
+
+<script>
+const CONFIG = {"key": "bai28", "title": "Bài 28: Tạo ảnh động", "short": "Ảnh động GIF từ lớp ảnh", "label": "Chủ đề 7 · Bài 28 · Trang 133–136", "heading": "Nhiều lớp tĩnh.<br>Chuyển động thành ảnh GIF.", "subtitle": "Làm chủ các thao tác khoá, gom cụm, gộp lớp (Merge Down), thiết lập thời gian khung hình (Xms), hiệu ứng Blend và tạo biểu tượng chờ Waiting.gif.", "start": "tram1", "pages": "Bài 28 (tr. 133–136)", "goals": ["Thực hiện được các thao tác quản lí lớp ảnh: Open as Layers, Khoá lớp, Gom cụm, Merge Down.", "Thiết lập thời gian xuất hiện từng khung (Xms), hiệu ứng Blend và xuất tệp GIF (As animation, Loop forever).", "Thực hành vẽ vòng tròn 8 nét và tạo ảnh động Waiting.gif."], "stations": ["layops28", "giftime28", "waiting28", "quiz28"], "nav": [["batdau", "Tổng quan"], ["khoidong", "Khởi động"], ["tram1", "Thao tác trên lớp ảnh", "layops28"], ["tram2", "Thiết lập GIF & Blend", "giftime28"], ["thuchanh", "Xưởng Waiting.gif", "waiting28"], ["kiemtra", "Luyện tập & Tự kiểm tra", "quiz28"], ["vandung", "Vận dụng: Quả bóng nảy"]], "activities": [{"type": "matching", "target": "match-layer-28", "station": "layops28", "label": "Trạm 01 · Thao tác xử lí trên lớp ảnh", "rows": [{"id": "l28_1", "t": "Mở nhiều tệp ảnh cùng lúc thành các lớp ảnh trong một tệp GIMP.", "a": 0, "h": "Dùng File → Open as Layers."}, {"id": "l28_2", "t": "Đảm bảo lớp đã chỉnh xong không bị sửa nhầm (điểm ảnh, vị trí/kích thước hoặc kênh Alpha).", "a": 1, "h": "Dùng chức năng Khoá lớp (Lock) trong Hình 28.1."}, {"id": "l28_3", "t": "Thực hiện cùng một thao tác đồng thời trên nhiều lớp (nháy biểu tượng sợi dây xích).", "a": 2, "h": "Gom cụm bằng biểu tượng sợi dây xích ở ô vuông thứ hai bên trái lớp."}, {"id": "l28_4", "t": "Gộp lớp đang chọn xuống lớp hiển thị ngay bên dưới để gọn danh sách lớp.", "a": 3, "h": "Nháy phải vào lớp rồi chọn Merge Down."}], "options": ["File → Open as Layers", "Khoá lớp (Lock)", "Gom cụm (biểu tượng sợi dây xích)", "Gộp lớp (Merge Down)"]}, {"type": "quiz", "target": "quiz28-box", "station": "quiz28", "label": "Trạm 04 · Tự kiểm tra Bài 28", "rows": [{"id": "q28_1", "q": "Khi tạo ảnh động GIF từ các lớp ảnh trong GIMP, các khung hình được phát theo thứ tự nào?", "o": ["Từ trên xuống dưới", "Từ dưới lên trên", "Ngẫu nhiên"], "a": 1, "why": "SGK tr. 133–134: Các lớp ảnh được hiển thị lần lượt từ lớp dưới cùng lên lớp trên cùng."}, {"id": "q28_2", "q": "Để đặt thời gian hiển thị đúng 1,5 giây cho khung hình ở lớp Frame 2, em đặt tên lớp như thế nào?", "o": ["Frame 2 (1.5s)", "Frame 2 (1500ms)", "Frame 2 [150]"], "a": 1, "why": "Thêm cụm (Xms) vào phía sau tên lớp với X là số mili-giây (1,5 giây = 1500 mili-giây → Frame 2 (1500ms))."}, {"id": "q28_3", "q": "Trong hộp thoại Export Image as GIF (Hình 28.3), hai tuỳ chọn bắt buộc cần lưu ý để xuất ảnh động lặp vô hạn là:", "o": ["Interlace và GIF comment", "As animation và Loop forever", "Save và Merge Down"], "a": 1, "why": "Tích As animation để xuất thành ảnh động; tích Loop forever để ảnh lặp lại liên tục."}, {"id": "q28_4", "q": "Hiệu ứng Filters → Animation → Blend (chuyển động mờ dần giữa các layer) yêu cầu tệp ảnh phải có ít nhất bao nhiêu lớp?", "o": ["Ít nhất 2 lớp", "Ít nhất 3 lớp (lớp dưới cùng là lớp nền, chuyển mờ từ lớp 2 lên lớp trên cùng)", "Ít nhất 8 lớp"], "a": 1, "why": "SGK tr. 135: Hiệu ứng Blend cần ít nhất 3 lớp, trong đó lớp dưới cùng đóng vai trò là lớp nền."}, {"id": "q28_5", "q": "Câu hỏi SGK (tr. 135 — Hình 28.4): Nếu Delay between frames where unspecified = 2000 thì thời gian xuất hiện của Frame 1, Frame 2 (1000ms), Frame 3 (500ms), Frame 4, Frame 5 (10000ms), Frame 6 lần lượt là:", "o": ["2000, 1000, 500, 2000, 10000, 2000 (ms)", "Tất cả đều là 2000 ms", "1000, 500, 10000, 2000, 2000, 2000 (ms)"], "a": 0, "why": "Khung nào có ghi (Xms) trong tên lớp thì dùng Xms; khung chưa ghi (Frame 1, 4, 6) dùng giá trị mặc định 2000ms."}, {"id": "q28_6", "q": "Trong Nhiệm vụ 2 tạo Waiting.gif, tổ hợp phím tắt của công cụ Fuzzy Select Tool (chọn vùng cùng màu) và Bucket Fill Tool (tô màu) lần lượt là:", "o": ["Phím U và Shift+B", "Phím R và Shift+R", "Phím E và Ctrl+C"], "a": 0, "why": "SGK tr. 136: Nhấn phím U chọn Fuzzy Select Tool để nháy chọn từng nét gạch; nhấn Shift+B để tô màu bằng BG color fill."}]}]};
+
+'use strict';
+if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    const rad = Math.min(Number(r) || 0, Math.abs(w) / 2, Math.abs(h) / 2);
+    this.moveTo(x + rad, y);
+    this.arcTo(x + w, y, x + w, y + h, rad);
+    this.arcTo(x + w, y + h, x, y + h, rad);
+    this.arcTo(x, y + h, x, y, rad);
+    this.arcTo(x, y, x + w, y, rad);
+    this.closePath();
+    return this;
+  };
+}
+const $ = id => document.getElementById(id);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORAGE = 'tin11-' + CONFIG.key + '-v1';
+let data = {awards:[], answers:{}, drafts:{}, checks:{}}, storageOK = true;
+try {
+  const s = JSON.parse(localStorage.getItem(STORAGE) || 'null');
+  if (s && typeof s === 'object' && !Array.isArray(s)) {
+    for (const k of ['answers','drafts','checks']) {
+      if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k])) data[k] = s[k];
+    }
+    if (Array.isArray(s.awards)) {
+      data.awards = [...new Set(s.awards.filter(x => CONFIG.stations.includes(x)))];
+    }
+  }
+} catch(e) { storageOK = false; }
+
+function save() {
+  try { localStorage.setItem(STORAGE, JSON.stringify(data)); storageOK = true; }
+  catch(e) { storageOK = false; }
+  const st = $('storage-status');
+  if (st) st.textContent = storageOK ? 'Tự lưu trên trình duyệt này.' : 'Không lưu được: hãy tải kết quả trước khi đóng.';
+}
+let toastTimer;
+function toast(t) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = t; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
+}
+function feedback(id, text, ok = null) {
+  const el = $(id); if (!el) return;
+  el.textContent = text;
+  el.className = 'feedback' + (ok === true ? ' good' : ok === false ? ' bad' : '');
+}
+function updateProgress() {
+  const total = CONFIG.stations.length;
+  const n = data.awards.length;
+  const xp = Math.round((n / total) * 100);
+  if ($('xp-count')) $('xp-count').textContent = xp;
+  if ($('progress-fill')) $('progress-fill').style.width = xp + '%';
+  if ($('progressbar')) $('progressbar').setAttribute('aria-valuenow', xp);
+  if ($('progress-caption')) $('progress-caption').textContent = n + '/' + total + ' trạm hoàn thành';
+  $$('[data-station]').forEach(e => e.classList.toggle('done', data.awards.includes(e.dataset.station)));
+  if ($('certificate')) $('certificate').hidden = n !== total;
+}
+function award(station, label) {
+  if (!CONFIG.stations.includes(station) || data.awards.includes(station)) return;
+  data.awards.push(station);
+  save();
+  updateProgress();
+  toast('+25 XP · Hoàn thành ' + (label || 'một trạm') + '!');
+}
+function downloadFile(name, content, type = 'text/plain;charset=utf-8') {
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', content], {type}));
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function exportReport() {
+  const lines = [
+    CONFIG.title,
+    'Thời gian xuất: ' + new Date().toLocaleString('vi-VN'),
+    'Điểm tích luỹ: ' + Math.round((data.awards.length / CONFIG.stations.length) * 100) + '/100 XP',
+    'Các trạm hoàn thành: ' + (data.awards.join(', ') || '(chưa có)'),
+    ''
+  ];
+  $$('textarea[data-draft], input[data-draft]').forEach(el => {
+    const lbl = document.querySelector('label[for="' + el.id + '"]')?.textContent || el.id;
+    lines.push('--- ' + lbl + ' ---', el.value || '(chưa nhập)', '');
+  });
+  if (typeof window.EXTRA_REPORT === 'function') {
+    lines.push(window.EXTRA_REPORT());
+  }
+  lines.push('--- CHI TIẾT BÀI LÀM (JSON) ---', JSON.stringify(data, null, 2));
+  downloadFile(CONFIG.key + '-ket-qua.txt', lines.join('\n'));
+}
+
+function mountQuestions(target, list, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = list.map((q, i) =>
+    '<fieldset class="question"><legend>' + esc((i + 1) + '. ' + q.q) + '</legend>' +
+    '<div class="options">' +
+    q.o.map((o, j) =>
+      '<button type="button" aria-pressed="false" data-q="' + q.id + '" data-choice="' + j + '">' +
+      '<span class="letter">' + String.fromCharCode(65 + j) + '</span><span>' + esc(o) + '</span></button>'
+    ).join('') +
+    '</div><div id="f-' + q.id + '" class="feedback" role="status"></div></fieldset>'
+  ).join('');
+
+  function paint(q) {
+    const a = data.answers[q.id];
+    if (!Number.isInteger(a) || a < 0 || a >= q.o.length) return;
+    root.querySelectorAll('[data-q="' + q.id + '"]').forEach(b => {
+      const chosen = Number(b.dataset.choice) === a;
+      b.classList.toggle('good', chosen && a === q.a);
+      b.classList.toggle('bad', chosen && a !== q.a);
+      b.setAttribute('aria-pressed', String(chosen));
+    });
+    feedback('f-' + q.id, (a === q.a ? 'Chính xác! ' : 'Chưa đúng, em thử chọn lại nhé. ') + q.why, a === q.a);
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const q = list.find(x => x.id === b.dataset.q); if (!q) return;
+    data.answers[q.id] = Number(b.dataset.choice);
+    paint(q); save();
+    if (station && list.every(x => data.answers[x.id] === x.a)) award(station, label);
+  });
+  list.forEach(paint);
+}
+
+function mountMatching(target, rows, opts, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = rows.map((r, i) =>
+    '<div class="pair-row"><label for="m-' + r.id + '">' + esc((i + 1) + '. ' + r.t) + '</label>' +
+    '<select id="m-' + r.id + '"><option value="">Chọn đáp án…</option>' +
+    opts.map((o, j) => '<option value="' + j + '">' + esc(o) + '</option>').join('') +
+    '</select></div>'
+  ).join('') +
+  '<div class="actions"><button type="button" class="primary" id="check-' + target + '">Kiểm tra ghép nối</button></div>' +
+  '<div class="feedback" id="fb-' + target + '" role="status"></div>';
+
+  rows.forEach(r => {
+    const el = $('m-' + r.id);
+    el.value = String(data.drafts[el.id] ?? '');
+    el.addEventListener('change', () => {
+      data.drafts[el.id] = el.value;
+      el.classList.remove('good', 'bad');
+      feedback('fb-' + target, '');
+      save();
+    });
+  });
+  $('check-' + target).addEventListener('click', () => {
+    let n = 0; const hints = [];
+    rows.forEach(r => {
+      const el = $('m-' + r.id);
+      const ok = el.value === String(r.a);
+      el.classList.toggle('good', ok);
+      el.classList.toggle('bad', !ok);
+      if (ok) n++; else hints.push(r.h);
+    });
+    const ok = n === rows.length;
+    feedback('fb-' + target, n + '/' + rows.length + ' câu đúng. ' + (ok ? 'Em đã ghép chính xác toàn bộ!' : hints.slice(0, 3).join(' ')), ok);
+    if (ok && station) award(station, label);
+  });
+}
+
+(CONFIG.activities || []).forEach(a => {
+  if (a.type === 'matching') mountMatching(a.target, a.rows, a.options, a.station, a.label);
+  else mountQuestions(a.target, a.rows, a.station, a.label);
+});
+
+$$('[data-draft]').forEach(el => {
+  el.value = typeof data.drafts[el.id] === 'string' ? data.drafts[el.id] : '';
+  el.addEventListener('input', () => { data.drafts[el.id] = el.value; save(); });
+});
+$$('[data-check]').forEach(el => {
+  const k = el.dataset.check;
+  el.checked = data.checks[k] === true;
+  el.addEventListener('change', () => { data.checks[k] = el.checked; save(); });
+});
+$$('[data-report]').forEach(el => el.addEventListener('click', exportReport));
+$$('[data-print]').forEach(el => el.addEventListener('click', () => window.print()));
+
+if ($('full-btn')) {
+  $('full-btn').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+}
+if ($('reset-open')) {
+  $('reset-open').addEventListener('click', () => $('reset-dialog').showModal());
+  $('reset-cancel').addEventListener('click', () => $('reset-dialog').close());
+  $('reset-confirm').addEventListener('click', () => {
+    try { localStorage.removeItem(STORAGE); } catch(e) {}
+    location.reload();
+  });
+}
+if ('IntersectionObserver' in window) {
+  const ob = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        $$('.sidenav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    }
+  }, {rootMargin: '-12% 0px -65% 0px'});
+  $$('main > section[id]').forEach(s => ob.observe(s));
+}
+updateProgress();
+save();
+
+
+// --- Lab 4A: GIF Timeline (Hình 28.4) & Blend Calculator ---
+const FRAMES28 = [
+  {name: 'Frame 6', fixed: null},
+  {name: 'Frame 5 (10000ms)', fixed: 10000},
+  {name: 'Frame 4', fixed: null},
+  {name: 'Frame 3 (500ms)', fixed: 500},
+  {name: 'Frame 2 (1000ms)', fixed: 1000},
+  {name: 'Frame 1', fixed: null}
+];
+let gifTimer28 = null, playIdx28 = -1;
+
+function renderFrames28() {
+  const def = Math.max(100, Number($('gif-delay').value) || 2000);
+  $('frame-list-28').innerHTML = FRAMES28.map((f, i) => {
+    const ms = f.fixed !== null ? f.fixed : def;
+    const tag = f.fixed !== null ? 'Cố định trong tên lớp' : 'Dùng Delay mặc định';
+    return '<div class="frame-row' + (i === playIdx28 ? ' playing' : '') + '">' +
+      '<span><strong>' + esc(f.name) + '</strong> <span class="small" style="color:#9eb5c0">· ' + tag + '</span></span>' +
+      '<span style="font-family:Consolas,monospace;color:#f4c85d;font-weight:700">' + ms + ' ms (' + (ms/1000) + 's)</span>' +
+      '</div>';
+  }).join('');
+}
+function stopGif28() {
+  clearTimeout(gifTimer28); gifTimer28 = null; playIdx28 = -1;
+  $('gif28-now').textContent = 'Đã dừng';
+  renderFrames28();
+}
+$('gif-delay').addEventListener('input', renderFrames28);
+$('gif-play').addEventListener('click', () => {
+  if (!$('gif-as-anim').checked) {
+    feedback('gif28-fb', 'Em chưa tích chọn "As animation"! Nếu không chọn, GIF sẽ xuất như ảnh tĩnh thay vì ảnh động.', false);
+    return;
+  }
+  clearTimeout(gifTimer28);
+  const def = Math.max(100, Number($('gif-delay').value) || 2000);
+  let idx = FRAMES28.length - 1; // phát từ dưới lên trên (Frame 1 → Frame 6)
+  function tick() {
+    playIdx28 = idx;
+    const f = FRAMES28[idx];
+    const ms = f.fixed !== null ? f.fixed : def;
+    $('gif28-now').textContent = 'Đang chiếu: ' + f.name + ' (' + ms + ' ms)';
+    renderFrames28();
+    const previewMs = Math.min(ms, 1200); // rút gọn khi xem thử để không chờ quá lâu ở 10000ms
+    gifTimer28 = setTimeout(() => {
+      idx--;
+      if (idx < 0) {
+        if ($('gif-loop').checked) idx = FRAMES28.length - 1;
+        else { stopGif28(); return; }
+      }
+      tick();
+    }, previewMs);
+  }
+  tick();
+  feedback('gif28-fb', 'Đang phát từ lớp dưới lên trên (Frame 1 → Frame 6) với thời gian hiển thị từng khung như bảng bên trái! (Khung 10000ms được tua nhanh khi xem thử).', true);
+  award('giftime28', 'Trạm 02 · Thiết lập thời gian ảnh động GIF');
+});
+$('gif-stop').addEventListener('click', stopGif28);
+renderFrames28();
+
+function updateBlendCalc() {
+  const n = Math.max(3, Number($('blend-layers').value) || 5);
+  const k = Math.max(1, Number($('blend-inter').value) || 5);
+  const contentLayers = n - 1; // lớp dưới cùng là nền
+  const nonLoop = (contentLayers - 1) * k;
+  const looped = contentLayers * k;
+  $('blend-calc-out').innerHTML =
+    'Với <strong>' + n + ' lớp</strong> (1 lớp nền + ' + contentLayers + ' lớp nội dung) và <strong>' + k + ' khung trung gian</strong> mỗi cặp:<br>' +
+    '• Không lặp vòng (từ lớp 2 lên lớp ' + n + '): có ' + (contentLayers - 1) + ' khoảng chuyển → <strong>' + nonLoop + ' khung trung gian</strong>.<br>' +
+    '• Nếu bật <em>Looped</em> (thêm đoạn quay về lớp 2): có ' + contentLayers + ' khoảng chuyển → <strong>' + looped + ' khung trung gian</strong>.';
+}
+['blend-layers','blend-inter'].forEach(id => $(id).addEventListener('input', updateBlendCalc));
+updateBlendCalc();
+
+// --- Lab 4B: Waiting.gif Studio (Nhiệm vụ 1 & 2) ---
+const c28W = $('canvas28-wait'), ctx28W = c28W.getContext('2d');
+const WSTEP_DESC = {
+  1: 'Bước 1–6: Tạo ảnh 500×500 nền trắng, tạo Layer 1, dùng Rectangle Select (Rounded corners Radius 30, Position 235,0; Size 30×90) và nhấn Shift+B tô màu xám nhạt (#dcdcdc).',
+  2: 'Bước 7–9: Duplicate layer trên Layer 1 → chọn Flip (Vertical) lật dọc nét xuống vị trí 6 giờ → nháy phải chọn Merge Down gộp thành 2 nét đối xứng.',
+  3: 'Bước 10–12: Duplicate layer → chọn Unified Transform Tool (Shift+T) quay góc 45° → nhấn Transform → Merge Down (được 4 nét).',
+  4: 'Bước 13: Lặp lại Duplicate + Unified Transform quay 90° + Merge Down → hoàn chỉnh vòng tròn 8 nét đều nhau (Hình 28.6d)!'
+};
+let wStep = 4, wAnimTimer = null, wFrame = -1;
+
+function drawDashSpinner(ctx, size, stepMode, darkIndex) {
+  ctx.clearRect(0, 0, size, size);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+  const cx = size / 2, cy = size / 2;
+  let angles = [0];
+  if (stepMode === 2) angles = [0, 180];
+  else if (stepMode === 3) angles = [0, 45, 180, 225];
+  else if (stepMode >= 4) angles = [0, 45, 90, 135, 180, 225, 270, 315];
+
+  angles.forEach((deg, idx) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((deg * Math.PI) / 180);
+    const isDark = darkIndex === idx;
+    ctx.fillStyle = isDark ? '#5c5c5c' : '#d5d5d5';
+    const w = size * 0.068, h = size * 0.21, r = w / 2, y = -size * 0.42;
+    ctx.beginPath();
+    ctx.roundRect(-w / 2, y, w, h, r);
+    ctx.fill();
+    ctx.restore();
+  });
+}
+
+function buildThumbStrip() {
+  const strip = $('w28-strip');
+  strip.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const div = document.createElement('div');
+    div.className = 'frame-thumb' + (i === wFrame ? ' active' : '');
+    const tc = document.createElement('canvas');
+    tc.width = 56; tc.height = 56;
+    drawDashSpinner(tc.getContext('2d'), 56, 4, i);
+    div.append(tc);
+    const sp = document.createElement('div');
+    sp.textContent = 'Lớp ' + (i + 1);
+    div.append(sp);
+    strip.append(div);
+  }
+}
+
+function setWStep(st) {
+  clearInterval(wAnimTimer); wAnimTimer = null; wFrame = -1;
+  wStep = st;
+  $$('[data-wstep]').forEach(b => b.classList.toggle('active', Number(b.dataset.wstep) === st));
+  $('w28-step-desc').textContent = WSTEP_DESC[st];
+  $('w28-mode-lbl').textContent = 'Chế độ: Nhiệm vụ 1 (Bước ' + st + '/4)';
+  drawDashSpinner(ctx28W, c28W.width, wStep, -1);
+  buildThumbStrip();
+}
+$$('[data-wstep]').forEach(b => b.addEventListener('click', () => setWStep(Number(b.dataset.wstep))));
+
+function startWaitingAnim() {
+  clearInterval(wAnimTimer);
+  wStep = 4;
+  if (wFrame < 0) wFrame = 0;
+  const speed = Number($('w28-speed').value) || 150;
+  $('w28-mode-lbl').textContent = 'Đang chạy: Waiting.gif (' + speed + ' ms/khung)';
+  const tick = () => {
+    drawDashSpinner(ctx28W, c28W.width, 4, wFrame);
+    $$('.frame-thumb').forEach((el, i) => el.classList.toggle('active', i === wFrame));
+    wFrame = (wFrame + 1) % 8;
+  };
+  tick();
+  wAnimTimer = setInterval(tick, speed);
+  feedback('w28-fb', 'Tuyệt vời! 8 lớp ảnh (mỗi lớp tô màu nền xám đậm cho 1 nét kế tiếp bằng Fuzzy Select U + Shift+B) đang phát tuần tự tạo thành Waiting.gif!', true);
+  award('waiting28', 'Trạm 03 · Xưởng Waiting.gif');
+}
+$('w28-play').addEventListener('click', startWaitingAnim);
+$('w28-pause').addEventListener('click', () => { clearInterval(wAnimTimer); wAnimTimer = null; });
+$('w28-speed').addEventListener('input', e => {
+  $('w28-speed-v').textContent = e.target.value + ' ms';
+  if (wAnimTimer) startWaitingAnim();
+});
+setWStep(1);
+
+// --- Bouncing Ball Mini Preview (Vận dụng) ---
+const cBall = $('canvas28-ball'), bctx = cBall.getContext('2d');
+let ballRunning = true, ballT = 0;
+function drawBallFrame() {
+  const W = cBall.width, H = cBall.height;
+  bctx.fillStyle = '#f5f8f6'; bctx.fillRect(0, 0, W, H);
+  bctx.fillStyle = '#3a7a5c'; bctx.fillRect(0, H - 30, W, 30);
+  const phase = (ballT % 8) / 8; // 8 khung hình rời rạc như GIF
+  const bounce = Math.abs(Math.sin(phase * Math.PI));
+  const y = (H - 52) - bounce * 105;
+  const squish = bounce < 0.15 ? 1.24 : 1;
+  // Bóng đổ
+  bctx.fillStyle = 'rgba(20,50,40,0.2)';
+  bctx.beginPath(); bctx.ellipse(W/2, H - 28, 16 + (1 - bounce)*14, 5, 0, 0, Math.PI*2); bctx.fill();
+  // Quả bóng
+  bctx.save();
+  bctx.translate(W/2, y);
+  bctx.scale(squish, 1 / squish);
+  const g = bctx.createRadialGradient(-8, -8, 4, 0, 0, 24);
+  g.addColorStop(0, '#ff9868'); g.addColorStop(1, '#cc4f32');
+  bctx.fillStyle = g;
+  bctx.beginPath(); bctx.arc(0, 0, 22, 0, Math.PI*2); bctx.fill();
+  bctx.restore();
+  bctx.fillStyle = '#17323b'; bctx.font = 'bold 12px Consolas,monospace';
+  bctx.fillText('Frame ' + ((ballT % 8) + 1) + ' / 8 (120ms)', 12, 22);
+}
+let ballInterval = setInterval(() => { if (ballRunning) { ballT++; drawBallFrame(); } }, 130);
+drawBallFrame();
+$('ball-toggle').addEventListener('click', () => { ballRunning = !ballRunning; });
+
+</script>
+</body>
+</html>

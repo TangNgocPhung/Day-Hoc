@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16303c">
+<meta name="description" content="Bài 26: Công cụ tinh chỉnh màu sắc và công cụ chọn – Chủ đề 7: Phần mềm chỉnh sửa ảnh và làm video (Tin học 11 Kết nối tri thức).">
+<title>Bài 26: Công cụ tinh chỉnh màu sắc và công cụ chọn | Tin học 11</title>
+<style>
+
+:root{
+  --bg:#f5f3ec;
+  --paper:#fffefb;
+  --ink:#17323b;
+  --muted:#51666d;
+  --line:#d9dfd6;
+  --teal:#0e6f69;
+  --teal-dark:#0a534f;
+  --soft:#e5f1ee;
+  --navy:#16303c;
+  --coral:#cc4f32;
+  --amber:#f4c85d;
+  --studio:#1c242b;
+  --studio-2:#252f38;
+  --studio-line:#374652;
+  --studio-ink:#e7eff2;
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn{
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 15px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font-weight:650;text-decoration:none;line-height:1.35;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+button:hover:not(:disabled),.btn:hover{border-color:var(--teal);background:var(--soft)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.primary:hover:not(:disabled){background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.accent-btn{background:var(--coral);color:#fff;border-color:var(--coral)}
+.accent-btn:hover:not(:disabled){background:#a93d24;color:#fff;border-color:#a93d24}
+.small-btn{padding:6px 11px;font-size:.82rem;border-radius:8px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #e07a32;outline-offset:3px}
+.skip{position:fixed;top:-90px;left:12px;z-index:90;background:#fff;padding:10px 14px;border-radius:8px;border:2px solid var(--teal)}
+.skip:focus{top:10px}
+
+.topbar{
+  position:sticky;top:0;z-index:30;
+  border-bottom:1px solid var(--line);
+  background:#fffefbf2;backdrop-filter:blur(10px);
+}
+.topinner{
+  max-width:1420px;margin:auto;padding:11px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.86rem;letter-spacing:.03em;white-space:nowrap}
+.brandmark{
+  width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--amber);
+  display:grid;place-items:center;font-size:1rem;flex-shrink:0;
+}
+.toplinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toplinks a{
+  font-size:.79rem;font-weight:650;text-decoration:none;color:var(--muted);
+  padding:5px 9px;border-radius:7px;border:1px solid transparent;
+}
+.toplinks a:hover{background:var(--soft);color:var(--teal)}
+.toplinks a[aria-current="page"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.top-tools{display:flex;gap:6px;align-items:center}
+.top-tools button{padding:6px 10px;font-size:.78rem}
+
+.layout{
+  max-width:1420px;margin:auto;padding:28px 26px 64px;
+  display:grid;grid-template-columns:232px minmax(0,1fr);gap:34px;
+}
+.sidebar{position:sticky;top:82px;align-self:start}
+.eyebrow{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.course-name{font-size:1.08rem;font-weight:800;margin:8px 0 16px;line-height:1.3}
+.sidenav{display:grid;gap:4px}
+.sidenav a{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;
+  text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:500;
+}
+.sidenav a:hover,.sidenav a.active{background:#dfeee9;color:var(--teal);font-weight:650}
+.navnum{
+  font:700 .73rem Consolas,monospace;color:var(--teal);
+  min-width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+}
+.sidenav a.done .navnum{background:var(--teal);color:#fff}
+.progressbox{
+  padding:16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;margin:20px 0 10px;
+}
+.xp{font-size:1.55rem;letter-spacing:-.03em}
+.xp small{font-size:.82rem;color:var(--muted);font-weight:600}
+.progress{height:8px;background:#e4eae4;overflow:hidden;border-radius:10px;margin:10px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#21a69a);transition:width .3s}
+.hint,.small{font-size:.84rem}
+.muted,.hint{color:var(--muted)}
+.reset{border:0;background:none;padding:8px 0;font-size:.8rem;color:var(--muted);justify-content:flex-start}
+.reset:hover{background:none;color:var(--coral)}
+
+main{min-width:0}
+.hero{
+  border-radius:22px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) 235px;align-items:center;gap:24px;
+  background:linear-gradient(135deg,#152e3a 0%,#1d4b52 60%,#126963 100%);
+  color:#fff;padding:34px 36px;box-shadow:0 16px 40px -22px rgba(21,46,58,.45);
+}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(1.85rem,3.1vw,2.75rem);line-height:1.15;letter-spacing:-.03em;margin:12px 0 14px}
+.hero p{font-size:.98rem;color:#d6e9e7;margin:0;max-width:58ch}
+.hero .actions{margin-top:22px}
+.hero .btn-hero{background:var(--amber);border-color:var(--amber);color:#17323b;font-weight:750}
+.hero .btn-hero:hover{background:#ffd878;border-color:#ffd878}
+.hero .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;color:#b5d9d6;font-size:.76rem;margin-top:16px}
+.hero-art svg{width:100%;height:auto;display:block}
+
+.intro-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 28px}
+.intro-item{
+  display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:13px;background:var(--paper);font-size:.85rem;align-items:flex-start;
+}
+.intro-item b{font:800 1.15rem Consolas,monospace;color:var(--coral);line-height:1.2}
+
+.section{margin:34px 0;scroll-margin-top:84px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-size:1.52rem;line-height:1.28;letter-spacing:-.02em;margin:4px 0 0}
+.section-head p{font-size:.91rem;color:var(--muted);margin:6px 0 0;max-width:72ch}
+.points{
+  margin-top:6px;white-space:nowrap;font-size:.74rem;font-weight:750;
+  padding:4px 10px;border:1px solid #b9dacd;border-radius:20px;color:var(--teal);background:var(--soft);
+}
+
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin:13px 0;box-shadow:0 4px 18px -12px rgba(23,50,59,.14);
+}
+.card.tint{background:#eef5f2;border-color:#cde0d8}
+.card.warm{background:#fff8e8;border-color:#ecd7a7}
+.card h3{font-size:1.08rem;margin:0 0 10px;line-height:1.35}
+.card h4{font-size:.96rem;margin:14px 0 6px}
+.card p{margin:7px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2>.card,.grid3>.card{margin:0}
+
+.note{
+  padding:13px 16px;border:1px solid #e7d4a3;background:#fff8e1;
+  color:#5f4b18;border-radius:11px;margin:14px 0;font-size:.89rem;
+}
+.callout{
+  padding:15px 18px;background:var(--soft);border-left:4px solid var(--teal);
+  border-radius:0 11px 11px 0;margin:14px 0;font-size:.9rem;
+}
+.tag{
+  font-size:.71rem;padding:3px 9px;background:var(--soft);color:var(--teal);
+  border-radius:6px;display:inline-block;font-weight:750;letter-spacing:.03em;
+}
+.tag.coral{background:#fceae5;color:var(--coral)}
+kbd{
+  font:700 .8rem Consolas,monospace;border:1px solid #c3cfc8;border-bottom-width:3px;
+  border-radius:5px;padding:1px 6px;background:#f7f9f6;color:var(--ink);white-space:nowrap;
+}
+code{
+  font-family:Consolas,"Courier New",monospace;font-size:.92em;
+  background:#eaf2ee;color:var(--teal-dark);padding:1px 5px;border-radius:5px;
+}
+
+.row,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.actions{margin-top:14px}
+label{display:block;font-weight:650;font-size:.88rem;margin-bottom:5px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;min-width:0;padding:9px 11px;border:1px solid #b9c9c1;border-radius:8px;
+  min-height:42px;color:var(--ink);background:#fff;
+}
+textarea{min-height:110px;resize:vertical}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+input[type=color]{width:46px;height:36px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}
+
+.pair-row{
+  display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center;
+  padding:13px 0;border-bottom:1px solid var(--line);
+}
+.pair-row:last-of-type{border-bottom:0}
+.pair-row label{margin:0;font-weight:500;font-size:.92rem}
+.good{border-color:#2e8562!important;background:#ebf8f0!important}
+.bad{border-color:#c65646!important;background:#fff0ec!important}
+.feedback{
+  padding:12px 14px;border-radius:10px;background:#e9f2fa;color:#235271;
+  font-size:.89rem;margin-top:12px;overflow-wrap:anywhere;
+}
+.feedback:empty{display:none}
+.feedback.good{background:#e6f6ec;color:#145f42}
+.feedback.bad{background:#ffefeb;color:#933229}
+
+fieldset{min-width:0}
+fieldset.question{
+  padding:19px 21px;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);margin:13px 0;
+}
+legend{padding:0 6px;font-size:.98rem;font-weight:700;color:var(--ink)}
+.options{display:grid;gap:8px;margin-top:8px}
+.options button{width:100%;text-align:left;justify-content:flex-start;font-weight:500;font-size:.91rem;padding:10px 13px}
+.letter{
+  display:grid;place-items:center;width:27px;height:27px;flex-shrink:0;
+  font:700 .78rem Consolas,monospace;border:1px solid var(--line);border-radius:6px;background:#f7faf8;
+}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf4f0;font-size:.8rem;color:var(--muted);font-weight:700}
+
+/* Interactive Studio Shell (GIMP / VideoPad mockups) */
+.studio{
+  background:var(--studio);color:var(--studio-ink);border-radius:16px;
+  border:1px solid var(--studio-line);overflow:hidden;margin:14px 0;
+  box-shadow:0 12px 30px -16px rgba(10,20,28,.55);
+}
+.studio-bar{
+  background:#151b21;border-bottom:1px solid var(--studio-line);
+  padding:9px 14px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:.78rem;color:#b2c4ce;
+}
+.studio-dots{display:inline-flex;gap:6px;align-items:center}
+.studio-dots i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#506473}
+.studio-dots i:first-child{background:#e06b58}
+.studio-dots i:nth-child(2){background:#eab852}
+.studio-dots i:nth-child(3){background:#57b57c}
+.studio-body{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:16px;align-items:start}
+.studio-canvas-wrap{
+  background:repeating-conic-gradient(#2d3740 0% 25%,#232b33 0% 50%) 50%/18px 18px;
+  border:1px solid var(--studio-line);border-radius:11px;padding:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:280px;
+}
+.studio-canvas-wrap canvas{
+  max-width:100%;height:auto;border-radius:6px;display:block;
+  box-shadow:0 6px 20px rgba(0,0,0,.38);touch-action:none;
+}
+.studio-panel{
+  background:var(--studio-2);border:1px solid var(--studio-line);
+  border-radius:11px;padding:14px;font-size:.84rem;
+}
+.studio-panel h4{margin:0 0 10px;font-size:.88rem;color:#fff;letter-spacing:.02em}
+.studio-panel label{color:#c9d8e0;font-size:.8rem;margin:8px 0 3px}
+.studio-panel select,.studio-panel input[type=text],.studio-panel input[type=number]{
+  background:#182027;color:#eef5f7;border-color:#445564;min-height:36px;padding:6px 9px;font-size:.83rem;
+}
+.studio-panel button{
+  background:#2d3a45;color:#eef5f7;border-color:#495b6b;font-size:.8rem;padding:7px 11px;
+}
+.studio-panel button:hover:not(:disabled){background:#384957;border-color:#74c7bf}
+.studio-panel button.active,.studio-panel button.primary{
+  background:var(--teal);border-color:var(--teal);color:#fff;
+}
+.studio-panel .sval{float:right;font-family:Consolas,monospace;color:var(--amber);font-weight:700}
+.studio-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.studio-tabs button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.steps-list{list-style:none;padding:0;margin:10px 0;counter-reset:st}
+.steps-list li{
+  counter-increment:st;position:relative;padding:0 0 12px 36px;font-size:.91rem;
+}
+.steps-list li::before{
+  content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font:700 .75rem Consolas,monospace;padding:2px 6px;border-radius:6px;
+  background:var(--soft);color:var(--teal);
+}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:.89rem;font-weight:500;margin:8px 0;cursor:pointer}
+.checkline input{margin-top:3px}
+
+details.guide{
+  border:1px solid var(--line);border-radius:11px;padding:12px 15px;
+  background:#fbfcfa;margin:12px 0;
+}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:.9rem}
+details.guide .guide-body{margin-top:10px;font-size:.89rem;color:var(--ink)}
+
+.cert{
+  padding:26px;background:linear-gradient(135deg,#e4f4ee,#f7f5e6);
+  border:1px solid #a6d1c0;border-radius:18px;text-align:center;margin:26px 0;
+}
+.cert h2{margin:6px 0 8px}
+[hidden]{display:none!important}
+.toast{
+  position:fixed;z-index:60;bottom:22px;left:50%;transform:translateX(-50%);
+  padding:12px 20px;border-radius:12px;background:#143640;color:#fff;
+  box-shadow:0 10px 28px rgba(10,30,38,.38);font-size:.89rem;max-width:92vw;
+}
+.footer{
+  border-top:1px solid var(--line);padding:20px 0;margin-top:26px;
+  font-size:.8rem;color:var(--muted);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+dialog{
+  max-width:440px;width:calc(100% - 32px);border:1px solid var(--line);
+  padding:24px;border-radius:16px;color:var(--ink);background:var(--paper);
+}
+dialog::backdrop{background:rgba(15,34,42,.45)}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:198px minmax(0,1fr);gap:24px;padding:22px}
+  .hero{grid-template-columns:1fr 165px;padding:26px}
+  .studio-body{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .layout{display:block;padding:16px}
+  .sidebar{position:static}
+  .sidebar>.eyebrow,.course-name,.sidebar>.side-note{display:none}
+  .sidenav{display:flex;overflow-x:auto;gap:4px;padding-bottom:8px}
+  .sidenav a{white-space:nowrap;font-size:.8rem;padding:7px 10px}
+  .progressbox{display:flex;align-items:center;gap:14px;padding:10px 14px;margin:6px 0 10px}
+  .xp{font-size:1.15rem;white-space:nowrap}
+  .progressbox .progress{flex:1;min-width:45px;margin:0}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .topinner{padding:10px 16px}
+}
+@media(max-width:560px){
+  .hero{grid-template-columns:1fr;padding:22px}
+  .hero-art{display:none}
+  .intro-strip{grid-template-columns:1fr;gap:8px}
+  .card{padding:16px}
+  .pair-row{grid-template-columns:1fr;gap:7px}
+  .navnum{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.sidebar,.hero-art,button,.btn,.toast,dialog,.no-print{display:none!important}
+  .layout{display:block;padding:0}
+  .hero{background:#fff;color:#000;border:1px solid #bbb;display:block;padding:16px}
+  .hero p,.hero .eyebrow,.hero-meta{color:#444}
+  .card,.studio{break-inside:avoid;box-shadow:none}
+  .studio{background:#fff;color:#000;border-color:#bbb}
+  .grid2,.grid3{display:block}
+  .card{margin:10px 0}
+  details.guide:not([open])>*:not(summary){display:block}
+}
+
+
+.channel-pills{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.channel-pills button{padding:4px 8px;font-size:.75rem;border-radius:6px}
+.preset-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.preset-list button{font-size:.75rem;padding:4px 9px;background:#203642;border-color:#44687a}
+.shortcut-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.shortcut-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;display:flex;gap:12px;align-items:flex-start;
+}
+.shortcut-card kbd{font-size:.82rem;margin-top:2px}
+@media(max-width:640px){.shortcut-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+<header class="topbar">
+  <div class="topinner">
+    <div class="brand"><span class="brandmark" aria-hidden="true">◈</span>TIN HỌC 11 · CHỦ ĐỀ 7</div>
+    <nav class="toplinks" aria-label="Chuyển bài trong Chủ đề 7"><a href="tin-hoc-11.html">Thư viện ↗</a><a href="Bai25_K11.html">Bài 25</a><a href="Bai26_K11.html" aria-current="page">Bài 26</a><a href="Bai27_K11.html">Bài 27</a><a href="Bai28_K11.html">Bài 28</a><a href="Bai29_K11.html">Bài 29</a><a href="Bai30_K11.html">Bài 30</a><a href="Bai31_K11.html">Bài 31</a></nav>
+    <div class="top-tools no-print">
+      <button type="button" data-print>In bài</button>
+      <button type="button" id="full-btn" aria-label="Toàn màn hình">⛶</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">Chủ đề 7 · Ứng dụng tin học</div>
+    <div class="course-name">Chỉnh màu & Vùng chọn</div>
+    <nav class="sidenav" aria-label="Các phần trong bài"><a href="#batdau"><span class="navnum">00</span>Tổng quan</a><a href="#khoidong"><span class="navnum">01</span>Hoạt động 1 & 2</a><a href="#tram1" data-station="colorlab"><span class="navnum">02</span>Công cụ chỉnh màu</a><a href="#tram2" data-station="selectlab"><span class="navnum">03</span>Vùng chọn & Phím tắt</a><a href="#thuchanh" data-station="steps26"><span class="navnum">04</span>Quy trình thực hành</a><a href="#kiemtra" data-station="quiz26"><span class="navnum">05</span>Luyện tập & Tự kiểm tra</a><a href="#vandung"><span class="navnum">06</span>Vận dụng</a></nav>
+    <div class="progressbox">
+      <strong class="xp"><span id="xp-count">0</span><small> / 100 XP</small></strong>
+      <div class="progress" id="progressbar" role="progressbar" aria-label="Tiến độ hoàn thành" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-fill" style="width:0%"></span>
+      </div>
+      <div class="hint" id="progress-caption">0/4 trạm hoàn thành</div>
+    </div>
+    <div class="hint side-note" id="storage-status">Tự lưu trên trình duyệt này.</div>
+    <button type="button" class="reset" id="reset-open">↺ Bắt đầu lại bài này</button>
+    <div class="hint side-note">Mỗi trạm cộng điểm một lần.<br>Em có thể thử lại thoải mái.</div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="batdau">
+      <div>
+        <div class="eyebrow">Chủ đề 7 · Bài 26 · Trang 122–127</div>
+        <h1>Đánh thức màu sắc.<br>Chỉnh đúng từng vùng ảnh.</h1>
+        <p>Làm chủ Brightness-Contrast, Color Balance, Hue-Saturation và ba công cụ vùng chọn (Rectangle, Ellipse, Free Select) trên ảnh bình minh, trái táo và vườn hoa Tết.</p>
+        <div class="actions">
+          <a class="btn btn-hero" href="#tram1">Bắt đầu khám phá ↗</a>
+          <a class="btn btn-ghost" href="#thuchanh">Tới xưởng thực hành</a>
+        </div>
+        <div class="hero-meta">
+          <span>4 trạm tích điểm</span>
+          <span>Mô phỏng trực tiếp trên trình duyệt</span>
+          <span>Dùng được ngoại tuyến</span>
+        </div>
+      </div>
+      <div class="hero-art"><svg viewBox="0 0 260 235" role="img" aria-label="Minh họa vòng tròn màu Hue-Saturation và vùng chọn hai nửa trái táo">
+  <rect x="18" y="20" width="224" height="195" rx="18" fill="#1b3b45" stroke="#3c6e78" stroke-width="1.5"/>
+  <g transform="translate(88 118)">
+    <circle r="54" fill="none" stroke="#e45749" stroke-width="14" stroke-dasharray="56 284" stroke-dashoffset="0"/>
+    <circle r="54" fill="none" stroke="#f4c85d" stroke-width="14" stroke-dasharray="56 284" stroke-dashoffset="-56"/>
+    <circle r="54" fill="none" stroke="#53b97c" stroke-width="14" stroke-dasharray="56 284" stroke-dashoffset="-112"/>
+    <circle r="54" fill="none" stroke="#45b5c4" stroke-width="14" stroke-dasharray="56 284" stroke-dashoffset="-168"/>
+    <circle r="54" fill="none" stroke="#5378d6" stroke-width="14" stroke-dasharray="56 284" stroke-dashoffset="-224"/>
+    <circle r="54" fill="none" stroke="#c759a8" stroke-width="14" stroke-dasharray="56 284" stroke-dashoffset="-280"/>
+    <circle r="30" fill="#16303c"/>
+    <text x="0" y="4" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="11" font-weight="700">HSL / RGB</text>
+  </g>
+  <g transform="translate(186 120)">
+    <path d="M0 -36 C-28 -36 -38 -8 -32 20 C-26 42 -10 46 0 40 Z" fill="#d9423a"/>
+    <path d="M0 -36 C28 -36 38 -8 32 20 C26 42 10 46 0 40 Z" fill="#4f1e18"/>
+    <path d="M0 -36 Q6 -52 22 -46 Q14 -34 0 -36 Z" fill="#63ab57"/>
+    <rect x="0" y="-44" width="42" height="92" fill="none" stroke="#f4c85d" stroke-width="2" stroke-dasharray="5 3"/>
+  </g>
+  <rect x="148" y="30" width="84" height="22" rx="6" fill="#f4c85d"/>
+  <text x="190" y="45" text-anchor="middle" fill="#17323b" font-family="Consolas,monospace" font-size="10" font-weight="700">R · E · FREE</text>
+</svg></div>
+    </section>
+
+    <div class="intro-strip"><div class="intro-item"><b>01</b><span>Hiểu các tham số chỉnh màu: Độ sáng – Tương phản, Cân bằng màu (3 dải), Hue – Lightness – Saturation.</span></div><div class="intro-item"><b>02</b><span>Sử dụng đúng 3 công cụ chọn (R, E, Free Select) và các phím mở rộng/trừ bớt/di chuyển vùng chọn.</span></div><div class="intro-item"><b>03</b><span>Thực hành chỉnh màu toàn ảnh (bình minh) và chỉnh riêng từng vùng chọn (trái táo, vườn hoa Tết).</span></div></div>
+    <noscript><div class="note">Hãy bật JavaScript để sử dụng các phòng thí nghiệm mô phỏng và câu hỏi tương tác.</div></noscript>
+
+    
+<section class="section" id="khoidong">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Khởi động · Hoạt động 1 &amp; 2</div>
+      <h2>Vì sao ảnh in bị xỉn màu và làm sao chỉnh riêng từng vùng?</h2>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card warm">
+      <span class="tag coral">HOẠT ĐỘNG 1 · VƯỜN HOA TẾT (HÌNH 26.1)</span>
+      <h3 style="margin-top:8px">Ảnh chụp muộn thiếu sáng</h3>
+      <p>Nhóm của Hằng đi chụp vườn hoa Tết nhưng đến nơi đã muộn nên ảnh hơi tối, mờ và màu hoa nhạt. Để ảnh đẹp hơn cần: <strong>tăng độ sáng &amp; độ tương phản</strong> cho toàn ảnh, sau đó <strong>chọn từng vùng màu</strong> (hoa thược dược đỏ, hoa vi-ô-lét tím) để tinh chỉnh sắc độ rực rỡ hơn.</p>
+    </div>
+    <div class="card">
+      <span class="tag">HOẠT ĐỘNG 2 · TRÁI TÁO HAI NỬA (HÌNH 26.3)</span>
+      <h3 style="margin-top:8px">Chỉnh màu toàn ảnh có đủ không?</h3>
+      <p>Với bức ảnh trái táo đỏ, không thể chỉnh toàn bộ ảnh để thu được một trái táo có <strong>hai nửa màu sắc khác nhau</strong> (một nửa đỏ tươi, một nửa nâu sẫm). Em bắt buộc phải tạo <strong>vùng chọn</strong> bao nửa trái táo cần đổi màu trước khi chỉnh!</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram1">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 1 · Trạm 01</div>
+      <h2>Phòng thí nghiệm Tinh chỉnh màu sắc (Menu Colors)</h2>
+      <p>Thử chỉnh ảnh <strong>Bình minh (Nhiệm vụ 1)</strong> và <strong>Vườn hoa Tết (Nhiệm vụ 2)</strong> trực tiếp trên pixel thật; bật <strong>Split view</strong> để so sánh Trước/Sau và lưu <strong>Preset</strong> để hoàn thành trạm.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <span class="tag">A) BRIGHTNESS-CONTRAST</span>
+      <h3 style="margin-top:8px">Độ sáng &amp; Tương phản</h3>
+      <p>Tăng/giảm <strong>Brightness</strong> (càng lớn ảnh càng sáng) và <strong>Contrast</strong> (độ tương phản giữa vùng sáng và tối). Có thể chuyển sang <strong>Levels</strong> để chỉnh chi tiết hơn.</p>
+    </div>
+    <div class="card">
+      <span class="tag">B) COLOR BALANCE</span>
+      <h3 style="margin-top:8px">Cân bằng màu theo 3 dải</h3>
+      <p>Chọn dải độ sáng <code>Shadows</code> (tối), <code>Midtones</code> (trung bình) hoặc <code>Highlights</code> (sáng), rồi kéo 3 cặp kênh đối lập: <strong>Cyan–Red</strong>, <strong>Magenta–Green</strong>, <strong>Yellow–Blue</strong>.</p>
+    </div>
+    <div class="card">
+      <span class="tag">C) HUE-SATURATION</span>
+      <h3 style="margin-top:8px">Tông màu, Sáng &amp; Bão hoà</h3>
+      <p>Chọn <code>Master</code> hoặc 1 trong 6 màu (RGB: Red, Green, Blue; CMY: Cyan, Magenta, Yellow) rồi đổi <strong>Hue</strong> (tông màu), <strong>Lightness</strong> (độ sáng), <strong>Saturation</strong> (độ bão hoà).</p>
+    </div>
+  </div>
+
+  <div class="studio">
+    <div class="studio-bar">
+      <span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">GIMP Colors Lab · Xử lí pixel trực tiếp</strong></span>
+      <div class="row" style="gap:6px">
+        <button type="button" class="small-btn primary" id="scene-sunrise" style="background:#0e6f69;color:#fff;border-color:#0e6f69">Cảnh Bình minh (NV1)</button>
+        <button type="button" class="small-btn" id="scene-garden" style="background:#2d3a45;color:#fff;border-color:#495b6b">Vườn hoa Tết (NV2)</button>
+      </div>
+    </div>
+    <div class="studio-body">
+      <div class="studio-canvas-wrap">
+        <canvas id="canvas26" width="520" height="330" aria-label="Ảnh thực hành tinh chỉnh màu sắc"></canvas>
+        <div class="row" style="width:100%;justify-content:space-between;color:#c2d4dc;font-size:.8rem">
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;color:#c2d4dc"><input type="checkbox" id="c26-preview" checked> Preview (Xem trước)</label>
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;color:#c2d4dc"><input type="checkbox" id="c26-split"> Split view (So sánh Trước | Sau)</label>
+        </div>
+      </div>
+
+      <div class="studio-panel">
+        <div class="studio-tabs" role="group" aria-label="Chọn công cụ màu">
+          <button type="button" data-ctab="bc" aria-pressed="true">Brightness-Contrast</button>
+          <button type="button" data-ctab="cb" aria-pressed="false">Color Balance</button>
+          <button type="button" data-ctab="hs" aria-pressed="false">Hue-Saturation</button>
+        </div>
+
+        <div id="tab-bc">
+          <label for="bc-b">Brightness (Độ sáng) <span class="sval" id="bc-b-v">0</span></label>
+          <input id="bc-b" type="range" min="-100" max="100" value="0">
+          <label for="bc-c">Contrast (Tương phản) <span class="sval" id="bc-c-v">0</span></label>
+          <input id="bc-c" type="range" min="-100" max="100" value="0">
+          <div class="actions" style="margin-top:8px">
+            <button type="button" id="apply-sgk-nv1">Áp thông số SGK NV1 (42 / 59)</button>
+          </div>
+        </div>
+
+        <div id="tab-cb" hidden>
+          <label for="cb-range">Dải độ sáng (Select Range)</label>
+          <select id="cb-range">
+            <option value="shadows">Shadows (Điểm ảnh tối)</option>
+            <option value="midtones" selected>Midtones (Điểm ảnh trung bình)</option>
+            <option value="highlights">Highlights (Điểm ảnh sáng)</option>
+          </select>
+          <label for="cb-r">Cyan ⟷ Red <span class="sval" id="cb-r-v">0</span></label>
+          <input id="cb-r" type="range" min="-60" max="60" value="0">
+          <label for="cb-g">Magenta ⟷ Green <span class="sval" id="cb-g-v">0</span></label>
+          <input id="cb-g" type="range" min="-60" max="60" value="0">
+          <label for="cb-b">Yellow ⟷ Blue <span class="sval" id="cb-b-v">0</span></label>
+          <input id="cb-b" type="range" min="-60" max="60" value="0">
+          <div class="actions" style="margin-top:8px">
+            <button type="button" id="apply-sgk-cb">Áp thông số SGK (R:3, G:-11, B:10)</button>
+          </div>
+        </div>
+
+        <div id="tab-hs" hidden>
+          <label>Chọn màu tinh chỉnh (Primary Color)</label>
+          <div class="channel-pills" id="hs-channels">
+            <button type="button" data-ch="all" class="active">Master</button>
+            <button type="button" data-ch="r">Red</button>
+            <button type="button" data-ch="g">Green</button>
+            <button type="button" data-ch="b">Blue</button>
+            <button type="button" data-ch="y">Yellow</button>
+            <button type="button" data-ch="m">Magenta</button>
+          </div>
+          <label for="hs-h">Hue (Tông màu) <span class="sval" id="hs-h-v">0°</span></label>
+          <input id="hs-h" type="range" min="-180" max="180" value="0">
+          <label for="hs-l">Lightness (Độ sáng) <span class="sval" id="hs-l-v">0</span></label>
+          <input id="hs-l" type="range" min="-60" max="60" value="0">
+          <label for="hs-s">Saturation (Độ bão hoà) <span class="sval" id="hs-s-v">0</span></label>
+          <input id="hs-s" type="range" min="-100" max="100" value="0">
+        </div>
+
+        <div class="actions" style="margin-top:12px;border-top:1px solid #3c4d5b;padding-top:10px">
+          <button type="button" id="save-preset-btn" class="primary">+ Lưu Preset</button>
+          <button type="button" id="reset-colors-btn">↺ Reset</button>
+        </div>
+        <div class="preset-list" id="preset-list"></div>
+        <div class="feedback" id="color-lab-fb" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram2">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 2 · Trạm 02</div>
+      <h2>Công cụ tạo vùng chọn &amp; Thử thách Trái táo 2 nửa (Hình 26.3b)</h2>
+      <p>Kéo chuột trên ảnh trái táo để chọn <strong>nửa bên phải</strong> (hoặc chọn công cụ Elip/Tự do), rồi chỉnh tối/đổi màu chỉ trong vùng đã chọn!</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="shortcut-grid">
+    <div class="shortcut-card"><kbd>R</kbd><div><strong>Rectangle Select Tool</strong><br><span class="small muted">Tạo vùng chọn hình vuông hoặc chữ nhật.</span></div></div>
+    <div class="shortcut-card"><kbd>E</kbd><div><strong>Ellipse Select Tool</strong><br><span class="small muted">Tạo vùng chọn hình tròn hoặc elip.</span></div></div>
+    <div class="shortcut-card"><kbd>Alt + Ctrl</kbd><div><strong>Cắt &amp; di chuyển vùng chọn</strong><br><span class="small muted">Giữ Alt+Ctrl rồi kéo thả vùng chọn sang chỗ mới.</span></div></div>
+    <div class="shortcut-card"><kbd>Alt + Shift</kbd><div><strong>Sao chép &amp; di chuyển</strong><br><span class="small muted">Giữ Alt+Shift rồi kéo thả để nhân đôi vùng chọn.</span></div></div>
+    <div class="shortcut-card"><kbd>Shift</kbd><div><strong>Mở rộng vùng chọn</strong><br><span class="small muted">Giữ Shift khi vẽ thêm để cộng gộp vào vùng chọn cũ.</span></div></div>
+    <div class="shortcut-card"><kbd>Ctrl</kbd><div><strong>Trừ bớt vùng chọn</strong><br><span class="small muted">Giữ Ctrl khi vẽ thêm để khoét bớt khỏi vùng chọn cũ.</span></div></div>
+  </div>
+
+  <div class="studio">
+    <div class="studio-bar">
+      <span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Selection Lab · Thử thách Hình 26.3b (Trái táo hai nửa)</strong></span>
+      <span id="sel-mode-label">Công cụ: Rectangle Select (R)</span>
+    </div>
+    <div class="studio-body">
+      <div class="studio-canvas-wrap">
+        <canvas id="canvas26-sel" width="460" height="310" aria-label="Vùng vẽ tạo vùng chọn trên trái táo"></canvas>
+        <div class="small" style="color:#b2c4ce">Kéo thả trực tiếp trên hình trái táo để tạo vùng chọn (viền kiến bò màu vàng).</div>
+      </div>
+      <div class="studio-panel">
+        <h4>Chọn công cụ &amp; Chỉnh riêng vùng chọn</h4>
+        <div class="actions" style="margin-top:0">
+          <button type="button" data-stool="rect" class="active">⬚ Rectangle (R)</button>
+          <button type="button" data-stool="ellipse">◯ Ellipse (E)</button>
+          <button type="button" id="auto-half-apple">⚡ Chọn sẵn nửa phải</button>
+        </div>
+        <label for="sel-bright">Giảm/tăng sáng vùng chọn <span class="sval" id="sel-b-v">-65</span></label>
+        <input id="sel-bright" type="range" min="-95" max="80" value="-65">
+        <label for="sel-hue">Đổi tông màu vùng chọn <span class="sval" id="sel-h-v">0°</span></label>
+        <input id="sel-hue" type="range" min="-180" max="180" value="0">
+        <div class="actions">
+          <button type="button" id="apply-sel-color" class="primary">Áp màu vào vùng chọn</button>
+          <button type="button" id="clear-sel">Bỏ chọn</button>
+        </div>
+        <div class="feedback" id="sel-lab-fb" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="thuchanh">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 3 · Trạm 03</div>
+      <h2>Hướng dẫn thực hành 2 Nhiệm vụ SGK &amp; Ghép nối công cụ</h2>
+      <p>Hoàn thành bảng ghép nối bên dưới để tích luỹ +25 XP cho Trạm 03.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">NHIỆM VỤ 1 · CẢNH BÌNH MINH (TR. 125–126)</span>
+      <ol class="steps-list" style="margin-top:10px">
+        <li>Chọn <code>Colors → Brightness-Contrast</code>, đặt Brightness = <code>42</code>, Contrast = <code>59</code>.</li>
+        <li>Nháy nút <strong>+</strong> bên phải ô <strong>Presets</strong>, đặt tên <code>B&amp;C</code> → <strong>OK</strong> để lưu dùng lại.</li>
+        <li>Chọn <code>Colors → Color Balance</code>, chọn dải <strong>Midtones</strong>, nhập Red = <code>3</code>, Green = <code>-11</code>, Blue = <code>10</code> cho sắc bình minh ấm rực rỡ.</li>
+      </ol>
+      <label class="checkline"><input type="checkbox" data-check="b26_nv1">Em đã thực hiện Nhiệm vụ 1 trên GIMP.</label>
+    </div>
+    <div class="card">
+      <span class="tag">NHIỆM VỤ 2 · VƯỜN HOA TẾT (TR. 126–127)</span>
+      <ol class="steps-list" style="margin-top:10px">
+        <li>Chỉnh <code>Brightness-Contrast</code> tăng độ sáng &amp; tương phản toàn ảnh.</li>
+        <li>Dùng <strong>Rectangle Select (<kbd>R</kbd>)</strong> chọn vùng hoa thược dược → <code>Colors → Hue-Saturation</code>, chỉnh màu <strong>Green</strong> với Lightness = <code>16</code>, Saturation = <code>16</code>.</li>
+        <li>Dùng <strong>Free Select Tool</strong> khoanh vùng hoa vi-ô-lét → <code>Colors → Color Balance</code> tăng kênh <strong>Blue</strong> ở dải <strong>Midtones</strong> → nhấn <strong>OK</strong>.</li>
+      </ol>
+      <label class="checkline"><input type="checkbox" data-check="b26_nv2">Em đã thực hiện Nhiệm vụ 2 trên GIMP.</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Ghép tình huống với đúng công cụ / phím tắt chọn vùng</h3>
+    <div id="match-select-26"></div>
+  </div>
+</section>
+
+<section class="section" id="kiemtra">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Củng cố · Trạm 04</div>
+      <h2>Tự kiểm tra kiến thức Bài 26</h2>
+      <p>Trả lời đúng cả 6 câu hỏi trắc nghiệm để hoàn thành Trạm 04.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+  <div id="quiz26-box"></div>
+</section>
+
+<section class="section" id="vandung">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Luyện tập &amp; Vận dụng (SGK tr. 127)</div>
+      <h2>Ghi nhận tác động tham số &amp; Chỉnh ảnh thiếu sáng</h2>
+    </div>
+  </div>
+  <div class="card">
+    <label for="vd26-note">Ghi lại tác động của các tham số màu em vừa thử nghiệm &amp; mô tả cách em cải thiện 1 ảnh chụp thiếu sáng:</label>
+    <textarea id="vd26-note" data-draft placeholder="- Brightness / Contrast: ...&#10;- Color Balance (Shadows, Midtones, Highlights): ...&#10;- Hue / Lightness / Saturation: ...&#10;- Vận dụng: Ảnh phong cảnh thiếu sáng em đã chỉnh bằng các bước ..."></textarea>
+    <div class="actions">
+      <button type="button" class="primary" data-report>↓ Tải kết quả học tập</button>
+      <button type="button" data-print>In bài học</button>
+    </div>
+  </div>
+</section>
+
+
+    <div class="cert" id="certificate" hidden>
+      <div class="eyebrow">Hoàn thành bài học</div>
+      <h2>Chúc mừng! Em đã chinh phục đủ 4 trạm · 100 XP</h2>
+      <p>Em có thể tải tệp kết quả để lưu lại quá trình học hoặc chuyển sang bài tiếp theo trong Chủ đề 7.</p>
+      <div class="actions" style="justify-content:center">
+        <button type="button" class="primary" data-report>↓ Tải kết quả học tập</button>
+        <a class="btn" href="Bai25_K11.html">← Bài 25</a><a class="btn primary" href="Bai27_K11.html">Sang Bài 27 →</a>
+      </div>
+    </div>
+
+    <div class="actions no-print" style="justify-content:space-between;margin-top:24px">
+      <a class="btn" href="Bai25_K11.html">← Bài 25</a><a class="btn primary" href="Bai27_K11.html">Sang Bài 27 →</a>
+    </div>
+
+    <footer class="footer">
+      <span>GV Tăng Ngọc Phụng · Trường THPT Nguyễn Khuyến</span>
+      <span>Tin học 11 (Kết nối tri thức) · Chủ đề 7 · Bài 26 (tr. 122–127)</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title" style="margin-top:0">Bắt đầu lại bài học?</h2>
+  <p>Điểm, câu trả lời và ghi chú của bài này trên trình duyệt sẽ được xoá để em làm lại từ đầu.</p>
+  <button type="button" data-report>↓ Tải kết quả trước khi xoá</button>
+  <div class="actions">
+    <button type="button" id="reset-cancel">Giữ lại</button>
+    <button type="button" class="primary" id="reset-confirm">Bắt đầu lại</button>
+  </div>
+</dialog>
+
+<script>
+const CONFIG = {"key": "bai26", "title": "Bài 26: Công cụ tinh chỉnh màu sắc và công cụ chọn", "short": "Chỉnh màu & Vùng chọn", "label": "Chủ đề 7 · Bài 26 · Trang 122–127", "heading": "Đánh thức màu sắc.<br>Chỉnh đúng từng vùng ảnh.", "subtitle": "Làm chủ Brightness-Contrast, Color Balance, Hue-Saturation và ba công cụ vùng chọn (Rectangle, Ellipse, Free Select) trên ảnh bình minh, trái táo và vườn hoa Tết.", "start": "tram1", "pages": "Bài 26 (tr. 122–127)", "goals": ["Hiểu các tham số chỉnh màu: Độ sáng – Tương phản, Cân bằng màu (3 dải), Hue – Lightness – Saturation.", "Sử dụng đúng 3 công cụ chọn (R, E, Free Select) và các phím mở rộng/trừ bớt/di chuyển vùng chọn.", "Thực hành chỉnh màu toàn ảnh (bình minh) và chỉnh riêng từng vùng chọn (trái táo, vườn hoa Tết)."], "stations": ["colorlab", "selectlab", "steps26", "quiz26"], "nav": [["batdau", "Tổng quan"], ["khoidong", "Hoạt động 1 & 2"], ["tram1", "Công cụ chỉnh màu", "colorlab"], ["tram2", "Vùng chọn & Phím tắt", "selectlab"], ["thuchanh", "Quy trình thực hành", "steps26"], ["kiemtra", "Luyện tập & Tự kiểm tra", "quiz26"], ["vandung", "Vận dụng"]], "activities": [{"type": "matching", "target": "match-select-26", "station": "steps26", "label": "Trạm 03 · Ghép công cụ & thao tác Bài 26", "rows": [{"id": "s26_1", "t": "Chọn một chiếc đĩa hình tròn trên ảnh (SGK tr. 124).", "a": 1, "h": "Hình tròn/elip dùng Ellipse Select Tool (phím E)."}, {"id": "s26_2", "t": "Chọn một khung ảnh hình chữ nhật chứa cụm hoa thược dược.", "a": 0, "h": "Hình vuông/chữ nhật dùng Rectangle Select Tool (phím R)."}, {"id": "s26_3", "t": "Bao quanh đám hoa vi-ô-lét có đường viền uốn lượn tuỳ ý.", "a": 2, "h": "Hình dạng tuỳ ý dùng Free Select Tool."}, {"id": "s26_4", "t": "Cắt và di chuyển vùng đang chọn tới vị trí mới.", "a": 3, "h": "Giữ Alt+Ctrl và kéo thả để cắt & di chuyển vùng chọn."}, {"id": "s26_5", "t": "Sao chép và di chuyển vùng chọn tới vị trí mới.", "a": 4, "h": "Giữ Alt+Shift và kéo thả để sao chép & di chuyển vùng chọn."}, {"id": "s26_6", "t": "Mở rộng thêm hoặc trừ bớt một phần của vùng chọn hiện có.", "a": 5, "h": "Giữ Shift để mở rộng vùng chọn; giữ Ctrl để trừ bớt vùng chọn."}], "options": ["Rectangle Select Tool (Phím R)", "Ellipse Select Tool (Phím E)", "Free Select Tool (Chọn tự do)", "Nhấn giữ Alt + Ctrl rồi kéo thả", "Nhấn giữ Alt + Shift rồi kéo thả", "Giữ Shift (mở rộng) / Giữ Ctrl (trừ bớt)"]}, {"type": "quiz", "target": "quiz26-box", "station": "quiz26", "label": "Trạm 04 · Tự kiểm tra Bài 26", "rows": [{"id": "q26_1", "q": "Câu hỏi SGK (tr. 123): Nếu em muốn làm màu của các bông hoa thược dược đỏ rực hơn, em dùng công cụ nào là phù hợp nhất?", "o": ["Colors → Hue-Saturation (chọn màu Red/Magenta tăng Saturation) hoặc Color Balance (tăng Red)", "Image → Scale Image", "Tools → Crop"], "a": 0, "why": "Hue-Saturation cho phép chọn riêng dải màu đỏ (Red) hoặc hồng (Magenta) để tăng độ bão hoà (Saturation); Color Balance giúp tăng kênh Red."}, {"id": "q26_2", "q": "Trong hộp thoại Color Balance, ba dải độ sáng Shadows, Midtones, Highlights lần lượt chỉnh cho các điểm ảnh nào?", "o": ["Sáng – Trung bình – Tối", "Tối – Trung bình – Sáng", "Đỏ – Xanh lục – Xanh lam"], "a": 1, "why": "Shadows chỉnh điểm ảnh tối, Midtones chỉnh điểm ảnh trung bình, Highlights chỉnh điểm ảnh sáng."}, {"id": "q26_3", "q": "Trong công cụ Hue-Saturation, khi chọn tuỳ chọn Master thì điều gì xảy ra?", "o": ["Chỉ màu đỏ thay đổi", "Tất cả các màu trong lớp/vùng chọn đều được thay đổi", "Không có màu nào thay đổi"], "a": 1, "why": "6 nút màu chỉnh từng mảng màu riêng (RGB và CMY); chọn Master sẽ áp dụng cho toàn bộ các màu."}, {"id": "q26_4", "q": "Khi muốn lưu bộ thông số Brightness-Contrast đã thiết lập để dùng lại cho ảnh sau, em bấm vào đâu?", "o": ["Nút dấu + bên phải ô Presets → đặt tên → OK", "Nút Reset ở góc dưới", "Nút Cancel"], "a": 0, "why": "Theo Hình 26.6 (tr. 125–126), nháy nút + cạnh ô Presets để lưu thiết lập đặt tên (VD: B&C) dùng lại nhiều lần."}, {"id": "q26_5", "q": "Nếu KHÔNG tạo vùng chọn trước khi dùng lệnh trong bảng Colors, lệnh chỉnh màu sẽ tác động lên đâu?", "o": ["Không có tác dụng", "Tác động lên toàn bộ lớp ảnh đang chọn", "Chỉ tác động ở góc trên bên trái"], "a": 1, "why": "Vùng chọn giúp cô lập phần ảnh cần xử lí; nếu không có vùng chọn thì mọi lệnh chỉnh sửa áp dụng lên toàn bộ ảnh/lớp ảnh."}, {"id": "q26_6", "q": "Trong công cụ Brightness-Contrast, nút 'Edit these Settings as Levels' dùng để làm gì?", "o": ["Xoá ảnh hiện tại", "Chuyển sang công cụ Levels để tinh chỉnh ánh sáng chi tiết hơn", "Đóng phần mềm GIMP"], "a": 1, "why": "SGK tr. 123: Brightness-Contrast dễ dùng nhưng chưa đủ chi tiết cho ảnh phức tạp; nháy Edit these Settings as Levels để chuyển sang tinh chỉnh sâu bằng Levels."}]}]};
+
+'use strict';
+if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    const rad = Math.min(Number(r) || 0, Math.abs(w) / 2, Math.abs(h) / 2);
+    this.moveTo(x + rad, y);
+    this.arcTo(x + w, y, x + w, y + h, rad);
+    this.arcTo(x + w, y + h, x, y + h, rad);
+    this.arcTo(x, y + h, x, y, rad);
+    this.arcTo(x, y, x + w, y, rad);
+    this.closePath();
+    return this;
+  };
+}
+const $ = id => document.getElementById(id);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORAGE = 'tin11-' + CONFIG.key + '-v1';
+let data = {awards:[], answers:{}, drafts:{}, checks:{}}, storageOK = true;
+try {
+  const s = JSON.parse(localStorage.getItem(STORAGE) || 'null');
+  if (s && typeof s === 'object' && !Array.isArray(s)) {
+    for (const k of ['answers','drafts','checks']) {
+      if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k])) data[k] = s[k];
+    }
+    if (Array.isArray(s.awards)) {
+      data.awards = [...new Set(s.awards.filter(x => CONFIG.stations.includes(x)))];
+    }
+  }
+} catch(e) { storageOK = false; }
+
+function save() {
+  try { localStorage.setItem(STORAGE, JSON.stringify(data)); storageOK = true; }
+  catch(e) { storageOK = false; }
+  const st = $('storage-status');
+  if (st) st.textContent = storageOK ? 'Tự lưu trên trình duyệt này.' : 'Không lưu được: hãy tải kết quả trước khi đóng.';
+}
+let toastTimer;
+function toast(t) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = t; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
+}
+function feedback(id, text, ok = null) {
+  const el = $(id); if (!el) return;
+  el.textContent = text;
+  el.className = 'feedback' + (ok === true ? ' good' : ok === false ? ' bad' : '');
+}
+function updateProgress() {
+  const total = CONFIG.stations.length;
+  const n = data.awards.length;
+  const xp = Math.round((n / total) * 100);
+  if ($('xp-count')) $('xp-count').textContent = xp;
+  if ($('progress-fill')) $('progress-fill').style.width = xp + '%';
+  if ($('progressbar')) $('progressbar').setAttribute('aria-valuenow', xp);
+  if ($('progress-caption')) $('progress-caption').textContent = n + '/' + total + ' trạm hoàn thành';
+  $$('[data-station]').forEach(e => e.classList.toggle('done', data.awards.includes(e.dataset.station)));
+  if ($('certificate')) $('certificate').hidden = n !== total;
+}
+function award(station, label) {
+  if (!CONFIG.stations.includes(station) || data.awards.includes(station)) return;
+  data.awards.push(station);
+  save();
+  updateProgress();
+  toast('+25 XP · Hoàn thành ' + (label || 'một trạm') + '!');
+}
+function downloadFile(name, content, type = 'text/plain;charset=utf-8') {
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', content], {type}));
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function exportReport() {
+  const lines = [
+    CONFIG.title,
+    'Thời gian xuất: ' + new Date().toLocaleString('vi-VN'),
+    'Điểm tích luỹ: ' + Math.round((data.awards.length / CONFIG.stations.length) * 100) + '/100 XP',
+    'Các trạm hoàn thành: ' + (data.awards.join(', ') || '(chưa có)'),
+    ''
+  ];
+  $$('textarea[data-draft], input[data-draft]').forEach(el => {
+    const lbl = document.querySelector('label[for="' + el.id + '"]')?.textContent || el.id;
+    lines.push('--- ' + lbl + ' ---', el.value || '(chưa nhập)', '');
+  });
+  if (typeof window.EXTRA_REPORT === 'function') {
+    lines.push(window.EXTRA_REPORT());
+  }
+  lines.push('--- CHI TIẾT BÀI LÀM (JSON) ---', JSON.stringify(data, null, 2));
+  downloadFile(CONFIG.key + '-ket-qua.txt', lines.join('\n'));
+}
+
+function mountQuestions(target, list, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = list.map((q, i) =>
+    '<fieldset class="question"><legend>' + esc((i + 1) + '. ' + q.q) + '</legend>' +
+    '<div class="options">' +
+    q.o.map((o, j) =>
+      '<button type="button" aria-pressed="false" data-q="' + q.id + '" data-choice="' + j + '">' +
+      '<span class="letter">' + String.fromCharCode(65 + j) + '</span><span>' + esc(o) + '</span></button>'
+    ).join('') +
+    '</div><div id="f-' + q.id + '" class="feedback" role="status"></div></fieldset>'
+  ).join('');
+
+  function paint(q) {
+    const a = data.answers[q.id];
+    if (!Number.isInteger(a) || a < 0 || a >= q.o.length) return;
+    root.querySelectorAll('[data-q="' + q.id + '"]').forEach(b => {
+      const chosen = Number(b.dataset.choice) === a;
+      b.classList.toggle('good', chosen && a === q.a);
+      b.classList.toggle('bad', chosen && a !== q.a);
+      b.setAttribute('aria-pressed', String(chosen));
+    });
+    feedback('f-' + q.id, (a === q.a ? 'Chính xác! ' : 'Chưa đúng, em thử chọn lại nhé. ') + q.why, a === q.a);
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const q = list.find(x => x.id === b.dataset.q); if (!q) return;
+    data.answers[q.id] = Number(b.dataset.choice);
+    paint(q); save();
+    if (station && list.every(x => data.answers[x.id] === x.a)) award(station, label);
+  });
+  list.forEach(paint);
+}
+
+function mountMatching(target, rows, opts, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = rows.map((r, i) =>
+    '<div class="pair-row"><label for="m-' + r.id + '">' + esc((i + 1) + '. ' + r.t) + '</label>' +
+    '<select id="m-' + r.id + '"><option value="">Chọn đáp án…</option>' +
+    opts.map((o, j) => '<option value="' + j + '">' + esc(o) + '</option>').join('') +
+    '</select></div>'
+  ).join('') +
+  '<div class="actions"><button type="button" class="primary" id="check-' + target + '">Kiểm tra ghép nối</button></div>' +
+  '<div class="feedback" id="fb-' + target + '" role="status"></div>';
+
+  rows.forEach(r => {
+    const el = $('m-' + r.id);
+    el.value = String(data.drafts[el.id] ?? '');
+    el.addEventListener('change', () => {
+      data.drafts[el.id] = el.value;
+      el.classList.remove('good', 'bad');
+      feedback('fb-' + target, '');
+      save();
+    });
+  });
+  $('check-' + target).addEventListener('click', () => {
+    let n = 0; const hints = [];
+    rows.forEach(r => {
+      const el = $('m-' + r.id);
+      const ok = el.value === String(r.a);
+      el.classList.toggle('good', ok);
+      el.classList.toggle('bad', !ok);
+      if (ok) n++; else hints.push(r.h);
+    });
+    const ok = n === rows.length;
+    feedback('fb-' + target, n + '/' + rows.length + ' câu đúng. ' + (ok ? 'Em đã ghép chính xác toàn bộ!' : hints.slice(0, 3).join(' ')), ok);
+    if (ok && station) award(station, label);
+  });
+}
+
+(CONFIG.activities || []).forEach(a => {
+  if (a.type === 'matching') mountMatching(a.target, a.rows, a.options, a.station, a.label);
+  else mountQuestions(a.target, a.rows, a.station, a.label);
+});
+
+$$('[data-draft]').forEach(el => {
+  el.value = typeof data.drafts[el.id] === 'string' ? data.drafts[el.id] : '';
+  el.addEventListener('input', () => { data.drafts[el.id] = el.value; save(); });
+});
+$$('[data-check]').forEach(el => {
+  const k = el.dataset.check;
+  el.checked = data.checks[k] === true;
+  el.addEventListener('change', () => { data.checks[k] = el.checked; save(); });
+});
+$$('[data-report]').forEach(el => el.addEventListener('click', exportReport));
+$$('[data-print]').forEach(el => el.addEventListener('click', () => window.print()));
+
+if ($('full-btn')) {
+  $('full-btn').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+}
+if ($('reset-open')) {
+  $('reset-open').addEventListener('click', () => $('reset-dialog').showModal());
+  $('reset-cancel').addEventListener('click', () => $('reset-dialog').close());
+  $('reset-confirm').addEventListener('click', () => {
+    try { localStorage.removeItem(STORAGE); } catch(e) {}
+    location.reload();
+  });
+}
+if ('IntersectionObserver' in window) {
+  const ob = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        $$('.sidenav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    }
+  }, {rootMargin: '-12% 0px -65% 0px'});
+  $$('main > section[id]').forEach(s => ob.observe(s));
+}
+updateProgress();
+save();
+
+
+// --- Pixel-level Color Lab (Bài 26 Trạm 01) ---
+const c26 = $('canvas26'), ctx26 = c26.getContext('2d', {willReadFrequently: true});
+const baseCanvas26 = document.createElement('canvas');
+baseCanvas26.width = c26.width; baseCanvas26.height = c26.height;
+const bctx26 = baseCanvas26.getContext('2d', {willReadFrequently: true});
+let currentScene26 = 'sunrise';
+let baseImgData26 = null;
+
+function paintScene26(scene) {
+  currentScene26 = scene;
+  const W = baseCanvas26.width, H = baseCanvas26.height;
+  if (scene === 'sunrise') {
+    // Ảnh gốc bình minh hơi mờ và lạnh như Hình 26.4
+    const sky = bctx26.createLinearGradient(0, 0, 0, H * 0.56);
+    sky.addColorStop(0, '#6a7a7c');
+    sky.addColorStop(0.55, '#999787');
+    sky.addColorStop(1, '#c3b590');
+    bctx26.fillStyle = sky; bctx26.fillRect(0, 0, W, H * 0.56);
+    // Mặt trời mờ
+    const sun = bctx26.createRadialGradient(W * 0.54, H * 0.48, 4, W * 0.54, H * 0.48, 86);
+    sun.addColorStop(0, '#fff7cc');
+    sun.addColorStop(0.3, 'rgba(242,208,128,0.65)');
+    sun.addColorStop(1, 'rgba(242,208,128,0)');
+    bctx26.fillStyle = sun; bctx26.fillRect(0, 0, W, H * 0.65);
+    // Dãy núi xa
+    bctx26.fillStyle = '#4e554e';
+    bctx26.beginPath();
+    bctx26.moveTo(W * 0.52, H * 0.56);
+    bctx26.quadraticCurveTo(W * 0.72, H * 0.36, W, H * 0.50);
+    bctx26.lineTo(W, H * 0.56); bctx26.closePath(); bctx26.fill();
+    // Mặt biển
+    const sea = bctx26.createLinearGradient(0, H * 0.56, 0, H);
+    sea.addColorStop(0, '#626c6b');
+    sea.addColorStop(1, '#3d4547');
+    bctx26.fillStyle = sea; bctx26.fillRect(0, H * 0.56, W, H * 0.44);
+    // Phản chiếu mặt trời
+    for (let y = H * 0.57; y < H; y += 5) {
+      const spread = 12 + (y - H * 0.56) * 0.24;
+      bctx26.fillStyle = 'rgba(240,218,150,0.42)';
+      bctx26.fillRect(W * 0.54 - spread / 2, y, spread, 3);
+    }
+  } else {
+    // Ảnh gốc vườn hoa Tết chụp muộn (Hình 26.1)
+    const sky = bctx26.createLinearGradient(0, 0, 0, H * 0.36);
+    sky.addColorStop(0, '#9aa1a8'); sky.addColorStop(1, '#bcc2c7');
+    bctx26.fillStyle = sky; bctx26.fillRect(0, 0, W, H * 0.36);
+    // Hàng cây mờ xa
+    bctx26.fillStyle = '#5f6865';
+    for (let x = 20; x < W; x += 48) {
+      bctx26.beginPath(); bctx26.arc(x, H * 0.34, 24, 0, Math.PI * 2); bctx26.fill();
+    }
+    // Luống hoa vi-ô-lét tím phía trên
+    bctx26.fillStyle = '#5e5a7c'; bctx26.fillRect(0, H * 0.36, W, H * 0.24);
+    for (let i = 0; i < 160; i++) {
+      bctx26.fillStyle = i % 2 ? '#736da6' : '#585386';
+      bctx26.beginPath();
+      bctx26.arc((i * 37) % W, H * 0.37 + ((i * 19) % Math.floor(H * 0.22)), 4 + (i % 3), 0, Math.PI * 2);
+      bctx26.fill();
+    }
+    // Luống hoa thược dược đỏ + lá xanh phía dưới
+    bctx26.fillStyle = '#334d39'; bctx26.fillRect(0, H * 0.58, W, H * 0.42);
+    for (let i = 0; i < 65; i++) {
+      const fx = (i * 53 + 18) % (W - 20) + 10;
+      const fy = H * 0.62 + ((i * 29) % Math.floor(H * 0.34));
+      bctx26.fillStyle = '#2d5738';
+      bctx26.beginPath(); bctx26.ellipse(fx + 10, fy + 8, 14, 7, 0.4, 0, Math.PI * 2); bctx26.fill();
+      bctx26.fillStyle = i % 3 === 0 ? '#a83c54' : '#963248';
+      bctx26.beginPath(); bctx26.arc(fx, fy, 9 + (i % 5), 0, Math.PI * 2); bctx26.fill();
+      bctx26.fillStyle = '#c95c72';
+      bctx26.beginPath(); bctx26.arc(fx - 2, fy - 2, 4, 0, Math.PI * 2); bctx26.fill();
+    }
+  }
+  baseImgData26 = bctx26.getImageData(0, 0, W, H);
+  renderColor26();
+}
+
+const cs26 = {
+  b: 0, c: 0,
+  cb: {shadows:[0,0,0], midtones:[0,0,0], highlights:[0,0,0]},
+  hsCh: 'all',
+  hs: {h: 0, l: 0, s: 0},
+  interacted: false
+};
+function clamp(v) { return v < 0 ? 0 : v > 255 ? 255 : v; }
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0, s = 0, l = (mx + mn) / 2;
+  if (d !== 0) {
+    s = d / (1 - Math.abs(2 * l - 1));
+    if (mx === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+    else if (mx === g) h = ((b - r) / d + 2) * 60;
+    else h = ((r - g) / d + 4) * 60;
+  }
+  return [h, s, l];
+}
+function hslToRgb(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  s = Math.max(0, Math.min(1, s));
+  l = Math.max(0, Math.min(1, l));
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l - c / 2;
+  let r=0, g=0, b=0;
+  if (h < 60) [r,g,b] = [c,x,0];
+  else if (h < 120) [r,g,b] = [x,c,0];
+  else if (h < 180) [r,g,b] = [0,c,x];
+  else if (h < 240) [r,g,b] = [0,x,c];
+  else if (h < 300) [r,g,b] = [x,0,c];
+  else [r,g,b] = [c,0,x];
+  return [clamp((r+m)*255), clamp((g+m)*255), clamp((b+m)*255)];
+}
+function channelMatch(h, ch) {
+  if (ch === 'all') return true;
+  if (ch === 'r') return h < 35 || h > 325;
+  if (ch === 'y') return h >= 30 && h <= 85;
+  if (ch === 'g') return h >= 75 && h <= 165;
+  if (ch === 'b') return h >= 195 && h <= 270;
+  if (ch === 'm') return h >= 270 && h <= 340;
+  return true;
+}
+
+function renderColor26() {
+  if (!baseImgData26) return;
+  const W = c26.width, H = c26.height;
+  if (!$('c26-preview').checked) {
+    ctx26.putImageData(baseImgData26, 0, 0);
+    return;
+  }
+  const src = baseImgData26.data;
+  const out = ctx26.createImageData(W, H);
+  const dst = out.data;
+  const split = $('c26-split').checked;
+  const splitX = Math.floor(W / 2);
+  const bOff = cs26.b * 1.1;
+  const cFac = (259 * (cs26.c * 1.4 + 255)) / (255 * (259 - cs26.c * 1.4));
+  const hasHS = cs26.hs.h !== 0 || cs26.hs.l !== 0 || cs26.hs.s !== 0;
+
+  for (let i = 0; i < src.length; i += 4) {
+    const px = (i / 4) % W;
+    let r = src[i], g = src[i + 1], b = src[i + 2];
+    if (!split || px >= splitX) {
+      r = clamp(cFac * (r + bOff - 128) + 128);
+      g = clamp(cFac * (g + bOff - 128) + 128);
+      b = clamp(cFac * (b + bOff - 128) + 128);
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      const wSh = Math.max(0, 1 - lum * 2);
+      const wHi = Math.max(0, lum * 2 - 1);
+      const wMi = 1 - Math.abs(lum * 2 - 1);
+      r = clamp(r + wSh * cs26.cb.shadows[0] * 1.5 + wMi * cs26.cb.midtones[0] * 1.6 + wHi * cs26.cb.highlights[0] * 1.5);
+      g = clamp(g + wSh * cs26.cb.shadows[1] * 1.5 + wMi * cs26.cb.midtones[1] * 1.6 + wHi * cs26.cb.highlights[1] * 1.5);
+      b = clamp(b + wSh * cs26.cb.shadows[2] * 1.5 + wMi * cs26.cb.midtones[2] * 1.6 + wHi * cs26.cb.highlights[2] * 1.5);
+      if (hasHS) {
+        const [h, s, l] = rgbToHsl(r, g, b);
+        if (channelMatch(h, cs26.hsCh)) {
+          [r, g, b] = hslToRgb(h + cs26.hs.h, s * (1 + cs26.hs.s / 100), l + cs26.hs.l / 150);
+        }
+      }
+    }
+    dst[i] = r; dst[i + 1] = g; dst[i + 2] = b; dst[i + 3] = 255;
+  }
+  ctx26.putImageData(out, 0, 0);
+  if (split) {
+    ctx26.save();
+    ctx26.strokeStyle = '#f4c85d'; ctx26.lineWidth = 2;
+    ctx26.beginPath(); ctx26.moveTo(splitX, 0); ctx26.lineTo(splitX, H); ctx26.stroke();
+    ctx26.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx26.fillRect(10, 10, 86, 22); ctx26.fillRect(W - 96, 10, 86, 22);
+    ctx26.fillStyle = '#fff'; ctx26.font = 'bold 11px Segoe UI';
+    ctx26.fillText('ẢNH GỐC', 24, 25); ctx26.fillStyle = '#f4c85d'; ctx26.fillText('SAU CHỈNH', W - 85, 25);
+    ctx26.restore();
+  }
+}
+
+function syncColorUI() {
+  $('bc-b').value = cs26.b; $('bc-b-v').textContent = cs26.b;
+  $('bc-c').value = cs26.c; $('bc-c-v').textContent = cs26.c;
+  const rg = $('cb-range').value;
+  $('cb-r').value = cs26.cb[rg][0]; $('cb-r-v').textContent = cs26.cb[rg][0];
+  $('cb-g').value = cs26.cb[rg][1]; $('cb-g-v').textContent = cs26.cb[rg][1];
+  $('cb-b').value = cs26.cb[rg][2]; $('cb-b-v').textContent = cs26.cb[rg][2];
+  $('hs-h').value = cs26.hs.h; $('hs-h-v').textContent = cs26.hs.h + '°';
+  $('hs-l').value = cs26.hs.l; $('hs-l-v').textContent = cs26.hs.l;
+  $('hs-s').value = cs26.hs.s; $('hs-s-v').textContent = cs26.hs.s;
+  renderColor26();
+}
+
+$$('[data-ctab]').forEach(btn => btn.addEventListener('click', () => {
+  const t = btn.dataset.ctab;
+  $$('[data-ctab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ctab === t)));
+  ['bc','cb','hs'].forEach(k => $('tab-' + k).hidden = k !== t);
+}));
+$('bc-b').addEventListener('input', e => { cs26.b = Number(e.target.value); cs26.interacted = true; syncColorUI(); });
+$('bc-c').addEventListener('input', e => { cs26.c = Number(e.target.value); cs26.interacted = true; syncColorUI(); });
+$('cb-range').addEventListener('change', syncColorUI);
+['r','g','b'].forEach((k, idx) => $('cb-' + k).addEventListener('input', e => {
+  cs26.cb[$('cb-range').value][idx] = Number(e.target.value);
+  cs26.interacted = true; syncColorUI();
+}));
+$$('#hs-channels button').forEach(btn => btn.addEventListener('click', () => {
+  cs26.hsCh = btn.dataset.ch;
+  $$('#hs-channels button').forEach(b => b.classList.toggle('active', b === btn));
+  syncColorUI();
+}));
+['h','l','s'].forEach(k => $('hs-' + k).addEventListener('input', e => {
+  cs26.hs[k] = Number(e.target.value); cs26.interacted = true; syncColorUI();
+}));
+$('c26-preview').addEventListener('change', renderColor26);
+$('c26-split').addEventListener('change', renderColor26);
+$('scene-sunrise').addEventListener('click', () => {
+  paintScene26('sunrise');
+  $('scene-sunrise').style.background = '#0e6f69'; $('scene-garden').style.background = '#2d3a45';
+});
+$('scene-garden').addEventListener('click', () => {
+  paintScene26('garden');
+  $('scene-garden').style.background = '#0e6f69'; $('scene-sunrise').style.background = '#2d3a45';
+});
+$('apply-sgk-nv1').addEventListener('click', () => {
+  cs26.b = 42; cs26.c = 59; cs26.interacted = true; syncColorUI();
+  feedback('color-lab-fb', 'Đã áp thông số SGK Hình 26.6: Brightness = 42, Contrast = 59. Bật Split view để thấy sự khác biệt!', true);
+});
+$('apply-sgk-cb').addEventListener('click', () => {
+  $('cb-range').value = 'midtones';
+  cs26.cb.midtones = [3, -11, 10]; cs26.interacted = true; syncColorUI();
+  feedback('color-lab-fb', 'Đã áp thông số Color Balance Midtones (Red: 3, Green: -11, Blue: 10) theo Hình 26.7!', true);
+});
+const presets26 = [];
+$('save-preset-btn').addEventListener('click', () => {
+  if (!cs26.interacted && cs26.b === 0 && cs26.c === 0) {
+    feedback('color-lab-fb', 'Hãy kéo chỉnh ít nhất một thanh màu hoặc bấm nút áp thông số SGK trước khi lưu Preset!', false);
+    return;
+  }
+  const name = 'Preset #' + (presets26.length + 1) + ' (B' + cs26.b + '/C' + cs26.c + ')';
+  const snap = JSON.parse(JSON.stringify(cs26));
+  presets26.push({name, snap});
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.textContent = '★ ' + name;
+  btn.addEventListener('click', () => { Object.assign(cs26, JSON.parse(JSON.stringify(snap))); syncColorUI(); toast('Đã nạp ' + name); });
+  $('preset-list').append(btn);
+  feedback('color-lab-fb', 'Đã lưu thiết lập "' + name + '" vào danh sách Presets! Hoàn thành Trạm 01.', true);
+  award('colorlab', 'Trạm 01 · Tinh chỉnh màu sắc');
+});
+$('reset-colors-btn').addEventListener('click', () => {
+  cs26.b = 0; cs26.c = 0;
+  cs26.cb = {shadows:[0,0,0], midtones:[0,0,0], highlights:[0,0,0]};
+  cs26.hs = {h:0, l:0, s:0};
+  syncColorUI();
+  feedback('color-lab-fb', 'Đã đưa toàn bộ tham số về 0 (Reset).');
+});
+paintScene26('sunrise');
+
+// --- Selection Lab: Half-Apple Challenge (Hình 26.3b) ---
+const cs26El = $('canvas26-sel'), sctx = cs26El.getContext('2d');
+let sTool = 'rect', selBox = null, dragging = false, startPt = null, appliedBox = null, appliedStyle = {b: -65, h: 0};
+
+function drawApple(ctx, W, H, darkMode, hueShift) {
+  ctx.fillStyle = '#fffdf8'; ctx.fillRect(0, 0, W, H);
+  const cx = W / 2, cy = H / 2 + 12;
+  // Bóng đổ
+  ctx.fillStyle = 'rgba(0,0,0,0.08)';
+  ctx.beginPath(); ctx.ellipse(cx, cy + 92, 74, 14, 0, 0, Math.PI * 2); ctx.fill();
+  // Cuống táo
+  ctx.strokeStyle = '#633c1f'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(cx, cy - 68); ctx.quadraticCurveTo(cx + 6, cy - 102, cx + 16, cy - 106); ctx.stroke();
+  // Lá xanh
+  ctx.fillStyle = darkMode ? '#3b572b' : '#5ca342';
+  ctx.beginPath(); ctx.moveTo(cx + 4, cy - 82); ctx.quadraticCurveTo(cx + 46, cy - 115, cx + 68, cy - 78); ctx.quadraticCurveTo(cx + 35, cy - 64, cx + 4, cy - 82); ctx.fill();
+  // Quả táo
+  let c1 = '#e84c3d', c2 = '#a11f1d';
+  if (darkMode) {
+    const [h1, s1, l1] = rgbToHsl(232, 76, 61);
+    const lNew = Math.max(0.08, Math.min(0.88, l1 + appliedStyle.b / 190));
+    const [r1,g1,b1] = hslToRgb(h1 + hueShift, s1, lNew);
+    const [r2,g2,b2] = hslToRgb(h1 + hueShift, s1, Math.max(0.05, lNew - 0.16));
+    c1 = `rgb(${Math.round(r1)},${Math.round(g1)},${Math.round(b1)})`;
+    c2 = `rgb(${Math.round(r2)},${Math.round(g2)},${Math.round(b2)})`;
+  }
+  const grd = ctx.createRadialGradient(cx - 28, cy - 26, 12, cx, cy, 98);
+  grd.addColorStop(0, c1); grd.addColorStop(1, c2);
+  ctx.fillStyle = grd;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - 66);
+  ctx.bezierCurveTo(cx - 65, cy - 92, cx - 102, cy - 10, cx - 72, cy + 56);
+  ctx.bezierCurveTo(cx - 46, cy + 102, cx - 8, cy + 92, cx, cy + 80);
+  ctx.bezierCurveTo(cx + 8, cy + 92, cx + 46, cy + 102, cx + 72, cy + 56);
+  ctx.bezierCurveTo(cx + 102, cy - 10, cx + 65, cy - 92, cx, cy - 66);
+  ctx.closePath(); ctx.fill();
+  // Đốm sáng bóng
+  ctx.fillStyle = darkMode ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.28)';
+  ctx.beginPath(); ctx.ellipse(cx - 38, cy - 24, 16, 28, 0.35, 0, Math.PI * 2); ctx.fill();
+}
+
+function clipShape(ctx, box) {
+  ctx.beginPath();
+  if (box.tool === 'ellipse') {
+    ctx.ellipse(box.x + box.w / 2, box.y + box.h / 2, Math.abs(box.w / 2), Math.abs(box.h / 2), 0, 0, Math.PI * 2);
+  } else {
+    ctx.rect(box.x, box.y, box.w, box.h);
+  }
+}
+
+function renderSel26() {
+  const W = cs26El.width, H = cs26El.height;
+  drawApple(sctx, W, H, false, 0);
+  if (appliedBox) {
+    sctx.save();
+    clipShape(sctx, appliedBox);
+    sctx.clip();
+    drawApple(sctx, W, H, true, appliedStyle.h);
+    sctx.restore();
+  }
+  if (selBox && Math.abs(selBox.w) > 4 && Math.abs(selBox.h) > 4) {
+    sctx.save();
+    clipShape(sctx, selBox);
+    sctx.strokeStyle = '#17323b'; sctx.lineWidth = 3; sctx.stroke();
+    sctx.strokeStyle = '#f4c85d'; sctx.lineWidth = 2; sctx.setLineDash([6, 4]); sctx.stroke();
+    sctx.restore();
+  }
+}
+
+function ptFromEvent(e) {
+  const r = cs26El.getBoundingClientRect();
+  return {x: (e.clientX - r.left) * (cs26El.width / r.width), y: (e.clientY - r.top) * (cs26El.height / r.height)};
+}
+cs26El.addEventListener('pointerdown', e => {
+  cs26El.setPointerCapture(e.pointerId);
+  dragging = true; startPt = ptFromEvent(e);
+  selBox = {tool: sTool, x: startPt.x, y: startPt.y, w: 0, h: 0};
+  renderSel26();
+});
+cs26El.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const p = ptFromEvent(e);
+  selBox = {tool: sTool, x: Math.min(startPt.x, p.x), y: Math.min(startPt.y, p.y), w: Math.abs(p.x - startPt.x), h: Math.abs(p.y - startPt.y)};
+  renderSel26();
+});
+cs26El.addEventListener('pointerup', () => { dragging = false; });
+
+$$('[data-stool]').forEach(btn => btn.addEventListener('click', () => {
+  sTool = btn.dataset.stool;
+  $$('[data-stool]').forEach(b => b.classList.toggle('active', b === btn));
+  $('sel-mode-label').textContent = 'Công cụ: ' + (sTool === 'rect' ? 'Rectangle Select (R)' : 'Ellipse Select (E)');
+}));
+$('sel-bright').addEventListener('input', e => { appliedStyle.b = Number(e.target.value); $('sel-b-v').textContent = appliedStyle.b; if (appliedBox) renderSel26(); });
+$('sel-hue').addEventListener('input', e => { appliedStyle.h = Number(e.target.value); $('sel-h-v').textContent = appliedStyle.h + '°'; if (appliedBox) renderSel26(); });
+$('auto-half-apple').addEventListener('click', () => {
+  selBox = {tool: 'rect', x: cs26El.width / 2, y: 40, w: 120, h: 235};
+  renderSel26();
+  feedback('sel-lab-fb', 'Đã tạo vùng chọn chữ nhật bao nửa phải trái táo. Giờ hãy bấm "Áp màu vào vùng chọn"!');
+});
+$('apply-sel-color').addEventListener('click', () => {
+  if (!selBox || selBox.w < 20 || selBox.h < 20) {
+    feedback('sel-lab-fb', 'Em chưa vẽ vùng chọn! Hãy kéo chuột trên ảnh trái táo (hoặc bấm "Chọn sẵn nửa phải").', false);
+    return;
+  }
+  appliedBox = {...selBox};
+  renderSel26();
+  feedback('sel-lab-fb', 'Thành công! Màu sắc chỉ thay đổi bên trong vùng đã chọn — đúng nguyên lí tạo trái táo hai nửa ở Hình 26.3b!', true);
+  award('selectlab', 'Trạm 02 · Tạo vùng chọn & chỉnh màu riêng phần');
+});
+$('clear-sel').addEventListener('click', () => {
+  selBox = null; appliedBox = null; renderSel26();
+  feedback('sel-lab-fb', 'Đã bỏ vùng chọn và khôi phục trái táo ban đầu.');
+});
+renderSel26();
+
+</script>
+</body>
+</html>

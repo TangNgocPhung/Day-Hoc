@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e36">
+<meta name="description" content="Tin học 10 - Chủ đề 4: Ứng dụng tin học - Bài 12: Phần mềm thiết kế đồ hoạ. Bài giảng tương tác, so sánh bitmap và vectơ, khám phá giao diện Inkscape, xưởng vẽ và thực hành.">
+<title>Bài 12 · Phần mềm thiết kế đồ hoạ | Tin học 10</title>
+<style>
+:root{
+  --bg:#f5f5ef;--paper:#ffffff;--ink:#173e36;--text:#283b36;--muted:#5c6f66;
+  --line:#d9e2d8;--accent:#dcf68a;--green:#245d49;--soft:#edf3ea;--warm:#fff3d6;
+  --orange:#c9502d;--blue:#2a6592;--red:#a72d35;--gold:#f3c84d;--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+a{color:inherit}
+.shell{max-width:1220px;margin:auto;padding:0 28px}
+.top{position:sticky;top:0;z-index:20;background:rgba(245,245,239,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.brand b{display:inline-grid;place-items:center;background:var(--ink);color:var(--accent);width:36px;height:36px;border-radius:10px;font-size:15px}
+.nav{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.nav a{padding:7px 11px;text-decoration:none;font-size:13.5px;font-weight:700;border-radius:9px;color:var(--ink);white-space:nowrap}
+.nav a:hover{background:var(--soft)}
+.tools{display:flex;gap:7px}
+.icon-btn{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--ink)}
+.icon-btn:hover{border-color:var(--green);background:var(--soft)}
+.crumb{font-size:13.5px;margin:18px 0 0;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumb a{text-decoration:none;font-weight:600;color:var(--green)}
+.crumb a:hover{text-decoration:underline}
+.lesson-switcher{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.lesson-switcher a,.lesson-switcher span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);text-decoration:none;background:var(--paper);font-weight:700}
+.lesson-switcher .cur{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;gap:40px;align-items:center;padding:30px 0 36px}
+.eyebrow{font-size:12px;letter-spacing:1.8px;font-weight:800;color:var(--orange);text-transform:uppercase}
+h1{font-size:clamp(36px,4.8vw,60px);line-height:1.1;letter-spacing:-1.8px;margin:14px 0 16px;color:var(--ink)}
+h1 em{font-style:normal;background:var(--accent);padding:0 8px;border-radius:10px}
+.lead{font-size:17.5px;color:var(--muted);max-width:560px;margin:0 0 18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:11px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;transition:transform .15s,background .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px);background:#265646}
+.btn.light{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.light:hover:not(:disabled){background:var(--soft);border-color:var(--green)}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.lime{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.hero-art{background:var(--ink);color:#dce9e0;border-radius:24px;padding:20px;box-shadow:0 14px 0 #dfe6d9;border:1px solid #284f44}
+.hero-art svg{width:100%;height:auto;display:block;border-radius:14px;background:#f7f8f2}
+.art-foot{margin-top:12px;display:flex;justify-content:space-between;font-size:12.5px;color:#b9d1c5;gap:10px;flex-wrap:wrap}
+.art-foot b{color:var(--accent)}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 48px}
+.goal{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.goal b{font-size:22px;color:var(--orange);line-height:1.2}
+section{margin-bottom:58px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.kicker{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kicker b{background:var(--ink);color:var(--accent);width:28px;height:28px;border-radius:8px;display:inline-grid;place-items:center;letter-spacing:0}
+h2{font-size:clamp(25px,3vw,33px);line-height:1.22;letter-spacing:-.7px;color:var(--ink);margin:8px 0 0}
+h3{font-size:19.5px;line-height:1.35;color:var(--ink);margin:0 0 11px}
+h4{font-size:16px;color:var(--ink);margin:14px 0 8px}
+p{margin:0 0 13px}
+.tag{font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--ink);white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+.wide{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}
+.card.tint{background:var(--soft)}
+.card.warm{background:var(--warm);border-color:#ebd6a4}
+.card.dark{background:var(--ink);color:#dfece4;border-color:var(--ink)}
+.card.dark h3,.card.dark h4{color:var(--accent)}
+.intro{color:var(--muted);font-size:15px}
+.small{font-size:13px;color:var(--muted)}
+.callout{background:#e8f1e9;border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.callout.remember{background:#fff8e1;border-left:4px dashed #d69d1e;border-radius:12px;border-top:1px dashed #e2bd62;border-right:1px dashed #e2bd62;border-bottom:1px dashed #e2bd62}
+.callout.activity{background:#fff5eb;border-left:4px solid var(--orange)}
+.act-badge{display:inline-block;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:3px 9px;border-radius:6px;margin-bottom:8px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--ink);font-weight:700}
+kbd{font:12.5px Consolas,monospace;border:1px solid #c4cfc2;border-bottom-width:3px;border-radius:6px;padding:1px 6px;background:#fafbf7;color:var(--ink);white-space:nowrap}
+code{font-family:Consolas,monospace;font-size:.92em;background:#ebf1e8;padding:2px 6px;border-radius:6px;color:var(--ink)}
+.feedback{margin-top:12px;padding:12px 15px;border-radius:11px;background:#e6f2e8;border-left:4px solid var(--green);font-size:14.5px}
+.feedback.error{background:#fff0eb;border-left-color:var(--red);color:#8f252c}
+.feedback:empty{display:none}
+.choices{display:grid;gap:9px;margin-top:10px}
+.choices.two{grid-template-columns:1fr 1fr}
+.choice-btn{text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:500}
+.choice-btn:hover{border-color:var(--green);background:var(--soft)}
+.choice-btn.right{border:2px solid #267b45;background:#e4f5e9;font-weight:600}
+.choice-btn.wrong{border:2px solid var(--red);background:#ffefec}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:11px}
+summary{cursor:pointer;font-weight:700;color:var(--green);font-size:14.5px}
+
+/* Zoom compare */
+.compare-box{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+.zoom-frame{position:relative;height:210px;border:1px solid var(--line);border-radius:14px;background:#f4f7f1;overflow:hidden;display:grid;place-items:center}
+.zoom-frame canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+.zoom-lens{position:absolute;top:10px;right:10px;background:rgba(23,62,54,.88);color:var(--accent);font:700 11.5px Consolas,monospace;padding:4px 9px;border-radius:99px}
+.slider-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.slider-row input[type=range]{flex:1;min-width:140px;accent-color:var(--green)}
+
+/* Inkscape UI explorer */
+.ink-ui{background:#dfe5de;border:1px solid #b9c5b8;border-radius:16px;padding:8px;display:grid;grid-template-columns:46px 1fr 175px 32px;grid-template-rows:32px 34px 250px 30px 28px;gap:5px}
+.ink-ui button{border:1px solid #bac6b8;background:#f9faf6;border-radius:6px;font-size:11.5px;font-weight:600;color:var(--ink);padding:4px 6px;transition:background .12s,border-color .12s}
+.ink-ui button:hover,.ink-ui button.active{background:#fff0b5;border-color:#c48a14;box-shadow:0 0 0 2px rgba(201,80,45,.25)}
+.ink-ui button.visited{border-color:var(--green)}
+.iu-menu{grid-column:1/5;display:flex;justify-content:space-between;align-items:center}
+.iu-ctrl{grid-column:1/5;display:flex;gap:8px;align-items:center;overflow:hidden}
+.iu-tools{grid-column:1;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:14px!important;line-height:1.1}
+.iu-canvas{grid-column:2;position:relative;background:#e8ece6;border:1px dashed #a9b7a7;border-radius:8px;display:grid;place-items:center;padding:8px}
+.iu-page{width:116px;height:164px;background:#fff!important;border:1.5px solid #6a7a6f!important;box-shadow:3px 4px 10px rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.iu-work-btn{position:absolute;bottom:8px;left:8px;font-size:11px!important}
+.iu-dialog{grid-column:3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center}
+.iu-right{grid-column:4;display:flex;flex-direction:column;gap:4px}
+.iu-right button{flex:1;padding:2px!important;writing-mode:vertical-rl;font-size:10px!important}
+.iu-palette{grid-column:1/5;display:flex;padding:2px!important;overflow:hidden}
+.iu-palette span{flex:1;height:100%;display:block}
+.iu-status{grid-column:1/5;display:flex;justify-content:space-between;align-items:center;font-size:11px!important}
+
+/* Tool cards */
+.tool-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+.tool-pill{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 10px;text-align:center}
+.tool-pill svg{width:40px;height:40px;margin-bottom:6px}
+.tool-pill b{display:block;font-size:13.5px;color:var(--ink)}
+
+/* Sandbox */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:18px;align-items:start}
+.canvas-box{background:#eaf0e7;border:1px solid var(--line);border-radius:16px;padding:14px}
+.canvas-box svg{width:100%;height:auto;display:block;background:#fff;border-radius:10px;border:1px solid #c9d4c7;touch-action:none;user-select:none}
+.palette-strip{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.swatch{width:26px;height:26px;border-radius:7px;border:2px solid rgba(0,0,0,.15);padding:0}
+.swatch:hover{transform:scale(1.12)}
+.inspector{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.field{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;margin:9px 0;font-size:13.5px;font-weight:600}
+.field input,.field select{width:100%;padding:6px 8px;border:1px solid #c1cec0;border-radius:8px;background:#fff}
+.field input[type=color]{height:32px;padding:2px}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.btn-grid button{padding:7px 8px;font-size:12.5px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600}
+.btn-grid button:hover:not(:disabled){border-color:var(--green);background:#dfece0}
+
+/* Practice step viewer */
+.pill-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pill-tabs button{padding:9px 15px;border-radius:11px;border:1px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink)}
+.pill-tabs button[aria-pressed=true]{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+.practice-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;align-items:stretch}
+.stage-card{background:#eef3ea;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage-card svg{width:100%;max-height:310px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.step-dots{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.step-dots button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink)}
+.step-dots button[aria-current=step]{background:var(--green);color:#fff;border-color:var(--green)}
+.step-dots button.done{background:var(--accent);border-color:var(--green)}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;margin-top:12px;cursor:pointer}
+.checkline input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
+
+/* Flags & Animals gallery */
+.flag-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px}
+.mini-card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.mini-card svg{width:100%;height:92px;display:block;border-radius:6px;margin-bottom:8px;background:#fff}
+.mini-card b{display:block;font-size:14px;color:var(--ink)}
+.mini-card small{font-size:12px;color:var(--muted);display:block;line-height:1.45;margin-top:3px}
+
+/* Quiz */
+.quiz-item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;background:var(--paper)}
+.quiz-item legend{font-weight:700;color:var(--ink);padding:0 6px;font-size:15.5px}
+.q-opt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--soft);margin:7px 0;cursor:pointer;font-size:15px}
+.q-opt input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
+.score-pill{font-size:28px;font-weight:800;color:var(--green);margin:14px 0 0}
+
+.end-card{background:var(--ink);color:#dfece4;border-radius:22px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.end-card h3{color:var(--accent);margin:0 0 6px}
+.end-card p{margin:0;font-size:14.5px}
+footer{padding:24px 0 36px;border-top:1px solid var(--line);margin-top:32px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+@media(max-width:960px){
+  .hero,.grid,.lab-grid,.practice-grid{grid-template-columns:1fr}
+  .goals,.grid.three,.tool-row,.flag-grid{grid-template-columns:1fr 1fr}
+  .top-row{flex-wrap:wrap;padding:10px 0}
+  .nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+}
+@media(max-width:600px){
+  .shell{padding:0 16px}
+  .compare-box,.goals,.choices.two,.flag-grid{grid-template-columns:1fr}
+  .ink-ui{grid-template-columns:34px 1fr 98px 24px;grid-template-rows:30px 32px 210px 26px 26px}
+  .ink-ui button{font-size:10px}
+}
+@media print{
+  .top,.tools,.actions,.slider-row,.palette-strip,.inspector,.step-dots,.pill-tabs,.btn-grid,#quizActions,.lesson-switcher{display:none!important}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .card{break-inside:avoid;box-shadow:none}
+  .hero-art,.card.dark,.end-card{background:#f2f2f2;color:#000;box-shadow:none}
+  .hero-art b,.card.dark h3,.end-card h3{color:#000}
+  details>*{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-row">
+    <a href="#top" class="brand"><b>12</b> Tin học 10</a>
+    <nav class="nav" aria-label="Điều hướng bài học">
+      <a href="#khoi-dong">Khởi động</a>
+      <a href="#kien-thuc">Kiến thức</a>
+      <a href="#phong-thi-nghiem">Phòng thí nghiệm</a>
+      <a href="#thuc-hanh">Thực hành</a>
+      <a href="#luyen-tap">Luyện tập &amp; Vận dụng</a>
+      <a href="#tu-kiem-tra">Tự kiểm tra</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="printBtn" type="button">In bài</button>
+      <button class="icon-btn" id="fullBtn" type="button" title="Toàn màn hình">⛶ Trình chiếu</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="top">
+  <div class="crumb">
+    <a href="index.html">← Thư viện bài giảng</a>
+    <span>/</span>
+    <span>Chủ đề 4: Ứng dụng tin học</span>
+    <div class="lesson-switcher" aria-label="Các bài trong Chủ đề 4">
+      <span class="cur">Bài 12</span>
+      <a href="bai13.html">Bài 13</a>
+      <a href="bai14.html">Bài 14</a>
+      <a href="bai15.html">Bài 15</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Chủ đề 4 · Ứng dụng tin học · SGK trang 63–68</div>
+      <h1>Từ điểm ảnh đến<br>đường nét <em>vectơ.</em></h1>
+      <p class="lead"><strong>Bài 12: Phần mềm thiết kế đồ hoạ.</strong> Khám phá thế giới thiết kế đồ hoạ, phân biệt đồ hoạ điểm ảnh với đồ hoạ vectơ và làm chủ các thao tác cơ bản trong Inkscape.</p>
+      <div class="actions">
+        <a class="btn" href="#khoi-dong">Bắt đầu khám phá →</a>
+        <a class="btn light" href="#phong-thi-nghiem">Mở xưởng vẽ Inkscape</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 500 310" role="img" aria-label="Minh hoạ đồ hoạ điểm ảnh và đồ hoạ vectơ trong Inkscape">
+        <rect width="500" height="310" fill="#f7f8f2"/>
+        <!-- Left Bitmap card -->
+        <rect x="20" y="22" width="215" height="266" rx="14" fill="#eef2ea" stroke="#cdd7ca"/>
+        <text x="127" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#173e36">ĐỒ HOẠ ĐIỂM ẢNH (BITMAP)</text>
+        <g transform="translate(55,68)">
+          <rect width="144" height="144" fill="#89a870" rx="8"/>
+          <!-- pixelated flower illustration -->
+          <rect x="48" y="24" width="16" height="16" fill="#d94592"/><rect x="64" y="24" width="16" height="16" fill="#c72b7d"/><rect x="80" y="24" width="16" height="16" fill="#d94592"/>
+          <rect x="32" y="40" width="16" height="16" fill="#c72b7d"/><rect x="48" y="40" width="16" height="16" fill="#b41e6b"/><rect x="64" y="40" width="16" height="16" fill="#f7d348"/><rect x="80" y="40" width="16" height="16" fill="#b41e6b"/><rect x="96" y="40" width="16" height="16" fill="#c72b7d"/>
+          <rect x="24" y="56" width="16" height="16" fill="#d94592"/><rect x="40" y="56" width="16" height="16" fill="#c72b7d"/><rect x="56" y="56" width="32" height="32" fill="#f7c831"/><rect x="88" y="56" width="16" height="16" fill="#c72b7d"/><rect x="104" y="56" width="16" height="16" fill="#d94592"/>
+          <rect x="32" y="88" width="16" height="16" fill="#b41e6b"/><rect x="48" y="88" width="16" height="16" fill="#d94592"/><rect x="64" y="88" width="16" height="16" fill="#c72b7d"/><rect x="80" y="88" width="16" height="16" fill="#d94592"/><rect x="96" y="88" width="16" height="16" fill="#b41e6b"/>
+          <rect x="48" y="104" width="16" height="16" fill="#c72b7d"/><rect x="64" y="104" width="16" height="16" fill="#b41e6b"/><rect x="80" y="104" width="16" height="16" fill="#c72b7d"/>
+          <g stroke="rgba(255,255,255,0.28)" stroke-width="0.8">
+            <path d="M16 0V144M32 0V144M48 0V144M64 0V144M80 0V144M96 0V144M112 0V144M128 0V144M0 16H144M0 32H144M0 48H144M0 64H144M0 80H144M0 96H144M0 112H144M0 128H144"/>
+          </g>
+        </g>
+        <text x="127" y="242" text-anchor="middle" font-size="12" fill="#5c6f66">Tạo bởi lưới điểm ảnh (pixel)</text>
+        <text x="127" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="#a72d35">Phóng to → dễ vỡ, nhoè hình</text>
+        <!-- Right Vector card -->
+        <rect x="265" y="22" width="215" height="266" rx="14" fill="#edf4ee" stroke="#9ec4b0" stroke-width="1.5"/>
+        <text x="372" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#245d49">ĐỒ HOẠ VECTƠ (VECTOR)</text>
+        <ellipse cx="372" cy="140" rx="84" ry="64" fill="#eef1c2"/>
+        <g transform="translate(372,134)">
+          <g fill="#c92373">
+            <ellipse rx="14" ry="34" transform="rotate(0) translate(0,-24)"/>
+            <ellipse rx="14" ry="34" transform="rotate(45) translate(0,-24)"/>
+            <ellipse rx="14" ry="34" transform="rotate(90) translate(0,-24)"/>
+            <ellipse rx="14" ry="34" transform="rotate(135) translate(0,-24)"/>
+            <ellipse rx="14" ry="34" transform="rotate(180) translate(0,-24)"/>
+            <ellipse rx="14" ry="34" transform="rotate(225) translate(0,-24)"/>
+            <ellipse rx="14" ry="34" transform="rotate(270) translate(0,-24)"/>
+            <ellipse rx="14" ry="34" transform="rotate(315) translate(0,-24)"/>
+          </g>
+          <circle r="13" fill="#f3c84d" stroke="#d49617" stroke-width="2"/>
+          <rect x="-64" y="-60" width="128" height="120" fill="none" stroke="#245d49" stroke-dasharray="5 4"/>
+          <rect x="-68" y="-64" width="8" height="8" fill="#fff" stroke="#245d49" stroke-width="1.5"/>
+          <rect x="60" y="-64" width="8" height="8" fill="#fff" stroke="#245d49" stroke-width="1.5"/>
+          <rect x="-68" y="56" width="8" height="8" fill="#fff" stroke="#245d49" stroke-width="1.5"/>
+          <rect x="60" y="56" width="8" height="8" fill="#fff" stroke="#245d49" stroke-width="1.5"/>
+        </g>
+        <text x="372" y="242" text-anchor="middle" font-size="12" fill="#5c6f66">Xác định bằng phương trình toán học</text>
+        <text x="372" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="#245d49">Co dãn thoải mái → luôn sắc nét</text>
+      </svg>
+      <div class="art-foot"><span>Inkscape (.svg) · Fill &amp; Stroke · Thứ tự lớp</span><b>Chủ đề 4 · Tiết 39, 40</b></div>
+    </div>
+  </div>
+
+  <div class="goals" aria-label="Mục tiêu sau bài học">
+    <div class="goal"><b>01</b><div><strong>Hiểu khái niệm &amp; phân loại:</strong> Biết được khái niệm thiết kế đồ hoạ, phân biệt đồ hoạ vectơ và đồ hoạ điểm ảnh.</div></div>
+    <div class="goal"><b>02</b><div><strong>Thực hành với Inkscape:</strong> Sử dụng được các chức năng cơ bản của phần mềm thiết kế đồ hoạ Inkscape để vẽ hình đơn giản.</div></div>
+  </div>
+
+  <!-- KHỞI ĐỘNG -->
+  <section id="khoi-dong">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>01</b> Khởi động &amp; Hình 12.1 – 12.2</div>
+        <h2>So sánh ảnh chụp và hình vẽ khi phóng to</h2>
+      </div>
+      <span class="tag">Kéo thanh trượt để quan sát</span>
+    </div>
+    <div class="card">
+      <p><strong>Nhiệm vụ mở đầu (SGK trang 63):</strong> Em hãy quan sát <strong>Hình 12.1a</strong> (ảnh chụp bông hoa) và <strong>Hình 12.1b</strong> (hình vẽ bằng phần mềm), sau đó kéo thanh trượt phóng to để nhận xét về <em>màu sắc, độ nét</em> và <em>sự đa dạng các chi tiết</em> của mỗi hình.</p>
+      <div class="compare-box">
+        <div>
+          <div class="zoom-frame" id="bitmapFrame">
+            <canvas id="bitmapFlower" width="44" height="44" aria-label="Hình 12.1a ảnh chụp bông hoa dạng điểm ảnh"></canvas>
+            <span class="zoom-lens" id="bmLens">100%</span>
+          </div>
+          <p class="small" style="margin-top:8px"><strong>Hình 12.1a · Ảnh chụp (Bitmap):</strong> Màu sắc đa dạng, chuyển sắc tự nhiên, nhiều chi tiết thật, nhưng khi phóng to xuất hiện các ô vuông điểm ảnh làm hình bị nhoè, vỡ nét.</p>
+        </div>
+        <div>
+          <div class="zoom-frame" id="vectorFrame">
+            <svg id="vectorFlower" viewBox="0 0 180 180" width="150" height="150" aria-label="Hình 12.1b hình vẽ bông hoa dạng vectơ">
+              <ellipse cx="90" cy="95" rx="78" ry="58" fill="#ecf0b8"/>
+              <path d="M90 112 C90 132 82 145 72 146 M90 124 C98 136 108 142 114 136 M88 128 C78 134 72 128 74 122" fill="none" stroke="#4f8e48" stroke-width="4" stroke-linecap="round"/>
+              <g transform="translate(90,82)">
+                <g fill="#c92478">
+                  <path d="M0 0 C-10 -14 -16 -38 -6 -48 C-2 -44 0 -42 0 -46 C0 -42 2 -44 6 -48 C16 -38 10 -14 0 0Z" transform="rotate(0)"/>
+                  <path d="M0 0 C-10 -14 -16 -38 -6 -48 C-2 -44 0 -42 0 -46 C0 -42 2 -44 6 -48 C16 -38 10 -14 0 0Z" transform="rotate(45)"/>
+                  <path d="M0 0 C-10 -14 -16 -38 -6 -48 C-2 -44 0 -42 0 -46 C0 -42 2 -44 6 -48 C16 -38 10 -14 0 0Z" transform="rotate(90)"/>
+                  <path d="M0 0 C-10 -14 -16 -38 -6 -48 C-2 -44 0 -42 0 -46 C0 -42 2 -44 6 -48 C16 -38 10 -14 0 0Z" transform="rotate(135)"/>
+                  <path d="M0 0 C-10 -14 -16 -38 -6 -48 C-2 -44 0 -42 0 -46 C0 -42 2 -44 6 -48 C16 -38 10 -14 0 0Z" transform="rotate(180)"/>
+                  <path d="M0 0 C-10 -14 -16 -38 -6 -48 C-2 -44 0 -42 0 -46 C0 -42 2 -44 6 -48 C16 -38 10 -14 0 0Z" transform="rotate(225)"/>
+                  <path d="M0 0 C-10 -14 -16 -38 -6 -48 C-2 -44 0 -42 0 -46 C0 -42 2 -44 6 -48 C16 -38 10 -14 0 0Z" transform="rotate(270)"/>
+                  <path d="M0 0 C-10 -14 -16 -38 -6 -48 C-2 -44 0 -42 0 -46 C0 -42 2 -44 6 -48 C16 -38 10 -14 0 0Z" transform="rotate(315)"/>
+                </g>
+                <circle r="11" fill="#f4cb3c" stroke="#c88d15" stroke-width="1.5"/>
+                <circle cx="-3" cy="-2" r="1.5" fill="#b46a10"/><circle cx="3" cy="-3" r="1.5" fill="#b46a10"/><circle cx="0" cy="3" r="1.5" fill="#b46a10"/><circle cx="4" cy="2" r="1.5" fill="#b46a10"/>
+              </g>
+            </svg>
+            <span class="zoom-lens" id="vecLens">100%</span>
+          </div>
+          <p class="small" style="margin-top:8px"><strong>Hình 12.1b · Hình vẽ (Vectơ):</strong> Tổ hợp các hình khối đơn giản, số màu ít hơn nhưng đường nét luôn sắc mịn dù phóng to đến 500%.</p>
+        </div>
+      </div>
+      <div class="slider-row">
+        <label for="zoomSlider" style="font-weight:700">Mức phóng to (Hình 12.2):</label>
+        <input type="range" id="zoomSlider" min="1" max="5" step="0.25" value="1">
+        <strong id="zoomOut" style="min-width:56px;color:var(--green)">100%</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIẾN THỨC -->
+  <section id="kien-thuc">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>02</b> Khám phá kiến thức</div>
+        <h2>Ba nội dung trọng tâm của Bài 12</h2>
+      </div>
+      <span class="tag">Bám sát SGK trang 63–67</span>
+    </div>
+
+    <!-- Mục 1 -->
+    <div class="card" style="margin-bottom:22px">
+      <h3>1. Thiết kế đồ hoạ</h3>
+      <div class="callout activity">
+        <span class="act-badge">Hoạt động 1 · So sánh giữa ảnh chụp và hình vẽ</span>
+        <p style="margin:0">Thảo luận về sự khác nhau giữa ảnh chụp và hình vẽ bằng phần mềm (về cách tạo hình, số lượng chi tiết, màu sắc và chất lượng khi phóng to).</p>
+      </div>
+      <p><strong>Thiết kế đồ hoạ (graphic design)</strong> là quá trình thiết kế các thông điệp truyền thông bằng hình ảnh; giải quyết vấn đề thông qua sự kết hợp giữa <em>hình ảnh, kiểu chữ với ý tưởng</em> để truyền tải thông tin đến người xem.</p>
+      <p>Có <strong>hai loại đồ hoạ cơ bản</strong>:</p>
+      <ul>
+        <li><strong>Đồ hoạ điểm ảnh (bitmap):</strong> Hình ảnh được tạo thành từ các điểm ảnh (<em>pixel</em>), mỗi điểm ảnh có màu riêng.</li>
+        <li><strong>Đồ hoạ vectơ (vector):</strong> Hình ảnh được xác định theo đường nét, mỗi một đường có điểm đầu và điểm cuối, được tính bằng một phương trình toán học.</li>
+      </ul>
+      <h4>Bảng so sánh giữa đồ hoạ điểm ảnh và đồ hoạ vectơ (SGK trang 64)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tiêu chí</th><th>Đồ hoạ điểm ảnh (Bitmap)</th><th>Đồ hoạ vectơ (Vector)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cách định nghĩa</strong></td><td>Định nghĩa bằng tập điểm (pixel).</td><td>Định nghĩa bằng phương trình toán học.</td></tr>
+            <tr><td><strong>Mục đích phù hợp</strong></td><td>Phù hợp chỉnh sửa ảnh, nhiều chi tiết, màu sắc liền mạch và chân thực.</td><td>Phù hợp tạo logo, minh hoạ và bản vẽ kĩ thuật,...</td></tr>
+            <tr><td><strong>Khi phóng to</strong></td><td>Phóng to có ảnh hưởng chất lượng hình (dễ bị nhoè, vỡ hình).</td><td>Có thể co dãn mà không bị vỡ hình.</td></tr>
+            <tr><td><strong>Kích thước tệp</strong></td><td>Ảnh lớn, độ chi tiết cao tương ứng tệp có kích thước lớn.</td><td>Tạo bản in với kích thước tuỳ ý, độ lớn của tệp không thay đổi.</td></tr>
+            <tr><td><strong>Khả năng chuyển đổi</strong></td><td>Không thể chuyển sang đồ hoạ vectơ mà giữ nguyên chất lượng.</td><td>Dễ dàng chuyển sang đồ hoạ điểm ảnh.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout remember">
+        <strong>Ghi nhớ:</strong>
+        <ul style="margin:6px 0 0;padding-left:20px">
+          <li>Thiết kế đồ hoạ là tạo ra sản phẩm bằng hình ảnh, chữ để truyền tải thông tin đến người xem.</li>
+          <li>Hai loại đồ hoạ là <strong>đồ hoạ điểm ảnh (bitmap)</strong> và <strong>đồ hoạ vectơ</strong>.</li>
+        </ul>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <div class="card tint">
+          <h4>Câu hỏi 1 (trang 64): Ảnh chụp là loại đồ hoạ nào?</h4>
+          <div class="choices two" data-inline-q="m1q1">
+            <button class="choice-btn" data-ok="1">Đồ hoạ điểm ảnh (bitmap)</button>
+            <button class="choice-btn" data-ok="0">Đồ hoạ vectơ (vector)</button>
+          </div>
+          <div class="feedback" id="fb-m1q1" role="status"></div>
+        </div>
+        <div class="card tint">
+          <h4>Câu hỏi 2 (trang 64): Tại sao dùng đồ hoạ vectơ phù hợp hơn khi thiết kế logo?</h4>
+          <details>
+            <summary>Xem gợi ý trả lời</summary>
+            <p style="margin-top:8px">Logo thường cần sử dụng ở rất nhiều kích thước khác nhau (từ nhỏ trên bút, danh thiếp đến rất lớn trên băng-rôn, biển quảng cáo). Đồ hoạ vectơ cho phép co dãn thoải mái mà không bị vỡ hình, dung lượng tệp nhỏ và dễ dàng xuất sang ảnh bitmap khi cần.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mục 2 -->
+    <div class="card" style="margin-bottom:22px">
+      <h3>2. Phần mềm đồ hoạ</h3>
+      <div class="callout activity">
+        <span class="act-badge">Hoạt động 2 · Phần mềm đồ hoạ</span>
+        <p style="margin:0">Minh muốn thiết kế logo cho câu lạc bộ bóng đá của trường nhưng bạn ấy không biết bắt đầu từ đâu. Theo em, Minh cần những gì?</p>
+      </div>
+      <div class="grid">
+        <div>
+          <p>Để tạo ra một logo, trước tiên cần có <strong>phần mềm thiết kế đồ hoạ</strong> cài trên máy tính. Có hai loại phần mềm đồ hoạ:</p>
+          <ul>
+            <li><strong>Tạo, chỉnh sửa hình vectơ:</strong> Adobe Illustrator, CorelDRAW, <strong>Inkscape</strong>,...</li>
+            <li><strong>Xử lí ảnh bitmap:</strong> Adobe Photoshop, <strong>GIMP</strong>,...</li>
+          </ul>
+          <p><strong>Inkscape</strong> và <strong>GIMP</strong> là các phần mềm được sử dụng <strong>miễn phí</strong>. Để thiết kế sản phẩm cần in với kích thước đa dạng (logo, biển quảng cáo,...) chọn <strong>Inkscape</strong>; để xử lí ảnh dùng <strong>GIMP</strong>.</p>
+          <h4>a) Tải và cài đặt phần mềm Inkscape</h4>
+          <p>Tải phần mềm tại địa chỉ: <code>https://inkscape.org/release/inkscape-1.0/</code> (hoặc trang chủ <code>inkscape.org</code>). Chọn phiên bản tương ứng với hệ điều hành đang sử dụng (Windows 32/64 bits, MacOS,...) để tải về máy rồi cài đặt theo hướng dẫn.</p>
+          <div class="callout remember">
+            <strong>Ghi nhớ:</strong>
+            <ul style="margin:6px 0 0;padding-left:20px">
+              <li>Có hai loại phần mềm đồ hoạ: phần mềm tạo, chỉnh sửa hình vectơ và phần mềm xử lí ảnh bitmap.</li>
+              <li><strong>Inkscape</strong> là phần mềm miễn phí để tạo, chỉnh sửa sản phẩm đồ hoạ vectơ.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h4>b) Giao diện của Inkscape (Hình 12.3) — Chạm từng vùng để khám phá</h4>
+          <div class="ink-ui" id="inkExplorer" aria-label="Sơ đồ tương tác màn hình làm việc Inkscape 1.0.1">
+            <button type="button" class="iu-menu" data-zone="menu"><span>File · Edit · View · Layer · Object · Path · Text · Filters</span><span>Inkscape 1.0.1</span></button>
+            <button type="button" class="iu-ctrl" data-zone="ctrl"><span>Thanh điều khiển thuộc tính:</span> <span>X: 0.00</span> <span>Y: 0.00</span> <span>W: 100</span> <span>H: 100</span> <span>mm</span></button>
+            <button type="button" class="iu-tools" data-zone="toolbox" title="Hộp công cụ">↖<br>✎<br>▣<br>◯<br>☆<br>✒<br>A</button>
+            <div class="iu-canvas">
+              <button type="button" class="iu-page" data-zone="page">
+                <strong style="font-size:12px">Trang in</strong>
+                <span style="font-size:10px;color:var(--muted)">Khổ giấy in</span>
+              </button>
+              <button type="button" class="iu-work-btn" data-zone="canvas">Vùng làm việc (Canvas)</button>
+            </div>
+            <button type="button" class="iu-dialog" data-zone="dialog">
+              <strong>Hộp thoại lệnh</strong>
+              <span style="font-size:10px;color:var(--muted)">Fill and Stroke<br>Objects...</span>
+            </button>
+            <div class="iu-right">
+              <button type="button" data-zone="quick">Nút lệnh nhanh</button>
+              <button type="button" data-zone="snap">Chế độ kết dính</button>
+            </div>
+            <button type="button" class="iu-palette" data-zone="palette" aria-label="Bảng màu (Color Palette)">
+              <span style="background:#1c1c1c"></span><span style="background:#7a1e24"></span><span style="background:#d93636"></span><span style="background:#f28c28"></span><span style="background:#f5d033"></span><span style="background:#3a9a58"></span><span style="background:#2678a8"></span><span style="background:#6c4ca6"></span><span style="background:#ffffff"></span>
+            </button>
+            <button type="button" class="iu-status" data-zone="status"><span>Fill: N/A · Stroke: N/A · Layer 1</span><span>X: 120 · Y: 90 · Z: 100%</span></button>
+          </div>
+          <div class="feedback" id="zoneDetail" role="status">Hãy nháy chuột vào từng vùng trên màn hình Inkscape ở trên để xem chức năng. Đã khám phá: <strong id="zoneCounter">0 / 10</strong> vùng.</div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:16px">
+        <div class="card tint">
+          <h4>Câu hỏi 1 (trang 66): Cần thiết kế một bộ sản phẩm bút, sổ, danh thiếp, bì thư, túi giấy. Nên dùng phần mềm nào?</h4>
+          <div class="choices two" data-inline-q="m2q1">
+            <button class="choice-btn" data-ok="0">A. Photoshop</button>
+            <button class="choice-btn" data-ok="1">B. Inkscape</button>
+          </div>
+          <div class="feedback" id="fb-m2q1" role="status"></div>
+        </div>
+        <div class="card tint">
+          <h4>Câu hỏi 2 (trang 66): Có thể vẽ hình vào đâu trên màn hình làm việc của Inkscape?</h4>
+          <div class="choices two" data-inline-q="m2q2">
+            <button class="choice-btn" data-ok="1">A. Toàn bộ vùng làm việc</button>
+            <button class="choice-btn" data-ok="0">B. Trong khu vực trang in</button>
+          </div>
+          <div class="feedback" id="fb-m2q2" role="status"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mục 3 -->
+    <div class="card">
+      <h3>3. Các đối tượng đồ hoạ của hình vẽ</h3>
+      <div class="callout activity">
+        <span class="act-badge">Hoạt động 3 · Sắp xếp các đối tượng (Tương tác trực quan)</span>
+        <p>Có một <strong>quả dưa hấu</strong> và một <strong>quả cam</strong> ở trên bàn. Chọn từng trường hợp bên dưới để xem cách xếp vị trí và thứ tự lớp tương ứng:</p>
+        <div class="actions" id="fruitCases">
+          <button type="button" class="btn sm light" data-case="a">a) Thấy đủ cả hai quả</button>
+          <button type="button" class="btn sm light" data-case="b">b) Chỉ nhìn thấy quả dưa hấu</button>
+          <button type="button" class="btn sm light" data-case="c">c) Thấy đủ cam, dưa hấu bị che 1 phần</button>
+          <button type="button" class="btn sm light" data-case="d">d) Thấy đủ dưa hấu, cam bị che 1 phần</button>
+        </div>
+        <div class="grid" style="margin-top:12px;align-items:center">
+          <svg id="fruitSVG" viewBox="0 0 360 150" style="width:100%;max-height:155px;background:#fff;border-radius:12px;border:1px solid #e6d3b3" role="img" aria-label="Minh hoạ thứ tự lớp quả dưa hấu và quả cam"></svg>
+          <div id="fruitNote" class="small" style="color:var(--ink);font-size:14.5px"></div>
+        </div>
+      </div>
+
+      <p>Khi khởi động Inkscape, phần mềm mở một tệp trống (hoặc tạo mới bằng <code>File/New...</code> hay <kbd>Ctrl + N</kbd>). Các đối tượng xuất hiện theo <strong>thứ tự lớp</strong>: đối tượng vẽ trước ở lớp dưới, đối tượng vẽ sau ở lớp trên (có thể che khuất toàn bộ hoặc một phần đối tượng vẽ trước).</p>
+      <p><strong>Ba bước vẽ đối tượng có sẵn:</strong> <em>Bước 1:</em> Chọn công cụ tương ứng trên hộp công cụ → <em>Bước 2:</em> Chỉnh tuỳ chọn trong thanh điều khiển thuộc tính nếu cần → <em>Bước 3:</em> Xác định vị trí trong vùng làm việc, kéo thả chuột để vẽ.</p>
+
+      <div class="tool-row" aria-label="Hình 12.4: Một số công cụ có sẵn trong hộp công cụ">
+        <div class="tool-pill">
+          <svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="2" fill="#8cc4f0" stroke="#1e3c58" stroke-width="2.5"/></svg>
+          <b>Hình vuông, chữ nhật</b>
+        </div>
+        <div class="tool-pill">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="#f6a7b6" stroke="#4a1d28" stroke-width="2.5"/></svg>
+          <b>Hình tròn, hình elip</b>
+        </div>
+        <div class="tool-pill">
+          <svg viewBox="0 0 48 48"><polygon points="24,6 29,18 42,19 32,27 35,40 24,33 13,40 16,27 6,19 19,18" fill="#f7da65" stroke="#5c4709" stroke-width="2.2"/></svg>
+          <b>Hình đa giác, hình sao</b>
+        </div>
+        <div class="tool-pill">
+          <svg viewBox="0 0 48 48"><path d="M12 36 L20 14 L34 22 L18 38 Z" fill="#639cd9" stroke="#1c2f44" stroke-width="2"/><path d="M10 38 C18 42 30 34 38 40" fill="none" stroke="#1c2f44" stroke-width="2.5"/></svg>
+          <b>Bút vẽ (Pen / Bézier)</b>
+        </div>
+        <div class="tool-pill">
+          <svg viewBox="0 0 48 48"><text x="11" y="37" font-size="34" font-weight="800" fill="#222">A</text><line x1="38" y1="10" x2="38" y2="38" stroke="#555" stroke-width="2"/><line x1="34" y1="10" x2="42" y2="10" stroke="#555" stroke-width="2"/><line x1="34" y1="38" x2="42" y2="38" stroke="#555" stroke-width="2"/></svg>
+          <b>Văn bản (Text)</b>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="callout">
+          <strong>Chọn đối tượng &amp; tô màu:</strong>
+          <ul style="margin:6px 0 0;padding-left:20px">
+            <li>Chọn công cụ <strong>Select</strong> (mũi tên đen) rồi nháy vào đối tượng để di chuyển, phóng to/thu nhỏ, xoay, đổi thứ tự lớp hay tô màu.</li>
+            <li><strong>Màu tô (Fill Color):</strong> Nháy trực tiếp vào ô màu trên bảng màu.</li>
+            <li><strong>Màu vẽ / viền (Stroke Color):</strong> Nhấn giữ phím <kbd>Shift</kbd> khi nháy chọn màu trên bảng màu.</li>
+            <li><strong>Lưu tệp:</strong> <code>File/Save</code> hoặc <kbd>Ctrl + S</kbd> → định dạng mặc định là tệp vectơ <code>.svg</code>.</li>
+          </ul>
+        </div>
+        <div class="callout remember">
+          <strong>Ghi nhớ:</strong>
+          <p style="margin:6px 0 0">Mỗi hình vẽ bao gồm các đối tượng đồ hoạ. Các đối tượng này sẽ xuất hiện theo thứ tự lớp, các đối tượng vẽ trước sẽ ở lớp dưới, đối tượng vẽ sau sẽ ở lớp trên. Ta có thể thay đổi thứ tự lớp của đối tượng.</p>
+        </div>
+      </div>
+
+      <div class="card tint" style="margin-top:14px">
+        <h4>Câu hỏi tự kiểm tra (trang 67): Theo em, thanh công cụ nào được sử dụng nhiều nhất trong Inkscape?</h4>
+        <div class="choices two" data-inline-q="m3q1">
+          <button class="choice-btn" data-ok="0">A. Bảng màu</button>
+          <button class="choice-btn" data-ok="0">B. Thanh thiết lập chế độ kết dính</button>
+          <button class="choice-btn" data-ok="0">C. Thanh điều khiển thuộc tính</button>
+          <button class="choice-btn" data-ok="1">D. Hộp công cụ</button>
+        </div>
+        <div class="feedback" id="fb-m3q1" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHÒNG THÍ NGHIỆM -->
+  <section id="phong-thi-nghiem">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>03</b> Phòng thí nghiệm Inkscape</div>
+        <h2>Xưởng vẽ hình cơ bản &amp; sắp xếp lớp</h2>
+      </div>
+      <span class="tag">Kéo hình · Nháy màu Fill · Shift+Nháy màu Stroke</span>
+    </div>
+    <div class="card">
+      <div class="actions" style="margin-bottom:14px">
+        <button type="button" class="btn sm light" data-add="rect">▣ + Chữ nhật</button>
+        <button type="button" class="btn sm light" data-add="ellipse">◯ + Hình tròn / Elip</button>
+        <button type="button" class="btn sm light" data-add="star">☆ + Ngôi sao</button>
+        <button type="button" class="btn sm light" id="labDup">⧉ Nhân bản (Duplicate)</button>
+        <button type="button" class="btn sm light" id="labPresetFlag">🇻🇳 Nạp mẫu Quốc kì</button>
+        <button type="button" class="btn sm light" id="labClear">Làm trống</button>
+        <button type="button" class="btn sm" id="labExport">↓ Lưu tệp SVG</button>
+      </div>
+      <div class="lab-grid">
+        <div class="canvas-box">
+          <svg id="labSVG" viewBox="0 0 640 380" role="application" aria-label="Vùng làm việc Inkscape mô phỏng: nháy chọn và kéo thả đối tượng">
+            <defs>
+              <pattern id="gridDots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" fill="#ccd6ca"/></pattern>
+            </defs>
+            <rect width="640" height="380" fill="url(#gridDots)"/>
+            <rect x="85" y="30" width="470" height="320" fill="#fff" stroke="#a6b5a5" stroke-dasharray="6 4"/>
+            <text x="95" y="48" font-size="11" fill="#89998a">Trang in (Page)</text>
+            <g id="labLayer"></g>
+            <g id="labSel" pointer-events="none"></g>
+          </svg>
+          <div class="palette-strip" id="labPalette" aria-label="Bảng màu nhanh">
+            <span class="small" style="font-weight:700;margin-right:4px">Bảng màu:</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px">
+            <label class="small" style="display:flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" id="strokeModeToggle"> Chế độ đặt <strong>màu vẽ / viền</strong> (tương đương giữ <kbd>Shift</kbd> khi nháy màu)
+            </label>
+            <span class="small" id="labCount">0 đối tượng</span>
+          </div>
+        </div>
+        <div class="inspector">
+          <h3 style="font-size:17px">Thanh điều khiển thuộc tính</h3>
+          <div id="labInfo" class="small" style="background:var(--soft);padding:10px;border-radius:10px;margin-bottom:10px">Nháy chọn một hình trên vùng làm việc để chỉnh sửa.</div>
+          <label class="field">Rộng (W) <input type="number" id="inW" min="16" max="500" step="4"></label>
+          <label class="field">Cao (H) <input type="number" id="inH" min="16" max="340" step="4"></label>
+          <label class="field">Góc quay (°) <input type="number" id="inRot" min="-360" max="360" step="15"></label>
+          <label class="field">Độ dày viền <input type="number" id="inSW" min="0" max="14" step="1"></label>
+          <label class="field" id="starRow" hidden>Số cánh sao <input type="number" id="inPts" min="3" max="12" step="1"></label>
+          <label class="field" id="spokeRow" hidden>Spoke ratio <input type="number" id="inSpoke" min="0.15" max="0.9" step="0.05"></label>
+          <div class="btn-grid">
+            <button type="button" id="btnRaise">↑ Lên 1 lớp</button>
+            <button type="button" id="btnLower">↓ Xuống 1 lớp</button>
+            <button type="button" id="btnTop">⤒ Lên trên cùng</button>
+            <button type="button" id="btnBottom">⤓ Xuống dưới cùng</button>
+            <button type="button" id="btnNoFill">✕ Bỏ màu tô</button>
+            <button type="button" id="btnDel" style="color:var(--red)">🗑 Xoá đối tượng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THỰC HÀNH -->
+  <section id="thuc-hanh">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>04</b> Thực hành theo SGK</div>
+        <h2>Hai nhiệm vụ vẽ hình đơn giản trong Inkscape</h2>
+      </div>
+      <span class="tag">Hình 12.5 &amp; Hình 12.6 · trang 67–68</span>
+    </div>
+    <div class="pill-tabs" id="taskTabs">
+      <button type="button" aria-pressed="true" data-task="0">Nhiệm vụ 1 · Vẽ bông hoa (H.12.5)</button>
+      <button type="button" aria-pressed="false" data-task="1">Nhiệm vụ 2 · Vẽ Quốc kì Việt Nam (H.12.6)</button>
+    </div>
+    <div class="practice-grid">
+      <div class="stage-card">
+        <svg id="practiceSVG" viewBox="0 0 460 300" role="img" aria-label="Minh hoạ các bước thực hành"></svg>
+        <span class="tag" id="practiceCap" style="margin-top:12px"></span>
+      </div>
+      <div class="card">
+        <div class="eyebrow" id="stepTag">BƯỚC 1 / 6</div>
+        <h3 id="stepTitle"></h3>
+        <p id="stepDesc"></p>
+        <div class="step-dots" id="stepDots" aria-label="Chọn bước thực hành"></div>
+        <div class="actions">
+          <button type="button" class="btn sm light" id="stepPrev">← Bước trước</button>
+          <button type="button" class="btn sm" id="stepNext">Bước tiếp →</button>
+          <button type="button" class="btn sm light" id="stepAuto">▶ Tự chạy</button>
+          <button type="button" class="btn sm light" id="stepDownload">↓ Tải mẫu SVG</button>
+        </div>
+        <label class="checkline">
+          <input type="checkbox" id="stepCheck"> Em đã tự thực hiện bước này trên phần mềm Inkscape.
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUYỆN TẬP & VẬN DỤNG -->
+  <section id="luyen-tap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>05</b> Luyện tập &amp; Vận dụng</div>
+        <h2>Thực hành củng cố kiến thức (SGK trang 68)</h2>
+      </div>
+      <span class="tag">Có mô phỏng &amp; hình mẫu SVG</span>
+    </div>
+    <div class="grid">
+      <!-- Luyện tập 1 -->
+      <article class="card">
+        <div class="eyebrow">LUYỆN TẬP 1</div>
+        <h3>Chuỗi thao tác tô màu hình tròn</h3>
+        <p class="intro">Sau khi vẽ một hình tròn trong Inkscape, ta thực hiện liên tục: chọn công cụ Select → nháy chuột lên hình tròn → nháy chọn lần lượt các màu <strong>đỏ đậm</strong>, <strong>đỏ tươi</strong>, <strong>cam</strong> trên bảng màu → giữ phím <kbd>Shift</kbd> và nháy chuột vào màu <strong>đỏ</strong> trên bảng màu.</p>
+        <div style="display:flex;align-items:center;gap:18px;margin:14px 0;flex-wrap:wrap">
+          <svg id="lt1SVG" viewBox="0 0 120 120" width="110" height="110" style="background:var(--soft);border-radius:14px;border:1px solid var(--line)">
+            <circle id="lt1Circle" cx="60" cy="60" r="38" fill="#8ec3e8" stroke="#173e36" stroke-width="5"/>
+          </svg>
+          <div style="flex:1;min-width:180px">
+            <div class="actions" style="margin-bottom:10px">
+              <button type="button" class="btn sm" id="lt1Run">▶ Mô phỏng từng bước</button>
+              <button type="button" class="btn sm light" id="lt1Reset">Đặt lại</button>
+            </div>
+            <div id="lt1Log" class="small">Nhấn nút mô phỏng để quan sát màu nền và màu viền thay đổi sau mỗi cú nháy chuột.</div>
+          </div>
+        </div>
+        <details>
+          <summary>Đáp án Luyện tập 1</summary>
+          <p style="margin-top:8px">Kết quả: Hình tròn có <strong>màu tô (nền) là màu cam</strong> (vì mỗi lần nháy bảng màu sẽ thay màu tô mới, màu chọn cuối cùng là cam) và <strong>màu vẽ (đường viền) là màu đỏ</strong> (vì nhấn giữ phím <kbd>Shift</kbd> khi nháy chọn màu đỏ sẽ đặt màu viền).</p>
+        </details>
+      </article>
+
+      <!-- Luyện tập 2 -->
+      <article class="card">
+        <div class="eyebrow">LUYỆN TẬP 2</div>
+        <h3>Thay ngôi sao thành khối lập phương</h3>
+        <p>Để thay một ngôi sao thành một khối lập phương, em sẽ tìm công cụ ở thanh công cụ nào?</p>
+        <div class="choices two" data-inline-q="lt2">
+          <button class="choice-btn" data-ok="0">A. Bảng màu</button>
+          <button class="choice-btn" data-ok="0">B. Thanh điều khiển thuộc tính</button>
+          <button class="choice-btn" data-ok="1">C. Hộp công cụ</button>
+          <button class="choice-btn" data-ok="0">D. Hộp thoại lệnh</button>
+        </div>
+        <div class="feedback" id="fb-lt2" role="status"></div>
+      </article>
+
+      <!-- Vận dụng 1 -->
+      <article class="card wide">
+        <div class="eyebrow">VẬN DỤNG 1</div>
+        <h3>Vẽ quốc kì các nước: Thái Lan, Lào, Myanmar và Anh</h3>
+        <p class="intro">Phân tích mỗi lá cờ thành các hình cơ bản (hình chữ nhật, hình tròn, hình sao 5 cánh, hình chữ nhật xoay chéo) và chú ý thứ tự lớp trên – dưới.</p>
+        <div class="flag-grid">
+          <div class="mini-card">
+            <svg viewBox="0 0 180 120" role="img" aria-label="Quốc kì Thái Lan">
+              <rect width="180" height="120" fill="#c83737"/>
+              <rect y="20" width="180" height="80" fill="#ffffff"/>
+              <rect y="40" width="180" height="40" fill="#323b56"/>
+            </svg>
+            <b>Thái Lan</b>
+            <small>5 dải chữ nhật ngang (tỉ lệ chiều cao 1 : 1 : 2 : 1 : 1) hoặc 3 hình chữ nhật xếp chồng lớp.</small>
+          </div>
+          <div class="mini-card">
+            <svg viewBox="0 0 180 120" role="img" aria-label="Quốc kì Lào">
+              <rect width="180" height="120" fill="#c83737"/>
+              <rect y="30" width="180" height="60" fill="#324b77"/>
+              <circle cx="90" cy="60" r="22" fill="#ffffff"/>
+            </svg>
+            <b>Lào</b>
+            <small>Lớp dưới: chữ nhật đỏ → lớp giữa: chữ nhật xanh đậm → lớp trên: hình tròn trắng ở tâm.</small>
+          </div>
+          <div class="mini-card">
+            <svg viewBox="0 0 180 120" role="img" aria-label="Quốc kì Myanmar">
+              <rect width="180" height="40" fill="#f3c634"/>
+              <rect y="40" width="180" height="40" fill="#4aa147"/>
+              <rect y="80" width="180" height="40" fill="#d9383a"/>
+              <polygon points="90,22 99,50 129,50 105,67 114,95 90,78 66,95 75,67 51,50 81,50" fill="#ffffff"/>
+            </svg>
+            <b>Myanmar</b>
+            <small>3 dải chữ nhật vàng, xanh lá, đỏ bằng nhau ở dưới + ngôi sao 5 cánh trắng ở lớp trên cùng.</small>
+          </div>
+          <div class="mini-card">
+            <svg viewBox="0 0 180 120" role="img" aria-label="Quốc kì Anh">
+              <clipPath id="ukClip"><rect width="180" height="120"/></clipPath>
+              <g clip-path="url(#ukClip)">
+                <rect width="180" height="120" fill="#2d4875"/>
+                <path d="M0 0 L180 120 M180 0 L0 120" stroke="#fff" stroke-width="24"/>
+                <path d="M0 0 L180 120 M180 0 L0 120" stroke="#c83737" stroke-width="10"/>
+                <path d="M90 0 V120 M0 60 H180" stroke="#fff" stroke-width="34"/>
+                <path d="M90 0 V120 M0 60 H180" stroke="#c83737" stroke-width="20"/>
+              </g>
+            </svg>
+            <b>Anh (United Kingdom)</b>
+            <small>Nền xanh dương → 2 đường chéo trắng &amp; đỏ → chữ thập trắng → chữ thập đỏ trên cùng.</small>
+          </div>
+        </div>
+      </article>
+
+      <!-- Vận dụng 2 -->
+      <article class="card wide">
+        <div class="eyebrow">VẬN DỤNG 2</div>
+        <h3>Vẽ các hình con vật bằng các hình cơ bản</h3>
+        <div class="grid">
+          <div class="mini-card" style="padding:18px;text-align:left;display:flex;gap:16px;align-items:center">
+            <svg viewBox="0 0 160 170" style="width:140px;height:150px;flex-shrink:0" role="img" aria-label="Hình chú chó ghép từ các hình chữ nhật và hình tròn">
+              <!-- body & legs -->
+              <rect x="44" y="86" width="72" height="68" fill="#b4a790" stroke="#3c372f" stroke-width="1.5"/>
+              <rect x="30" y="102" width="16" height="52" fill="#9c8f78" stroke="#3c372f" stroke-width="1.5"/>
+              <rect x="114" y="102" width="16" height="52" fill="#9c8f78" stroke="#3c372f" stroke-width="1.5"/>
+              <line x1="64" y1="154" x2="64" y2="142" stroke="#3c372f" stroke-width="1.5"/>
+              <line x1="96" y1="154" x2="96" y2="142" stroke="#3c372f" stroke-width="1.5"/>
+              <!-- head & ears -->
+              <rect x="44" y="20" width="72" height="68" fill="#c7bc9f" stroke="#3c372f" stroke-width="1.5"/>
+              <polygon points="34,20 48,20 44,72 28,68" fill="#8f816a" stroke="#3c372f" stroke-width="1.5"/>
+              <polygon points="126,20 112,20 116,72 132,68" fill="#8f816a" stroke="#3c372f" stroke-width="1.5"/>
+              <circle cx="64" cy="46" r="4.5" fill="#2c261f"/><circle cx="96" cy="46" r="4.5" fill="#2c261f"/>
+              <polygon points="73,54 87,54 80,63" fill="#2c261f"/>
+              <path d="M68 68 Q80 78 92 68" fill="none" stroke="#2c261f" stroke-width="2"/>
+            </svg>
+            <div>
+              <h4 style="margin-top:0">Chú chó từ hình chữ nhật &amp; hình tròn</h4>
+              <p class="small">Dùng các hình chữ nhật xếp lớp tạo đầu, thân, chân và tai cụp; thêm hai hình tròn làm mắt và tam giác nhỏ làm mũi.</p>
+            </div>
+          </div>
+          <div class="mini-card" style="padding:18px;text-align:left;display:flex;gap:16px;align-items:center">
+            <svg viewBox="0 0 180 170" style="width:155px;height:150px;flex-shrink:0" role="img" aria-label="Hình chú hươu ghép từ các hình chữ nhật">
+              <!-- antlers -->
+              <path d="M52 30 H24 M30 30 V16 M38 30 V16 M46 30 V16 M76 30 H106 M84 30 V16 M92 30 V16 M100 30 V16" stroke="#8a4c25" stroke-width="3" stroke-linecap="square"/>
+              <!-- head, neck, body -->
+              <rect x="48" y="34" width="32" height="44" rx="10" fill="#b36c3b" stroke="#3d2414" stroke-width="1.5"/>
+              <rect x="64" y="72" width="18" height="36" fill="#a25c2f" stroke="#3d2414" stroke-width="1.5"/>
+              <rect x="64" y="90" width="84" height="32" rx="4" fill="#b36c3b" stroke="#3d2414" stroke-width="1.5"/>
+              <polygon points="148,92 162,92 148,104" fill="#8a4c25"/>
+              <!-- legs -->
+              <rect x="68" y="122" width="12" height="38" fill="#9a552b" stroke="#3d2414" stroke-width="1.5"/>
+              <rect x="132" y="122" width="12" height="38" fill="#9a552b" stroke="#3d2414" stroke-width="1.5"/>
+              <!-- eyes & nose -->
+              <circle cx="58" cy="48" r="2.6" fill="#23140b"/><circle cx="70" cy="48" r="2.6" fill="#23140b"/>
+              <ellipse cx="64" cy="68" rx="4" ry="3" fill="#23140b"/>
+            </svg>
+            <div>
+              <h4 style="margin-top:0">Chú hươu từ các khối chữ nhật</h4>
+              <p class="small">Dùng hình chữ nhật bo nhẹ cho đầu, các hình chữ nhật thẳng cho thân, cổ, chân và các đoạn chữ nhật mảnh ghép thành cặp sừng.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TỰ KIỂM TRA -->
+  <section id="tu-kiem-tra">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>06</b> Tự kiểm tra tổng hợp</div>
+        <h2>Em đã nắm vững Bài 12 chưa?</h2>
+      </div>
+      <span class="tag">10 câu trắc nghiệm · Chấm điểm ngay</span>
+    </div>
+    <div class="card">
+      <div id="quizWrap"></div>
+      <div class="actions" id="quizActions">
+        <button type="button" class="btn" id="gradeBtn">Chấm điểm</button>
+        <button type="button" class="btn light" id="resetQuizBtn">Làm lại</button>
+      </div>
+      <div class="score-pill" id="quizScore" role="status"></div>
+    </div>
+  </section>
+
+  <div class="end-card">
+    <div>
+      <h3>Sẵn sàng cho Bài 13: Bổ sung các đối tượng đồ hoạ!</h3>
+      <p>Sau khi thành thạo giao diện Inkscape và các hình cơ bản, em sẽ tìm hiểu sâu hơn về thuộc tính hình khối, hộp thoại Fill and Stroke và 6 phép ghép hình.</p>
+    </div>
+    <a class="btn lime" href="bai13.html">Học tiếp Bài 13 →</a>
+  </div>
+
+  <footer>
+    <span>Tin học 10 · Chủ đề 4: Ứng dụng tin học · Bài 12 (SGK KNTT trang 63–68)</span>
+    <span>Trường THPT Nguyễn Khuyến · GV: Tăng Ngọc Phụng · Dùng được ngoại tuyến</span>
+  </footer>
+</main>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+// Print & Fullscreen
+$('#printBtn').onclick = () => window.print();
+$('#fullBtn').onclick = () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+};
+
+// 1. Khởi động: Bitmap pixel canvas vs Vector SVG zoom
+function drawBitmapFlower() {
+  const c = $('#bitmapFlower');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  // Natural blurry-green garden background pixels
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const n = Math.sin(x * 0.45) * Math.cos(y * 0.35);
+      const r = Math.round(125 + n * 25 + (y > 26 ? -18 : 15));
+      const g = Math.round(152 + n * 20 + (x > 22 ? -10 : 10));
+      const b = Math.round(110 + n * 18);
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.fillRect(x, y, 1, 1);
+    }
+  }
+  const cx = 22, cy = 22;
+  for (let i = 0; i < 8; i++) {
+    const ang = (i * Math.PI) / 4;
+    for (let d = 5; d <= 16; d += 0.5) {
+      for (let w = -3.4; w <= 3.4; w += 0.5) {
+        const spread = (d / 16) * 1.15;
+        if (Math.abs(w) > 3.2 * spread + 0.4) continue;
+        const px = Math.round(cx + Math.cos(ang) * d - Math.sin(ang) * w);
+        const py = Math.round(cy + Math.sin(ang) * d + Math.cos(ang) * w);
+        const shade = d > 13 ? 18 : d < 8 ? -20 : 0;
+        ctx.fillStyle = `rgb(${198 + shade},${42 + Math.abs(shade)},${124 + shade})`;
+        ctx.fillRect(px, py, 1, 1);
+      }
+    }
+  }
+  // Yellow center
+  for (let y = -4; y <= 4; y++) {
+    for (let x = -4; x <= 4; x++) {
+      if (x * x + y * y <= 14) {
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#f6cb38' : '#d6971a';
+        ctx.fillRect(cx + x, cy + y, 1, 1);
+      }
+    }
+  }
+}
+drawBitmapFlower();
+function updateZoom() {
+  const z = Number($('#zoomSlider').value);
+  const pct = Math.round(z * 100) + '%';
+  $('#zoomOut').textContent = pct;
+  $('#bmLens').textContent = pct;
+  $('#vecLens').textContent = pct;
+  const px = Math.round(150 * z);
+  $('#bitmapFlower').style.width = px + 'px';
+  $('#bitmapFlower').style.height = px + 'px';
+  $('#vectorFlower').style.transform = `scale(${z})`;
+}
+$('#zoomSlider').addEventListener('input', updateZoom);
+updateZoom();
+
+// 2. Inline textbook questions
+const INLINE_EXPLAIN = {
+  m1q1: ['Chính xác! Ảnh chụp từ máy ảnh hay điện thoại được tạo bởi hàng triệu điểm ảnh (pixel), thuộc đồ hoạ điểm ảnh (bitmap).', 'Chưa đúng. Ảnh chụp là đồ hoạ điểm ảnh (bitmap), không phải vectơ.'],
+  m2q1: ['Chính xác! Bộ nhận diện (bút, sổ, danh thiếp, túi giấy) cần in ở nhiều kích thước khác nhau nên cần phần mềm đồ hoạ vectơ như Inkscape để không vỡ hình.', 'Chưa đúng. Photoshop chuyên xử lí ảnh bitmap; để thiết kế logo/bộ nhận diện in đa kích thước cần phần mềm vectơ như Inkscape.'],
+  m2q2: ['Chính xác! Ta có thể vẽ trên toàn bộ vùng làm việc (Canvas). Khu vực trang in chỉ đánh dấu phạm vi sẽ xuất hiện khi in sản phẩm.', 'Chưa đúng. Vùng làm việc (Canvas) là toàn bộ nền trắng — em có thể vẽ ở bất kì đâu trên vùng làm việc, không bị giới hạn trong khung trang in.'],
+  m3q1: ['Chính xác! Hộp công cụ (Tool box) chứa các công cụ làm việc chính, cơ bản để khởi tạo, vẽ và điều chỉnh các đối tượng đồ hoạ nên được dùng nhiều nhất.', 'Chưa đúng. Hộp công cụ (D) mới là thanh chứa tất cả các công cụ chính để chọn, vẽ và chỉnh sửa đối tượng.'],
+  lt2: ['Chính xác! Hộp công cụ chứa công cụ vẽ hình hộp 3D (khối lập phương) cũng như các công cụ vẽ hình cơ bản khác.', 'Chưa đúng. Để tìm công cụ vẽ khối lập phương (3D Box), em tìm trong Hộp công cụ (C).']
+};
+$$('[data-inline-q]').forEach(group => {
+  const id = group.dataset.inlineQ;
+  const fb = $('#fb-' + id);
+  group.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      group.querySelectorAll('button').forEach(b => b.classList.remove('right', 'wrong'));
+      const ok = btn.dataset.ok === '1';
+      btn.classList.add(ok ? 'right' : 'wrong');
+      fb.textContent = ok ? INLINE_EXPLAIN[id][0] : INLINE_EXPLAIN[id][1];
+      fb.classList.toggle('error', !ok);
+    };
+  });
+});
+
+// 3. Inkscape Interface Explorer (10 zones from Hình 12.3)
+const ZONES = {
+  menu: ['Thanh bảng chọn (Menu bar)', 'Chứa các lệnh thường dùng liên quan đến tệp tin (File, Edit, View...), các lệnh tạo và biến đổi đối tượng (Layer, Object, Path, Text...).'],
+  ctrl: ['Thanh điều khiển thuộc tính (Tool control bar)', 'Chứa thuộc tính của đối tượng đang được lựa chọn (toạ độ X, Y, kích thước W, H, số cánh sao...). Các thuộc tính tự thay đổi tuỳ theo công cụ/đối tượng đang chọn.'],
+  dialog: ['Hộp thoại lệnh', 'Hiển thị các bảng thiết lập chuyên sâu như Fill and Stroke (màu tô, màu vẽ, kiểu nét), Objects (quản lí lớp đối tượng)...'],
+  quick: ['Các nút lệnh nhanh', 'Tập hợp các biểu tượng truy cập nhanh lệnh hay dùng (tạo mới, mở tệp, lưu, in, sao chép, dán, mở hộp thoại...).'],
+  snap: ['Thanh thiết lập chế độ kết dính', 'Bật/tắt chế độ bắt dính (snapping) giúp căn khớp chính xác các góc, cạnh, tâm hoặc lưới khi di chuyển đối tượng.'],
+  toolbox: ['Hộp công cụ (Tool box)', 'Chứa các công cụ để khởi tạo, vẽ, điều chỉnh các đối tượng đồ hoạ (Select, Chữ nhật, Tròn/Elip, Đa giác/Sao, Bút vẽ, Văn bản...). Đây là thanh công cụ làm việc chính.'],
+  canvas: ['Vùng làm việc (Canvas)', 'Là toàn bộ phần nền trắng; ta thực hiện việc thêm và chỉnh sửa các đối tượng vào đây để thu được hình vẽ.'],
+  page: ['Trang in (Page)', 'Khung hình chữ nhật giữa vùng làm việc, ứng với kích thước thực tế khi in của sản phẩm.'],
+  palette: ['Bảng màu (Color Palette)', 'Chứa các ô màu có sẵn ở cạnh dưới để thiết lập nhanh màu tô (nháy chuột) và màu vẽ/viền (giữ Shift + nháy chuột) của đối tượng.'],
+  status: ['Thanh trạng thái (Status bar)', 'Chứa chỉ báo màu tô/viền hiện tại, lớp vẽ (Layer), gợi ý thao tác, vị trí con trỏ (X, Y) và mức thu phóng (Z).']
+};
+const visitedZones = new Set();
+$$('#inkExplorer [data-zone]').forEach(btn => {
+  btn.onclick = () => {
+    const z = btn.dataset.zone;
+    visitedZones.add(z);
+    $$('#inkExplorer [data-zone]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active', 'visited');
+    $('#zoneDetail').innerHTML = `<strong>${ZONES[z][0]}:</strong> ${ZONES[z][1]} <span style="display:block;margin-top:4px;font-size:12.5px;color:var(--green)">Đã khám phá: ${visitedZones.size} / 10 vùng.</span>`;
+  };
+});
+
+// 4. Hoạt động 3: Dưa hấu & Cam
+function renderFruit(mode) {
+  const wm = (x, y) => `<g transform="translate(${x},${y})"><circle r="44" fill="#2e7d45" stroke="#1b4d2a" stroke-width="2.5"/><path d="M-24 -36 Q-10 0 -24 36 M0 -43 Q10 0 0 43 M24 -36 Q32 0 24 36" fill="none" stroke="#184726" stroke-width="5" opacity="0.65"/></g>`;
+  const org = (x, y) => `<g transform="translate(${x},${y})"><circle r="24" fill="#f58a24" stroke="#b95a0d" stroke-width="2"/><circle cx="-6" cy="-7" r="4" fill="#ffb869" opacity="0.7"/><path d="M0 -24 C4 -31 12 -30 10 -24 C6 -22 2 -23 0 -24Z" fill="#3a8c40"/></g>`;
+  const cfg = {
+    a: { svg: wm(115, 76) + org(245, 86), txt: '<strong>Trường hợp a:</strong> Đặt hai quả <em>tách rời nhau</em> trên bàn → nhìn thấy đủ cả hai quả, không quả nào bị che khuất.' },
+    b: { svg: org(180, 78) + wm(180, 76), txt: '<strong>Trường hợp b:</strong> Đặt quả cam <em>nằm phía sau (lớp dưới)</em> quả dưa hấu theo hướng nhìn; vì dưa hấu to hơn nên che khuất hoàn toàn quả cam.' },
+    c: { svg: wm(160, 76) + org(198, 86), txt: '<strong>Trường hợp c:</strong> Đặt quả cam ở <em>lớp trên (phía trước)</em> và chồng lên một phần quả dưa hấu → thấy đủ cam, dưa hấu bị che một phần.' },
+    d: { svg: org(205, 84) + wm(160, 76), txt: '<strong>Trường hợp d:</strong> Đặt quả dưa hấu ở <em>lớp trên (phía trước)</em> và chồng lên một phần quả cam → thấy đủ dưa hấu, cam bị che một phần.' }
+  }[mode];
+  $('#fruitSVG').innerHTML = `<line x1="20" y1="126" x2="340" y2="126" stroke="#d5c6aa" stroke-width="3"/>` + cfg.svg;
+  $('#fruitNote').innerHTML = cfg.txt;
+  $$('#fruitCases button').forEach(b => {
+    const active = b.dataset.case === mode;
+    b.classList.toggle('light', !active);
+  });
+}
+$$('#fruitCases button').forEach(b => b.onclick = () => renderFruit(b.dataset.case));
+renderFruit('a');
+
+// 5. Interactive Inkscape Lab
+const PALETTE = ['#d92626', '#f28c28', '#ffdd00', '#399e52', '#2678b5', '#6e49a8', '#d43f8d', '#222222', '#8c6239', '#ffffff'];
+let objs = [
+  { id: 1, type: 'rect', x: 170, y: 90, w: 300, h: 200, rot: 0, fill: '#da251d', stroke: 'none', sw: 0 },
+  { id: 2, type: 'star', x: 320, y: 190, w: 112, h: 112, rot: 0, pts: 5, spoke: 0.4, fill: '#ffff00', stroke: 'none', sw: 0 }
+];
+let nextId = 3, selId = 2;
+
+function starPoints(cx, cy, rx, ry, pts, spoke) {
+  const out = [];
+  for (let i = 0; i < pts * 2; i++) {
+    const ang = -Math.PI / 2 + (i * Math.PI) / pts;
+    const r = i % 2 === 0 ? 1 : spoke;
+    out.push(`${(cx + Math.cos(ang) * (rx / 2) * r).toFixed(1)},${(cy + Math.sin(ang) * (ry / 2) * r).toFixed(1)}`);
+  }
+  return out.join(' ');
+}
+
+function shapeMarkup(o) {
+  const cx = o.type === 'rect' ? o.x + o.w / 2 : o.x;
+  const cy = o.type === 'rect' ? o.y + o.h / 2 : o.y;
+  const tr = o.rot ? ` transform="rotate(${o.rot} ${cx} ${cy})"` : '';
+  const st = `fill="${o.fill}" stroke="${o.stroke}" stroke-width="${o.sw}"`;
+  if (o.type === 'rect') return `<rect data-id="${o.id}" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" ${st}${tr} style="cursor:move"/>`;
+  if (o.type === 'ellipse') return `<ellipse data-id="${o.id}" cx="${o.x}" cy="${o.y}" rx="${o.w / 2}" ry="${o.h / 2}" ${st}${tr} style="cursor:move"/>`;
+  return `<polygon data-id="${o.id}" points="${starPoints(o.x, o.y, o.w, o.h, o.pts || 5, o.spoke || 0.4)}" ${st}${tr} style="cursor:move"/>`;
+}
+
+function renderLab() {
+  $('#labLayer').innerHTML = objs.map(shapeMarkup).join('');
+  $('#labCount').textContent = `${objs.length} đối tượng`;
+  const o = objs.find(x => x.id === selId);
+  if (!o) {
+    $('#labSel').innerHTML = '';
+    $('#labInfo').textContent = 'Chưa chọn đối tượng. Nháy vào hình trên vùng làm việc hoặc bấm nút thêm hình ở trên.';
+    $('#starRow').hidden = true;
+    $('#spokeRow').hidden = true;
+    return;
+  }
+  const bx = o.type === 'rect' ? o.x : o.x - o.w / 2;
+  const by = o.type === 'rect' ? o.y : o.y - o.h / 2;
+  const cx = bx + o.w / 2, cy = by + o.h / 2;
+  $('#labSel').innerHTML = `<g transform="rotate(${o.rot} ${cx} ${cy})"><rect x="${bx - 4}" y="${by - 4}" width="${o.w + 8}" height="${o.h + 8}" fill="none" stroke="#173e36" stroke-dasharray="5 3" stroke-width="1.5"/><rect x="${bx - 7}" y="${by - 7}" width="7" height="7" fill="#fff" stroke="#173e36"/><rect x="${bx + o.w}" y="${by - 7}" width="7" height="7" fill="#fff" stroke="#173e36"/><rect x="${bx - 7}" y="${by + o.h}" width="7" height="7" fill="#fff" stroke="#173e36"/><rect x="${bx + o.w}" y="${by + o.h}" width="7" height="7" fill="#fff" stroke="#173e36"/></g>`;
+  const idx = objs.indexOf(o) + 1;
+  const names = { rect: 'Hình chữ nhật', ellipse: 'Hình tròn / Elip', star: 'Hình sao' };
+  $('#labInfo').innerHTML = `<strong>${names[o.type]}</strong> · Lớp ${idx}/${objs.length} (lớp lớn hơn nằm ở trên).`;
+  $('#inW').value = Math.round(o.w);
+  $('#inH').value = Math.round(o.h);
+  $('#inRot').value = o.rot;
+  $('#inSW').value = o.sw;
+  $('#starRow').hidden = o.type !== 'star';
+  $('#spokeRow').hidden = o.type !== 'star';
+  if (o.type === 'star') {
+    $('#inPts').value = o.pts;
+    $('#inSpoke').value = o.spoke;
+  }
+}
+
+// Palette swatches
+PALETTE.forEach(col => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'swatch';
+  b.style.background = col;
+  b.title = `Nháy: màu tô ${col} · Shift+Nháy: màu viền ${col}`;
+  b.onclick = ev => {
+    const o = objs.find(x => x.id === selId);
+    if (!o) return;
+    if (ev.shiftKey || $('#strokeModeToggle').checked) {
+      o.stroke = col;
+      if (o.sw === 0) o.sw = 4;
+    } else {
+      o.fill = col;
+    }
+    renderLab();
+  };
+  $('#labPalette').appendChild(b);
+});
+
+// Add shapes
+$$('[data-add]').forEach(btn => {
+  btn.onclick = () => {
+    const t = btn.dataset.add;
+    const offset = (objs.length % 6) * 18;
+    const o = t === 'rect'
+      ? { id: nextId++, type: 'rect', x: 180 + offset, y: 110 + offset, w: 120, h: 80, rot: 0, fill: '#399e52', stroke: '#173e36', sw: 2 }
+      : t === 'ellipse'
+      ? { id: nextId++, type: 'ellipse', x: 280 + offset, y: 170 + offset, w: 96, h: 96, rot: 0, fill: '#f28c28', stroke: '#173e36', sw: 2 }
+      : { id: nextId++, type: 'star', x: 320 + offset, y: 180 + offset, w: 100, h: 100, rot: 0, pts: 5, spoke: 0.4, fill: '#ffdd00', stroke: '#9b7400', sw: 2 };
+    objs.push(o);
+    selId = o.id;
+    renderLab();
+  };
+});
+
+// Inspector inputs
+const bindNum = (id, fn) => $(id).addEventListener('input', () => {
+  const o = objs.find(x => x.id === selId);
+  if (!o) return;
+  fn(o, Number($(id).value));
+  renderLab();
+});
+bindNum('#inW', (o, v) => o.w = Math.max(12, Math.min(550, v || 20)));
+bindNum('#inH', (o, v) => o.h = Math.max(12, Math.min(360, v || 20)));
+bindNum('#inRot', (o, v) => o.rot = v || 0);
+bindNum('#inSW', (o, v) => { o.sw = Math.max(0, Math.min(18, v || 0)); if (o.sw > 0 && o.stroke === 'none') o.stroke = '#173e36'; });
+bindNum('#inPts', (o, v) => o.pts = Math.max(3, Math.min(16, Math.round(v || 5))));
+bindNum('#inSpoke', (o, v) => o.spoke = Math.max(0.15, Math.min(0.95, v || 0.4)));
+
+// Layer & object controls
+$('#labDup').onclick = () => {
+  const o = objs.find(x => x.id === selId);
+  if (!o) return;
+  const copy = { ...o, id: nextId++, x: o.x + 22, y: o.y + 18 };
+  objs.push(copy);
+  selId = copy.id;
+  renderLab();
+};
+$('#labPresetFlag').onclick = () => {
+  objs = [
+    { id: nextId++, type: 'star', x: 320, y: 190, w: 112, h: 112, rot: 0, pts: 5, spoke: 0.4, fill: '#ffff00', stroke: 'none', sw: 0 },
+    { id: nextId++, type: 'rect', x: 170, y: 90, w: 300, h: 200, rot: 0, fill: '#da251d', stroke: 'none', sw: 0 }
+  ];
+  selId = objs[1].id;
+  renderLab();
+  $('#labInfo').innerHTML = '<strong>Thử thách:</strong> Hình chữ nhật đỏ vẽ sau nên đang che khuất ngôi sao! Em hãy bấm <strong>↓ Xuống dưới cùng</strong> để hoàn thành Quốc kì Việt Nam.';
+};
+$('#labClear').onclick = () => { objs = []; selId = null; renderLab(); };
+$('#btnRaise').onclick = () => {
+  const i = objs.findIndex(x => x.id === selId);
+  if (i >= 0 && i < objs.length - 1) { [objs[i], objs[i + 1]] = [objs[i + 1], objs[i]]; renderLab(); }
+};
+$('#btnLower').onclick = () => {
+  const i = objs.findIndex(x => x.id === selId);
+  if (i > 0) { [objs[i], objs[i - 1]] = [objs[i - 1], objs[i]]; renderLab(); }
+};
+$('#btnTop').onclick = () => {
+  const i = objs.findIndex(x => x.id === selId);
+  if (i >= 0) { const [o] = objs.splice(i, 1); objs.push(o); renderLab(); }
+};
+$('#btnBottom').onclick = () => {
+  const i = objs.findIndex(x => x.id === selId);
+  if (i >= 0) { const [o] = objs.splice(i, 1); objs.unshift(o); renderLab(); }
+};
+$('#btnNoFill').onclick = () => { const o = objs.find(x => x.id === selId); if (o) { o.fill = 'none'; if (o.sw === 0) { o.stroke = '#173e36'; o.sw = 2; } renderLab(); } };
+$('#btnDel').onclick = () => { objs = objs.filter(x => x.id !== selId); selId = objs.length ? objs[objs.length - 1].id : null; renderLab(); };
+
+// Drag on SVG
+let drag = null;
+function svgPoint(svg, e) {
+  const pt = svg.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+$('#labSVG').addEventListener('pointerdown', e => {
+  const id = Number(e.target.dataset.id);
+  if (!id) { selId = null; renderLab(); return; }
+  selId = id;
+  const o = objs.find(x => x.id === id);
+  const p = svgPoint($('#labSVG'), e);
+  drag = { o, ox: o.x, oy: o.y, px: p.x, py: p.y };
+  e.target.setPointerCapture?.(e.pointerId);
+  renderLab();
+});
+$('#labSVG').addEventListener('pointermove', e => {
+  if (!drag) return;
+  const p = svgPoint($('#labSVG'), e);
+  drag.o.x = Math.round(drag.ox + p.x - drag.px);
+  drag.o.y = Math.round(drag.oy + p.y - drag.py);
+  renderLab();
+});
+window.addEventListener('pointerup', () => drag = null);
+
+function downloadSVG(filename, inner, vb = '0 0 640 380') {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${inner}</svg>`;
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+  a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+}
+$('#labExport').onclick = () => downloadSVG('bai12_hinh_ve.svg', objs.map(shapeMarkup).join(''));
+renderLab();
+
+// 6. Thực hành từng bước (Nhiệm vụ 1 & 2)
+const TASKS = [
+  {
+    name: 'Nhiệm vụ 1: Vẽ bông hoa (H.12.5)',
+    file: 'bong_hoa_12_5.svg',
+    steps: [
+      {
+        title: 'Bước 1 · Vẽ đài hoa và một cánh hoa (H.12.5a)',
+        desc: 'Chọn công cụ Hình tròn/elip trên hộp công cụ, vẽ một hình tròn làm đài hoa và một hình elip làm cánh hoa. Nháy chọn màu vàng cho bông hoa ở bảng màu.',
+        svg: `<circle cx="170" cy="155" r="46" fill="#f7d53b"/><ellipse cx="268" cy="150" rx="16" ry="44" fill="#f7d53b"/>`
+      },
+      {
+        title: 'Bước 2 · Nhân bản cánh hoa bằng Duplicate (H.12.5b)',
+        desc: 'Chọn hình elip cánh hoa rồi nháy nút phải chuột, chọn Duplicate (hoặc Ctrl + D) để tạo thêm nhiều bản sao của cánh hoa.',
+        svg: `<circle cx="155" cy="155" r="44" fill="#f7d53b"/>
+              <ellipse cx="242" cy="112" rx="14" ry="38" fill="#f7d53b"/>
+              <ellipse cx="288" cy="145" rx="14" ry="38" fill="#f7d53b"/>
+              <ellipse cx="240" cy="204" rx="14" ry="38" fill="#f7d53b"/>
+              <ellipse cx="332" cy="170" rx="14" ry="38" fill="#f7d53b"/>`
+      },
+      {
+        title: 'Bước 3a · Chọn chế độ phóng to / thu nhỏ (H.12.5c)',
+        desc: 'Chọn công cụ Select trên hộp công cụ. Nháy chuột lần một lên một cánh hoa để hiển thị các mũi tên thẳng (chế độ phóng to, thu nhỏ).',
+        svg: `<ellipse cx="230" cy="150" rx="22" ry="56" fill="#f7d53b"/>
+              <rect x="200" y="88" width="60" height="124" fill="none" stroke="#333" stroke-dasharray="4 3"/>
+              <text x="190" y="92" font-size="14">⤡</text><text x="260" y="92" font-size="14">⤢</text>
+              <text x="190" y="218" font-size="14">⤢</text><text x="260" y="218" font-size="14">⤡</text>
+              <text x="230" y="255" text-anchor="middle" font-size="13" fill="#5c6f66">Nháy lần 1: Mũi tên co dãn kích thước</text>`
+      },
+      {
+        title: 'Bước 3b · Chuyển sang chế độ quay cánh hoa (H.12.5d)',
+        desc: 'Nháy chuột lần hai lên cùng cánh hoa đó để các mũi tên ở góc chuyển thành mũi tên cong (chế độ quay) và hiện dấu cộng (+) tâm quay ở giữa.',
+        svg: `<ellipse cx="230" cy="150" rx="22" ry="56" fill="#f7d53b"/>
+              <rect x="200" y="88" width="60" height="124" fill="none" stroke="#333" stroke-dasharray="4 3"/>
+              <path d="M225 150 H235 M230 145 V155" stroke="#173e36" stroke-width="2"/>
+              <text x="186" y="92" font-size="16">↺</text><text x="260" y="92" font-size="16">↻</text>
+              <text x="186" y="218" font-size="16">↻</text><text x="260" y="218" font-size="16">↺</text>
+              <text x="230" y="255" text-anchor="middle" font-size="13" fill="#c9502d" font-weight="700">Nháy lần 2: Mũi tên cong để xoay hình</text>`
+      },
+      {
+        title: 'Bước 3c · Kéo thả mũi tên cong để quay hướng (H.12.5e)',
+        desc: 'Nháy chuột vào các mũi tên cong ở góc, kéo thả chuột để điều chỉnh cánh hoa quay theo góc nghiêng phù hợp quanh đài hoa.',
+        svg: `<circle cx="170" cy="175" r="38" fill="#f7d53b"/>
+              <g transform="rotate(35 215 110)">
+                <ellipse cx="215" cy="110" rx="16" ry="44" fill="#f7d53b"/>
+                <rect x="195" y="62" width="40" height="96" fill="none" stroke="#173e36" stroke-dasharray="4 3"/>
+              </g>
+              <ellipse cx="275" cy="160" rx="16" ry="44" fill="#f7d53b"/>
+              <ellipse cx="255" cy="222" rx="16" ry="44" fill="#f7d53b"/>`
+      },
+      {
+        title: 'Bước 3d · Xếp các cánh hoa quanh đài hoa hoàn thiện (H.12.5g)',
+        desc: 'Nháy chuột vào từng cánh hoa đã quay và di chuyển vào vị trí đều quanh đài hoa để thu được bông hoa hoàn chỉnh.',
+        svg: `<g transform="translate(230,150)">
+                <circle r="44" fill="#f7d53b"/>
+                ${Array.from({ length: 12 }, (_, i) => `<ellipse rx="15" ry="44" fill="#f7d53b" transform="rotate(${i * 30}) translate(0,-64)"/>`).join('')}
+              </g>`
+      }
+    ]
+  },
+  {
+    name: 'Nhiệm vụ 2: Vẽ Quốc kì Việt Nam (H.12.6)',
+    file: 'quoc_ki_viet_nam.svg',
+    steps: [
+      {
+        title: 'Bước 1 · Vẽ ngôi sao 5 cánh màu vàng (H.12.6a)',
+        desc: 'Chọn công cụ Hình đa giác, hình sao trên hộp công cụ. Trên thanh điều khiển thuộc tính, chọn biểu tượng ngôi sao, đặt Corners = 5 và Spoke ratio = 0.4. Vẽ ngôi sao và tô màu vàng (quay thẳng nếu cần).',
+        svg: `<polygon points="${starPoints(230, 150, 130, 130, 5, 0.4)}" fill="#ffef14"/>
+              <text x="230" y="255" text-anchor="middle" font-size="13" fill="#5c6f66">Corners = 5 · Spoke ratio = 0.4</text>`
+      },
+      {
+        title: 'Bước 2 · Vẽ hình chữ nhật nền đỏ tỉ lệ 2 : 3 (H.12.6b)',
+        desc: 'Vẽ hình chữ nhật tỉ lệ rộng : dài là 2 : 3, tô nền màu đỏ. Vì hình chữ nhật vẽ sau nên khi đặt chồng lên ngôi sao, hình chữ nhật nằm ở lớp trên và che khuất ngôi sao.',
+        svg: `<polygon points="${starPoints(230, 150, 118, 118, 5, 0.4)}" fill="#ffef14"/>
+              <rect x="85" y="55" width="290" height="193" fill="#e2231a"/>
+              <text x="230" y="274" text-anchor="middle" font-size="13" fill="#a72d35" font-weight="700">Hình chữ nhật vẽ sau đang nằm lớp trên → che khuất ngôi sao!</text>`
+      },
+      {
+        title: 'Bước 3 · Đưa hình chữ nhật xuống lớp dưới (H.12.6c)',
+        desc: 'Chọn công cụ Select rồi nháy chọn hình chữ nhật đỏ. Nháy vào nút Lower selection (đưa xuống lớp dưới) trên thanh điều khiển thuộc tính để ngôi sao vàng nổi lên giữa nền cờ đỏ.',
+        svg: `<rect x="85" y="55" width="290" height="193" fill="#e2231a"/>
+              <polygon points="${starPoints(230, 151, 118, 118, 5, 0.4)}" fill="#ffef14"/>`
+      }
+    ]
+  }
+];
+let curTask = 0, curStep = 0, autoTimer = null;
+const stepChecks = {};
+function stopAuto() { clearInterval(autoTimer); autoTimer = null; $('#stepAuto').textContent = '▶ Tự chạy'; }
+function renderPractice() {
+  const t = TASKS[curTask], s = t.steps[curStep];
+  $('#stepTag').textContent = `BƯỚC ${curStep + 1} / ${t.steps.length}`;
+  $('#stepTitle').textContent = s.title;
+  $('#stepDesc').textContent = s.desc;
+  $('#practiceSVG').innerHTML = s.svg;
+  $('#practiceCap').textContent = t.name;
+  $('#stepPrev').disabled = curStep === 0;
+  $('#stepNext').disabled = curStep === t.steps.length - 1;
+  $('#stepCheck').checked = !!stepChecks[`${curTask}-${curStep}`];
+  $$('#taskTabs button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === curTask)));
+  const dots = $('#stepDots');
+  dots.replaceChildren();
+  t.steps.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = stepChecks[`${curTask}-${i}`] ? '✓' : String(i + 1);
+    if (i === curStep) b.setAttribute('aria-current', 'step');
+    if (stepChecks[`${curTask}-${i}`]) b.classList.add('done');
+    b.onclick = () => { stopAuto(); curStep = i; renderPractice(); };
+    dots.appendChild(b);
+  });
+}
+$$('#taskTabs button').forEach(b => b.onclick = () => { stopAuto(); curTask = Number(b.dataset.task); curStep = 0; renderPractice(); });
+$('#stepPrev').onclick = () => { stopAuto(); curStep = Math.max(0, curStep - 1); renderPractice(); };
+$('#stepNext').onclick = () => { stopAuto(); curStep = Math.min(TASKS[curTask].steps.length - 1, curStep + 1); renderPractice(); };
+$('#stepCheck').onchange = e => { stepChecks[`${curTask}-${curStep}`] = e.target.checked; renderPractice(); };
+$('#stepAuto').onclick = () => {
+  if (autoTimer) { stopAuto(); return; }
+  $('#stepAuto').textContent = '⏸ Dừng';
+  autoTimer = setInterval(() => {
+    curStep = (curStep + 1) % TASKS[curTask].steps.length;
+    renderPractice();
+  }, 1800);
+};
+$('#stepDownload').onclick = () => {
+  const t = TASKS[curTask];
+  downloadSVG(t.file, t.steps[t.steps.length - 1].svg, '0 0 460 300');
+};
+renderPractice();
+
+// 7. Luyện tập 1 simulator
+let lt1Timer = null;
+$('#lt1Run').onclick = () => {
+  clearInterval(lt1Timer);
+  const steps = [
+    { fill: '#8e1b1b', stroke: '#173e36', msg: '1) Nháy màu đỏ đậm → Màu tô đổi sang Đỏ đậm.' },
+    { fill: '#e62e2e', stroke: '#173e36', msg: '2) Nháy màu đỏ tươi → Màu tô đổi sang Đỏ tươi.' },
+    { fill: '#f28c28', stroke: '#173e36', msg: '3) Nháy màu cam → Màu tô đổi sang Cam.' },
+    { fill: '#f28c28', stroke: '#e62e2e', msg: '4) Giữ Shift + nháy màu đỏ → Màu vẽ (viền) đổi sang Đỏ! Kết quả: Nền CAM, viền ĐỎ.' }
+  ];
+  let idx = 0;
+  const runStep = () => {
+    const s = steps[idx++];
+    $('#lt1Circle').setAttribute('fill', s.fill);
+    $('#lt1Circle').setAttribute('stroke', s.stroke);
+    $('#lt1Log').innerHTML = `<strong>${s.msg}</strong>`;
+    if (idx >= steps.length) clearInterval(lt1Timer);
+  };
+  runStep();
+  lt1Timer = setInterval(runStep, 1100);
+};
+$('#lt1Reset').onclick = () => {
+  clearInterval(lt1Timer);
+  $('#lt1Circle').setAttribute('fill', '#8ec3e8');
+  $('#lt1Circle').setAttribute('stroke', '#173e36');
+  $('#lt1Log').textContent = 'Nhấn nút mô phỏng để quan sát màu nền và màu viền thay đổi sau mỗi cú nháy chuột.';
+};
+
+// 8. Quiz 10 câu bám sát SGK
+const QUIZ = [
+  ['Thiết kế đồ hoạ (graphic design) là gì?', ['Quá trình lập trình phần mềm hệ thống', 'Quá trình thiết kế thông điệp truyền thông bằng hình ảnh, kết hợp hình ảnh, kiểu chữ với ý tưởng', 'Quá trình sửa chữa phần cứng máy tính', 'Quá trình sao chép tệp dữ liệu'], 1, 'SGK trang 63: Thiết kế đồ hoạ kết hợp hình ảnh, kiểu chữ với ý tưởng để truyền tải thông tin đến người xem.'],
+  ['Trong đồ hoạ điểm ảnh (bitmap), hình ảnh được tạo thành từ gì?', ['Các phương trình toán học', 'Các đoạn thẳng nối tiếp nhau', 'Các điểm ảnh (pixel), mỗi điểm ảnh có màu riêng', 'Các khối hộp 3D'], 2, 'Đồ hoạ bitmap được định nghĩa bằng tập điểm (pixel), mỗi điểm ảnh có màu riêng.'],
+  ['Đặc điểm nào ĐÚNG về đồ hoạ vectơ?', ['Phóng to sẽ làm hình bị nhoè, vỡ nét', 'Định nghĩa bằng phương trình toán học, co dãn không bị vỡ hình', 'Không thể chuyển sang đồ hoạ điểm ảnh', 'Chỉ dùng để chỉnh sửa ảnh chụp'], 1, 'Đồ hoạ vectơ co dãn thoải mái không vỡ hình, tệp gọn và dễ dàng chuyển sang đồ hoạ điểm ảnh.'],
+  ['Cặp phần mềm nào sau đây đều là phần mềm thiết kế/chỉnh sửa đồ hoạ MIỄN PHÍ?', ['Adobe Photoshop và Adobe Illustrator', 'CorelDRAW và Photoshop', 'Inkscape và GIMP', 'Illustrator và GIMP'], 2, 'SGK trang 65: Inkscape (vectơ) và GIMP (bitmap) là các phần mềm miễn phí.'],
+  ['Phần mềm nào thuộc nhóm phần mềm tạo, chỉnh sửa hình vectơ?', ['Inkscape, Adobe Illustrator, CorelDRAW', 'Adobe Photoshop, GIMP', 'Paint, GIMP', 'Notepad, Word'], 0, 'Illustrator, CorelDRAW, Inkscape là phần mềm vectơ; Photoshop, GIMP là phần mềm xử lí ảnh bitmap.'],
+  ['Trong màn hình Inkscape, nơi chứa thuộc tính thay đổi tuỳ theo đối tượng đang được chọn là:', ['Bảng màu', 'Thanh điều khiển thuộc tính (Tool control bar)', 'Thanh trạng thái', 'Trang in'], 1, 'Thanh điều khiển thuộc tính hiển thị và thay đổi các thuộc tính phù hợp với công cụ/đối tượng đang chọn.'],
+  ['Khi vẽ hai đối tượng liên tiếp trong Inkscape, thứ tự lớp mặc định như thế nào?', ['Đối tượng vẽ trước ở lớp trên, đối tượng vẽ sau ở lớp dưới', 'Cả hai tự động gộp thành một hình duy nhất', 'Đối tượng vẽ trước ở lớp dưới, đối tượng vẽ sau ở lớp trên', 'Không thể thay đổi thứ tự lớp'], 2, 'SGK trang 66–67: Đối tượng vẽ trước ở lớp dưới, vẽ sau ở lớp trên và ta có thể thay đổi thứ tự lớp.'],
+  ['Để đặt MÀU VẼ (đường viền – Stroke Color) cho đối tượng bằng bảng màu, em cần thao tác gì?', ['Nháy chuột trực tiếp vào ô màu', 'Giữ phím Shift và nháy chuột vào ô màu', 'Giữ phím Alt và nhấn Enter', 'Nháy đúp vào trang in'], 1, 'Nháy màu đặt màu tô (Fill Color); nhấn giữ phím Shift khi nháy màu để đặt màu vẽ (Stroke Color).'],
+  ['Phần mở rộng tệp mặc định khi lưu sản phẩm bằng Inkscape là gì?', ['.docx', '.mp4', '.svg', '.exe'], 2, 'Inkscape lưu tệp hình vectơ với phần mở rộng mặc định là .svg (Scalable Vector Graphics).'],
+  ['Để vẽ ngôi sao 5 cánh trong Quốc kì Việt Nam (Nhiệm vụ 2), SGK thiết lập thông số nào?', ['Corners = 5, Spoke ratio = 0.4', 'Corners = 6, Spoke ratio = 0.8', 'Corners = 4, Spoke ratio = 0.1', 'Corners = 3, Spoke ratio = 0.5'], 0, 'SGK trang 68: Đặt giá trị Corners là 5 và Spoke ratio là 0.4 để tạo ngôi sao 5 cánh cân đối.']
+];
+const STORAGE_KEY = 'tin10-bai12-v1';
+let savedAns = [];
+try { savedAns = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch {}
+
+const qWrap = $('#quizWrap');
+QUIZ.forEach((q, i) => {
+  const fs = document.createElement('fieldset');
+  fs.className = 'quiz-item';
+  fs.innerHTML = `<legend>Câu ${i + 1}. ${q[0]}</legend>`;
+  q[1].forEach((opt, j) => {
+    const lbl = document.createElement('label');
+    lbl.className = 'q-opt';
+    const inp = document.createElement('input');
+    inp.type = 'radio'; inp.name = 'q' + i; inp.value = j;
+    if (savedAns[i] === j) inp.checked = true;
+    inp.onchange = () => { savedAns[i] = j; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedAns)); } catch {} };
+    lbl.append(inp, document.createTextNode(`${'ABCD'[j]}. ${opt}`));
+    fs.appendChild(lbl);
+  });
+  const fb = document.createElement('div');
+  fb.className = 'feedback'; fb.id = 'qfb-' + i;
+  fs.appendChild(fb);
+  qWrap.appendChild(fs);
+});
+
+$('#gradeBtn').onclick = () => {
+  let okCount = 0;
+  QUIZ.forEach((q, i) => {
+    const picked = savedAns[i];
+    const ok = picked === q[2];
+    if (ok) okCount++;
+    const fb = $('#qfb-' + i);
+    fb.textContent = `${ok ? '✓ Chính xác!' : picked === undefined ? '✗ Chưa chọn đáp án.' : '✗ Chưa đúng.'} Đáp án đúng: ${'ABCD'[q[2]]}. ${q[3]}`;
+    fb.classList.toggle('error', !ok);
+  });
+  $('#quizScore').textContent = `Kết quả: ${okCount} / ${QUIZ.length} câu đúng (${Math.round(okCount * 10 / QUIZ.length * 10) / 10} điểm)`;
+};
+$('#resetQuizBtn').onclick = () => {
+  savedAns = [];
+  try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  $$('#quizWrap input[type=radio]').forEach(i => i.checked = false);
+  QUIZ.forEach((_, i) => { $('#qfb-' + i).textContent = ''; $('#qfb-' + i).classList.remove('error'); });
+  $('#quizScore').textContent = '';
+};
+</script>
+</body>
+</html>

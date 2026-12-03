@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16303c">
+<meta name="description" content="Bài 27: Công cụ vẽ và một số ứng dụng – Chủ đề 7: Phần mềm chỉnh sửa ảnh và làm video (Tin học 11 Kết nối tri thức).">
+<title>Bài 27: Công cụ vẽ và một số ứng dụng | Tin học 11</title>
+<style>
+
+:root{
+  --bg:#f5f3ec;
+  --paper:#fffefb;
+  --ink:#17323b;
+  --muted:#51666d;
+  --line:#d9dfd6;
+  --teal:#0e6f69;
+  --teal-dark:#0a534f;
+  --soft:#e5f1ee;
+  --navy:#16303c;
+  --coral:#cc4f32;
+  --amber:#f4c85d;
+  --studio:#1c242b;
+  --studio-2:#252f38;
+  --studio-line:#374652;
+  --studio-ink:#e7eff2;
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn{
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 15px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font-weight:650;text-decoration:none;line-height:1.35;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+button:hover:not(:disabled),.btn:hover{border-color:var(--teal);background:var(--soft)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.primary:hover:not(:disabled){background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.accent-btn{background:var(--coral);color:#fff;border-color:var(--coral)}
+.accent-btn:hover:not(:disabled){background:#a93d24;color:#fff;border-color:#a93d24}
+.small-btn{padding:6px 11px;font-size:.82rem;border-radius:8px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #e07a32;outline-offset:3px}
+.skip{position:fixed;top:-90px;left:12px;z-index:90;background:#fff;padding:10px 14px;border-radius:8px;border:2px solid var(--teal)}
+.skip:focus{top:10px}
+
+.topbar{
+  position:sticky;top:0;z-index:30;
+  border-bottom:1px solid var(--line);
+  background:#fffefbf2;backdrop-filter:blur(10px);
+}
+.topinner{
+  max-width:1420px;margin:auto;padding:11px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.86rem;letter-spacing:.03em;white-space:nowrap}
+.brandmark{
+  width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--amber);
+  display:grid;place-items:center;font-size:1rem;flex-shrink:0;
+}
+.toplinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toplinks a{
+  font-size:.79rem;font-weight:650;text-decoration:none;color:var(--muted);
+  padding:5px 9px;border-radius:7px;border:1px solid transparent;
+}
+.toplinks a:hover{background:var(--soft);color:var(--teal)}
+.toplinks a[aria-current="page"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.top-tools{display:flex;gap:6px;align-items:center}
+.top-tools button{padding:6px 10px;font-size:.78rem}
+
+.layout{
+  max-width:1420px;margin:auto;padding:28px 26px 64px;
+  display:grid;grid-template-columns:232px minmax(0,1fr);gap:34px;
+}
+.sidebar{position:sticky;top:82px;align-self:start}
+.eyebrow{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.course-name{font-size:1.08rem;font-weight:800;margin:8px 0 16px;line-height:1.3}
+.sidenav{display:grid;gap:4px}
+.sidenav a{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;
+  text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:500;
+}
+.sidenav a:hover,.sidenav a.active{background:#dfeee9;color:var(--teal);font-weight:650}
+.navnum{
+  font:700 .73rem Consolas,monospace;color:var(--teal);
+  min-width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+}
+.sidenav a.done .navnum{background:var(--teal);color:#fff}
+.progressbox{
+  padding:16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;margin:20px 0 10px;
+}
+.xp{font-size:1.55rem;letter-spacing:-.03em}
+.xp small{font-size:.82rem;color:var(--muted);font-weight:600}
+.progress{height:8px;background:#e4eae4;overflow:hidden;border-radius:10px;margin:10px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#21a69a);transition:width .3s}
+.hint,.small{font-size:.84rem}
+.muted,.hint{color:var(--muted)}
+.reset{border:0;background:none;padding:8px 0;font-size:.8rem;color:var(--muted);justify-content:flex-start}
+.reset:hover{background:none;color:var(--coral)}
+
+main{min-width:0}
+.hero{
+  border-radius:22px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) 235px;align-items:center;gap:24px;
+  background:linear-gradient(135deg,#152e3a 0%,#1d4b52 60%,#126963 100%);
+  color:#fff;padding:34px 36px;box-shadow:0 16px 40px -22px rgba(21,46,58,.45);
+}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(1.85rem,3.1vw,2.75rem);line-height:1.15;letter-spacing:-.03em;margin:12px 0 14px}
+.hero p{font-size:.98rem;color:#d6e9e7;margin:0;max-width:58ch}
+.hero .actions{margin-top:22px}
+.hero .btn-hero{background:var(--amber);border-color:var(--amber);color:#17323b;font-weight:750}
+.hero .btn-hero:hover{background:#ffd878;border-color:#ffd878}
+.hero .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;color:#b5d9d6;font-size:.76rem;margin-top:16px}
+.hero-art svg{width:100%;height:auto;display:block}
+
+.intro-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 28px}
+.intro-item{
+  display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:13px;background:var(--paper);font-size:.85rem;align-items:flex-start;
+}
+.intro-item b{font:800 1.15rem Consolas,monospace;color:var(--coral);line-height:1.2}
+
+.section{margin:34px 0;scroll-margin-top:84px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-size:1.52rem;line-height:1.28;letter-spacing:-.02em;margin:4px 0 0}
+.section-head p{font-size:.91rem;color:var(--muted);margin:6px 0 0;max-width:72ch}
+.points{
+  margin-top:6px;white-space:nowrap;font-size:.74rem;font-weight:750;
+  padding:4px 10px;border:1px solid #b9dacd;border-radius:20px;color:var(--teal);background:var(--soft);
+}
+
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin:13px 0;box-shadow:0 4px 18px -12px rgba(23,50,59,.14);
+}
+.card.tint{background:#eef5f2;border-color:#cde0d8}
+.card.warm{background:#fff8e8;border-color:#ecd7a7}
+.card h3{font-size:1.08rem;margin:0 0 10px;line-height:1.35}
+.card h4{font-size:.96rem;margin:14px 0 6px}
+.card p{margin:7px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2>.card,.grid3>.card{margin:0}
+
+.note{
+  padding:13px 16px;border:1px solid #e7d4a3;background:#fff8e1;
+  color:#5f4b18;border-radius:11px;margin:14px 0;font-size:.89rem;
+}
+.callout{
+  padding:15px 18px;background:var(--soft);border-left:4px solid var(--teal);
+  border-radius:0 11px 11px 0;margin:14px 0;font-size:.9rem;
+}
+.tag{
+  font-size:.71rem;padding:3px 9px;background:var(--soft);color:var(--teal);
+  border-radius:6px;display:inline-block;font-weight:750;letter-spacing:.03em;
+}
+.tag.coral{background:#fceae5;color:var(--coral)}
+kbd{
+  font:700 .8rem Consolas,monospace;border:1px solid #c3cfc8;border-bottom-width:3px;
+  border-radius:5px;padding:1px 6px;background:#f7f9f6;color:var(--ink);white-space:nowrap;
+}
+code{
+  font-family:Consolas,"Courier New",monospace;font-size:.92em;
+  background:#eaf2ee;color:var(--teal-dark);padding:1px 5px;border-radius:5px;
+}
+
+.row,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.actions{margin-top:14px}
+label{display:block;font-weight:650;font-size:.88rem;margin-bottom:5px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;min-width:0;padding:9px 11px;border:1px solid #b9c9c1;border-radius:8px;
+  min-height:42px;color:var(--ink);background:#fff;
+}
+textarea{min-height:110px;resize:vertical}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+input[type=color]{width:46px;height:36px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}
+
+.pair-row{
+  display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center;
+  padding:13px 0;border-bottom:1px solid var(--line);
+}
+.pair-row:last-of-type{border-bottom:0}
+.pair-row label{margin:0;font-weight:500;font-size:.92rem}
+.good{border-color:#2e8562!important;background:#ebf8f0!important}
+.bad{border-color:#c65646!important;background:#fff0ec!important}
+.feedback{
+  padding:12px 14px;border-radius:10px;background:#e9f2fa;color:#235271;
+  font-size:.89rem;margin-top:12px;overflow-wrap:anywhere;
+}
+.feedback:empty{display:none}
+.feedback.good{background:#e6f6ec;color:#145f42}
+.feedback.bad{background:#ffefeb;color:#933229}
+
+fieldset{min-width:0}
+fieldset.question{
+  padding:19px 21px;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);margin:13px 0;
+}
+legend{padding:0 6px;font-size:.98rem;font-weight:700;color:var(--ink)}
+.options{display:grid;gap:8px;margin-top:8px}
+.options button{width:100%;text-align:left;justify-content:flex-start;font-weight:500;font-size:.91rem;padding:10px 13px}
+.letter{
+  display:grid;place-items:center;width:27px;height:27px;flex-shrink:0;
+  font:700 .78rem Consolas,monospace;border:1px solid var(--line);border-radius:6px;background:#f7faf8;
+}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf4f0;font-size:.8rem;color:var(--muted);font-weight:700}
+
+/* Interactive Studio Shell (GIMP / VideoPad mockups) */
+.studio{
+  background:var(--studio);color:var(--studio-ink);border-radius:16px;
+  border:1px solid var(--studio-line);overflow:hidden;margin:14px 0;
+  box-shadow:0 12px 30px -16px rgba(10,20,28,.55);
+}
+.studio-bar{
+  background:#151b21;border-bottom:1px solid var(--studio-line);
+  padding:9px 14px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:.78rem;color:#b2c4ce;
+}
+.studio-dots{display:inline-flex;gap:6px;align-items:center}
+.studio-dots i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#506473}
+.studio-dots i:first-child{background:#e06b58}
+.studio-dots i:nth-child(2){background:#eab852}
+.studio-dots i:nth-child(3){background:#57b57c}
+.studio-body{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:16px;align-items:start}
+.studio-canvas-wrap{
+  background:repeating-conic-gradient(#2d3740 0% 25%,#232b33 0% 50%) 50%/18px 18px;
+  border:1px solid var(--studio-line);border-radius:11px;padding:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:280px;
+}
+.studio-canvas-wrap canvas{
+  max-width:100%;height:auto;border-radius:6px;display:block;
+  box-shadow:0 6px 20px rgba(0,0,0,.38);touch-action:none;
+}
+.studio-panel{
+  background:var(--studio-2);border:1px solid var(--studio-line);
+  border-radius:11px;padding:14px;font-size:.84rem;
+}
+.studio-panel h4{margin:0 0 10px;font-size:.88rem;color:#fff;letter-spacing:.02em}
+.studio-panel label{color:#c9d8e0;font-size:.8rem;margin:8px 0 3px}
+.studio-panel select,.studio-panel input[type=text],.studio-panel input[type=number]{
+  background:#182027;color:#eef5f7;border-color:#445564;min-height:36px;padding:6px 9px;font-size:.83rem;
+}
+.studio-panel button{
+  background:#2d3a45;color:#eef5f7;border-color:#495b6b;font-size:.8rem;padding:7px 11px;
+}
+.studio-panel button:hover:not(:disabled){background:#384957;border-color:#74c7bf}
+.studio-panel button.active,.studio-panel button.primary{
+  background:var(--teal);border-color:var(--teal);color:#fff;
+}
+.studio-panel .sval{float:right;font-family:Consolas,monospace;color:var(--amber);font-weight:700}
+.studio-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.studio-tabs button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.steps-list{list-style:none;padding:0;margin:10px 0;counter-reset:st}
+.steps-list li{
+  counter-increment:st;position:relative;padding:0 0 12px 36px;font-size:.91rem;
+}
+.steps-list li::before{
+  content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font:700 .75rem Consolas,monospace;padding:2px 6px;border-radius:6px;
+  background:var(--soft);color:var(--teal);
+}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:.89rem;font-weight:500;margin:8px 0;cursor:pointer}
+.checkline input{margin-top:3px}
+
+details.guide{
+  border:1px solid var(--line);border-radius:11px;padding:12px 15px;
+  background:#fbfcfa;margin:12px 0;
+}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:.9rem}
+details.guide .guide-body{margin-top:10px;font-size:.89rem;color:var(--ink)}
+
+.cert{
+  padding:26px;background:linear-gradient(135deg,#e4f4ee,#f7f5e6);
+  border:1px solid #a6d1c0;border-radius:18px;text-align:center;margin:26px 0;
+}
+.cert h2{margin:6px 0 8px}
+[hidden]{display:none!important}
+.toast{
+  position:fixed;z-index:60;bottom:22px;left:50%;transform:translateX(-50%);
+  padding:12px 20px;border-radius:12px;background:#143640;color:#fff;
+  box-shadow:0 10px 28px rgba(10,30,38,.38);font-size:.89rem;max-width:92vw;
+}
+.footer{
+  border-top:1px solid var(--line);padding:20px 0;margin-top:26px;
+  font-size:.8rem;color:var(--muted);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+dialog{
+  max-width:440px;width:calc(100% - 32px);border:1px solid var(--line);
+  padding:24px;border-radius:16px;color:var(--ink);background:var(--paper);
+}
+dialog::backdrop{background:rgba(15,34,42,.45)}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:198px minmax(0,1fr);gap:24px;padding:22px}
+  .hero{grid-template-columns:1fr 165px;padding:26px}
+  .studio-body{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .layout{display:block;padding:16px}
+  .sidebar{position:static}
+  .sidebar>.eyebrow,.course-name,.sidebar>.side-note{display:none}
+  .sidenav{display:flex;overflow-x:auto;gap:4px;padding-bottom:8px}
+  .sidenav a{white-space:nowrap;font-size:.8rem;padding:7px 10px}
+  .progressbox{display:flex;align-items:center;gap:14px;padding:10px 14px;margin:6px 0 10px}
+  .xp{font-size:1.15rem;white-space:nowrap}
+  .progressbox .progress{flex:1;min-width:45px;margin:0}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .topinner{padding:10px 16px}
+}
+@media(max-width:560px){
+  .hero{grid-template-columns:1fr;padding:22px}
+  .hero-art{display:none}
+  .intro-strip{grid-template-columns:1fr;gap:8px}
+  .card{padding:16px}
+  .pair-row{grid-template-columns:1fr;gap:7px}
+  .navnum{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.sidebar,.hero-art,button,.btn,.toast,dialog,.no-print{display:none!important}
+  .layout{display:block;padding:0}
+  .hero{background:#fff;color:#000;border:1px solid #bbb;display:block;padding:16px}
+  .hero p,.hero .eyebrow,.hero-meta{color:#444}
+  .card,.studio{break-inside:avoid;box-shadow:none}
+  .studio{background:#fff;color:#000;border-color:#bbb}
+  .grid2,.grid3{display:block}
+  .card{margin:10px 0}
+  details.guide:not([open])>*:not(summary){display:block}
+}
+
+
+.layer-stack{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.layer-item{
+  background:#182027;border:1px solid #3c4d5b;border-radius:9px;padding:8px 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.layer-item.selected{border-color:#f4c85d;background:#22313d}
+.layer-controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.layer-controls button{padding:3px 7px;font-size:.74rem}
+.swatch-pair{display:flex;align-items:center;gap:12px;margin:8px 0}
+.swatch-box{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#c9d8e0}
+.compare-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.compare-tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:.84rem}
+@media(max-width:680px){.compare-strip{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+<header class="topbar">
+  <div class="topinner">
+    <div class="brand"><span class="brandmark" aria-hidden="true">◈</span>TIN HỌC 11 · CHỦ ĐỀ 7</div>
+    <nav class="toplinks" aria-label="Chuyển bài trong Chủ đề 7"><a href="tin-hoc-11.html">Thư viện ↗</a><a href="Bai25_K11.html">Bài 25</a><a href="Bai26_K11.html">Bài 26</a><a href="Bai27_K11.html" aria-current="page">Bài 27</a><a href="Bai28_K11.html">Bài 28</a><a href="Bai29_K11.html">Bài 29</a><a href="Bai30_K11.html">Bài 30</a><a href="Bai31_K11.html">Bài 31</a></nav>
+    <div class="top-tools no-print">
+      <button type="button" data-print>In bài</button>
+      <button type="button" id="full-btn" aria-label="Toàn màn hình">⛶</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">Chủ đề 7 · Ứng dụng tin học</div>
+    <div class="course-name">Lớp ảnh, Kênh Alpha & Vẽ</div>
+    <nav class="sidenav" aria-label="Các phần trong bài"><a href="#batdau"><span class="navnum">00</span>Tổng quan</a><a href="#khoidong"><span class="navnum">01</span>Hoạt động 1, 2, 3</a><a href="#tram1" data-station="layers27"><span class="navnum">02</span>Lớp ảnh & Kênh Alpha</a><a href="#tram2" data-station="paintmatch"><span class="navnum">03</span>6 Công cụ vẽ (Paint Tools)</a><a href="#thuchanh" data-station="retouch27"><span class="navnum">04</span>Xưởng Clone, Healing & Nền trời</a><a href="#kiemtra" data-station="quiz27"><span class="navnum">05</span>Luyện tập & Tự kiểm tra</a><a href="#vandung"><span class="navnum">06</span>Vận dụng</a></nav>
+    <div class="progressbox">
+      <strong class="xp"><span id="xp-count">0</span><small> / 100 XP</small></strong>
+      <div class="progress" id="progressbar" role="progressbar" aria-label="Tiến độ hoàn thành" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-fill" style="width:0%"></span>
+      </div>
+      <div class="hint" id="progress-caption">0/4 trạm hoàn thành</div>
+    </div>
+    <div class="hint side-note" id="storage-status">Tự lưu trên trình duyệt này.</div>
+    <button type="button" class="reset" id="reset-open">↺ Bắt đầu lại bài này</button>
+    <div class="hint side-note">Mỗi trạm cộng điểm một lần.<br>Em có thể thử lại thoải mái.</div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="batdau">
+      <div>
+        <div class="eyebrow">Chủ đề 7 · Bài 27 · Trang 128–132</div>
+        <h1>Xếp lớp thông minh.<br>Xoá khuyết điểm, đổi nền trời.</h1>
+        <p>Hiểu mô hình lớp ảnh (Layer), kênh Alpha, màu nổi/màu nền, 6 công cụ vẽ trong Paint Tools và thực hành xoá dây điện (Healing/Clone) cùng thay nền trời bằng Gradient.</p>
+        <div class="actions">
+          <a class="btn btn-hero" href="#tram1">Bắt đầu khám phá ↗</a>
+          <a class="btn btn-ghost" href="#thuchanh">Tới xưởng thực hành</a>
+        </div>
+        <div class="hero-meta">
+          <span>4 trạm tích điểm</span>
+          <span>Mô phỏng trực tiếp trên trình duyệt</span>
+          <span>Dùng được ngoại tuyến</span>
+        </div>
+      </div>
+      <div class="hero-art"><svg viewBox="0 0 260 235" role="img" aria-label="Minh họa lớp ảnh xếp chồng, kênh Alpha và công cụ tẩy/vẽ">
+  <rect x="18" y="20" width="224" height="195" rx="18" fill="#1b3b45" stroke="#3c6e78" stroke-width="1.5"/>
+  <g transform="translate(130 58)">
+    <polygon points="0,84 -74,116 0,148 74,116" fill="#2d6d68" stroke="#9be0d4" stroke-width="1.8"/>
+    <polygon points="0,44 -74,76 0,108 74,76" fill="#3a897e" fill-opacity="0.88" stroke="#f4c85d" stroke-width="1.8"/>
+    <polygon points="0,4 -74,36 0,68 74,36" fill="#54aba0" fill-opacity="0.72" stroke="#fff" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <text x="0" y="40" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">Layer 3 · Alpha</text>
+    <text x="0" y="80" text-anchor="middle" fill="#fff7d6" font-family="Consolas,monospace" font-size="10" font-weight="700">Layer 2 · phong_canh</text>
+    <text x="0" y="120" text-anchor="middle" fill="#d9f4ef" font-family="Consolas,monospace" font-size="10" font-weight="700">Layer 1 · bau_troi</text>
+  </g>
+  <rect x="28" y="29" width="96" height="22" rx="6" fill="#f4c85d"/>
+  <text x="76" y="44" text-anchor="middle" fill="#17323b" font-family="Consolas,monospace" font-size="10" font-weight="700">CLONE · HEAL</text>
+</svg></div>
+    </section>
+
+    <div class="intro-strip"><div class="intro-item"><b>01</b><span>Hiểu khái niệm lớp ảnh (Layer), thứ tự hiển thị từ dưới lên trên, Opacity và kênh Alpha.</span></div><div class="intro-item"><b>02</b><span>Phân biệt 6 công cụ vẽ cơ bản (Paint Brush, Bucket Fill, Gradient, Eraser, Clone, Healing).</span></div><div class="intro-item"><b>03</b><span>Thực hành tẩy chi tiết thừa bằng Clone/Healing và thay nền trời bằng lớp ảnh + Gradient.</span></div></div>
+    <noscript><div class="note">Hãy bật JavaScript để sử dụng các phòng thí nghiệm mô phỏng và câu hỏi tương tác.</div></noscript>
+
+    
+<section class="section" id="khoidong">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Khởi động · Hoạt động 1, 2 &amp; 3</div>
+      <h2>Phông xanh, ảnh cổ tô màu và màu nổi – màu nền</h2>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card warm">
+      <span class="tag coral">HOẠT ĐỘNG 1 · NỀN XANH (HÌNH 27.1)</span>
+      <h3 style="margin-top:8px">Phông xanh để làm gì?</h3>
+      <p>Khi làm phim, phông nền xanh đồng nhất giúp dễ tách chủ thể ra khỏi nền (xoá nền thành trong suốt nhờ <strong>kênh Alpha</strong>) rồi ghép lên một <strong>lớp ảnh (Layer)</strong> bối cảnh khác phía dưới.</p>
+    </div>
+    <div class="card">
+      <span class="tag">HOẠT ĐỘNG 2 · ẢNH NĂM 1870 (HÌNH 27.3)</span>
+      <h3 style="margin-top:8px">Nghệ thuật vẽ thêm lên ảnh</h3>
+      <p>Tác phẩm của nhiếp ảnh gia Kusakabe Kimbei (1870) là ảnh chụp đen trắng thời xưa, được tác giả <strong>tô màu thủ công</strong> lên áo, ô và <strong>vẽ thêm các nét mưa</strong> — tiền thân của công cụ vẽ trên ảnh số ngày nay.</p>
+    </div>
+    <div class="card">
+      <span class="tag">HOẠT ĐỘNG 3 · MÀU NỔI &amp; MÀU NỀN</span>
+      <h3 style="margin-top:8px">Tại sao viết phấn trắng lên bảng đen?</h3>
+      <p>Để chữ nổi bật trên nền! Trong GIMP, <strong>Màu nổi (Foreground)</strong> là màu của cọ vẽ/bút chì, còn <strong>Màu nền (Background)</strong> được coi là màu của giấy vẽ. Dùng <strong>Color Picker</strong> để chấm lấy màu bất kì trên ảnh.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram1">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 1 &amp; 3 · Trạm 01</div>
+      <h2>Mô phỏng Hộp Layer, Thứ tự lớp &amp; Kênh Alpha</h2>
+      <p>Khám phá trực tiếp <strong>bài toán 3 lớp ảnh (SGK tr. 130)</strong>: Lớp 1 (Bông hoa), Lớp 2 (Quả táo, có Alpha), Lớp 3 (Chiếc bàn, không Alpha). Hãy thử tắt mắt lớp 3, thêm kênh Alpha hoặc dùng <strong>Eraser</strong> tẩy thử trên lớp đang chọn!</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="studio">
+    <div class="studio-bar">
+      <span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">GIMP Layer &amp; Alpha Simulator (Hình 27.2 &amp; 27.4)</strong></span>
+      <span id="l27-status">Đang chọn: Lớp 3 · Chiếc bàn</span>
+    </div>
+    <div class="studio-body">
+      <div class="studio-canvas-wrap">
+        <canvas id="canvas27-layer" width="460" height="300" aria-label="Mô phỏng chồng 3 lớp ảnh và công cụ tẩy Eraser"></canvas>
+        <div class="small" style="color:#b2c4ce">Kéo chuột trực tiếp lên ảnh để <strong>tẩy bằng Eraser</strong> trên lớp đang được chọn! Quan sát sự khác biệt giữa lớp <em>Có Alpha</em> và <em>Không Alpha</em>.</div>
+      </div>
+
+      <div class="studio-panel">
+        <h4>Hộp thoại Layers (hiển thị từ dưới lên trên)</h4>
+        <div class="layer-stack" id="layer-stack-27"></div>
+        <label for="l27-opacity">Độ trong suốt (Opacity) của lớp đang chọn <span class="sval" id="l27-op-v">100%</span></label>
+        <input id="l27-opacity" type="range" min="0" max="100" value="100">
+        <div class="swatch-pair">
+          <div class="swatch-box">Màu nổi (FG): <input type="color" id="l27-fg" value="#cc4f32"></div>
+          <div class="swatch-box">Màu nền (BG): <input type="color" id="l27-bg" value="#f5e663"></div>
+        </div>
+        <div class="actions">
+          <button type="button" id="l27-toggle-alpha" class="primary">Bật/tắt Alpha lớp đang chọn</button>
+          <button type="button" id="l27-reset">↺ Khôi phục</button>
+        </div>
+        <div class="feedback" id="l27-fb" role="status">Thử tắt mắt lớp trên cùng, bật Alpha hoặc tẩy bằng chuột để thấy lớp bên dưới!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram2">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 2 · Trạm 02</div>
+      <h2>6 Công cụ vẽ cơ bản trong <code>Tools → Paint Tools</code> (Bảng 27.1)</h2>
+      <p>Gồm 3 nhóm: <strong>Vẽ thêm</strong> (Paint Brush, Bucket Fill, Gradient), <strong>Tẩy</strong> (Eraser) và <strong>Vẽ bằng vùng chọn</strong> (Clone, Healing).</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="card">
+    <h3>Ghép công cụ với đúng chức năng &amp; lưu ý</h3>
+    <div id="match-paint-27"></div>
+  </div>
+
+  <div class="callout">
+    <strong>Phân biệt Clone và Healing (Câu hỏi SGK tr. 129 &amp; Hình 27.7):</strong> Cả hai đều giữ <kbd>Ctrl</kbd> + nháy chuột để chọn <em>vùng nguồn</em> rồi tô vào <em>vùng chỉnh sửa</em>. Tuy nhiên, <strong>Clone</strong> sao chép chính xác nguyên bản điểm ảnh từ vùng nguồn, còn <strong>Healing</strong> kết hợp (hoà trộn) điểm ảnh vùng nguồn với điểm ảnh tại vùng chỉnh sửa.
+  </div>
+</section>
+
+<section class="section" id="thuchanh">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 4 · Thực hành · Trạm 03</div>
+      <h2>Xưởng Thực hành: Xoá dây điện (NV1) &amp; Thay nền trời (NV2)</h2>
+      <p>Thực hành cả hai nhiệm vụ của SGK (tr. 130–132) ngay trên trình duyệt để nhận +25 XP!</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="studio">
+    <div class="studio-bar">
+      <span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Nhiệm vụ 1 · Xoá dây điện (Healing) &amp; vạch đen sát lá cây (Clone)</strong></span>
+      <span id="nv1-27-tool-lbl">Công cụ: Healing</span>
+    </div>
+    <div class="studio-body">
+      <div class="studio-canvas-wrap">
+        <canvas id="canvas27-heal" width="480" height="300" aria-label="Ảnh bầu trời có dây điện và vạch đen sát lá cây để thực hành Healing và Clone"></canvas>
+        <div class="small" style="color:#b2c4ce">Giữ <kbd>Ctrl</kbd> + nháy chuột vào vùng trời xanh để chọn <strong>vùng nguồn</strong> (dấu + vàng), sau đó kéo chuột tô lên dây điện &amp; vạch đen!</div>
+      </div>
+      <div class="studio-panel">
+        <h4>Chọn công cụ &amp; Cỡ cọ</h4>
+        <div class="actions" style="margin-top:0">
+          <button type="button" data-htool="heal" class="active">🩹 Healing (xoá dây điện)</button>
+          <button type="button" data-htool="clone">📋 Clone (xoá vạch đen sát lá)</button>
+        </div>
+        <label for="h27-size">Kích thước nét vẽ (Size) <span class="sval" id="h27-size-v">24 px</span></label>
+        <input id="h27-size" type="range" min="8" max="46" value="24">
+        <p class="small" style="color:#b7cbd4">Mẹo Hình 27.7: Thử dùng <strong>Healing</strong> tô vạch đen sát tán lá cây sẽ thấy <em>viền bị lem màu xanh của lá</em>; đổi sang <strong>Clone</strong> với cọ nhỏ (~10 px) sẽ sạch sắc nét!</p>
+        <div class="actions">
+          <button type="button" id="h27-pick-src">🎯 Tự đặt nguồn ở trời xanh</button>
+          <button type="button" id="h27-reset">↺ Khôi phục ảnh gốc</button>
+        </div>
+        <div class="feedback" id="h27-fb" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="studio">
+    <div class="studio-bar">
+      <span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Nhiệm vụ 2 · Thay nền trời cánh đồng hoa bằng Gradient (Hình 27.8–27.11)</strong></span>
+      <span>HTML notation: #4b9dde → #c1e6fb</span>
+    </div>
+    <div class="studio-body">
+      <div class="studio-canvas-wrap">
+        <canvas id="canvas27-sky" width="480" height="285" aria-label="Mô phỏng thay nền trời xám thành trời xanh bằng lớp ảnh và Gradient"></canvas>
+      </div>
+      <div class="studio-panel">
+        <h4>Thực hiện từng bước theo SGK</h4>
+        <div class="actions" style="margin-top:0">
+          <button type="button" id="sky-step-1">1. Tách trời (Alpha + Clear)</button>
+          <button type="button" id="sky-step-2">2. Tạo lớp bau_troi + Gradient</button>
+          <button type="button" id="sky-step-3" class="primary">3. Hiện lại phong_canh</button>
+        </div>
+        <div class="swatch-pair">
+          <div class="swatch-box">Màu trên (FG): <input type="color" id="sky-c1" value="#4b9dde"></div>
+          <div class="swatch-box">Màu dưới (BG): <input type="color" id="sky-c2" value="#c1e6fb"></div>
+        </div>
+        <p class="small" style="color:#b7cbd4">Đúng quy trình Hình 27.8–27.11: <code>Duplicate layer</code> → đặt tên <code>phong_canh</code> → <code>Add Alpha Channel</code> → chọn trời → <code>Edit → Clear</code> → tạo <code>New Layer</code> <code>bau_troi</code> nằm dưới → tô <code>Gradient (FG to BG)</code> từ trên xuống.</p>
+        <div class="feedback" id="sky27-fb" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kiemtra">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Củng cố · Trạm 04</div>
+      <h2>Luyện tập (SGK tr. 132) &amp; Tự kiểm tra Bài 27</h2>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+  <div class="card tint">
+    <h3>Giải nhanh Luyện tập 1 (SGK tr. 132)</h3>
+    <p><strong>Câu hỏi:</strong> Trong Nhiệm vụ 2, nếu thực hiện các bước vẽ nền trời (bước 5 đến 9) <em>trước</em> rồi mới hiển thị cả ba lớp (khi lớp <code>phong_canh</code> chưa được cắt trong suốt phần trời) thì thu được ảnh như thế nào?</p>
+    <details class="guide">
+      <summary>Xem lời giải chuẩn</summary>
+      <div class="guide-body">
+        Khi đó lớp <code>phong_canh</code> nằm ở trên cùng vẫn chưa có phần nền trời trong suốt nên <strong>che kín hoàn toàn lớp <code>bau_troi</code> bên dưới</strong>; kết quả hiển thị trông giống hệt ảnh gốc nền trời xám (chỉ khi xoá phần trời trên lớp <code>phong_canh</code> có kênh Alpha thì nền trời xanh ở lớp <code>bau_troi</code> mới lộ ra).
+      </div>
+    </details>
+  </div>
+  <div id="quiz27-box"></div>
+</section>
+
+<section class="section" id="vandung">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Vận dụng (SGK tr. 132)</div>
+      <h2>So sánh Clone và Healing khi chỉnh ảnh chân dung</h2>
+    </div>
+  </div>
+  <div class="card">
+    <label for="vd27-note">Ghi lại nhận xét của em khi thử xoá vết mụn/nám trên ảnh chân dung bằng chỉ Clone, chỉ Healing và phối hợp cả hai:</label>
+    <textarea id="vd27-note" data-draft placeholder="- Chỉ dùng Clone: ...&#10;- Chỉ dùng Healing: ...&#10;- Khi nào nên dùng từng công cụ để da mặt tự nhiên nhất: ..."></textarea>
+    <div class="actions">
+      <button type="button" class="primary" data-report>↓ Tải kết quả học tập</button>
+      <button type="button" data-print>In bài học</button>
+    </div>
+  </div>
+</section>
+
+
+    <div class="cert" id="certificate" hidden>
+      <div class="eyebrow">Hoàn thành bài học</div>
+      <h2>Chúc mừng! Em đã chinh phục đủ 4 trạm · 100 XP</h2>
+      <p>Em có thể tải tệp kết quả để lưu lại quá trình học hoặc chuyển sang bài tiếp theo trong Chủ đề 7.</p>
+      <div class="actions" style="justify-content:center">
+        <button type="button" class="primary" data-report>↓ Tải kết quả học tập</button>
+        <a class="btn" href="Bai26_K11.html">← Bài 26</a><a class="btn primary" href="Bai28_K11.html">Sang Bài 28 →</a>
+      </div>
+    </div>
+
+    <div class="actions no-print" style="justify-content:space-between;margin-top:24px">
+      <a class="btn" href="Bai26_K11.html">← Bài 26</a><a class="btn primary" href="Bai28_K11.html">Sang Bài 28 →</a>
+    </div>
+
+    <footer class="footer">
+      <span>GV Tăng Ngọc Phụng · Trường THPT Nguyễn Khuyến</span>
+      <span>Tin học 11 (Kết nối tri thức) · Chủ đề 7 · Bài 27 (tr. 128–132)</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title" style="margin-top:0">Bắt đầu lại bài học?</h2>
+  <p>Điểm, câu trả lời và ghi chú của bài này trên trình duyệt sẽ được xoá để em làm lại từ đầu.</p>
+  <button type="button" data-report>↓ Tải kết quả trước khi xoá</button>
+  <div class="actions">
+    <button type="button" id="reset-cancel">Giữ lại</button>
+    <button type="button" class="primary" id="reset-confirm">Bắt đầu lại</button>
+  </div>
+</dialog>
+
+<script>
+const CONFIG = {"key": "bai27", "title": "Bài 27: Công cụ vẽ và một số ứng dụng", "short": "Lớp ảnh, Kênh Alpha & Vẽ", "label": "Chủ đề 7 · Bài 27 · Trang 128–132", "heading": "Xếp lớp thông minh.<br>Xoá khuyết điểm, đổi nền trời.", "subtitle": "Hiểu mô hình lớp ảnh (Layer), kênh Alpha, màu nổi/màu nền, 6 công cụ vẽ trong Paint Tools và thực hành xoá dây điện (Healing/Clone) cùng thay nền trời bằng Gradient.", "start": "tram1", "pages": "Bài 27 (tr. 128–132)", "goals": ["Hiểu khái niệm lớp ảnh (Layer), thứ tự hiển thị từ dưới lên trên, Opacity và kênh Alpha.", "Phân biệt 6 công cụ vẽ cơ bản (Paint Brush, Bucket Fill, Gradient, Eraser, Clone, Healing).", "Thực hành tẩy chi tiết thừa bằng Clone/Healing và thay nền trời bằng lớp ảnh + Gradient."], "stations": ["layers27", "paintmatch", "retouch27", "quiz27"], "nav": [["batdau", "Tổng quan"], ["khoidong", "Hoạt động 1, 2, 3"], ["tram1", "Lớp ảnh & Kênh Alpha", "layers27"], ["tram2", "6 Công cụ vẽ (Paint Tools)", "paintmatch"], ["thuchanh", "Xưởng Clone, Healing & Nền trời", "retouch27"], ["kiemtra", "Luyện tập & Tự kiểm tra", "quiz27"], ["vandung", "Vận dụng"]], "activities": [{"type": "matching", "target": "match-paint-27", "station": "paintmatch", "label": "Trạm 02 · 6 Công cụ vẽ trong Paint Tools", "rows": [{"id": "p27_1", "t": "Vẽ thêm nét cọ cho lớp đang chọn (chọn kiểu cọ trong Brushes).", "a": 0, "h": "Paint Brush dùng để vẽ thêm nét lên lớp đang chọn."}, {"id": "p27_2", "t": "Tô màu đồng nhất cho cả vùng chọn (mặc định dùng màu nổi).", "a": 1, "h": "Bucket Fill dùng để đổ màu cho vùng chọn."}, {"id": "p27_3", "t": "Tô màu chuyển sắc dần từ màu nổi sang màu nền (FG to BG).", "a": 2, "h": "Gradient dùng tô chuyển sắc (rất hợp vẽ bầu trời)."}, {"id": "p27_4", "t": "Xoá điểm ảnh: lộ màu nền nếu không có Alpha, hoặc trong suốt nếu có Alpha.", "a": 3, "h": "Eraser là công cụ tẩy điểm ảnh."}, {"id": "p27_5", "t": "Sao chép CHÍNH XÁC điểm ảnh từ vùng nguồn (không lem màu ở ranh giới tương phản).", "a": 4, "h": "Clone sao chép chính xác mẫu nguồn."}, {"id": "p27_6", "t": "Sao chép có HOÀ TRỘN giữa vùng nguồn và vùng cần chỉnh sửa cho mượt tự nhiên.", "a": 5, "h": "Healing kết hợp điểm ảnh nguồn với điểm ảnh đích."}], "options": ["Paint Brush", "Bucket Fill", "Gradient", "Eraser", "Clone", "Healing"]}, {"type": "quiz", "target": "quiz27-box", "station": "quiz27", "label": "Trạm 04 · Tự kiểm tra Bài 27", "rows": [{"id": "q27_1", "q": "Câu hỏi SGK (tr. 128 — Hình 27.2): Trong hộp Layer gồm 3 lớp từ trên xuống: LSC (không có biểu tượng mắt), SK (có mắt, được bôi xanh), Org (có mắt). Lớp nào được hiển thị?", "o": ["Chỉ lớp LSC", "Lớp SK và lớp Org (lớp LSC đang bị ẩn; lớp SK đang được chọn chỉnh sửa)", "Cả ba lớp đều hiển thị"], "a": 1, "why": "Có biểu tượng con mắt bên trái thì lớp được hiển thị; không có con mắt thì lớp bị ẩn."}, {"id": "q27_2", "q": "Câu hỏi SGK (tr. 130): Có 3 lớp từ dưới lên là 1 (bông hoa), 2 (quả táo), 3 (chiếc bàn). Biết CHỈ có lớp 2 có kênh Alpha và độ mờ (Opacity) của cả 3 lớp đều là 100%. Khi hiển thị cả 3 lớp em thấy gì?", "o": ["Thấy cả bông hoa, quả táo và chiếc bàn", "Chỉ thấy hình chiếc bàn (lớp 3)", "Chỉ thấy bông hoa (lớp 1)"], "a": 1, "why": "Các lớp hiển thị từ dưới lên trên. Lớp 3 ở trên cùng, Opacity = 100% và KHÔNG có kênh Alpha (giống tờ giấy đục) nên che kín hoàn toàn lớp 2 và lớp 1!"}, {"id": "q27_3", "q": "Khi dùng công cụ Eraser xoá điểm ảnh trên một lớp ĐÃ CÓ kênh Alpha, điểm ảnh bị xoá sẽ hiển thị như thế nào?", "o": ["Trở nên trong suốt (lưới ô vuông xám – đen), nhìn thấy hình ảnh ở lớp bên dưới", "Có màu nền (Background)", "Có màu nổi (Foreground)"], "a": 0, "why": "Theo Hình 27.4 (tr. 130): lớp có kênh Alpha khi xoá trở thành trong suốt; lớp không có kênh Alpha khi xoá sẽ lộ màu nền."}, {"id": "q27_4", "q": "Vì sao khi xoá vạch đen nằm sát tán lá cây trên nền trời (Hình 27.7), ta nên dùng Clone thay vì Healing?", "o": ["Vì Healing không dùng được trên bầu trời", "Vì Healing hoà trộn điểm ảnh nguồn với điểm ảnh xung quanh nên dễ bị lem màu xanh của lá cây ra viền", "Vì Clone tự động thêm kênh Alpha"], "a": 1, "why": "SGK tr. 131: Ở ranh giới hai mảng màu khác biệt hẳn nhau, Healing hoà trộn sẽ gây nhoè/lem màu lá cây; Clone sao chép chính xác nền trời xanh nên viền sạch hơn."}, {"id": "q27_5", "q": "Luyện tập 2 (SGK tr. 132): Màu nổi RGB(100,125,125), màu nền RGB(225,225,0) (màu vàng). Nếu chọn bầu trời rồi bấm Edit → Clear trực tiếp trên lớp ảnh gốc (không có kênh Alpha) thì vùng trời sẽ ra sao?", "o": ["Trở nên trong suốt thấy lưới caro", "Bị tô kín bằng màu nền vàng RGB(225, 225, 0)", "Biến thành màu nổi xám xanh"], "a": 1, "why": "Lớp ảnh gốc mặc định chưa có kênh Alpha, nên khi xoá (Edit → Clear hoặc Eraser) vùng bị xoá sẽ nhận màu nền Background = RGB(225, 225, 0)."}, {"id": "q27_6", "q": "Luyện tập 3 (SGK tr. 132): Nếu cần sử dụng công cụ Clone trên một vùng ảnh hình chữ nhật sát cạnh, nên chọn đầu cọ dạng nào?", "o": ["Đầu cọ hình vuông sắc cạnh (Hardness cao)", "Đầu cọ tròn cực mềm nhoè viền", "Đầu cọ hình ngôi sao"], "a": 0, "why": "Đầu cọ vuông/sắc cạnh giúp bám sát 4 cạnh góc vuông của vùng hình chữ nhật mà không làm nhoè sang vùng ngoài."}]}]};
+
+'use strict';
+if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    const rad = Math.min(Number(r) || 0, Math.abs(w) / 2, Math.abs(h) / 2);
+    this.moveTo(x + rad, y);
+    this.arcTo(x + w, y, x + w, y + h, rad);
+    this.arcTo(x + w, y + h, x, y + h, rad);
+    this.arcTo(x, y + h, x, y, rad);
+    this.arcTo(x, y, x + w, y, rad);
+    this.closePath();
+    return this;
+  };
+}
+const $ = id => document.getElementById(id);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORAGE = 'tin11-' + CONFIG.key + '-v1';
+let data = {awards:[], answers:{}, drafts:{}, checks:{}}, storageOK = true;
+try {
+  const s = JSON.parse(localStorage.getItem(STORAGE) || 'null');
+  if (s && typeof s === 'object' && !Array.isArray(s)) {
+    for (const k of ['answers','drafts','checks']) {
+      if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k])) data[k] = s[k];
+    }
+    if (Array.isArray(s.awards)) {
+      data.awards = [...new Set(s.awards.filter(x => CONFIG.stations.includes(x)))];
+    }
+  }
+} catch(e) { storageOK = false; }
+
+function save() {
+  try { localStorage.setItem(STORAGE, JSON.stringify(data)); storageOK = true; }
+  catch(e) { storageOK = false; }
+  const st = $('storage-status');
+  if (st) st.textContent = storageOK ? 'Tự lưu trên trình duyệt này.' : 'Không lưu được: hãy tải kết quả trước khi đóng.';
+}
+let toastTimer;
+function toast(t) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = t; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
+}
+function feedback(id, text, ok = null) {
+  const el = $(id); if (!el) return;
+  el.textContent = text;
+  el.className = 'feedback' + (ok === true ? ' good' : ok === false ? ' bad' : '');
+}
+function updateProgress() {
+  const total = CONFIG.stations.length;
+  const n = data.awards.length;
+  const xp = Math.round((n / total) * 100);
+  if ($('xp-count')) $('xp-count').textContent = xp;
+  if ($('progress-fill')) $('progress-fill').style.width = xp + '%';
+  if ($('progressbar')) $('progressbar').setAttribute('aria-valuenow', xp);
+  if ($('progress-caption')) $('progress-caption').textContent = n + '/' + total + ' trạm hoàn thành';
+  $$('[data-station]').forEach(e => e.classList.toggle('done', data.awards.includes(e.dataset.station)));
+  if ($('certificate')) $('certificate').hidden = n !== total;
+}
+function award(station, label) {
+  if (!CONFIG.stations.includes(station) || data.awards.includes(station)) return;
+  data.awards.push(station);
+  save();
+  updateProgress();
+  toast('+25 XP · Hoàn thành ' + (label || 'một trạm') + '!');
+}
+function downloadFile(name, content, type = 'text/plain;charset=utf-8') {
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', content], {type}));
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function exportReport() {
+  const lines = [
+    CONFIG.title,
+    'Thời gian xuất: ' + new Date().toLocaleString('vi-VN'),
+    'Điểm tích luỹ: ' + Math.round((data.awards.length / CONFIG.stations.length) * 100) + '/100 XP',
+    'Các trạm hoàn thành: ' + (data.awards.join(', ') || '(chưa có)'),
+    ''
+  ];
+  $$('textarea[data-draft], input[data-draft]').forEach(el => {
+    const lbl = document.querySelector('label[for="' + el.id + '"]')?.textContent || el.id;
+    lines.push('--- ' + lbl + ' ---', el.value || '(chưa nhập)', '');
+  });
+  if (typeof window.EXTRA_REPORT === 'function') {
+    lines.push(window.EXTRA_REPORT());
+  }
+  lines.push('--- CHI TIẾT BÀI LÀM (JSON) ---', JSON.stringify(data, null, 2));
+  downloadFile(CONFIG.key + '-ket-qua.txt', lines.join('\n'));
+}
+
+function mountQuestions(target, list, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = list.map((q, i) =>
+    '<fieldset class="question"><legend>' + esc((i + 1) + '. ' + q.q) + '</legend>' +
+    '<div class="options">' +
+    q.o.map((o, j) =>
+      '<button type="button" aria-pressed="false" data-q="' + q.id + '" data-choice="' + j + '">' +
+      '<span class="letter">' + String.fromCharCode(65 + j) + '</span><span>' + esc(o) + '</span></button>'
+    ).join('') +
+    '</div><div id="f-' + q.id + '" class="feedback" role="status"></div></fieldset>'
+  ).join('');
+
+  function paint(q) {
+    const a = data.answers[q.id];
+    if (!Number.isInteger(a) || a < 0 || a >= q.o.length) return;
+    root.querySelectorAll('[data-q="' + q.id + '"]').forEach(b => {
+      const chosen = Number(b.dataset.choice) === a;
+      b.classList.toggle('good', chosen && a === q.a);
+      b.classList.toggle('bad', chosen && a !== q.a);
+      b.setAttribute('aria-pressed', String(chosen));
+    });
+    feedback('f-' + q.id, (a === q.a ? 'Chính xác! ' : 'Chưa đúng, em thử chọn lại nhé. ') + q.why, a === q.a);
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const q = list.find(x => x.id === b.dataset.q); if (!q) return;
+    data.answers[q.id] = Number(b.dataset.choice);
+    paint(q); save();
+    if (station && list.every(x => data.answers[x.id] === x.a)) award(station, label);
+  });
+  list.forEach(paint);
+}
+
+function mountMatching(target, rows, opts, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = rows.map((r, i) =>
+    '<div class="pair-row"><label for="m-' + r.id + '">' + esc((i + 1) + '. ' + r.t) + '</label>' +
+    '<select id="m-' + r.id + '"><option value="">Chọn đáp án…</option>' +
+    opts.map((o, j) => '<option value="' + j + '">' + esc(o) + '</option>').join('') +
+    '</select></div>'
+  ).join('') +
+  '<div class="actions"><button type="button" class="primary" id="check-' + target + '">Kiểm tra ghép nối</button></div>' +
+  '<div class="feedback" id="fb-' + target + '" role="status"></div>';
+
+  rows.forEach(r => {
+    const el = $('m-' + r.id);
+    el.value = String(data.drafts[el.id] ?? '');
+    el.addEventListener('change', () => {
+      data.drafts[el.id] = el.value;
+      el.classList.remove('good', 'bad');
+      feedback('fb-' + target, '');
+      save();
+    });
+  });
+  $('check-' + target).addEventListener('click', () => {
+    let n = 0; const hints = [];
+    rows.forEach(r => {
+      const el = $('m-' + r.id);
+      const ok = el.value === String(r.a);
+      el.classList.toggle('good', ok);
+      el.classList.toggle('bad', !ok);
+      if (ok) n++; else hints.push(r.h);
+    });
+    const ok = n === rows.length;
+    feedback('fb-' + target, n + '/' + rows.length + ' câu đúng. ' + (ok ? 'Em đã ghép chính xác toàn bộ!' : hints.slice(0, 3).join(' ')), ok);
+    if (ok && station) award(station, label);
+  });
+}
+
+(CONFIG.activities || []).forEach(a => {
+  if (a.type === 'matching') mountMatching(a.target, a.rows, a.options, a.station, a.label);
+  else mountQuestions(a.target, a.rows, a.station, a.label);
+});
+
+$$('[data-draft]').forEach(el => {
+  el.value = typeof data.drafts[el.id] === 'string' ? data.drafts[el.id] : '';
+  el.addEventListener('input', () => { data.drafts[el.id] = el.value; save(); });
+});
+$$('[data-check]').forEach(el => {
+  const k = el.dataset.check;
+  el.checked = data.checks[k] === true;
+  el.addEventListener('change', () => { data.checks[k] = el.checked; save(); });
+});
+$$('[data-report]').forEach(el => el.addEventListener('click', exportReport));
+$$('[data-print]').forEach(el => el.addEventListener('click', () => window.print()));
+
+if ($('full-btn')) {
+  $('full-btn').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+}
+if ($('reset-open')) {
+  $('reset-open').addEventListener('click', () => $('reset-dialog').showModal());
+  $('reset-cancel').addEventListener('click', () => $('reset-dialog').close());
+  $('reset-confirm').addEventListener('click', () => {
+    try { localStorage.removeItem(STORAGE); } catch(e) {}
+    location.reload();
+  });
+}
+if ('IntersectionObserver' in window) {
+  const ob = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        $$('.sidenav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    }
+  }, {rootMargin: '-12% 0px -65% 0px'});
+  $$('main > section[id]').forEach(s => ob.observe(s));
+}
+updateProgress();
+save();
+
+
+// --- Lab 3A: 3-Layer Stack & Alpha Channel (SGK tr. 130) ---
+const c27L = $('canvas27-layer'), ctx27L = c27L.getContext('2d');
+function makeLayerCanvas(drawFn) {
+  const c = document.createElement('canvas');
+  c.width = c27L.width; c.height = c27L.height;
+  drawFn(c.getContext('2d'), c.width, c.height);
+  return c;
+}
+function drawFlower(ctx, W, H, hasAlpha) {
+  ctx.clearRect(0, 0, W, H);
+  if (!hasAlpha) { ctx.fillStyle = '#e7f4ea'; ctx.fillRect(0, 0, W, H); }
+  ctx.strokeStyle = '#2f7a49'; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(W*0.32, H*0.52); ctx.lineTo(W*0.32, H*0.88); ctx.stroke();
+  for (let i = 0; i < 6; i++) {
+    const a = (i * Math.PI) / 3;
+    ctx.fillStyle = '#e85d75';
+    ctx.beginPath();
+    ctx.ellipse(W*0.32 + Math.cos(a)*28, H*0.42 + Math.sin(a)*28, 22, 16, a, 0, Math.PI*2);
+    ctx.fill();
+  }
+  ctx.fillStyle = '#f4c85d';
+  ctx.beginPath(); ctx.arc(W*0.32, H*0.42, 16, 0, Math.PI*2); ctx.fill();
+}
+function drawAppleL(ctx, W, H, hasAlpha) {
+  ctx.clearRect(0, 0, W, H);
+  if (!hasAlpha) { ctx.fillStyle = '#fff5e4'; ctx.fillRect(0, 0, W, H); }
+  ctx.fillStyle = '#d94038';
+  ctx.beginPath(); ctx.arc(W*0.52, H*0.55, 52, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#5da844';
+  ctx.beginPath(); ctx.ellipse(W*0.56, H*0.34, 20, 10, -0.5, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#633c1f'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(W*0.52, H*0.38); ctx.lineTo(W*0.53, H*0.26); ctx.stroke();
+}
+function drawTableL(ctx, W, H, hasAlpha) {
+  ctx.clearRect(0, 0, W, H);
+  if (!hasAlpha) { ctx.fillStyle = '#dfeae9'; ctx.fillRect(0, 0, W, H); }
+  ctx.fillStyle = '#8b5732';
+  ctx.fillRect(W*0.18, H*0.54, W*0.64, 22);
+  ctx.fillStyle = '#6c4224';
+  ctx.fillRect(W*0.23, H*0.61, 16, 84);
+  ctx.fillRect(W*0.73, H*0.61, 16, 84);
+  ctx.fillStyle = '#17323b'; ctx.font = 'bold 13px Segoe UI';
+  ctx.fillText('Lớp 3: Chiếc bàn', W*0.37, H*0.49);
+}
+
+let layers27 = [];
+let selIdx27 = 0; // index 0 = top layer
+let layerActions27 = 0;
+
+function initLayers27() {
+  layers27 = [
+    {id: 'L3', name: 'Lớp 3 · Chiếc bàn', visible: true, alpha: false, opacity: 100, draw: drawTableL, cvs: null},
+    {id: 'L2', name: 'Lớp 2 · Quả táo',   visible: true, alpha: true,  opacity: 100, draw: drawAppleL, cvs: null},
+    {id: 'L1', name: 'Lớp 1 · Bông hoa',  visible: true, alpha: false, opacity: 100, draw: drawFlower, cvs: null}
+  ];
+  layers27.forEach(l => { l.cvs = makeLayerCanvas((c, w, h) => l.draw(c, w, h, l.alpha)); });
+  selIdx27 = 0;
+  renderLayerUI27();
+  renderLayerCanvas27();
+}
+
+function renderLayerUI27() {
+  $('layer-stack-27').innerHTML = layers27.map((l, idx) =>
+    '<div class="layer-item' + (idx === selIdx27 ? ' selected' : '') + '" data-lidx="' + idx + '">' +
+    '<div><strong>' + esc(l.name) + '</strong><br><span class="small" style="color:#9eb5c0">' +
+    (l.alpha ? '✓ Có kênh Alpha' : '✕ Không có Alpha') + ' · Opacity ' + l.opacity + '%</span></div>' +
+    '<div class="layer-controls">' +
+    '<button type="button" data-eye="' + idx + '" title="Ẩn/hiện lớp">' + (l.visible ? '👁 Hiện' : '🙈 Ẩn') + '</button>' +
+    '<button type="button" data-up="' + idx + '"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
+    '<button type="button" data-down="' + idx + '"' + (idx === layers27.length - 1 ? ' disabled' : '') + '>↓</button>' +
+    '</div></div>'
+  ).join('');
+  const cur = layers27[selIdx27];
+  $('l27-status').textContent = 'Đang chọn: ' + cur.name + (cur.alpha ? ' (Có Alpha)' : ' (Không Alpha)');
+  $('l27-opacity').value = cur.opacity;
+  $('l27-op-v').textContent = cur.opacity + '%';
+}
+
+function renderLayerCanvas27() {
+  const W = c27L.width, H = c27L.height;
+  ctx27L.clearRect(0, 0, W, H);
+  // Lưới caro trong suốt nền
+  for (let y = 0; y < H; y += 14) {
+    for (let x = 0; x < W; x += 14) {
+      ctx27L.fillStyle = ((x + y) / 14) % 2 === 0 ? '#b7bfc4' : '#8a949b';
+      ctx27L.fillRect(x, y, 14, 14);
+    }
+  }
+  // Vẽ từ lớp dưới cùng lên lớp trên cùng
+  for (let i = layers27.length - 1; i >= 0; i--) {
+    const l = layers27[i];
+    if (!l.visible) continue;
+    ctx27L.save();
+    ctx27L.globalAlpha = l.opacity / 100;
+    ctx27L.drawImage(l.cvs, 0, 0);
+    ctx27L.restore();
+  }
+}
+
+function markLayerActivity(msg) {
+  layerActions27++;
+  feedback('l27-fb', msg, layerActions27 >= 2 ? true : null);
+  if (layerActions27 >= 2) award('layers27', 'Trạm 01 · Lớp ảnh & Kênh Alpha');
+}
+
+$('layer-stack-27').addEventListener('click', e => {
+  const eye = e.target.closest('[data-eye]');
+  const up = e.target.closest('[data-up]');
+  const dn = e.target.closest('[data-down]');
+  const row = e.target.closest('[data-lidx]');
+  if (eye) {
+    const i = Number(eye.dataset.eye);
+    layers27[i].visible = !layers27[i].visible;
+    renderLayerUI27(); renderLayerCanvas27();
+    markLayerActivity('Em vừa ' + (layers27[i].visible ? 'bật hiện' : 'tắt ẩn') + ' ' + layers27[i].name + '. Quan sát ảnh tổng hợp thay đổi!');
+    return;
+  }
+  if (up) {
+    const i = Number(up.dataset.up);
+    if (i > 0) { [layers27[i-1], layers27[i]] = [layers27[i], layers27[i-1]]; selIdx27 = i - 1; }
+    renderLayerUI27(); renderLayerCanvas27();
+    markLayerActivity('Đã đổi thứ tự lớp: lớp nằm trên che lớp nằm dưới.');
+    return;
+  }
+  if (dn) {
+    const i = Number(dn.dataset.down);
+    if (i < layers27.length - 1) { [layers27[i+1], layers27[i]] = [layers27[i], layers27[i+1]]; selIdx27 = i + 1; }
+    renderLayerUI27(); renderLayerCanvas27();
+    markLayerActivity('Đã đổi thứ tự lớp xuống dưới.');
+    return;
+  }
+  if (row) { selIdx27 = Number(row.dataset.lidx); renderLayerUI27(); }
+});
+$('l27-opacity').addEventListener('input', e => {
+  layers27[selIdx27].opacity = Number(e.target.value);
+  $('l27-op-v').textContent = layers27[selIdx27].opacity + '%';
+  renderLayerUI27(); renderLayerCanvas27();
+});
+$('l27-toggle-alpha').addEventListener('click', () => {
+  const l = layers27[selIdx27];
+  l.alpha = !l.alpha;
+  l.cvs = makeLayerCanvas((c, w, h) => l.draw(c, w, h, l.alpha));
+  renderLayerUI27(); renderLayerCanvas27();
+  markLayerActivity(l.name + ': đã ' + (l.alpha ? 'thêm kênh Alpha (Add Alpha Channel) — nền trở nên trong suốt thấy lớp dưới!' : 'xoá kênh Alpha (Remove Alpha Channel) — nền đục che lớp dưới.'));
+});
+$('l27-reset').addEventListener('click', initLayers27);
+
+let erasing27 = false;
+function eraseAt27(e) {
+  const r = c27L.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (c27L.width / r.width);
+  const y = (e.clientY - r.top) * (c27L.height / r.height);
+  const l = layers27[selIdx27];
+  const lctx = l.cvs.getContext('2d');
+  lctx.save();
+  if (l.alpha) {
+    lctx.globalCompositeOperation = 'destination-out';
+    lctx.beginPath(); lctx.arc(x, y, 22, 0, Math.PI*2); lctx.fill();
+  } else {
+    lctx.fillStyle = $('l27-bg').value;
+    lctx.beginPath(); lctx.arc(x, y, 22, 0, Math.PI*2); lctx.fill();
+  }
+  lctx.restore();
+  renderLayerCanvas27();
+}
+c27L.addEventListener('pointerdown', e => {
+  c27L.setPointerCapture(e.pointerId);
+  erasing27 = true; eraseAt27(e);
+  const l = layers27[selIdx27];
+  markLayerActivity(l.alpha ? 'Tẩy trên lớp CÓ kênh Alpha → tạo vùng trong suốt thấy lớp bên dưới!' : 'Tẩy trên lớp KHÔNG có kênh Alpha → lộ ra Màu nền (Background) như Hình 27.4!');
+});
+c27L.addEventListener('pointermove', e => { if (erasing27) eraseAt27(e); });
+c27L.addEventListener('pointerup', () => { erasing27 = false; });
+initLayers27();
+
+// --- Lab 3B: Clone vs Healing (Nhiệm vụ 1) ---
+const c27H = $('canvas27-heal'), ctx27H = c27H.getContext('2d', {willReadFrequently: true});
+let hTool = 'heal', hSrc = {x: 110, y: 72}, hDown = false, hDidHeal = false, hDidClone = false;
+
+function resetHealCanvas() {
+  const W = c27H.width, H = c27H.height;
+  const sky = ctx27H.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#3a82c9'); sky.addColorStop(1, '#84bee8');
+  ctx27H.fillStyle = sky; ctx27H.fillRect(0, 0, W, H);
+  // Tán lá cây bên trái (tạo ranh giới tương phản mạnh như Hình 27.7)
+  ctx27H.fillStyle = '#1f4f2b';
+  [[38,160,62],[82,195,55],[46,245,66],[108,255,50],[25,95,46]].forEach(([x,y,r]) => {
+    ctx27H.beginPath(); ctx27H.arc(x, y, r, 0, Math.PI*2); ctx27H.fill();
+  });
+  ctx27H.fillStyle = '#2c6b39';
+  [[65,175,32],[44,220,28],[90,235,25]].forEach(([x,y,r]) => {
+    ctx27H.beginPath(); ctx27H.arc(x, y, r, 0, Math.PI*2); ctx27H.fill();
+  });
+  // Dây điện vắt ngang bầu trời (xoá bằng Healing)
+  ctx27H.strokeStyle = '#1a2026'; ctx27H.lineWidth = 3.2;
+  ctx27H.beginPath(); ctx27H.moveTo(0, 68); ctx27H.quadraticCurveTo(240, 125, W, 86); ctx27H.stroke();
+  ctx27H.lineWidth = 2.2;
+  ctx27H.beginPath(); ctx27H.moveTo(0, 118); ctx27H.quadraticCurveTo(260, 162, W, 132); ctx27H.stroke();
+  // Gạch đen dày sát tán lá cây (so sánh Healing lem vs Clone sạch — Hình 27.7)
+  ctx27H.fillStyle = '#161b1f';
+  ctx27H.fillRect(118, 178, 185, 16);
+  ctx27H.fillStyle = 'rgba(255,255,255,0.85)'; ctx27H.font = 'bold 11px Segoe UI';
+  ctx27H.fillText('← Vạch đen sát lá (nên dùng Clone cọ nhỏ)', 122, 212);
+  ctx27H.fillText('Dây điện trên trời (dùng Healing) ↑', 250, 74);
+  drawSrcMarker();
+}
+
+let cleanSnapshot27 = null;
+function saveSnapshot27() { cleanSnapshot27 = ctx27H.getImageData(0, 0, c27H.width, c27H.height); }
+function drawSrcMarker() {
+  saveSnapshot27();
+  ctx27H.save();
+  ctx27H.strokeStyle = '#f4c85d'; ctx27H.lineWidth = 2;
+  ctx27H.beginPath(); ctx27H.arc(hSrc.x, hSrc.y, 10, 0, Math.PI*2); ctx27H.stroke();
+  ctx27H.beginPath(); ctx27H.moveTo(hSrc.x - 6, hSrc.y); ctx27H.lineTo(hSrc.x + 6, hSrc.y);
+  ctx27H.moveTo(hSrc.x, hSrc.y - 6); ctx27H.lineTo(hSrc.x, hSrc.y + 6); ctx27H.stroke();
+  ctx27H.restore();
+}
+function stampAt(x, y) {
+  if (cleanSnapshot27) ctx27H.putImageData(cleanSnapshot27, 0, 0);
+  const rad = Number($('h27-size').value) || 20;
+  // Lấy màu mẫu từ điểm nguồn trên bầu trời
+  const sp = ctx27H.getImageData(Math.max(0, Math.min(c27H.width-1, Math.round(hSrc.x))), Math.max(0, Math.min(c27H.height-1, Math.round(hSrc.y))), 1, 1).data;
+  if (hTool === 'clone') {
+    ctx27H.fillStyle = `rgb(${sp[0]},${sp[1]},${sp[2]})`;
+    ctx27H.beginPath(); ctx27H.arc(x, y, rad / 2, 0, Math.PI*2); ctx27H.fill();
+    hDidClone = true;
+  } else {
+    // Healing: trộn nhẹ màu xung quanh (gần lá cây sẽ thấy lem hơi xanh!)
+    const nearLeaf = x < 165 && y > 130;
+    const grd = ctx27H.createRadialGradient(x, y, 2, x, y, rad * 0.72);
+    if (nearLeaf) {
+      grd.addColorStop(0, `rgba(${Math.round(sp[0]*0.75+30)},${Math.round(sp[1]*0.82+28)},${Math.round(sp[2]*0.72)},0.75)`);
+      grd.addColorStop(1, 'rgba(35,95,55,0)');
+    } else {
+      grd.addColorStop(0, `rgba(${sp[0]},${sp[1]},${sp[2]},0.92)`);
+      grd.addColorStop(1, `rgba(${sp[0]},${sp[1]},${sp[2]},0)`);
+    }
+    ctx27H.fillStyle = grd;
+    ctx27H.beginPath(); ctx27H.arc(x, y, rad * 0.72, 0, Math.PI*2); ctx27H.fill();
+    hDidHeal = true;
+  }
+  drawSrcMarker();
+  checkRetouchAward();
+}
+
+function pt27(e) {
+  const r = c27H.getBoundingClientRect();
+  return {x: (e.clientX - r.left) * (c27H.width / r.width), y: (e.clientY - r.top) * (c27H.height / r.height)};
+}
+c27H.addEventListener('pointerdown', e => {
+  c27H.setPointerCapture(e.pointerId);
+  const p = pt27(e);
+  if (e.ctrlKey) {
+    if (cleanSnapshot27) ctx27H.putImageData(cleanSnapshot27, 0, 0);
+    hSrc = p; drawSrcMarker();
+    feedback('h27-fb', 'Đã đặt vùng nguồn tại toạ độ (' + Math.round(p.x) + ', ' + Math.round(p.y) + '). Giờ thả phím Ctrl và tô lên dây điện/vạch đen!');
+    return;
+  }
+  hDown = true; stampAt(p.x, p.y);
+});
+c27H.addEventListener('pointermove', e => { if (hDown && !e.ctrlKey) { const p = pt27(e); stampAt(p.x, p.y); } });
+c27H.addEventListener('pointerup', () => { hDown = false; });
+
+$$('[data-htool]').forEach(btn => btn.addEventListener('click', () => {
+  hTool = btn.dataset.htool;
+  $$('[data-htool]').forEach(b => b.classList.toggle('active', b === btn));
+  $('nv1-27-tool-lbl').textContent = 'Công cụ: ' + (hTool === 'heal' ? 'Healing' : 'Clone');
+  if (hTool === 'clone') { $('h27-size').value = 12; $('h27-size-v').textContent = '12 px'; }
+}));
+$('h27-size').addEventListener('input', e => { $('h27-size-v').textContent = e.target.value + ' px'; });
+$('h27-pick-src').addEventListener('click', () => {
+  if (cleanSnapshot27) ctx27H.putImageData(cleanSnapshot27, 0, 0);
+  hSrc = {x: 240, y: 40}; drawSrcMarker();
+  feedback('h27-fb', 'Đã đặt nguồn ở vùng trời xanh (240, 40). Hãy kéo chuột xoá dây điện bằng Healing và xoá vạch đen sát lá bằng Clone!');
+});
+$('h27-reset').addEventListener('click', () => { resetHealCanvas(); feedback('h27-fb', 'Đã khôi phục ảnh ban đầu.'); });
+resetHealCanvas();
+
+// --- Lab 3C: Sky Replacement (Nhiệm vụ 2) ---
+const c27S = $('canvas27-sky'), ctx27S = c27S.getContext('2d');
+let skyStage = 0; // 0: original gray, 1: cleared alpha sky, 2: gradient only, 3: combined final
+function drawSkyScene() {
+  const W = c27S.width, H = c27S.height;
+  ctx27S.clearRect(0, 0, W, H);
+  // Nền caro nếu đang ở bước 1
+  if (skyStage === 1) {
+    for (let y = 0; y < H*0.42; y += 14) {
+      for (let x = 0; x < W; x += 14) {
+        ctx27S.fillStyle = ((x+y)/14)%2 === 0 ? '#aeb6bc' : '#7f8990';
+        ctx27S.fillRect(x, y, 14, 14);
+      }
+    }
+  } else if (skyStage === 0) {
+    ctx27S.fillStyle = '#c8cdd1'; ctx27S.fillRect(0, 0, W, H*0.44);
+  } else {
+    const grd = ctx27S.createLinearGradient(0, 0, 0, skyStage === 2 ? H : H*0.52);
+    grd.addColorStop(0, $('sky-c1').value);
+    grd.addColorStop(1, $('sky-c2').value);
+    ctx27S.fillStyle = grd; ctx27S.fillRect(0, 0, W, H);
+  }
+  if (skyStage === 2) {
+    // Đang ẩn lớp phong_canh để đổ gradient cho bau_troi (Hình 27.10)
+    ctx27S.strokeStyle = '#fff'; ctx27S.lineWidth = 2;
+    ctx27S.beginPath(); ctx27S.moveTo(W/2, 16); ctx27S.lineTo(W/2, H-16); ctx27S.stroke();
+    ctx27S.fillStyle = '#fff';
+    ctx27S.beginPath(); ctx27S.arc(W/2, 16, 5, 0, Math.PI*2); ctx27S.arc(W/2, H-16, 5, 0, Math.PI*2); ctx27S.fill();
+    ctx27S.font = 'bold 12px Segoe UI';
+    ctx27S.fillText('Lớp bau_troi · Gradient FG to BG', W/2 + 12, 42);
+    return;
+  }
+  // Cánh đồng hoa (lớp phong_canh)
+  ctx27S.fillStyle = '#48604f';
+  for (let x = 15; x < W; x += 42) {
+    ctx27S.beginPath(); ctx27S.arc(x, H*0.41, 22, 0, Math.PI*2); ctx27S.fill();
+  }
+  ctx27S.fillStyle = '#625ca0'; ctx27S.fillRect(0, H*0.42, W, H*0.2);
+  ctx27S.fillStyle = '#2d5738'; ctx27S.fillRect(0, H*0.60, W, H*0.40);
+  for (let i = 0; i < 60; i++) {
+    const fx = (i * 47 + 12) % (W - 16) + 8;
+    const fy = H*0.63 + ((i * 23) % Math.floor(H*0.33));
+    ctx27S.fillStyle = i % 2 ? '#d63e64' : '#b82d4d';
+    ctx27S.beginPath(); ctx27S.arc(fx, fy, 8, 0, Math.PI*2); ctx27S.fill();
+  }
+}
+$('sky-step-1').addEventListener('click', () => {
+  skyStage = 1; drawSkyScene();
+  feedback('sky27-fb', 'Bước 1–4: Nhân đôi thành lớp phong_canh → Add Alpha Channel → Free Select → Edit → Clear để phần trời thành trong suốt (Hình 27.9).');
+});
+$('sky-step-2').addEventListener('click', () => {
+  skyStage = 2; drawSkyScene();
+  feedback('sky27-fb', 'Bước 5–9: Tạo lớp bau_troi nằm dưới phong_canh, ẩn các lớp khác, đặt màu #4b9dde và #c1e6fb rồi kéo Gradient thẳng đứng (Hình 27.10).');
+});
+$('sky-step-3').addEventListener('click', () => {
+  skyStage = 3; drawSkyScene();
+  feedback('sky27-fb', 'Hoàn thành! Bật lại con mắt lớp phong_canh → nền trời xanh trong đã hiện lên phía sau cánh đồng hoa (Hình 27.11)!', true);
+  checkRetouchAward();
+});
+['sky-c1','sky-c2'].forEach(id => $(id).addEventListener('input', () => { if (skyStage >= 2) drawSkyScene(); }));
+function checkRetouchAward() {
+  if ((hDidHeal || hDidClone) && skyStage === 3) {
+    award('retouch27', 'Trạm 03 · Thực hành Clone/Healing & Thay nền trời');
+  } else if (hDidHeal && hDidClone) {
+    feedback('h27-fb', 'Rất tốt! Em đã thử cả Healing và Clone. Hoàn tất thêm Nhiệm vụ 2 (Thay nền trời) bên dưới để nhận +25 XP!', true);
+  }
+}
+drawSkyScene();
+
+</script>
+</body>
+</html>

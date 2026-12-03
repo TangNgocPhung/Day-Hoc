@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e36">
+<meta name="description" content="Tin học 10 - Chủ đề 4: Ứng dụng tin học - Bài 14: Làm việc với đối tượng đường và văn bản. Công cụ Pen, Node, điểm neo trơn/góc, Put on Path và thực hành Inkscape.">
+<title>Bài 14 · Làm việc với đối tượng đường và văn bản | Tin học 10</title>
+<style>
+:root{
+  --bg:#f5f5ef;--paper:#ffffff;--ink:#173e36;--text:#283b36;--muted:#5c6f66;
+  --line:#d9e2d8;--accent:#dcf68a;--green:#245d49;--soft:#edf3ea;--warm:#fff3d6;
+  --orange:#c9502d;--blue:#2a6592;--red:#a72d35;--gold:#f3c84d;--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+a{color:inherit}
+.shell{max-width:1220px;margin:auto;padding:0 28px}
+.top{position:sticky;top:0;z-index:20;background:rgba(245,245,239,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.brand b{display:inline-grid;place-items:center;background:var(--ink);color:var(--accent);width:36px;height:36px;border-radius:10px;font-size:15px}
+.nav{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.nav a{padding:7px 11px;text-decoration:none;font-size:13.5px;font-weight:700;border-radius:9px;color:var(--ink);white-space:nowrap}
+.nav a:hover{background:var(--soft)}
+.tools{display:flex;gap:7px}
+.icon-btn{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--ink)}
+.icon-btn:hover{border-color:var(--green);background:var(--soft)}
+.crumb{font-size:13.5px;margin:18px 0 0;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumb a{text-decoration:none;font-weight:600;color:var(--green)}
+.crumb a:hover{text-decoration:underline}
+.lesson-switcher{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.lesson-switcher a,.lesson-switcher span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);text-decoration:none;background:var(--paper);font-weight:700}
+.lesson-switcher .cur{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;gap:40px;align-items:center;padding:30px 0 36px}
+.eyebrow{font-size:12px;letter-spacing:1.8px;font-weight:800;color:var(--orange);text-transform:uppercase}
+h1{font-size:clamp(36px,4.8vw,56px);line-height:1.1;letter-spacing:-1.8px;margin:14px 0 16px;color:var(--ink)}
+h1 em{font-style:normal;background:var(--accent);padding:0 8px;border-radius:10px}
+.lead{font-size:17.5px;color:var(--muted);max-width:560px;margin:0 0 18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:11px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;transition:transform .15s,background .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px);background:#265646}
+.btn.light{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.light:hover:not(:disabled){background:var(--soft);border-color:var(--green)}
+.btn.lime{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.hero-art{background:var(--ink);color:#dce9e0;border-radius:24px;padding:20px;box-shadow:0 14px 0 #dfe6d9;border:1px solid #284f44}
+.hero-art svg{width:100%;height:auto;display:block;border-radius:14px;background:#f7f8f2}
+.art-foot{margin-top:12px;display:flex;justify-content:space-between;font-size:12.5px;color:#b9d1c5;gap:10px;flex-wrap:wrap}
+.art-foot b{color:var(--accent)}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 46px}
+.goal{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px 17px;font-size:15px}
+.goal b{font-size:21px;color:var(--orange);line-height:1.2}
+section{margin-bottom:58px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.kicker{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kicker b{background:var(--ink);color:var(--accent);width:28px;height:28px;border-radius:8px;display:inline-grid;place-items:center;letter-spacing:0}
+h2{font-size:clamp(25px,3vw,33px);line-height:1.22;letter-spacing:-.7px;color:var(--ink);margin:8px 0 0}
+h3{font-size:19.5px;line-height:1.35;color:var(--ink);margin:0 0 11px}
+h4{font-size:16px;color:var(--ink);margin:14px 0 8px}
+p{margin:0 0 13px}
+.tag{font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--ink);white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.wide{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}
+.card.tint{background:var(--soft)}
+.intro{color:var(--muted);font-size:15px}
+.small{font-size:13px;color:var(--muted)}
+.callout{background:#e8f1e9;border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.callout.remember{background:#fff8e1;border:1px dashed #e2bd62;border-left:4px dashed #d69d1e;border-radius:12px}
+.callout.activity{background:#fff5eb;border-left:4px solid var(--orange)}
+.act-badge{display:inline-block;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:3px 9px;border-radius:6px;margin-bottom:8px}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--ink);font-weight:700}
+kbd{font:12.5px Consolas,monospace;border:1px solid #c4cfc2;border-bottom-width:3px;border-radius:6px;padding:1px 6px;background:#fafbf7;color:var(--ink);white-space:nowrap}
+code{font-family:Consolas,monospace;font-size:.92em;background:#ebf1e8;padding:2px 6px;border-radius:6px;color:var(--ink)}
+.feedback{margin-top:12px;padding:12px 15px;border-radius:11px;background:#e6f2e8;border-left:4px solid var(--green);font-size:14.5px}
+.feedback.error{background:#fff0eb;border-left-color:var(--red);color:#8f252c}
+.feedback:empty{display:none}
+.choices{display:grid;gap:9px;margin-top:10px}
+.choices.two{grid-template-columns:1fr 1fr}
+.choice-btn{text-align:left;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-size:14.5px;font-weight:500}
+.choice-btn:hover{border-color:var(--green);background:var(--soft)}
+.choice-btn.right{border:2px solid #267b45;background:#e4f5e9;font-weight:600}
+.choice-btn.wrong{border:2px solid var(--red);background:#ffefec}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:11px}
+summary{cursor:pointer;font-weight:700;color:var(--green);font-size:14.5px}
+
+.pill-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pill-tabs button{padding:8px 14px;border-radius:11px;border:1px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink);font-size:14px}
+.pill-tabs button[aria-pressed=true]{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+
+.demo-svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:14px;touch-action:none;user-select:none}
+.ctrl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ctrl-grid label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.ctrl-grid input,.ctrl-grid select{padding:7px 9px;border:1px solid #c1cec0;border-radius:8px;background:#fff;width:100%}
+.ctrl-grid input[type=color]{height:36px;padding:2px}
+.ctrl-grid input[type=range]{padding:0;accent-color:var(--green)}
+.node-toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.nt-item{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:13.5px}
+.nt-item b{display:block;color:var(--ink);margin-bottom:4px}
+
+.practice-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;align-items:stretch}
+.stage-card{background:#eef3ea;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage-card svg{width:100%;max-height:300px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.step-dots{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.step-dots button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink)}
+.step-dots button[aria-current=step]{background:var(--green);color:#fff;border-color:var(--green)}
+.step-dots button.done{background:var(--accent);border-color:var(--green)}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;margin-top:10px;cursor:pointer}
+.checkline input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
+
+.mini-art{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.mini-art svg{width:100%;max-width:220px;height:170px;display:block;margin:0 auto 10px;background:#fff;border-radius:10px;border:1px solid var(--line)}
+
+.quiz-item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;background:var(--paper)}
+.quiz-item legend{font-weight:700;color:var(--ink);padding:0 6px;font-size:15.5px}
+.q-opt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--soft);margin:7px 0;cursor:pointer;font-size:15px}
+.q-opt input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
+.score-pill{font-size:28px;font-weight:800;color:var(--green);margin:14px 0 0}
+
+.end-card{background:var(--ink);color:#dfece4;border-radius:22px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.end-card h3{color:var(--accent);margin:0 0 6px}
+.end-card p{margin:0;font-size:14.5px}
+footer{padding:24px 0 36px;border-top:1px solid var(--line);margin-top:32px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+@media(max-width:960px){
+  .hero,.grid,.practice-grid{grid-template-columns:1fr}
+  .goals,.grid.three,.node-toolbar{grid-template-columns:1fr 1fr}
+  .top-row{flex-wrap:wrap;padding:10px 0}
+  .nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+}
+@media(max-width:600px){
+  .shell{padding:0 16px}
+  .goals,.grid.three,.node-toolbar,.choices.two,.ctrl-grid{grid-template-columns:1fr}
+}
+@media print{
+  .top,.tools,.actions,.pill-tabs,.step-dots,.ctrl-grid,#quizActions,.lesson-switcher{display:none!important}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .card{break-inside:avoid}
+  .hero-art,.end-card{background:#f2f2f2;color:#000;box-shadow:none}
+  .hero-art b,.end-card h3{color:#000}
+  details>*{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-row">
+    <a href="#top" class="brand"><b>14</b> Tin học 10</a>
+    <nav class="nav" aria-label="Điều hướng bài học">
+      <a href="#doi-tuong-duong">Đối tượng đường</a>
+      <a href="#tinh-chinh">Tinh chỉnh điểm neo</a>
+      <a href="#van-ban">Văn bản &amp; Put on Path</a>
+      <a href="#thuc-hanh">Thực hành</a>
+      <a href="#luyen-tap">Luyện tập</a>
+      <a href="#tu-kiem-tra">Tự kiểm tra</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="printBtn" type="button">In bài</button>
+      <button class="icon-btn" id="fullBtn" type="button">⛶ Trình chiếu</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="top">
+  <div class="crumb">
+    <a href="index.html">← Thư viện bài giảng</a>
+    <span>/</span>
+    <span>Chủ đề 4: Ứng dụng tin học</span>
+    <div class="lesson-switcher" aria-label="Các bài trong Chủ đề 4">
+      <a href="bai12.html">Bài 12</a>
+      <a href="bai13.html">Bài 13</a>
+      <span class="cur">Bài 14</span>
+      <a href="bai15.html">Bài 15</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Chủ đề 4 · Ứng dụng tin học · SGK trang 75–81</div>
+      <h1>Điều khiển điểm neo,<br>uốn chữ theo <em>đường cong.</em></h1>
+      <p class="lead"><strong>Bài 14: Làm việc với đối tượng đường và văn bản.</strong> Chuyển hình khối thành đường tự do, làm chủ điểm neo trơn – neo góc và đặt văn bản uốn lượn theo hình.</p>
+      <div class="actions">
+        <a class="btn" href="#tinh-chinh">Kéo điểm neo trực tiếp →</a>
+        <a class="btn light" href="#van-ban">Thử Text / Put on Path</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 500 300" role="img" aria-label="Minh hoạ đường cong Bézier, điểm neo và văn bản uốn theo đường cong">
+        <defs>
+          <path id="heroArc" d="M 275,92 Q 375,148 475,92"/>
+        </defs>
+        <rect width="500" height="300" fill="#f7f8f2"/>
+        <!-- Left: Bezier curve with control handles -->
+        <rect x="18" y="20" width="222" height="260" rx="14" fill="#eef4ee" stroke="#c3d4c7"/>
+        <text x="129" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#173e36">ĐOẠN CONG &amp; ĐIỂM NEO</text>
+        <path d="M48,205 C62,75 186,88 214,205" fill="none" stroke="#173e36" stroke-width="3.5"/>
+        <line x1="48" y1="205" x2="62" y2="75" stroke="#2a6592" stroke-width="1.6"/>
+        <line x1="214" y1="205" x2="186" y2="88" stroke="#2a6592" stroke-width="1.6"/>
+        <circle cx="62" cy="75" r="5.5" fill="#fff" stroke="#c9502d" stroke-width="2.2"/>
+        <circle cx="186" cy="88" r="5.5" fill="#fff" stroke="#c9502d" stroke-width="2.2"/>
+        <polygon points="48,197 56,205 48,213 40,205" fill="#245d49"/>
+        <polygon points="214,197 222,205 214,213 206,205" fill="#245d49"/>
+        <text x="129" y="242" text-anchor="middle" font-size="11.5" fill="#c9502d" font-weight="700">○ Điểm chỉ hướng (tiếp tuyến)</text>
+        <text x="129" y="262" text-anchor="middle" font-size="11.5" fill="#245d49" font-weight="700">◆ Điểm đầu mút / Điểm neo</text>
+        <!-- Right: Text on path & bunting -->
+        <rect x="260" y="20" width="222" height="260" rx="14" fill="#fff8ec" stroke="#e4cfa5"/>
+        <text x="371" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="#173e36">TEXT / PUT ON PATH</text>
+        <path d="M275,92 Q375,148 475,92" fill="none" stroke="#d8c3a5" stroke-dasharray="4 3"/>
+        <text font-size="15" font-weight="800" fill="#d94d26">
+          <textPath href="#heroArc" startOffset="50%" text-anchor="middle">CHÚC MỪNG NĂM MỚI!</textPath>
+        </text>
+        <g transform="translate(278,125)">
+          <polygon points="0,0 44,24 6,52" fill="#f3d447"/>
+          <polygon points="44,24 94,35 58,72" fill="#82c459"/>
+          <polygon points="94,35 144,24 118,74" fill="#f05a30"/>
+          <polygon points="144,24 188,0 176,52" fill="#2c9268"/>
+        </g>
+        <text x="371" y="256" text-anchor="middle" font-size="11.5" fill="#5c6f66">Đặt chữ uốn theo đường cong (H.14.13)</text>
+      </svg>
+      <div class="art-foot"><span>Pen · Node (Trơn / Góc) · Object to Path · Put on Path</span><b>Chủ đề 4 · Tiết 43, 44</b></div>
+    </div>
+  </div>
+
+  <div class="goals">
+    <div class="goal"><b>01</b><div><strong>Nắm thao tác chỉnh sửa hình:</strong> Phân biệt hình khối và đối tượng dạng đường; biết vai trò của điểm neo trơn, điểm neo góc và điểm chỉ hướng.</div></div>
+    <div class="goal"><b>02</b><div><strong>Vẽ đường cong &amp; xử lí văn bản:</strong> Vẽ, tinh chỉnh được đường cong mong muốn; tuỳ chỉnh từng kí tự và đặt văn bản theo đường dẫn.</div></div>
+  </div>
+
+  <!-- KHỞI ĐỘNG & MỤC 1 -->
+  <section id="doi-tuong-duong">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>01</b> Khởi động &amp; Mục 1 · Đối tượng dạng đường</div>
+        <h2>Từ hình khối cố định đến đối tượng tự do dạng đường</h2>
+      </div>
+      <span class="tag">SGK trang 75–76</span>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="callout activity">
+        <span class="act-badge">Khởi động (trang 75)</span>
+        <p style="margin-bottom:8px"><strong>Cần ít nhất bao nhiêu điểm để xác định một đường thẳng? Đường parabol? Đường elip?</strong></p>
+        <details style="border-top:0;margin-top:6px;padding-top:0">
+          <summary>Xem gợi ý liên hệ toán học → đồ hoạ vectơ</summary>
+          <p style="margin-top:8px">Trong mặt phẳng: một <strong>đường thẳng</strong> xác định bởi ít nhất <strong>2 điểm</strong> phân biệt; một <strong>parabol</strong> (dạng y = ax² + bx + c) xác định bởi <strong>3 điểm</strong> không thẳng hàng; một <strong>đường elip</strong> tổng quát xác định bởi <strong>5 điểm</strong>. Tương tự, trong Inkscape, mỗi <strong>đoạn cong Bézier</strong> được biểu diễn chặt chẽ bởi <strong>4 điểm</strong>: 2 điểm đầu mút và 2 điểm điều khiển!</p>
+        </details>
+      </div>
+
+      <div class="callout activity" style="margin-top:16px">
+        <span class="act-badge">Hoạt động 1 · So sánh hai hình chữ nhật (Hình 14.1 &amp; 14.2)</span>
+        <div class="grid" style="align-items:center">
+          <div>
+            <p>Quan sát <strong>Hình 14.1a</strong> (hình khối chữ nhật) và <strong>Hình 14.1b</strong> (đối tượng đường hình chữ nhật):</p>
+            <ul class="small" style="color:var(--ink)">
+              <li><strong>Hình khối (14.1a → 14.2b):</strong> Có 2 tay nắm vuông chỉnh kích thước và 1 nút tròn chỉnh độ bo góc đều ở cả 4 góc; khi điều chỉnh vẫn giữ nguyên đặc trưng hình chữ nhật.</li>
+              <li><strong>Đối tượng đường (14.1b → 14.2c, d):</strong> Có 4 điểm neo góc độc lập; có thể kéo uốn từng cạnh riêng biệt thành các hình dạng tự do khác nhau!</li>
+            </ul>
+          </div>
+          <svg viewBox="0 0 420 135" style="width:100%;background:#fff;border-radius:12px;border:1px solid #e6d3b3" role="img" aria-label="Hình 14.1 và 14.2 so sánh hình khối chữ nhật và đối tượng đường">
+            <!-- a) rect shape -->
+            <g transform="translate(18,22)">
+              <rect width="74" height="68" fill="none" stroke="#173e36" stroke-width="2"/>
+              <rect x="-4" y="-4" width="8" height="8" fill="#fff" stroke="#173e36"/>
+              <rect x="70" y="64" width="8" height="8" fill="#fff" stroke="#173e36"/>
+              <circle cx="74" cy="0" r="4.5" fill="#fff" stroke="#c9502d" stroke-width="1.8"/>
+              <text x="37" y="92" text-anchor="middle" font-size="11" fill="#5c6f66">a) Hình khối</text>
+            </g>
+            <!-- b) rounded rect -->
+            <g transform="translate(120,22)">
+              <rect width="74" height="68" rx="18" fill="none" stroke="#173e36" stroke-width="2"/>
+              <circle cx="74" cy="18" r="4.5" fill="#fff" stroke="#c9502d" stroke-width="1.8"/>
+              <text x="37" y="92" text-anchor="middle" font-size="11" fill="#5c6f66">b) Bo 4 góc đều</text>
+            </g>
+            <!-- c) path edited 1 -->
+            <g transform="translate(222,22)">
+              <path d="M0,4 Q37,-6 74,4 Q82,36 74,66 L0,68 Z" fill="none" stroke="#245d49" stroke-width="2"/>
+              <rect x="-4" y="0" width="7" height="7" fill="#5f74a8"/>
+              <rect x="70" y="0" width="7" height="7" fill="#5f74a8"/>
+              <rect x="-4" y="64" width="7" height="7" fill="#5f74a8"/>
+              <rect x="70" y="62" width="7" height="7" fill="#5f74a8"/>
+              <text x="37" y="92" text-anchor="middle" font-size="11" fill="#245d49" font-weight="700">c) Đường tự do</text>
+            </g>
+            <!-- d) path edited 2 -->
+            <g transform="translate(324,22)">
+              <path d="M0,18 Q37,-14 74,22 L74,68 L0,68 Z" fill="none" stroke="#245d49" stroke-width="2"/>
+              <polygon points="0,13 5,18 0,23 -5,18" fill="#c9502d"/>
+              <polygon points="74,17 79,22 74,27 69,22" fill="#c9502d"/>
+              <polygon points="0,63 5,68 0,73 -5,68" fill="#c9502d"/>
+              <polygon points="74,63 79,68 74,73 69,68" fill="#c9502d"/>
+              <text x="37" y="92" text-anchor="middle" font-size="11" fill="#245d49" font-weight="700">d) Uốn 1 cạnh</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <h4>Biểu diễn đoạn cong (Hình 14.3)</h4>
+          <p>Đối tượng đường (Path) được biểu diễn bởi một chuỗi các đoạn thẳng hoặc đoạn cong nối với nhau. Mỗi <strong>đoạn cong</strong> biểu diễn bởi <strong>4 điểm</strong>: <strong>2 điểm đầu mút</strong> và <strong>2 điểm điều khiển</strong>. Mỗi điểm điều khiển kết hợp với điểm đầu mút tương ứng tạo thành <strong>tiếp tuyến</strong> của đường cong tại điểm mút đó.</p>
+          <div class="callout remember">
+            <strong>Ghi nhớ:</strong> Đường cong thường được biểu diễn bởi một chuỗi các đoạn cong ghép với nhau.
+          </div>
+        </div>
+        <div>
+          <h4>4 bước vẽ đối tượng đường bằng công cụ Pen</h4>
+          <ol>
+            <li>Chọn công cụ <strong>Pen</strong> (vẽ đường cong Bézier và đoạn thẳng) trên hộp công cụ.</li>
+            <li>Chọn kiểu vẽ tạo đường cong trên thanh điều khiển thuộc tính.</li>
+            <li>Nháy chuột để đặt các <strong>điểm neo</strong> trên hình vẽ (có thể kết hợp nháy chuột và kéo thả để kéo luôn tay nắm cong).</li>
+            <li>Kết thúc đường bằng cách nhấn phím <kbd>Enter</kbd> hoặc <strong>nháy đúp chuột</strong> tại vị trí neo cuối cùng.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card tint" style="margin-top:14px">
+        <h4>Câu hỏi tự kiểm tra (trang 76): Để vẽ một hình chữ nhật góc tròn em nên dùng công cụ nào? Giải thích tại sao?</h4>
+        <div class="choices two" data-inline-q="m1q1">
+          <button class="choice-btn" data-ok="1">Dùng công cụ Hình vuông, hình chữ nhật rồi chỉnh bán kính bo góc Rx, Ry</button>
+          <button class="choice-btn" data-ok="0">Dùng công cụ Pen vẽ từng cạnh rồi kéo tay nắm cho cả 4 góc</button>
+        </div>
+        <div class="feedback" id="fb-m1q1" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC 2: TINH CHỈNH ĐƯỜNG + LAB 1 -->
+  <section id="tinh-chinh">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>02</b> Mục 2 · Công cụ tinh chỉnh đường (Node)</div>
+        <h2>Điểm neo trơn, điểm neo góc &amp; Phòng thí nghiệm Bézier</h2>
+      </div>
+      <span class="tag">SGK trang 76–77</span>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="grid" style="align-items:center">
+        <div>
+          <div class="callout activity" style="margin-top:0">
+            <span class="act-badge">Hoạt động 2 · Nhận dạng điểm neo (Hình 14.4)</span>
+            <p style="margin:0">Trên hình trái tim bên cạnh, các điểm neo tại <strong>đỉnh lõm giữa</strong> và <strong>mũi nhọn dưới</strong> có dạng <em>hình thoi</em> (điểm neo góc tạo góc gãy sắc); các điểm hai bên cánh cong có dạng <em>hình vuông/tròn</em> (điểm neo trơn tạo đường cong mượt).</p>
+          </div>
+          <ul>
+            <li><strong>Điểm neo trơn (smooth nodes):</strong> Thể hiện bởi <strong>hình vuông hay hình tròn</strong>; có hai đường chỉ hướng luôn <strong>cùng phương</strong> với nhau.</li>
+            <li><strong>Điểm neo góc (corner nodes):</strong> Thể hiện bởi <strong>một hình thoi</strong>; hai đường chỉ hướng độc lập tạo góc nhọn.</li>
+            <li>Độ cong tại mỗi điểm neo phụ thuộc vào <strong>điểm chỉ hướng</strong> và <strong>đường chỉ hướng</strong> tại điểm đó (Hình 14.5). Kéo thả điểm chỉ hướng bằng công cụ tinh chỉnh điểm (<strong>Node tool</strong>) để đổi độ cong.</li>
+          </ul>
+          <p><strong>3 bước chỉnh sửa điểm neo:</strong> Chọn công cụ tinh chỉnh điểm → Nháy chuột vào hình muốn sửa → Nháy vào điểm neo cần sửa rồi kéo thả điểm neo hoặc điểm chỉ hướng sang vị trí mới.</p>
+        </div>
+        <svg viewBox="0 0 360 250" class="demo-svg" role="img" aria-label="Hình 14.4 và 14.5 Điểm neo góc và điểm neo trơn trên hình trái tim">
+          <path d="M180,82 C155,34 86,44 86,105 C86,158 145,192 180,224 C215,192 274,158 274,105 C274,44 205,34 180,82 Z" fill="#fff5f5" stroke="#173e36" stroke-width="2.5"/>
+          <!-- handles at top corner -->
+          <line x1="180" y1="82" x2="155" y2="34" stroke="#2a6592" stroke-width="1.4"/>
+          <line x1="180" y1="82" x2="205" y2="34" stroke="#2a6592" stroke-width="1.4"/>
+          <circle cx="155" cy="34" r="4.5" fill="#fff" stroke="#c9502d" stroke-width="2"/>
+          <circle cx="205" cy="34" r="4.5" fill="#fff" stroke="#c9502d" stroke-width="2"/>
+          <!-- handles at left smooth node -->
+          <line x1="86" y1="62" x2="86" y2="148" stroke="#2a6592" stroke-width="1.4"/>
+          <circle cx="86" cy="62" r="4.5" fill="#fff" stroke="#2a6592" stroke-width="2"/>
+          <circle cx="86" cy="148" r="4.5" fill="#fff" stroke="#2a6592" stroke-width="2"/>
+          <!-- corner nodes (diamond) -->
+          <polygon points="180,74 188,82 180,90 172,82" fill="#c9502d"/>
+          <polygon points="180,216 188,224 180,232 172,224" fill="#c9502d"/>
+          <!-- smooth nodes (square) -->
+          <rect x="80" y="99" width="12" height="12" fill="#2a6592"/>
+          <rect x="268" y="99" width="12" height="12" fill="#2a6592"/>
+          <text x="18" y="25" font-size="12" font-weight="700" fill="#c9502d">◆ Điểm neo góc (Corner node)</text>
+          <text x="18" y="44" font-size="12" font-weight="700" fill="#2a6592">■ Điểm neo trơn (Smooth node — 2 tay nắm thẳng hàng)</text>
+        </svg>
+      </div>
+
+      <h4>Các biểu tượng trên thanh điều khiển thuộc tính của công cụ tinh chỉnh điểm (Hình 14.6)</h4>
+      <div class="node-toolbar">
+        <div class="nt-item"><b>+ Thêm điểm</b>Nháy vào đoạn giữa 2 điểm neo rồi chọn biểu tượng Thêm điểm.</div>
+        <div class="nt-item"><b>− Bỏ điểm</b>Chọn một hay nhiều điểm neo rồi chọn biểu tượng Bỏ điểm.</div>
+        <div class="nt-item"><b>⤓ Gộp điểm</b>Chọn hai hay nhiều điểm neo để nhập chung thành một điểm.</div>
+        <div class="nt-item"><b>⤢ Tách điểm</b>Tách 1 điểm neo thành 2 điểm rời nhau không có đường nối ở giữa.</div>
+        <div class="nt-item"><b>— Thêm liên kết</b>Thêm đoạn nối giữa 2 điểm neo chưa liên kết và còn dư liên kết.</div>
+        <div class="nt-item"><b>✂ Bỏ liên kết</b>Xoá bỏ đoạn đường nối sẵn giữa 2 điểm neo.</div>
+        <div class="nt-item"><b>∨ / ⌣ Đổi loại điểm neo</b>Chuyển đổi giữa điểm neo góc (nhọn) và các kiểu điểm neo trơn.</div>
+        <div class="nt-item"><b>▣→✎ Object to Path</b>Chuyển đối tượng hình khối thành đối tượng đường để chỉnh tự do.</div>
+      </div>
+
+      <div class="callout remember">
+        <strong>Ghi nhớ:</strong> Ta có thể tinh chỉnh đối tượng đường dựa vào điểm neo và các điểm, đường chỉ hướng.
+      </div>
+
+      <!-- Câu hỏi Hình 14.7 -->
+      <div class="card tint" style="margin-top:14px">
+        <h4>Câu hỏi tự kiểm tra (trang 77 · Hình 14.7): Hình 14.7 có mấy đoạn cong? Xác định điểm neo trơn và neo góc của hình.</h4>
+        <div class="grid" style="align-items:center">
+          <svg viewBox="0 0 320 130" style="width:100%;max-height:130px;background:#fff;border-radius:10px;border:1px solid var(--line)" role="img" aria-label="Hình 14.7 đường cong với 3 điểm neo">
+            <rect x="35" y="22" width="250" height="72" fill="none" stroke="#5386a8" stroke-dasharray="6 5"/>
+            <path d="M35,76 C68,26 112,34 155,76 C198,118 250,94 285,22" fill="none" stroke="#1e2a38" stroke-width="2.5"/>
+            <!-- handles -->
+            <line x1="35" y1="76" x2="68" y2="26" stroke="#2a6592"/>
+            <line x1="115" y1="36" x2="195" y2="116" stroke="#2a6592"/>
+            <line x1="285" y1="22" x2="255" y2="88" stroke="#2a6592"/>
+            <circle cx="68" cy="26" r="4.5" fill="#fff" stroke="#222" stroke-width="1.6"/>
+            <circle cx="115" cy="36" r="4.5" fill="#fff" stroke="#222" stroke-width="1.6"/>
+            <circle cx="195" cy="116" r="4.5" fill="#fff" stroke="#222" stroke-width="1.6"/>
+            <circle cx="255" cy="88" r="4.5" fill="#fff" stroke="#222" stroke-width="1.6"/>
+            <!-- nodes: left diamond, middle square, right diamond -->
+            <polygon points="35,69 42,76 35,83 28,76" fill="#3a4c7a"/>
+            <rect x="149" y="70" width="12" height="12" fill="#3a4c7a"/>
+            <polygon points="285,15 292,22 285,29 278,22" fill="#3a4c7a"/>
+          </svg>
+          <div>
+            <div class="choices" data-inline-q="m2q1">
+              <button class="choice-btn" data-ok="1">2 đoạn cong · 1 điểm neo trơn (ở giữa, hình vuông) và 2 điểm neo góc (ở hai đầu, hình thoi)</button>
+              <button class="choice-btn" data-ok="0">3 đoạn cong · 2 điểm neo trơn và 1 điểm neo góc</button>
+              <button class="choice-btn" data-ok="0">1 đoạn cong · tất cả đều là điểm neo trơn</button>
+            </div>
+            <div class="feedback" id="fb-m2q1" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAB 1: Interactive Bézier Node Editor -->
+    <div class="card">
+      <h3>Phòng thí nghiệm 1 · Kéo thả điểm neo &amp; điểm chỉ hướng Bézier</h3>
+      <p class="intro">Kéo trực tiếp <strong>điểm neo giữa</strong> hoặc <strong>hai chấm tròn cam (điểm chỉ hướng)</strong> để xem sự khác biệt giữa <em>Điểm neo trơn</em> (2 đường chỉ hướng luôn thẳng hàng cùng phương) và <em>Điểm neo góc</em> (2 đường chỉ hướng bẻ góc độc lập)!</p>
+      <div class="actions" style="margin-bottom:12px">
+        <button type="button" class="btn sm" id="nodeSmoothBtn">■ Chế độ: Điểm neo trơn (Smooth)</button>
+        <button type="button" class="btn sm light" id="nodeCornerBtn">◆ Chế độ: Điểm neo góc (Corner)</button>
+        <button type="button" class="btn sm light" id="nodeResetBtn">↺ Đặt lại</button>
+        <button type="button" class="btn sm light" id="dlCurveBtn">↓ Tải đường cong SVG</button>
+      </div>
+      <div class="grid" style="align-items:center">
+        <svg id="bezierSVG" viewBox="0 0 500 280" class="demo-svg" role="application" aria-label="Phòng thí nghiệm kéo thả điểm neo và tay nắm Bézier"></svg>
+        <div class="card tint">
+          <h4 style="margin-top:0">Quan sát trực tiếp</h4>
+          <div id="bezierStatus" class="small" style="color:var(--ink);font-size:14.5px"></div>
+          <p class="small" style="margin-top:12px"><strong>Mẹo thử nghiệm:</strong></p>
+          <ol class="small" style="color:var(--ink);padding-left:18px;margin:4px 0 0">
+            <li>Ở chế độ <strong>Điểm neo trơn</strong>, kéo một chấm cam: chấm cam đối diện tự xoay giữ thẳng hàng cùng phương → đường cong mượt liên tục.</li>
+            <li>Chuyển sang <strong>Điểm neo góc</strong> rồi kéo một chấm cam: tay nắm kia đứng yên → tạo đỉnh nhọn giống chữ V hoặc đỉnh trái tim!</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC 3: VĂN BẢN + LAB 2 -->
+  <section id="van-ban">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>03</b> Mục 3 · Đối tượng văn bản</div>
+        <h2>Tuỳ chỉnh từng kí tự &amp; Đặt văn bản theo đường cong</h2>
+      </div>
+      <span class="tag">SGK trang 78–79</span>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="callout activity">
+        <span class="act-badge">Hoạt động 3 · Tìm hiểu đối tượng văn bản (Hình 14.8)</span>
+        <div class="grid" style="align-items:center">
+          <div style="text-align:center">
+            <svg viewBox="0 0 280 180" style="width:100%;max-width:260px;background:#fff;border-radius:12px;border:1px solid #e6d3b3" role="img" aria-label="Hình 14.8a văn bản nằm ngang trên biểu tượng lá">
+              <text x="140" y="28" text-anchor="middle" font-size="8.6" font-weight="700" fill="#233b2d">TIẾT KIỆM ĐIỆN, NƯỚC LÀ GÓP PHẦN BẢO VỆ MÔI TRƯỜNG</text>
+              <circle cx="140" cy="108" r="54" fill="#63b154" stroke="#99d478" stroke-width="5"/>
+              <path d="M116,136 C112,92 142,74 172,72 C170,108 152,138 116,136 Z" fill="#3a8a35"/>
+              <path d="M116,136 Q142,108 164,82" fill="none" stroke="#8ad46b" stroke-width="2.5"/>
+            </svg>
+            <div class="small" style="margin-top:5px"><strong>a) Trình bày dòng thẳng</strong></div>
+          </div>
+          <div style="text-align:center">
+            <svg viewBox="0 0 280 180" style="width:100%;max-width:260px;background:#fff;border-radius:12px;border:1px solid #e6d3b3" role="img" aria-label="Hình 14.8b văn bản uốn cong vòng tròn quanh biểu tượng lá">
+              <defs><path id="logoCircle" d="M 140,90 m -66,0 a 66,66 0 1,1 132,0 a 66,66 0 1,1 -132,0"/></defs>
+              <circle cx="140" cy="90" r="52" fill="#63b154" stroke="#99d478" stroke-width="5"/>
+              <path d="M116,118 C112,74 142,56 172,54 C170,90 152,120 116,118 Z" fill="#3a8a35"/>
+              <path d="M116,118 Q142,90 164,64" fill="none" stroke="#8ad46b" stroke-width="2.5"/>
+              <text font-size="10.4" font-weight="800" fill="#2f6f2b" letter-spacing="1.1">
+                <textPath href="#logoCircle" startOffset="6%">TIẾT KIỆM ĐIỆN, NƯỚC LÀ GÓP PHẦN BẢO VỆ MÔI TRƯỜNG</textPath>
+              </text>
+            </svg>
+            <div class="small" style="margin-top:5px"><strong>b) Uốn theo vòng tròn (Put on Path)</strong> — sinh động, nổi bật như logo!</div>
+          </div>
+        </div>
+      </div>
+
+      <p>Để bổ sung đối tượng văn bản, chọn biểu tượng chữ <strong>A</strong> trên hộp công cụ. Ta có thể định dạng cả đoạn hoặc bôi đen <strong>từng phần / từng kí tự</strong> để chỉnh riêng trên thanh điều khiển thuộc tính (Hình 14.9–14.10):</p>
+      <ul>
+        <li><strong>4 ô đầu tiên (Hình 14.9):</strong> Phông chữ (<code>sans-serif</code>,...), kiểu chữ (bình thường / in nghiêng / in đậm / đậm nghiêng), cỡ chữ (<code>pt</code>) và khoảng cách giữa các dòng (<code>lines</code>).</li>
+        <li><strong>5 ô phía sau (Hình 14.10 &amp; Bảng trang 79):</strong></li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lệnh điều chỉnh</th><th>Ý nghĩa (thử trên cụm bôi đen <code>ĐIỆN, NƯỚC</code>)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Khoảng cách giữa các kí tự</strong> (<code>AA</code>)</td><td>Tăng/giảm khoảng trống giữa từng chữ cái (ví dụ <code>Đ I Ệ N ,  N Ư Ớ C</code>).</td></tr>
+            <tr><td><strong>Khoảng cách giữa các từ</strong></td><td>Tăng/giảm khoảng trống giữa các từ (ví dụ giãn rộng khoảng cách giữa <code>ĐIỆN,</code> và <code>NƯỚC</code>).</td></tr>
+            <tr><td><strong>Dịch cụm kí tự theo chiều ngang</strong></td><td>Đẩy phần văn bản được chọn dịch sang trái hoặc phải theo phương ngang.</td></tr>
+            <tr><td><strong>Dịch cụm kí tự theo chiều thẳng đứng</strong></td><td>Đẩy phần văn bản được chọn nhô lên cao hoặc hạ thấp xuống (tạo chữ nhấp nhô như Hình 14.17!).</td></tr>
+            <tr><td><strong>Xoay cụm kí tự được chọn</strong></td><td>Xoay từng kí tự đang chọn theo một góc (ví dụ <code>20 độ</code>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid">
+        <div class="callout">
+          <strong>3 lệnh quan trọng trong bảng chọn <code>Text</code>:</strong>
+          <ul style="margin:6px 0 0;padding-left:20px">
+            <li><code>Text / Remove Manual Kerns</code>: Bỏ toàn bộ các tuỳ chỉnh dịch chuyển/xoay/khoảng cách thủ công đã đặt.</li>
+            <li><code>Text / Put on Path</code>: Chọn đối tượng văn bản + đối tượng đường → đặt văn bản uốn lượn theo đường đó.</li>
+            <li><code>Text / Remove from Path</code>: Bỏ đặt văn bản theo đường, đưa chữ về lại dạng thẳng.</li>
+          </ul>
+        </div>
+        <div class="callout remember">
+          <strong>Ghi nhớ:</strong> Trong Inkscape, văn bản được bổ sung có thể tuỳ chỉnh theo từng kí tự và có thể đặt đoạn văn bản theo đường hoặc vào một khuôn dạng.
+        </div>
+      </div>
+
+      <div class="card tint" style="margin-top:14px">
+        <h4>Câu hỏi tự kiểm tra (trang 79): Phát biểu nào sau đây là SAI khi làm việc với đoạn văn bản trong Inkscape?</h4>
+        <div class="choices" data-inline-q="m3q1">
+          <button class="choice-btn" data-ok="0">A. Trong một đoạn văn có nhiều chữ ta có thể tô mỗi chữ bằng một màu khác nhau.</button>
+          <button class="choice-btn" data-ok="1">B. Nếu đặt đoạn văn uốn lượn theo một đường, ta không thể thay đổi định dạng đó.</button>
+          <button class="choice-btn" data-ok="0">C. Trong một đoạn văn có nhiều chữ, ta có thể tuỳ chỉnh để mỗi chữ độ cao thấp khác nhau.</button>
+          <button class="choice-btn" data-ok="0">D. Ta có thể đặt đoạn văn bản theo một khuôn dạng nhất định.</button>
+        </div>
+        <div class="feedback" id="fb-m3q1" role="status"></div>
+      </div>
+    </div>
+
+    <!-- LAB 2: Interactive Text & Put on Path Studio -->
+    <div class="card">
+      <h3>Phòng thí nghiệm 2 · Tuỳ chỉnh cụm kí tự &amp; Text / Put on Path</h3>
+      <div class="grid" style="align-items:start">
+        <div>
+          <svg id="textLabSVG" viewBox="0 0 460 250" class="demo-svg" role="img" aria-label="Mô phỏng tuỳ chỉnh văn bản và đặt chữ theo đường cong"></svg>
+          <div class="actions" style="margin-top:12px">
+            <button type="button" class="btn sm light" id="rmKernsBtn">Remove Manual Kerns</button>
+            <button type="button" class="btn sm light" id="presetH1413">🎉 Mẫu Chúc mừng năm mới</button>
+            <button type="button" class="btn sm" id="dlTextLab">↓ Tải SVG</button>
+          </div>
+        </div>
+        <div>
+          <div class="ctrl-grid">
+            <label>Chế độ đường dẫn (Put on Path)
+              <select id="tPathMode">
+                <option value="line">Dòng thẳng (chỉnh cụm bôi đen)</option>
+                <option value="arc">Put on Path · Đường cong võng (H.14.13)</option>
+                <option value="circle">Put on Path · Vòng tròn logo (H.14.8b)</option>
+                <option value="wave">Put on Path · Đường lượn sóng</option>
+              </select>
+            </label>
+            <label>Hiển thị đường dẫn
+              <select id="tShowPath">
+                <option value="yes">Hiện nét đường dẫn</option>
+                <option value="no">Đường dẫn không màu (ẩn nét)</option>
+              </select>
+            </label>
+            <label>Khoảng cách kí tự (px) <input type="range" id="tLetter" min="0" max="14" value="0"></label>
+            <label>Khoảng cách từ (px) <input type="range" id="tWord" min="0" max="24" value="0"></label>
+            <label>Dịch ngang cụm giữa (dx) <input type="range" id="tDx" min="-20" max="30" value="0"></label>
+            <label>Dịch dọc cụm giữa (dy) <input type="range" id="tDy" min="-25" max="30" value="0"></label>
+            <label>Xoay kí tự cụm giữa (°) <input type="range" id="tRot" min="-35" max="35" value="0"></label>
+            <label>Màu cụm nổi bật <input type="color" id="tCol" value="#d94d26"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THỰC HÀNH -->
+  <section id="thuc-hanh">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>04</b> Thực hành theo SGK (trang 79–81)</div>
+        <h2>Vẽ chiếc lá &amp; Viết chữ theo khuôn dạng hình</h2>
+      </div>
+      <span class="tag">Hình 14.11 – 14.14</span>
+    </div>
+    <div class="pill-tabs" id="taskTabs">
+      <button type="button" aria-pressed="true" data-task="0">Nhiệm vụ 1 · Vẽ chiếc lá (H.14.11 – 14.12)</button>
+      <button type="button" aria-pressed="false" data-task="1">Nhiệm vụ 2 · Viết chữ theo hình (H.14.13 – 14.14)</button>
+    </div>
+    <div class="practice-grid">
+      <div class="stage-card">
+        <svg id="practiceSVG" viewBox="0 0 440 280" role="img" aria-label="Minh hoạ từng bước thực hành Bài 14"></svg>
+        <span class="tag" id="practiceCap" style="margin-top:12px"></span>
+      </div>
+      <div class="card">
+        <div class="eyebrow" id="stepTag">BƯỚC 1 / 6</div>
+        <h3 id="stepTitle"></h3>
+        <p id="stepDesc"></p>
+        <div class="step-dots" id="stepDots"></div>
+        <div class="actions">
+          <button type="button" class="btn sm light" id="stepPrev">← Trước</button>
+          <button type="button" class="btn sm" id="stepNext">Tiếp →</button>
+          <button type="button" class="btn sm light" id="stepAuto">▶ Tự chạy</button>
+          <button type="button" class="btn sm light" id="stepDownload">↓ Tải mẫu SVG</button>
+        </div>
+        <label class="checkline"><input type="checkbox" id="stepCheck"> Em đã tự thực hiện bước này trên Inkscape.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUYỆN TẬP & VẬN DỤNG -->
+  <section id="luyen-tap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>05</b> Luyện tập &amp; Vận dụng (trang 81)</div>
+        <h2>Ứng dụng đường cong và chữ nghệ thuật</h2>
+      </div>
+      <span class="tag">Hình 14.15 – 14.17</span>
+    </div>
+    <div class="grid three">
+      <div class="mini-art">
+        <svg viewBox="0 0 200 180" role="img" aria-label="Hình 14.15 Vẽ hình con chuột">
+          <path d="M100,45 C80,32 118,22 92,10" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M100,152 C68,125 60,72 78,52 C90,42 110,42 122,52 C140,72 132,125 100,152 Z" fill="#f6f7f5" stroke="#1e1e1e" stroke-width="2.2"/>
+          <circle cx="91" cy="130" r="3.6" fill="#1e1e1e"/><circle cx="109" cy="130" r="3.6" fill="#1e1e1e"/>
+          <path d="M98,152 L65,146 M98,152 L66,162 M102,152 L135,146 M102,152 L134,162" stroke="#1e1e1e" stroke-width="1.3"/>
+        </svg>
+        <h4>Luyện tập 1 · Con chuột (H.14.15)</h4>
+        <p class="small">Tạo thân chuột tương tự chiếc lá ở Nhiệm vụ 1 (lật ngược đầu nhọn xuống dưới), thêm đuôi cong bằng <strong>Pen</strong>, hai mắt tròn và râu.</p>
+      </div>
+      <div class="mini-art">
+        <svg viewBox="0 0 200 180" role="img" aria-label="Hình 14.16 Vẽ chiếc lá cỏ bốn lá">
+          <defs><radialGradient id="clovG" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#3c7a36"/><stop offset="100%" stop-color="#8cc47b"/></radialGradient></defs>
+          <path d="M100,90 C92,124 85,145 92,168" fill="none" stroke="#366c2f" stroke-width="3" stroke-linecap="round"/>
+          <g transform="translate(100,82)" fill="url(#clovG)">
+            <path d="M0,0 C-18,-20 -30,-48 -14,-58 C-4,-63 0,-52 0,-48 C0,-52 4,-63 14,-58 C30,-48 18,-20 0,0 Z" transform="rotate(0)"/>
+            <path d="M0,0 C-18,-20 -30,-48 -14,-58 C-4,-63 0,-52 0,-48 C0,-52 4,-63 14,-58 C30,-48 18,-20 0,0 Z" transform="rotate(90)"/>
+            <path d="M0,0 C-18,-20 -30,-48 -14,-58 C-4,-63 0,-52 0,-48 C0,-52 4,-63 14,-58 C30,-48 18,-20 0,0 Z" transform="rotate(180)"/>
+            <path d="M0,0 C-18,-20 -30,-48 -14,-58 C-4,-63 0,-52 0,-48 C0,-52 4,-63 14,-58 C30,-48 18,-20 0,0 Z" transform="rotate(270)"/>
+          </g>
+        </svg>
+        <h4>Luyện tập 2 · Cỏ bốn lá (H.14.16)</h4>
+        <p class="small">Vẽ một cánh lá hình tim bằng Pen &amp; Node, tô chuyển sắc xanh lá, nhân bản xoay 90° ghép 4 cánh và thêm cuống cong.</p>
+      </div>
+      <div class="mini-art">
+        <svg viewBox="0 0 200 180" role="img" aria-label="Hình 14.17 Vẽ dưa hấu kèm chữ Mùa hè đã đến">
+          <g transform="translate(100,82)">
+            <path d="M-76,0 A76,72 0 0,0 76,0 Z" fill="#46a352"/>
+            <path d="M-68,0 A68,64 0 0,0 68,0 Z" fill="#dff0c8"/>
+            <path d="M-63,0 A63,59 0 0,0 63,0 Z" fill="#ea3d36"/>
+            <circle cx="-32" cy="18" r="3" fill="#2b1713"/><circle cx="-12" cy="36" r="3" fill="#2b1713"/><circle cx="14" cy="34" r="3" fill="#2b1713"/><circle cx="34" cy="18" r="3" fill="#2b1713"/><circle cx="0" cy="16" r="3" fill="#2b1713"/>
+          </g>
+          <!-- playful bite and bouncing text -->
+          <circle cx="128" cy="76" r="18" fill="#ffffff"/>
+          <text x="26" y="74" font-size="22" font-weight="800">
+            <tspan fill="#7d8f28">M</tspan><tspan fill="#5c9b38" dy="2">ù</tspan><tspan fill="#8a9625" dy="-2">a</tspan>
+            <tspan fill="#c47f22" dx="4">h</tspan><tspan fill="#d96726" dy="2">è</tspan>
+            <tspan fill="#e04f29" dx="4" dy="-3">đ</tspan><tspan fill="#c7394c" dy="9">ã</tspan>
+            <tspan fill="#96396b" dx="3" dy="8">đ</tspan><tspan fill="#c9364e" dy="-7">ế</tspan><tspan fill="#d96a26" dy="-9">n</tspan><tspan fill="#e09a26" dy="-4">!</tspan>
+          </text>
+        </svg>
+        <h4>Luyện tập 3 · Dưa hấu mùa hè (H.14.17)</h4>
+        <p class="small">Mở miếng dưa hấu Bài 13, dùng <code>Difference</code> khoét miếng cắn, gõ <code>"Mùa hè đã đến!"</code> và dịch chuyển dọc + đổi màu từng kí tự!</p>
+      </div>
+    </div>
+    <div class="card tint" style="margin-top:16px">
+      <div class="eyebrow">VẬN DỤNG (trang 81)</div>
+      <h4>Sưu tầm các mẫu logo đơn giản và vẽ lại mẫu</h4>
+      <p class="small" style="color:var(--ink);margin:0">Em hãy chọn một logo câu lạc bộ, trường học hoặc biểu tượng bảo vệ môi trường yêu thích, phân tích thành các hình khối, đường cong Bézier và dòng chữ uốn theo đường dẫn rồi thực hiện lại trên Inkscape.</p>
+    </div>
+  </section>
+
+  <!-- TỰ KIỂM TRA -->
+  <section id="tu-kiem-tra">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>06</b> Tự kiểm tra tổng hợp</div>
+        <h2>Kiểm tra kiến thức Bài 14</h2>
+      </div>
+      <span class="tag">10 câu trắc nghiệm · Chấm điểm ngay</span>
+    </div>
+    <div class="card">
+      <div id="quizWrap"></div>
+      <div class="actions" id="quizActions">
+        <button type="button" class="btn" id="gradeBtn">Chấm điểm</button>
+        <button type="button" class="btn light" id="resetQuizBtn">Làm lại</button>
+      </div>
+      <div class="score-pill" id="quizScore" role="status"></div>
+    </div>
+  </section>
+
+  <div class="end-card">
+    <div>
+      <h3>Bước cuối cùng: Bài 15 – Hoàn thiện hình ảnh đồ hoạ!</h3>
+      <p>Tổng hợp toàn bộ kỹ năng Chủ đề 4 để thiết kế hoàn chỉnh tờ rơi <strong>Hội sách Hà Nội</strong> và xuất ảnh PNG sắc nét.</p>
+    </div>
+    <a class="btn lime" href="bai15.html">Học tiếp Bài 15 →</a>
+  </div>
+
+  <footer>
+    <span>Tin học 10 · Chủ đề 4: Ứng dụng tin học · Bài 14 (SGK KNTT trang 75–81)</span>
+    <span>Trường THPT Nguyễn Khuyến · GV: Tăng Ngọc Phụng · Dùng được ngoại tuyến</span>
+  </footer>
+</main>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+$('#printBtn').onclick = () => window.print();
+$('#fullBtn').onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); };
+
+// 1. Inline checks
+const INLINE_FB = {
+  m1q1: ['Chính xác! Dùng công cụ Hình vuông, hình chữ nhật và chỉnh bán kính bo góc Rx, Ry giúp 4 góc bo tròn đều nhau chính xác, nhanh chóng và dễ sửa lại về sau.', 'Chưa tối ưu. Vẽ bằng Pen rồi chỉnh từng góc tốn công và khó đều 4 góc; nên dùng công cụ Hình chữ nhật có sẵn kết hợp thuộc tính Rx, Ry.'],
+  m2q1: ['Chính xác! Hình 14.7 gồm 3 điểm neo nối thành 2 đoạn cong: điểm ở giữa hình vuông là điểm neo trơn (2 đường chỉ hướng cùng phương), 2 điểm ở hai đầu hình thoi là điểm neo góc.', 'Chưa đúng. Quan sát kỹ Hình 14.7: có 3 điểm neo nên chia thành 2 đoạn cong; điểm giữa hình vuông là neo trơn, hai đầu hình thoi là neo góc.'],
+  m3q1: ['Chính xác! Phát biểu B là SAI — sau khi đặt văn bản theo đường bằng Text/Put on Path, ta vẫn có thể chỉnh tiếp phông, cỡ, màu, đường dẫn hoặc gỡ ra bằng Text/Remove from Path.', 'Chưa đúng. A, C, D đều đúng trong Inkscape; phát biểu B mới là phát biểu SAI!']
+};
+$$('[data-inline-q]').forEach(group => {
+  const id = group.dataset.inlineQ;
+  const fb = $('#fb-' + id);
+  group.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      group.querySelectorAll('button').forEach(b => b.classList.remove('right', 'wrong'));
+      const ok = btn.dataset.ok === '1';
+      btn.classList.add(ok ? 'right' : 'wrong');
+      fb.textContent = ok ? INLINE_FB[id][0] : INLINE_FB[id][1];
+      fb.classList.toggle('error', !ok);
+    };
+  });
+});
+
+// 2. Lab 1: Interactive Bézier Node Editor
+let nodeType = 'smooth';
+let bez = {
+  p0: { x: 60, y: 205 },
+  c0: { x: 105, y: 75 },
+  c1: { x: 185, y: 85 },
+  p1: { x: 250, y: 140 },
+  c2: { x: 315, y: 195 },
+  c3: { x: 400, y: 210 },
+  p2: { x: 440, y: 95 }
+};
+const bezInit = () => ({ p0: { x: 60, y: 205 }, c0: { x: 105, y: 75 }, c1: { x: 185, y: 85 }, p1: { x: 250, y: 140 }, c2: { x: 315, y: 195 }, c3: { x: 400, y: 210 }, p2: { x: 440, y: 95 } });
+
+function enforceSmooth(moved) {
+  if (nodeType !== 'smooth') return;
+  const p = bez.p1;
+  if (moved === 'c1') {
+    const dx = p.x - bez.c1.x, dy = p.y - bez.c1.y;
+    const len1 = Math.hypot(dx, dy) || 1;
+    const len2 = Math.hypot(bez.c2.x - p.x, bez.c2.y - p.y) || 60;
+    bez.c2.x = p.x + (dx / len1) * len2;
+    bez.c2.y = p.y + (dy / len1) * len2;
+  } else {
+    const dx = p.x - bez.c2.x, dy = p.y - bez.c2.y;
+    const len2 = Math.hypot(dx, dy) || 1;
+    const len1 = Math.hypot(bez.c1.x - p.x, bez.c1.y - p.y) || 60;
+    bez.c1.x = p.x + (dx / len2) * len1;
+    bez.c1.y = p.y + (dy / len2) * len1;
+  }
+}
+
+let bezPathStr = '';
+function renderBezier() {
+  const { p0, c0, c1, p1, c2, c3, p2 } = bez;
+  bezPathStr = `M${p0.x.toFixed(1)},${p0.y.toFixed(1)} C${c0.x.toFixed(1)},${c0.y.toFixed(1)} ${c1.x.toFixed(1)},${c1.y.toFixed(1)} ${p1.x.toFixed(1)},${p1.y.toFixed(1)} C${c2.x.toFixed(1)},${c2.y.toFixed(1)} ${c3.x.toFixed(1)},${c3.y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+  const midNode = nodeType === 'smooth'
+    ? `<rect data-pt="p1" x="${p1.x - 7}" y="${p1.y - 7}" width="14" height="14" fill="#2a6592" stroke="#fff" stroke-width="2" style="cursor:grab"/>`
+    : `<polygon data-pt="p1" points="${p1.x},${p1.y - 9} ${p1.x + 9},${p1.y} ${p1.x},${p1.y + 9} ${p1.x - 9},${p1.y}" fill="#c9502d" stroke="#fff" stroke-width="2" style="cursor:grab"/>`;
+  $('#bezierSVG').innerHTML = `
+    <path d="${bezPathStr}" fill="none" stroke="#173e36" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="${p0.x}" y1="${p0.y}" x2="${c0.x}" y2="${c0.y}" stroke="#89a8bd" stroke-dasharray="4 3"/>
+    <line x1="${p1.x}" y1="${p1.y}" x2="${c1.x}" y2="${c1.y}" stroke="#2a6592" stroke-width="1.8"/>
+    <line x1="${p1.x}" y1="${p1.y}" x2="${c2.x}" y2="${c2.y}" stroke="#2a6592" stroke-width="1.8"/>
+    <line x1="${p2.x}" y1="${p2.y}" x2="${c3.x}" y2="${c3.y}" stroke="#89a8bd" stroke-dasharray="4 3"/>
+    <circle data-pt="c0" cx="${c0.x}" cy="${c0.y}" r="6" fill="#fff" stroke="#7c98ad" stroke-width="2" style="cursor:grab"/>
+    <circle data-pt="c3" cx="${c3.x}" cy="${c3.y}" r="6" fill="#fff" stroke="#7c98ad" stroke-width="2" style="cursor:grab"/>
+    <circle data-pt="c1" cx="${c1.x}" cy="${c1.y}" r="7.5" fill="#fff" stroke="#c9502d" stroke-width="2.5" style="cursor:grab"/>
+    <circle data-pt="c2" cx="${c2.x}" cy="${c2.y}" r="7.5" fill="#fff" stroke="#c9502d" stroke-width="2.5" style="cursor:grab"/>
+    <polygon data-pt="p0" points="${p0.x},${p0.y - 7} ${p0.x + 7},${p0.y} ${p0.x},${p0.y + 7} ${p0.x - 7},${p0.y}" fill="#173e36" style="cursor:grab"/>
+    <polygon data-pt="p2" points="${p2.x},${p2.y - 7} ${p2.x + 7},${p2.y} ${p2.x},${p2.y + 7} ${p2.x - 7},${p2.y}" fill="#173e36" style="cursor:grab"/>
+    ${midNode}
+  `;
+  $('#bezierStatus').innerHTML = nodeType === 'smooth'
+    ? `<strong>Đang chọn: Điểm neo trơn (■)</strong> tại (${Math.round(p1.x)}, ${Math.round(p1.y)}). Hai đường chỉ hướng luôn thẳng hàng (cùng phương) tạo khúc nối cong trơn mượt.`
+    : `<strong>Đang chọn: Điểm neo góc (◆)</strong> tại (${Math.round(p1.x)}, ${Math.round(p1.y)}). Hai đường chỉ hướng độc lập nhau — kéo một chấm cam để bẻ gãy góc nhọn!`;
+}
+
+let activePt = null;
+function svgPt(svg, e) {
+  const pt = svg.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+$('#bezierSVG').addEventListener('pointerdown', e => {
+  const k = e.target.dataset.pt;
+  if (!k) return;
+  activePt = k;
+  e.target.setPointerCapture?.(e.pointerId);
+});
+$('#bezierSVG').addEventListener('pointermove', e => {
+  if (!activePt) return;
+  const p = svgPt($('#bezierSVG'), e);
+  const nx = Math.max(15, Math.min(485, p.x));
+  const ny = Math.max(15, Math.min(265, p.y));
+  if (activePt === 'p1') {
+    const dx = nx - bez.p1.x, dy = ny - bez.p1.y;
+    bez.p1.x = nx; bez.p1.y = ny;
+    bez.c1.x += dx; bez.c1.y += dy;
+    bez.c2.x += dx; bez.c2.y += dy;
+  } else {
+    bez[activePt].x = nx; bez[activePt].y = ny;
+    if (activePt === 'c1' || activePt === 'c2') enforceSmooth(activePt);
+  }
+  renderBezier();
+});
+window.addEventListener('pointerup', () => activePt = null);
+
+$('#nodeSmoothBtn').onclick = () => {
+  nodeType = 'smooth';
+  enforceSmooth('c1');
+  $('#nodeSmoothBtn').classList.remove('light');
+  $('#nodeCornerBtn').classList.add('light');
+  renderBezier();
+};
+$('#nodeCornerBtn').onclick = () => {
+  nodeType = 'corner';
+  $('#nodeCornerBtn').classList.remove('light');
+  $('#nodeSmoothBtn').classList.add('light');
+  renderBezier();
+};
+$('#nodeResetBtn').onclick = () => { bez = bezInit(); renderBezier(); };
+
+function downloadSVG(filename, inner, vb = '0 0 500 280') {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${inner}</svg>`;
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+  a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+}
+$('#dlCurveBtn').onclick = () => downloadSVG('duong_cong_bezier.svg', `<path d="${bezPathStr}" fill="none" stroke="#173e36" stroke-width="3.5" stroke-linecap="round"/>`);
+renderBezier();
+
+// 3. Lab 2: Interactive Text & Put on Path
+let lastTextSVG = '';
+function renderTextLab() {
+  const mode = $('#tPathMode').value;
+  const showPath = $('#tShowPath').value === 'yes';
+  const ls = Number($('#tLetter').value);
+  const ws = Number($('#tWord').value);
+  const dx = Number($('#tDx').value);
+  const dy = Number($('#tDy').value);
+  const rot = Number($('#tRot').value);
+  const col = $('#tCol').value;
+  const strokeAttr = showPath ? 'stroke="#2a6592" stroke-width="1.8" stroke-dasharray="5 4"' : 'stroke="none"';
+
+  if (mode === 'line') {
+    const rotStr = rot ? Array.from('ĐIỆN, NƯỚC').map(() => rot).join(' ') : '0';
+    lastTextSVG = `
+      <rect x="20" y="68" width="420" height="110" rx="10" fill="#f8faf5" stroke="#d5e0d4" stroke-dasharray="4 3"/>
+      <text x="34" y="128" font-size="14.5" font-weight="700" fill="#173e36">
+        <tspan>TIẾT KIỆM </tspan>
+        <tspan fill="${col}" letter-spacing="${ls}" word-spacing="${ws}" dx="${dx}" dy="${dy}" rotate="${rotStr}">ĐIỆN, NƯỚC</tspan>
+        <tspan dx="${-dx * 0.4}" dy="${-dy}"> LÀ GÓP PHẦN BẢO VỆ MÔI TRƯỜNG</tspan>
+      </text>
+      <text x="230" y="210" text-anchor="middle" font-size="12" fill="#5c6f66">Cụm đang chọn: "ĐIỆN, NƯỚC" · letter:${ls} · word:${ws} · dx:${dx} · dy:${dy} · rot:${rot}°</text>
+    `;
+  } else if (mode === 'arc') {
+    lastTextSVG = `
+      <defs><path id="tpArc" d="M 55,105 Q 230,205 405,105"/></defs>
+      <path d="M 55,105 Q 230,205 405,105" fill="none" ${strokeAttr}/>
+      <text font-size="25" font-weight="800" fill="${col}" letter-spacing="${ls}" word-spacing="${ws}">
+        <textPath href="#tpArc" startOffset="50%" text-anchor="middle">CHÚC MỪNG NĂM MỚI!</textPath>
+      </text>
+      <text x="230" y="226" text-anchor="middle" font-size="12" fill="#5c6f66">Text / Put on Path · Chữ uốn theo đường cong (Nhiệm vụ 2 – H.14.14)</text>
+    `;
+  } else if (mode === 'circle') {
+    lastTextSVG = `
+      <defs><path id="tpCir" d="M 230,122 m -76,0 a 76,76 0 1,1 152,0 a 76,76 0 1,1 -152,0"/></defs>
+      <circle cx="230" cy="122" r="56" fill="#63b154" stroke="#a6da88" stroke-width="4"/>
+      <path d="M204,150 C200,104 232,84 264,82 C262,120 242,152 204,150 Z" fill="#378532"/>
+      <circle cx="230" cy="122" r="76" fill="none" ${strokeAttr}/>
+      <text font-size="11.8" font-weight="800" fill="${col}" letter-spacing="${(1.1 + ls * 0.25).toFixed(1)}" word-spacing="${ws}">
+        <textPath href="#tpCir" startOffset="4%">TIẾT KIỆM ĐIỆN, NƯỚC LÀ GÓP PHẦN BẢO VỆ MÔI TRƯỜNG</textPath>
+      </text>
+    `;
+  } else {
+    lastTextSVG = `
+      <defs><path id="tpWave" d="M 35,140 C 120,60 190,210 275,130 C 335,72 390,175 430,115"/></defs>
+      <path d="M 35,140 C 120,60 190,210 275,130 C 335,72 390,175 430,115" fill="none" ${strokeAttr}/>
+      <text font-size="22" font-weight="800" fill="${col}" letter-spacing="${ls}" word-spacing="${ws}">
+        <textPath href="#tpWave" startOffset="50%" text-anchor="middle">Mùa hè rực rỡ đã đến rồi!</textPath>
+      </text>
+    `;
+  }
+  $('#textLabSVG').innerHTML = lastTextSVG;
+}
+['#tPathMode', '#tShowPath', '#tLetter', '#tWord', '#tDx', '#tDy', '#tRot', '#tCol'].forEach(s => $(s).addEventListener('input', renderTextLab));
+$('#rmKernsBtn').onclick = () => {
+  ['#tLetter', '#tWord', '#tDx', '#tDy', '#tRot'].forEach(s => $(s).value = 0);
+  renderTextLab();
+};
+$('#presetH1413').onclick = () => {
+  $('#tPathMode').value = 'arc';
+  $('#tShowPath').value = 'no';
+  $('#tCol').value = '#d94d26';
+  $('#tLetter').value = 1;
+  renderTextLab();
+};
+$('#dlTextLab').onclick = () => downloadSVG('van_ban_put_on_path.svg', lastTextSVG, '0 0 460 250');
+renderTextLab();
+
+// 4. Thực hành từng bước (Nhiệm vụ 1 & 2 SGK)
+const TASKS = [
+  {
+    name: 'Nhiệm vụ 1: Vẽ chiếc lá (H.14.11 – 14.12)',
+    file: 'chiec_la_bai14.svg',
+    steps: [
+      { title: 'Bước 1 · Vẽ hình chữ nhật (H.14.12a)', desc: 'Dùng công cụ Hình vuông, hình chữ nhật vẽ một hình chữ nhật đứng.', svg: `<rect x="165" y="55" width="110" height="170" fill="none" stroke="#173e36" stroke-width="2.5"/><rect x="161" y="51" width="8" height="8" fill="#fff" stroke="#173e36"/><circle cx="275" cy="55" r="4.5" fill="#fff" stroke="#c9502d" stroke-width="1.8"/><rect x="271" y="221" width="8" height="8" fill="#fff" stroke="#173e36"/>` },
+      { title: 'Bước 2 · Chuyển thành đường bằng Path / Object to Path (H.14.12b)', desc: 'Chọn hình chữ nhật và chọn lệnh Path / Object to Path để biến hình chữ nhật thành 4 cạnh với 4 điểm neo góc rời nhau.', svg: `<rect x="165" y="55" width="110" height="170" fill="none" stroke="#173e36" stroke-width="2.5"/><polygon points="165,49 171,55 165,61 159,55" fill="#2a6592"/><polygon points="275,49 281,55 275,61 269,55" fill="#2a6592"/><polygon points="165,219 171,225 165,231 159,225" fill="#2a6592"/><polygon points="275,219 281,225 275,231 269,225" fill="#2a6592"/>` },
+      { title: 'Bước 3 · Gộp 2 điểm neo cạnh trên thành tam giác (H.14.12c)', desc: 'Chọn công cụ Node, quét chọn 2 điểm neo ở cạnh trên rồi chọn biểu tượng Gộp điểm (Join selected nodes) → thu được hình tam giác.', svg: `<polygon points="220,55 165,225 275,225" fill="none" stroke="#173e36" stroke-width="2.5"/><polygon points="220,49 226,55 220,61 214,55" fill="#c9502d"/><polygon points="165,219 171,225 165,231 159,225" fill="#2a6592"/><polygon points="275,219 281,225 275,231 269,225" fill="#2a6592"/>` },
+      { title: 'Bước 4 · Chuyển 2 điểm neo cạnh dưới thành điểm neo trơn (H.14.12d)', desc: 'Chọn 2 điểm neo ở cạnh dưới tam giác rồi chọn nút lệnh Chuyển thành điểm neo trơn (Make selected nodes smooth) để hai bên và đáy chiếc lá phồng cong mềm mại.', svg: `<path d="M220,50 C162,125 148,200 185,222 C205,234 235,234 255,222 C292,200 278,125 220,50 Z" fill="none" stroke="#173e36" stroke-width="2.5"/><rect x="179" y="216" width="12" height="12" fill="#2a6592"/><rect x="249" y="216" width="12" height="12" fill="#2a6592"/><polygon points="220,44 226,50 220,56 214,50" fill="#c9502d"/>` },
+      { title: 'Bước 5 · Thêm cuống lá bằng công cụ Pen (H.14.12e)', desc: 'Chọn công cụ Pen vẽ một đường cong nhẹ từ đáy chiếc lá kéo xuống làm cuống lá.', svg: `<path d="M220,42 C162,115 148,185 185,205 C205,216 235,216 255,205 C292,185 278,115 220,42 Z" fill="none" stroke="#173e36" stroke-width="2.5"/><path d="M220,213 C220,236 226,252 238,266" fill="none" stroke="#173e36" stroke-width="2.5" stroke-linecap="round"/>` },
+      { title: 'Bước 6 · Tô màu hoàn thiện chiếc lá (H.14.11)', desc: 'Tô màu xanh lá đậm cho phần phiến lá (không viền) và chọn màu nâu vàng cho nét cuống lá → hoàn thành sản phẩm Hình 14.11.', svg: `<path d="M220,210 C220,234 226,250 238,264" fill="none" stroke="#8a7a30" stroke-width="3" stroke-linecap="round"/><path d="M220,38 C162,110 148,184 185,204 C205,215 235,215 255,204 C292,184 278,110 220,38 Z" fill="#3a8840"/>` }
+    ]
+  },
+  {
+    name: 'Nhiệm vụ 2: Viết chữ theo hình (H.14.13 – 14.14)',
+    file: 'chuc_mung_nam_moi_bai14.svg',
+    steps: [
+      { title: 'Bước 1–2 · Dùng Pen đặt 3 điểm neo tạo đường gấp khúc (H.14.14a)', desc: 'Chọn công cụ Pen, chọn kiểu vẽ tạo đường cong. Nháy đặt điểm thứ nhất, điểm thứ hai thấp hơn ở giữa, và nháy đúp chuột tại điểm thứ ba.', svg: `<polyline points="70,115 220,165 370,115" fill="none" stroke="#173e36" stroke-width="2.5"/><rect x="65" y="110" width="10" height="10" fill="#fff" stroke="#173e36"/><polygon points="220,159 226,165 220,171 214,165" fill="#c9502d"/><polygon points="370,109 376,115 370,121 364,115" fill="#173e36"/>` },
+      { title: 'Bước 3a · Chọn công cụ tinh chỉnh điểm Node (H.14.14b)', desc: 'Chọn công cụ tinh chỉnh điểm trên hộp công cụ và nháy vào đường vừa vẽ để làm nổi bật 3 điểm neo.', svg: `<rect x="70" y="115" width="300" height="50" fill="none" stroke="#5c8ea8" stroke-dasharray="5 4"/><polyline points="70,115 220,165 370,115" fill="none" stroke="#173e36" stroke-width="2.5"/><polygon points="70,108 77,115 70,122 63,115" fill="#4f5b72"/><polygon points="220,158 227,165 220,172 213,165" fill="#3a68b8"/><polygon points="370,108 377,115 370,122 363,115" fill="#4f5b72"/>` },
+      { title: 'Bước 3b · Chuyển điểm neo thứ 2 thành điểm neo trơn (H.14.14c)', desc: 'Chọn điểm neo ở giữa (điểm thứ hai) rồi bấm biểu tượng chuyển thành điểm neo trơn → đường gấp khúc biến thành đường cong võng mềm mại.', svg: `<path d="M70,115 Q220,198 370,115" fill="none" stroke="#173e36" stroke-width="2.5"/><polygon points="70,108 77,115 70,122 63,115" fill="#4f5b72"/><rect x="214" y="150" width="12" height="12" fill="#3a68b8"/><polygon points="370,108 377,115 370,122 363,115" fill="#4f5b72"/>` },
+      { title: 'Bước 4 · Gõ dòng chữ "CHÚC MỪNG NĂM MỚI!" (H.14.14d)', desc: 'Nháy vào biểu tượng chữ A trong hộp công cụ và gõ dòng chữ "CHÚC MỪNG NĂM MỚI!".', svg: `<path d="M70,95 Q220,175 370,95" fill="none" stroke="#173e36" stroke-width="2.2"/><text x="220" y="200" text-anchor="middle" font-size="22" font-weight="700" fill="#222">CHÚC MỪNG NĂM MỚI!</text>` },
+      { title: 'Bước 5 · Đặt chữ theo đường cong & ẩn nét đường dẫn (H.14.14e–f)', desc: 'Chọn cả đường cong và dòng chữ → chọn lệnh Text / Put on Path. Tô màu cam đỏ cho chữ và đặt nét đường cong không màu (No paint).', svg: `<defs><path id="st5Arc" d="M 65,98 Q 220,198 375,98"/></defs><path d="M 65,98 Q 220,198 375,98" fill="none" stroke="#ccc" stroke-dasharray="4 4"/><text font-size="23" font-weight="800" fill="#e6532a"><textPath href="#st5Arc" startOffset="50%" text-anchor="middle">CHÚC MỪNG NĂM MỚI!</textPath></text>` },
+      { title: 'Bước 6 · Vẽ dây cờ tam giác nhiều màu hoàn thiện (H.14.13)', desc: 'Vẽ hình tam giác tương tự Nhiệm vụ 1, sao chép, xoay, tô các màu vàng, xanh lá, cam, xanh lục, đỏ và xếp dọc dưới dòng chữ cong.', svg: `<defs><path id="st6Arc" d="M 55,82 Q 220,185 385,82"/></defs><text font-size="23" font-weight="800" fill="#e6532a"><textPath href="#st6Arc" startOffset="50%" text-anchor="middle">CHÚC MỪNG NĂM MỚI!</textPath></text><g transform="translate(55,100)"><polygon points="0,0 64,34 10,74" fill="#f3de46"/><polygon points="64,34 134,54 84,104" fill="#82c459"/><polygon points="134,54 202,54 168,118" fill="#f05d30"/><polygon points="202,54 270,34 252,104" fill="#2c9268"/><polygon points="270,34 330,0 320,74" fill="#d94d48"/></g>` }
+    ]
+  }
+];
+let curTask = 0, curStep = 0, autoTimer = null;
+const stepChecks = {};
+function stopAuto() { clearInterval(autoTimer); autoTimer = null; $('#stepAuto').textContent = '▶ Tự chạy'; }
+function renderPractice() {
+  const t = TASKS[curTask], s = t.steps[curStep];
+  $('#stepTag').textContent = `BƯỚC ${curStep + 1} / ${t.steps.length}`;
+  $('#stepTitle').textContent = s.title;
+  $('#stepDesc').textContent = s.desc;
+  $('#practiceSVG').innerHTML = s.svg;
+  $('#practiceCap').textContent = t.name;
+  $('#stepPrev').disabled = curStep === 0;
+  $('#stepNext').disabled = curStep === t.steps.length - 1;
+  $('#stepCheck').checked = !!stepChecks[`${curTask}-${curStep}`];
+  $$('#taskTabs button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === curTask)));
+  const dots = $('#stepDots');
+  dots.replaceChildren();
+  t.steps.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = stepChecks[`${curTask}-${i}`] ? '✓' : String(i + 1);
+    if (i === curStep) b.setAttribute('aria-current', 'step');
+    if (stepChecks[`${curTask}-${i}`]) b.classList.add('done');
+    b.onclick = () => { stopAuto(); curStep = i; renderPractice(); };
+    dots.appendChild(b);
+  });
+}
+$$('#taskTabs button').forEach(b => b.onclick = () => { stopAuto(); curTask = Number(b.dataset.task); curStep = 0; renderPractice(); });
+$('#stepPrev').onclick = () => { stopAuto(); curStep = Math.max(0, curStep - 1); renderPractice(); };
+$('#stepNext').onclick = () => { stopAuto(); curStep = Math.min(TASKS[curTask].steps.length - 1, curStep + 1); renderPractice(); };
+$('#stepCheck').onchange = e => { stepChecks[`${curTask}-${curStep}`] = e.target.checked; renderPractice(); };
+$('#stepAuto').onclick = () => {
+  if (autoTimer) { stopAuto(); return; }
+  $('#stepAuto').textContent = '⏸ Dừng';
+  autoTimer = setInterval(() => { curStep = (curStep + 1) % TASKS[curTask].steps.length; renderPractice(); }, 1800);
+};
+$('#stepDownload').onclick = () => { const t = TASKS[curTask]; downloadSVG(t.file, t.steps[t.steps.length - 1].svg, '0 0 440 280'); };
+renderPractice();
+
+// 5. Quiz 10 câu
+const QUIZ = [
+  ['Sự khác nhau cơ bản giữa Hình khối và Đối tượng tự do dạng đường (Path) trong Inkscape là gì?', ['Hình khối không tô màu được', 'Hình khối xác định bởi tính chất toán học chặt chẽ; đối tượng đường chỉnh được từng đoạn cong/thẳng độc lập', 'Đối tượng đường không thể phóng to', 'Không có sự khác nhau'], 1, 'SGK trang 75: Điều chỉnh hình khối vẫn giữ nguyên đặc trưng; đối tượng dạng đường cho phép chỉnh từng đoạn độc lập tạo hình tự do.'],
+  ['Mỗi đoạn cong trong Inkscape được biểu diễn bởi bao nhiêu điểm?', ['2 điểm', '3 điểm', '4 điểm (2 điểm đầu mút và 2 điểm điều khiển)', '6 điểm'], 2, 'SGK trang 75 (Hình 14.3): Mỗi đoạn cong gồm 2 điểm đầu mút và 2 điểm điều khiển tạo tiếp tuyến.'],
+  ['Khi vẽ đường bằng công cụ Pen, làm thế nào để kết thúc đường vẽ?', ['Nhấn phím Enter hoặc nháy đúp chuột tại điểm neo cuối cùng', 'Nhấn phím Delete', 'Tắt phần mềm Inkscape', 'Nhấn Ctrl + S'], 0, 'SGK trang 76: Kết thúc đường bằng cách nhấn phím Enter hoặc nháy đúp chuột tại vị trí neo cuối cùng.'],
+  ['Điểm neo trơn (smooth nodes) có đặc điểm nhận dạng và tính chất nào?', ['Hình thoi, hai đường chỉ hướng vuông góc', 'Hình vuông hay hình tròn, hai đường chỉ hướng luôn cùng phương với nhau', 'Hình tam giác, không có đường chỉ hướng', 'Hình ngôi sao'], 1, 'SGK trang 76–77: Điểm neo trơn thể hiện bởi hình vuông/tròn và hai đường chỉ hướng luôn cùng phương.'],
+  ['Điểm neo góc (corner nodes) được thể hiện trên bản vẽ bằng biểu tượng hình gì?', ['Hình tròn', 'Hình vuông', 'Hình thoi', 'Hình lục giác'], 2, 'Điểm neo góc thể hiện bởi một hình thoi.'],
+  ['Để chuyển một đối tượng hình khối (như hình chữ nhật) thành đối tượng đường, ta dùng lệnh nào?', ['Path / Union', 'Path / Object to Path', 'Text / Put on Path', 'File / New'], 1, 'SGK trang 80: Chọn lệnh Path / Object to Path đưa hình khối thành các đoạn với điểm neo rời nhau.'],
+  ['Để đặt một đoạn văn bản uốn lượn theo một đường cong có sẵn, ta chọn cả hai đối tượng rồi dùng lệnh nào?', ['Text / Remove Manual Kerns', 'Text / Put on Path', 'Text / Remove from Path', 'Path / Difference'], 1, 'SGK trang 79: Lệnh Text / Put on Path đặt văn bản bám theo đối tượng đường.'],
+  ['Để huỷ bỏ tất cả các tuỳ chỉnh dịch chuyển, xoay, khoảng cách thủ công đã đặt trên văn bản, ta dùng lệnh nào?', ['Text / Remove Manual Kerns', 'Text / Put on Path', 'Path / Division', 'Edit / Duplicate'], 0, 'SGK trang 79: Text / Remove Manual Kerns loại bỏ các tuỳ chỉnh thủ công (kerns) trên văn bản.'],
+  ['Để tách một đoạn văn bản đang uốn theo đường cong trở về dạng thẳng bình thường, ta chọn lệnh nào?', ['Path / Cut Path', 'Text / Remove from Path', 'Path / Exclusion', 'File / Export PNG Image'], 1, 'SGK trang 79: Text / Remove from Path bỏ đặt văn bản theo đường.'],
+  ['Trong Nhiệm vụ 1 (Vẽ chiếc lá H.14.12), sau khi chuyển hình chữ nhật thành đường, ta gộp 2 điểm neo cạnh trên sẽ được hình gì?', ['Hình tròn', 'Hình tam giác', 'Hình lục giác', 'Hình ngôi sao'], 1, 'SGK trang 80: Gộp 2 điểm neo cạnh trên của hình chữ nhật thành 1 điểm tạo ra hình tam giác, sau đó làm trơn 2 điểm đáy thành chiếc lá.']
+];
+const KEY = 'tin10-bai14-v1';
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
+const qWrap = $('#quizWrap');
+QUIZ.forEach((q, i) => {
+  const fs = document.createElement('fieldset');
+  fs.className = 'quiz-item';
+  fs.innerHTML = `<legend>Câu ${i + 1}. ${q[0]}</legend>`;
+  q[1].forEach((opt, j) => {
+    const lbl = document.createElement('label');
+    lbl.className = 'q-opt';
+    const inp = document.createElement('input');
+    inp.type = 'radio'; inp.name = 'q' + i; inp.value = j;
+    if (saved[i] === j) inp.checked = true;
+    inp.onchange = () => { saved[i] = j; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} };
+    lbl.append(inp, document.createTextNode(`${'ABCD'[j]}. ${opt}`));
+    fs.appendChild(lbl);
+  });
+  const fb = document.createElement('div');
+  fb.className = 'feedback'; fb.id = 'qfb-' + i;
+  fs.appendChild(fb);
+  qWrap.appendChild(fs);
+});
+$('#gradeBtn').onclick = () => {
+  let okCount = 0;
+  QUIZ.forEach((q, i) => {
+    const ok = saved[i] === q[2];
+    if (ok) okCount++;
+    const fb = $('#qfb-' + i);
+    fb.textContent = `${ok ? '✓ Chính xác!' : saved[i] === undefined ? '✗ Chưa chọn đáp án.' : '✗ Chưa đúng.'} Đáp án: ${'ABCD'[q[2]]}. ${q[3]}`;
+    fb.classList.toggle('error', !ok);
+  });
+  $('#quizScore').textContent = `Kết quả: ${okCount} / ${QUIZ.length} câu đúng (${Math.round(okCount * 10 / QUIZ.length * 10) / 10} điểm)`;
+};
+$('#resetQuizBtn').onclick = () => {
+  saved = [];
+  try { localStorage.removeItem(KEY); } catch {}
+  $$('#quizWrap input[type=radio]').forEach(i => i.checked = false);
+  QUIZ.forEach((_, i) => { $('#qfb-' + i).textContent = ''; $('#qfb-' + i).classList.remove('error'); });
+  $('#quizScore').textContent = '';
+};
+</script>
+</body>
+</html>

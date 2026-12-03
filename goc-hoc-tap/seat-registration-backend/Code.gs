@@ -705,7 +705,9 @@ var KTTX_SETTINGS = {
   quizId: "kttx1-tin10",
   classes: ["TC_TIN_13", "TC_TIN_14", "TC_TIN_15", "Lớp khác"],
   mcqMax: 9,
-  essayMax: 1
+  essayMax: 1,
+  // Điểm bài tập (thang 10) nhân hệ số này rồi cộng vào điểm KTTX lần 1
+  bonusFactor: 0.2
 };
 
 var KTTX_HEADERS = [
@@ -719,6 +721,7 @@ var KTTX_HEADERS = [
   "Điểm tự luận",
   "Số test đúng",
   "Tổng điểm",
+  "Cộng vào KTTX1 (× 0,2)",
   "Thời gian làm (phút)",
   "Bài tự luận",
   "Chi tiết trắc nghiệm",
@@ -753,8 +756,9 @@ function kttxSubmit_(payload) {
     sheet.getRange("A:A").setNumberFormat("dd/mm/yyyy hh:mm:ss");
     sheet.getRange("B:C").setNumberFormat("@");
     sheet.getRange("E:E").setNumberFormat("@");
-    sheet.getRange("L:N").setNumberFormat("@").setWrap(false);
+    sheet.getRange("M:O").setNumberFormat("@").setWrap(false);
   }
+  kttxAddBonusColumn_(sheet);
 
   var key = (cls + "|" + name).toUpperCase();
   var attempt = 1;
@@ -776,6 +780,7 @@ function kttxSubmit_(payload) {
     essay === null ? "Chưa chấm" : essay,
     essay === null ? "" : passed,
     mcq + (essay || 0),
+    kttxBonus_(mcq + (essay || 0)),
     minutes >= 0 ? Math.round(minutes * 10) / 10 : "",
     safeCellText_(cleanText_(payload.problem, 80)),
     safeCellText_(cleanText_(payload.detail, 2000)),
@@ -783,4 +788,25 @@ function kttxSubmit_(payload) {
     safeCellText_(String(payload.code == null ? "" : payload.code).slice(0, 8000))
   ]);
   return { ok: true, attempt: attempt };
+}
+
+function kttxBonus_(total) {
+  return Math.round(Number(total) * KTTX_SETTINGS.bonusFactor * 100) / 100;
+}
+
+/**
+ * Trang tính tạo trước khi có cột "Cộng vào KTTX1" thì chèn cột này ngay sau
+ * "Tổng điểm" (cột J) và tính lại cho các dòng đã có.
+ */
+function kttxAddBonusColumn_(sheet) {
+  var header = KTTX_HEADERS[10];
+  if (String(sheet.getRange(1, 11).getValue()) === header) return;
+  sheet.insertColumnAfter(10);
+  sheet.getRange(1, 11).setValue(header).setFontWeight("bold").setBackground("#34618f").setFontColor("#ffffff");
+  var rows = sheet.getLastRow() - 1;
+  if (rows < 1) return;
+  var bonus = sheet.getRange(2, 10, rows, 1).getValues().map(function (row) {
+    return [row[0] === "" ? "" : kttxBonus_(row[0])];
+  });
+  sheet.getRange(2, 11, rows, 1).setNumberFormat("0.##").setValues(bonus);
 }

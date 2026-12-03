@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e36">
+<meta name="description" content="Tin học 10 - Chủ đề 4: Ứng dụng tin học - Bài 15: Hoàn thiện hình ảnh đồ hoạ. Thiết kế tờ rơi Hội sách Hà Nội trong Inkscape, 7 nhiệm vụ thực hành và xuất ảnh PNG.">
+<title>Bài 15 · Hoàn thiện hình ảnh đồ hoạ | Tin học 10</title>
+<style>
+:root{
+  --bg:#f5f5ef;--paper:#ffffff;--ink:#173e36;--text:#283b36;--muted:#5c6f66;
+  --line:#d9e2d8;--accent:#dcf68a;--green:#245d49;--soft:#edf3ea;--warm:#fff3d6;
+  --orange:#c9502d;--blue:#2a6592;--red:#a72d35;--gold:#f3c84d;--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+a{color:inherit}
+.shell{max-width:1220px;margin:auto;padding:0 28px}
+.top{position:sticky;top:0;z-index:20;background:rgba(245,245,239,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.brand b{display:inline-grid;place-items:center;background:var(--ink);color:var(--accent);width:36px;height:36px;border-radius:10px;font-size:15px}
+.nav{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.nav a{padding:7px 11px;text-decoration:none;font-size:13.5px;font-weight:700;border-radius:9px;color:var(--ink);white-space:nowrap}
+.nav a:hover{background:var(--soft)}
+.tools{display:flex;gap:7px}
+.icon-btn{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--ink)}
+.icon-btn:hover{border-color:var(--green);background:var(--soft)}
+.crumb{font-size:13.5px;margin:18px 0 0;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumb a{text-decoration:none;font-weight:600;color:var(--green)}
+.crumb a:hover{text-decoration:underline}
+.lesson-switcher{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.lesson-switcher a,.lesson-switcher span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);text-decoration:none;background:var(--paper);font-weight:700}
+.lesson-switcher .cur{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;gap:40px;align-items:center;padding:30px 0 36px}
+.eyebrow{font-size:12px;letter-spacing:1.8px;font-weight:800;color:var(--orange);text-transform:uppercase}
+h1{font-size:clamp(36px,4.8vw,56px);line-height:1.1;letter-spacing:-1.8px;margin:14px 0 16px;color:var(--ink)}
+h1 em{font-style:normal;background:var(--accent);padding:0 8px;border-radius:10px}
+.lead{font-size:17.5px;color:var(--muted);max-width:560px;margin:0 0 18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:11px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;transition:transform .15s,background .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px);background:#265646}
+.btn.light{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.light:hover:not(:disabled){background:var(--soft);border-color:var(--green)}
+.btn.lime{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.hero-art{background:var(--ink);color:#dce9e0;border-radius:24px;padding:18px;box-shadow:0 14px 0 #dfe6d9;border:1px solid #284f44;text-align:center}
+.hero-art svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.art-foot{margin-top:12px;display:flex;justify-content:space-between;font-size:12.5px;color:#b9d1c5;gap:10px;flex-wrap:wrap}
+.art-foot b{color:var(--accent)}
+.goal-bar{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:0 0 46px;display:flex;gap:14px;align-items:flex-start}
+.goal-bar b{font-size:22px;color:var(--orange);line-height:1.15}
+section{margin-bottom:58px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.kicker{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kicker b{background:var(--ink);color:var(--accent);width:28px;height:28px;border-radius:8px;display:inline-grid;place-items:center;letter-spacing:0}
+h2{font-size:clamp(25px,3vw,33px);line-height:1.22;letter-spacing:-.7px;color:var(--ink);margin:8px 0 0}
+h3{font-size:19.5px;line-height:1.35;color:var(--ink);margin:0 0 11px}
+h4{font-size:16px;color:var(--ink);margin:14px 0 8px}
+p{margin:0 0 13px}
+.tag{font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--ink);white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.wide{grid-column:1/-1}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}
+.card.tint{background:var(--soft)}
+.intro{color:var(--muted);font-size:15px}
+.small{font-size:13px;color:var(--muted)}
+.callout{background:#e8f1e9;border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.callout.remember{background:#fff8e1;border:1px dashed #e2bd62;border-left:4px dashed #d69d1e;border-radius:12px}
+.callout.activity{background:#fff5eb;border-left:4px solid var(--orange)}
+.act-badge{display:inline-block;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:3px 9px;border-radius:6px;margin-bottom:8px}
+kbd{font:12.5px Consolas,monospace;border:1px solid #c4cfc2;border-bottom-width:3px;border-radius:6px;padding:1px 6px;background:#fafbf7;color:var(--ink);white-space:nowrap}
+code{font-family:Consolas,monospace;font-size:.92em;background:#ebf1e8;padding:2px 6px;border-radius:6px;color:var(--ink)}
+.feedback{margin-top:12px;padding:12px 15px;border-radius:11px;background:#e6f2e8;border-left:4px solid var(--green);font-size:14.5px}
+.feedback.error{background:#fff0eb;border-left-color:var(--red);color:#8f252c}
+.feedback:empty{display:none}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:11px}
+summary{cursor:pointer;font-weight:700;color:var(--green);font-size:14.5px}
+
+.pill-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.pill-tabs button{padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink);font-size:13.5px}
+.pill-tabs button[aria-pressed=true]{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+
+.practice-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;align-items:stretch}
+.stage-card{background:#eef3ea;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage-card svg{width:100%;max-height:320px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.step-dots{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.step-dots button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink)}
+.step-dots button[aria-current=step]{background:var(--green);color:#fff;border-color:var(--green)}
+.step-dots button.done{background:var(--accent);border-color:var(--green)}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;margin-top:9px;cursor:pointer}
+.checkline input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
+
+/* Poster Studio */
+.studio-grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;align-items:start}
+.poster-preview{background:#e7ede5;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.poster-preview svg{width:100%;max-width:320px;height:auto;display:block;margin:0 auto;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.ctrl-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.ctrl-grid label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.ctrl-grid input,.ctrl-grid select{padding:7px 9px;border:1px solid #c1cec0;border-radius:8px;background:#fff;width:100%}
+.ctrl-grid input[type=color]{height:36px;padding:2px}
+.layer-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;background:var(--soft);padding:12px 14px;border-radius:12px;border:1px solid var(--line);margin-bottom:14px}
+.export-box{background:#f7f9f5;border:1.5px solid #c4d3c2;border-radius:14px;padding:16px;margin-top:14px}
+.export-metrics{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.metric-chip{background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 11px;font:700 13px Consolas,monospace;color:var(--ink)}
+
+.mini-art{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.mini-art svg{width:100%;max-width:240px;height:210px;display:block;margin:0 auto 10px;background:#fff;border-radius:10px;border:1px solid var(--line)}
+
+.quiz-item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;background:var(--paper)}
+.quiz-item legend{font-weight:700;color:var(--ink);padding:0 6px;font-size:15.5px}
+.q-opt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--soft);margin:7px 0;cursor:pointer;font-size:15px}
+.q-opt input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
+.score-pill{font-size:28px;font-weight:800;color:var(--green);margin:14px 0 0}
+
+.end-card{background:var(--ink);color:#dfece4;border-radius:22px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.end-card h3{color:var(--accent);margin:0 0 6px}
+.end-card p{margin:0;font-size:14.5px}
+footer{padding:24px 0 36px;border-top:1px solid var(--line);margin-top:32px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+
+@media(max-width:960px){
+  .hero,.grid,.practice-grid,.studio-grid{grid-template-columns:1fr}
+  .grid.three{grid-template-columns:1fr 1fr}
+  .top-row{flex-wrap:wrap;padding:10px 0}
+  .nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+}
+@media(max-width:600px){
+  .shell{padding:0 16px}
+  .grid.three,.ctrl-grid,.layer-checks{grid-template-columns:1fr}
+}
+@media print{
+  .top,.tools,.actions,.pill-tabs,.step-dots,.ctrl-grid,#quizActions,.lesson-switcher{display:none!important}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .card{break-inside:avoid}
+  .hero-art,.end-card{background:#f2f2f2;color:#000;box-shadow:none}
+  .hero-art b,.end-card h3{color:#000}
+  details>*{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-row">
+    <a href="#top" class="brand"><b>15</b> Tin học 10</a>
+    <nav class="nav" aria-label="Điều hướng bài học">
+      <a href="#phan-tich">Phân tích dự án</a>
+      <a href="#bay-nhiem-vu">7 nhiệm vụ thực hành</a>
+      <a href="#xuong-to-roi">Xưởng tờ rơi &amp; Export PNG</a>
+      <a href="#luyen-tap">Luyện tập &amp; Vận dụng</a>
+      <a href="#tu-kiem-tra">Tự kiểm tra</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="printBtn" type="button">In bài</button>
+      <button class="icon-btn" id="fullBtn" type="button">⛶ Trình chiếu</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="top">
+  <div class="crumb">
+    <a href="index.html">← Thư viện bài giảng</a>
+    <span>/</span>
+    <span>Chủ đề 4: Ứng dụng tin học</span>
+    <div class="lesson-switcher" aria-label="Các bài trong Chủ đề 4">
+      <a href="bai12.html">Bài 12</a>
+      <a href="bai13.html">Bài 13</a>
+      <a href="bai14.html">Bài 14</a>
+      <span class="cur">Bài 15</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Chủ đề 4 · Ứng dụng tin học · SGK trang 82–85</div>
+      <h1>Hoàn thiện sản phẩm,<br>xuất bản <em>tờ rơi số.</em></h1>
+      <p class="lead"><strong>Bài 15: Hoàn thiện hình ảnh đồ hoạ.</strong> Chia nhỏ dự án thành các nhóm đối tượng, vận dụng toàn bộ kỹ năng Inkscape để thiết kế tờ rơi <strong>Hội sách Hà Nội</strong> và xuất ra ảnh <code>.png</code> chất lượng cao.</p>
+      <div class="actions">
+        <a class="btn" href="#bay-nhiem-vu">Xem 7 nhiệm vụ thực hành →</a>
+        <a class="btn light" href="#xuong-to-roi">Mở xưởng tờ rơi &amp; Export PNG</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg id="heroPoster" viewBox="0 0 320 420" role="img" aria-label="Hình 15.1 Tờ rơi Hội chợ sách Hà Nội"></svg>
+      <div class="art-foot"><span>6 nhóm đối tượng · Group/Ungroup · Export PNG</span><b>Chủ đề 4 · Tiết 45, 46</b></div>
+    </div>
+  </div>
+
+  <div class="goal-bar">
+    <b>★</b>
+    <div><strong>Sau bài này em sẽ:</strong> Tạo được sản phẩm số đơn giản, hữu ích và thực tế như thiết kế logo, tạo banner, topic quảng cáo, băng-rôn, áp phích, poster và thiệp chúc mừng,...</div>
+  </div>
+
+  <!-- PHÂN TÍCH DỰ ÁN -->
+  <section id="phan-tich">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>01</b> Khởi động &amp; Phân tích dự án</div>
+        <h2>Thiết kế tờ rơi quảng bá cho Hội chợ sách (Hình 15.1)</h2>
+      </div>
+      <span class="tag">SGK trang 82</span>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <div class="callout activity" style="margin-top:0">
+            <span class="act-badge">Thảo luận nhóm trước khi vẽ</span>
+            <ol style="margin:6px 0 0;padding-left:20px">
+              <li>Tờ rơi cho Hội chợ sách cần cung cấp cho người xem những thông tin gì?</li>
+              <li>Xếp thứ tự độ quan trọng của các thông tin mà nhóm đã chọn.</li>
+              <li>Để phù hợp với nội dung là Hội chợ sách, nên có những hình ảnh minh hoạ gì?</li>
+              <li>Phân loại các nhóm đối tượng tạo nên tờ rơi.</li>
+            </ol>
+          </div>
+          <details>
+            <summary>Xem gợi ý phân tích thiết kế</summary>
+            <ul class="small" style="color:var(--ink);margin-top:8px">
+              <li><strong>Thông tin quan trọng nhất:</strong> Tên sự kiện (<em>HỘI SÁCH HÀ NỘI</em>), ưu đãi nổi bật (<em>Vào cửa tự do</em>, <em>Giảm giá tới 70%</em>), tiếp đến là <em>Thời gian</em> và <em>Địa điểm</em>.</li>
+              <li><strong>Hình ảnh minh hoạ:</strong> Kệ sách nhiều màu sinh động, dây cờ tam giác tạo không khí lễ hội, khung nền sáng sủa tương phản tốt.</li>
+            </ul>
+          </details>
+        </div>
+        <div>
+          <h3>Chiến lược chia nhỏ: 6 nhóm đối tượng cần vẽ</h3>
+          <p class="intro">Để vẽ tờ rơi sạch đẹp, dễ chỉnh sửa, ta chia nhỏ hình vẽ thành 6 nhóm đối tượng độc lập rồi ghép lại theo đúng thứ tự lớp:</p>
+          <ol style="margin:0;padding-left:20px;display:grid;gap:6px">
+            <li><strong>Nền:</strong> Hình chữ nhật vàng phía trên + hình chữ nhật xanh răng cưa phía dưới.</li>
+            <li><strong>Dây cờ tam giác:</strong> Hàng cờ nhiều màu ở mép trên cùng.</li>
+            <li><strong>Sách và giá sách:</strong> Các gáy sách có độ cong mép, chi tiết trang trí xếp trên giá ngang.</li>
+            <li><strong>Các đoạn văn bản:</strong> Mỗi nội dung là một đối tượng riêng dễ căn chỉnh.</li>
+            <li><strong>Hai hộp thoại bong bóng:</strong> Ghép elip + tam giác bằng <code>Union</code>.</li>
+            <li><strong>Đoạn nét đứt:</strong> Vách ngăn thẳng đứng giữa Thời gian và Địa điểm.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 NHIỆM VỤ THỰC HÀNH -->
+  <section id="bay-nhiem-vu">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>02</b> Hướng dẫn thực hành từng bước</div>
+        <h2>7 nhiệm vụ hoàn thiện tờ rơi &amp; xuất ảnh PNG</h2>
+      </div>
+      <span class="tag">Hình 15.2 – 15.8 · trang 82–85</span>
+    </div>
+
+    <div class="pill-tabs" id="taskTabs" aria-label="Chọn 1 trong 7 nhiệm vụ">
+      <button type="button" aria-pressed="true" data-task="0">NV 1 · Vẽ nền</button>
+      <button type="button" aria-pressed="false" data-task="1">NV 2 · Dây cờ</button>
+      <button type="button" aria-pressed="false" data-task="2">NV 3 · Sách &amp; giá</button>
+      <button type="button" aria-pressed="false" data-task="3">NV 4 · Văn bản</button>
+      <button type="button" aria-pressed="false" data-task="4">NV 5 · Bong bóng</button>
+      <button type="button" aria-pressed="false" data-task="5">NV 6 · Nét đứt</button>
+      <button type="button" aria-pressed="false" data-task="6">NV 7 · Export PNG</button>
+    </div>
+
+    <div class="practice-grid">
+      <div class="stage-card">
+        <svg id="practiceSVG" viewBox="0 0 440 290" role="img" aria-label="Minh hoạ từng bước thực hành Bài 15"></svg>
+        <span class="tag" id="practiceCap" style="margin-top:12px"></span>
+      </div>
+      <div class="card">
+        <div class="eyebrow" id="stepTag">BƯỚC 1 / 5</div>
+        <h3 id="stepTitle"></h3>
+        <p id="stepDesc"></p>
+        <div class="step-dots" id="stepDots"></div>
+        <div class="actions">
+          <button type="button" class="btn sm light" id="stepPrev">← Trước</button>
+          <button type="button" class="btn sm" id="stepNext">Tiếp →</button>
+          <button type="button" class="btn sm light" id="stepAuto">▶ Tự chạy</button>
+        </div>
+        <label class="checkline"><input type="checkbox" id="stepCheck"> Em đã tự hoàn thành bước này trên Inkscape.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- XƯỞNG TỜ RƠI & MÔ PHỎNG EXPORT PNG -->
+  <section id="xuong-to-roi">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>03</b> Xưởng thiết kế &amp; Xuất bản</div>
+        <h2>Tương tác tờ rơi Hội sách &amp; Mô phỏng Export PNG Image</h2>
+      </div>
+      <span class="tag">Bật/tắt 6 lớp · Chỉnh chữ · Xuất SVG / PNG thật</span>
+    </div>
+
+    <div class="card">
+      <div class="studio-grid">
+        <div class="poster-preview">
+          <svg id="studioPoster" viewBox="0 0 320 420" role="img" aria-label="Tờ rơi Hội sách Hà Nội tương tác"></svg>
+          <p class="small" style="margin:10px 0 0">Xem trực tiếp thay đổi bố cục, màu sắc và lớp đối tượng trước khi xuất tệp ảnh.</p>
+        </div>
+
+        <div>
+          <h3 style="font-size:17.5px">1. Bật / tắt 6 nhóm đối tượng của tờ rơi</h3>
+          <div class="layer-checks" id="layerToggles">
+            <label class="checkline" style="margin:0"><input type="checkbox" data-grp="bg" checked> 1. Nền vàng &amp; xanh răng cưa</label>
+            <label class="checkline" style="margin:0"><input type="checkbox" data-grp="flags" checked> 2. Dây cờ tam giác</label>
+            <label class="checkline" style="margin:0"><input type="checkbox" data-grp="books" checked> 3. Sách và giá sách</label>
+            <label class="checkline" style="margin:0"><input type="checkbox" data-grp="texts" checked> 4. Các đoạn văn bản</label>
+            <label class="checkline" style="margin:0"><input type="checkbox" data-grp="bubbles" checked> 5. Hai bóng hội thoại</label>
+            <label class="checkline" style="margin:0"><input type="checkbox" data-grp="divider" checked> 6. Đoạn nét đứt phân cách</label>
+          </div>
+
+          <h3 style="font-size:17.5px">2. Tuỳ chỉnh nội dung &amp; màu sắc</h3>
+          <div class="ctrl-grid">
+            <label>Tiêu đề chính <input type="text" id="pTitle" value="HỘI SÁCH HÀ NỘI" maxlength="32"></label>
+            <label>Bong bóng trái <input type="text" id="pB1" value="Vào cửa tự do" maxlength="22"></label>
+            <label>Bong bóng phải <input type="text" id="pB2" value="Giảm giá tới 70%" maxlength="22"></label>
+            <label>Thời gian <input type="text" id="pTime" value="8H–21H | 12–17/10/2030" maxlength="30"></label>
+            <label>Màu nền trên <input type="color" id="pColTop" value="#f5c936"></label>
+            <label>Màu nền răng cưa <input type="color" id="pColBot" value="#15a889"></label>
+          </div>
+
+          <!-- Mô phỏng hộp thoại Export PNG Image (H.15.8) -->
+          <div class="export-box">
+            <h3 style="font-size:16.5px;margin-bottom:8px">3. Hộp thoại Export PNG Image (<kbd>Shift + Ctrl + E</kbd> · Hình 15.8)</h3>
+            <div class="ctrl-grid">
+              <label>Export area (Vùng xuất ảnh)
+                <select id="expArea">
+                  <option value="page">Page — Trang giấy in được đóng khung</option>
+                  <option value="selection">Selection — Chỉ các đối tượng đang chọn (Sách)</option>
+                  <option value="drawing">Drawing — Toàn bộ hình vẽ</option>
+                </select>
+              </label>
+              <label>Độ phân giải (DPI)
+                <select id="expDpi">
+                  <option value="96">96 dpi (xem màn hình)</option>
+                  <option value="200" selected>200 dpi (như Hình 15.8)</option>
+                  <option value="300">300 dpi (in ấn sắc nét)</option>
+                </select>
+              </label>
+            </div>
+            <div class="export-metrics" id="expMetrics"></div>
+            <div class="actions">
+              <button type="button" class="btn sm" id="exportPngBtn">↓ Xuất ảnh PNG (.png)</button>
+              <button type="button" class="btn sm light" id="exportSvgBtn">↓ Lưu tệp vectơ (.svg)</button>
+              <button type="button" class="btn sm light" id="resetPosterBtn">↺ Khôi phục mẫu SGK</button>
+            </div>
+            <div class="feedback" id="expStatus" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUYỆN TẬP & VẬN DỤNG -->
+  <section id="luyen-tap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>04</b> Luyện tập &amp; Vận dụng (trang 85)</div>
+        <h2>Sáng tạo sản phẩm thực tế của riêng em</h2>
+      </div>
+      <span class="tag">Hình 15.9 &amp; Hình 15.10</span>
+    </div>
+
+    <div class="grid three">
+      <div class="mini-art">
+        <svg viewBox="0 0 240 240" role="img" aria-label="Hình 15.9 Thiệp mời sinh nhật">
+          <rect x="10" y="10" width="220" height="220" fill="#f3eee6" stroke="#c7bfb4" stroke-width="2"/>
+          <!-- confetti dots & stars -->
+          <circle cx="38" cy="34" r="3" fill="#e55a5a"/><circle cx="72" cy="24" r="2.5" fill="#46a3b8"/><circle cx="115" cy="32" r="3" fill="#e3a92b"/>
+          <circle cx="48" cy="212" r="3" fill="#4aa16c"/><circle cx="155" cy="208" r="2.8" fill="#e55a5a"/><circle cx="204" cy="192" r="3" fill="#46a3b8"/>
+          <!-- top right balloons -->
+          <path d="M188,68 C184,96 196,108 188,130 M162,92 C158,116 170,126 164,144 M206,96 C202,118 212,128 206,144" fill="none" stroke="#888" stroke-width="1.2"/>
+          <ellipse cx="188" cy="48" rx="18" ry="22" fill="#54b5b8"/>
+          <ellipse cx="164" cy="74" rx="18" ry="22" fill="#e57752"/>
+          <ellipse cx="206" cy="78" rx="17" ry="21" fill="#cfa43f"/>
+          <!-- bottom left balloons -->
+          <path d="M56,192 C52,208 60,218 56,228 M36,204 C33,216 40,222 36,228" fill="none" stroke="#888" stroke-width="1.2"/>
+          <ellipse cx="56" cy="176" rx="17" ry="21" fill="#cfa43f"/>
+          <ellipse cx="36" cy="190" rx="17" ry="21" fill="#54b5b8"/>
+          <!-- invitation text -->
+          <text x="115" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#c93838">THIỆP MỜI SINH NHẬT</text>
+          <text x="44" y="120" font-size="9.5" fill="#c94b4b">Nhân dịp ..........................</text>
+          <text x="44" y="135" font-size="9.5" fill="#c94b4b">Thân mời .........................</text>
+          <text x="148" y="152" text-anchor="middle" font-size="9" fill="#c94b4b">Đến chung vui cùng tớ,</text>
+          <text x="148" y="165" text-anchor="middle" font-size="9" fill="#c94b4b">buổi tiệc nhỏ được tổ chức tại</text>
+          <text x="148" y="180" text-anchor="middle" font-size="9" fill="#c94b4b">........................................</text>
+          <text x="148" y="196" text-anchor="middle" font-size="9" fill="#c94b4b">Thời gian: .....................</text>
+        </svg>
+        <h4>Luyện tập 1 · Thiệp mời (H.15.9)</h4>
+        <p class="small">Tái sử dụng chùm bóng bay (Bài 13), thêm hoạ tiết sao/chấm tròn làm nền, bố trí các đối tượng văn bản màu nổi bật và xuất ảnh PNG.</p>
+      </div>
+
+      <div class="mini-art">
+        <svg viewBox="0 0 240 240" role="img" aria-label="Logo tiết kiệm điện nước Hình 14.8b">
+          <defs><path id="lt2Circle" d="M 120,120 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0"/></defs>
+          <circle cx="120" cy="120" r="58" fill="#63b154" stroke="#99d478" stroke-width="5"/>
+          <path d="M92,152 C88,104 122,82 156,80 C154,120 132,154 92,152 Z" fill="#378532"/>
+          <path d="M92,152 Q122,120 146,92" fill="none" stroke="#8ad46b" stroke-width="2.5"/>
+          <text font-size="11.3" font-weight="800" fill="#2f6f2b" letter-spacing="1.2">
+            <textPath href="#lt2Circle" startOffset="4%">TIẾT KIỆM ĐIỆN, NƯỚC LÀ GÓP PHẦN BẢO VỆ MÔI TRƯỜNG</textPath>
+          </text>
+        </svg>
+        <h4>Luyện tập 2 · Logo tiết kiệm điện nước</h4>
+        <p class="small">Kết hợp hình tròn nền xanh, chiếc lá vẽ từ Bài 14 và dòng chữ đặt quanh đường tròn bằng lệnh <code>Text / Put on Path</code> (ẩn nét đường dẫn).</p>
+      </div>
+
+      <div class="mini-art">
+        <svg viewBox="0 0 220 240" role="img" aria-label="Hình 15.10 Vẽ minh hoạ bãi biển">
+          <defs>
+            <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#48a8de"/><stop offset="100%" stop-color="#9bd8f4"/></linearGradient>
+            <radialGradient id="sunB" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff48f"/><stop offset="65%" stop-color="#f7c834"/><stop offset="100%" stop-color="#f7c834" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- sky -->
+          <rect width="220" height="240" fill="url(#skyB)"/>
+          <!-- sun & cloud -->
+          <circle cx="58" cy="42" r="26" fill="url(#sunB)"/>
+          <path d="M12,62 C6,62 2,56 5,50 C7,44 14,42 19,44 C23,36 35,36 40,43 C47,41 55,46 55,54 C62,55 64,62 56,62 Z" fill="#ffffff"/>
+          <!-- green hill -->
+          <path d="M142,135 Q176,90 220,96 V140 H142 Z" fill="#3a9e52"/>
+          <!-- sea & shore waves -->
+          <rect y="132" width="220" height="108" fill="#1e8ec6"/>
+          <!-- sandy beach -->
+          <path d="M125,132 Q80,145 100,158 Q62,175 105,190 Q70,210 120,240 H220 V132 Z" fill="#e5a23e"/>
+          <path d="M125,132 Q80,145 100,158 Q62,175 105,190 Q70,210 120,240" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+          <!-- beach towel -->
+          <polygon points="120,174 166,164 218,186 176,204" fill="#df4873"/>
+          <!-- beach ball -->
+          <circle cx="148" cy="166" r="10" fill="#ffffff" stroke="#c83535" stroke-width="1"/>
+          <path d="M148,156 A10,10 0 0,1 158,166 L148,166 Z" fill="#e63939"/>
+          <path d="M138,166 A10,10 0 0,1 148,156 L148,166 Z" fill="#f3c634"/>
+          <!-- umbrella pole & colorful canopy -->
+          <line x1="125" y1="120" x2="142" y2="174" stroke="#6c4a28" stroke-width="3"/>
+          <path d="M78,128 Q120,88 166,118 Q145,112 124,116 Q100,120 78,128 Z" fill="#df3d35"/>
+          <path d="M98,123 Q122,92 146,115 Q134,113 122,115 Q110,118 98,123 Z" fill="#f5d033"/>
+          <path d="M114,118 Q128,96 166,118 Q148,113 134,114 Z" fill="#2a82c9"/>
+          <!-- corner bush -->
+          <path d="M168,240 Q180,214 196,232 Q204,205 220,222 V240 Z" fill="#2e7d45"/>
+        </svg>
+        <h4>Vận dụng · Bãi biển (H.15.10)</h4>
+        <p class="small">Xếp lớp từ xa đến gần: nền trời chuyển sắc → mặt trời toả sáng &amp; mây (Union) → đồi &amp; nước biển → bãi cát + sóng cong (Pen/Node) → ô, khăn, bóng và bụi cây.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TỰ KIỂM TRA -->
+  <section id="tu-kiem-tra">
+    <div class="sec-head">
+      <div>
+        <div class="kicker"><b>05</b> Tự kiểm tra tổng hợp Bài 15 &amp; Chủ đề 4</div>
+        <h2>Kiểm tra kiến thức hoàn thiện và xuất sản phẩm</h2>
+      </div>
+      <span class="tag">10 câu trắc nghiệm · Chấm điểm ngay</span>
+    </div>
+    <div class="card">
+      <div id="quizWrap"></div>
+      <div class="actions" id="quizActions">
+        <button type="button" class="btn" id="gradeBtn">Chấm điểm</button>
+        <button type="button" class="btn light" id="resetQuizBtn">Làm lại</button>
+      </div>
+      <div class="score-pill" id="quizScore" role="status"></div>
+    </div>
+  </section>
+
+  <div class="end-card">
+    <div>
+      <h3>Chúc mừng em đã hoàn thành Chủ đề 4: Ứng dụng tin học!</h3>
+      <p>Em đã làm chủ đầy đủ 4 bài học thiết kế đồ hoạ vectơ với Inkscape (Bài 12 – Bài 15). Hãy quay lại Thư viện bài giảng để ôn tập hoặc khám phá chủ đề tiếp theo.</p>
+    </div>
+    <a class="btn lime" href="index.html">← Về Thư viện bài giảng</a>
+  </div>
+
+  <footer>
+    <span>Tin học 10 · Chủ đề 4: Ứng dụng tin học · Bài 15 (SGK KNTT trang 82–85)</span>
+    <span>Trường THPT Nguyễn Khuyến · GV: Tăng Ngọc Phụng · Dùng được ngoại tuyến</span>
+  </footer>
+</main>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+$('#printBtn').onclick = () => window.print();
+$('#fullBtn').onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); };
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Shared Poster SVG generator (Hình 15.1)
+function buildPosterMarkup(cfg) {
+  const c = Object.assign({
+    bg: true, flags: true, books: true, texts: true, bubbles: true, divider: true,
+    title: 'HỘI SÁCH HÀ NỘI',
+    b1: 'Vào cửa tự do',
+    b2: 'Giảm giá tới 70%',
+    time: '8H–21H | 12–17/10/2030',
+    colTop: '#f5c936',
+    colBot: '#15a889'
+  }, cfg || {});
+
+  const parts = [];
+  // 1. Background (yellow + green serrated teeth)
+  if (c.bg) {
+    let teeth = 'M0,296 ';
+    for (let x = 0; x < 320; x += 16) teeth += `L${x + 8},284 L${x + 16},296 `;
+    teeth += 'L320,420 L0,420 Z';
+    parts.push(`<rect width="320" height="420" fill="${c.colTop}"/><path d="${teeth}" fill="${c.colBot}"/>`);
+  } else {
+    parts.push(`<rect width="320" height="420" fill="#ffffff" stroke="#d8e0d5"/>`);
+  }
+
+  // 2. Top bunting flags
+  if (c.flags) {
+    const fCols = ['#7e4a38', '#42a5c5', '#e66c37', '#233b52', '#d9483b', '#17a589', '#2b435c', '#e67e35', '#f2b830', '#169a7f'];
+    let fSvg = '';
+    for (let i = 0; i < 10; i++) {
+      fSvg += `<polygon points="${i * 32},0 ${(i + 1) * 32},0 ${i * 32 + 16},44" fill="${fCols[i % fCols.length]}"/>`;
+    }
+    parts.push(`<g>${fSvg}</g>`);
+  }
+
+  // 3. Books & bookshelf
+  if (c.books) {
+    parts.push(`
+      <g>
+        <!-- Book 1 dark navy tilted -->
+        <g transform="translate(56,162) rotate(-7)">
+          <rect width="26" height="114" fill="#2c4d7a"/><rect width="5" height="114" fill="#1b3454"/>
+          <rect y="14" width="26" height="5" fill="#d94238"/><rect y="23" width="26" height="3" fill="#d94238"/>
+          <rect y="94" width="26" height="9" fill="#e64e44"/>
+        </g>
+        <!-- Book 2 tall grey-blue -->
+        <g transform="translate(88,162)">
+          <rect width="24" height="112" fill="#5e7f8e"/><rect width="4" height="112" fill="#415b67"/>
+          <rect y="18" width="24" height="18" fill="#dfecf0" opacity="0.5"/>
+          <circle cx="13" cy="54" r="3" fill="#f5c936"/>
+        </g>
+        <!-- Book 3 orange -->
+        <g transform="translate(116,138)">
+          <rect width="28" height="136" fill="#eb7a3a"/><rect width="5" height="136" fill="#c25c22"/>
+          <rect y="18" width="28" height="5" fill="#fff0b8"/><rect y="28" width="28" height="3" fill="#fff0b8"/>
+          <circle cx="15" cy="48" r="2.6" fill="#fff"/><circle cx="15" cy="58" r="2.6" fill="#fff"/>
+        </g>
+        <!-- Book 4 coral red -->
+        <g transform="translate(148,144)">
+          <rect width="24" height="130" fill="#d94348"/><rect width="4" height="130" fill="#a82a2f"/>
+          <rect y="14" width="24" height="4" fill="#f5d158"/><rect y="112" width="24" height="6" fill="#f5d158"/>
+        </g>
+        <!-- Book 5 crimson tall -->
+        <g transform="translate(175,168)">
+          <rect width="20" height="106" fill="#b82b3a"/><rect width="4" height="106" fill="#891c28"/>
+          <rect y="22" width="20" height="4" fill="#f4d47c"/>
+        </g>
+        <!-- Book 6 teal wide -->
+        <g transform="translate(198,150)">
+          <rect width="26" height="124" fill="#2c756d"/><rect width="5" height="124" fill="#1a4f49"/>
+          <rect y="16" width="26" height="5" fill="#92d8c5"/><rect y="102" width="26" height="6" fill="#92d8c5"/>
+        </g>
+        <!-- Book 7 brown -->
+        <g transform="translate(226,174)">
+          <rect width="22" height="100" fill="#7d4a3a"/><rect width="4" height="100" fill="#542e23"/>
+          <rect y="14" width="22" height="4" fill="#e6a348"/>
+        </g>
+        <!-- Book 8 dark purple -->
+        <g transform="translate(250,136)">
+          <rect width="22" height="138" fill="#32466e"/><rect width="4" height="138" fill="#1e2c49"/>
+          <rect y="20" width="22" height="6" fill="#e65a44"/><rect y="114" width="22" height="8" fill="#e65a44"/>
+        </g>
+        <!-- Bookshelf horizontal bar -->
+        <rect x="44" y="272" width="232" height="10" rx="2" fill="#8a5332"/>
+      </g>
+    `);
+  }
+
+  // 5. Two speech bubbles
+  if (c.bubbles) {
+    parts.push(`
+      <g>
+        <ellipse cx="52" cy="144" rx="34" ry="22" fill="#1ba89b"/>
+        <polygon points="74,154 88,172 60,162" fill="#1ba89b"/>
+        <ellipse cx="268" cy="204" rx="38" ry="23" fill="#1ba89b"/>
+        <polygon points="244,216 226,232 256,224" fill="#1ba89b"/>
+      </g>
+    `);
+  }
+
+  // 6. Dashed divider line
+  if (c.divider) {
+    parts.push(`<line x1="160" y1="316" x2="160" y2="392" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5"/>`);
+  }
+
+  // 4. All texts
+  if (c.texts) {
+    const tParts = c.time.split('|').map(x => x.trim());
+    const b1Words = c.b1.trim().split(/\s+/);
+    const b1L1 = b1Words.slice(0, Math.ceil(b1Words.length / 2)).join(' ');
+    const b1L2 = b1Words.slice(Math.ceil(b1Words.length / 2)).join(' ');
+    const b2Words = c.b2.trim().split(/\s+/);
+    const b2L1 = b2Words.slice(0, Math.ceil(b2Words.length / 2)).join(' ');
+    const b2L2 = b2Words.slice(Math.ceil(b2Words.length / 2)).join(' ');
+    parts.push(`
+      <g font-family="Segoe UI, Arial, sans-serif">
+        <text x="160" y="96" text-anchor="middle" font-size="27" font-weight="900" fill="#233754" letter-spacing="0.5">${esc(c.title)}</text>
+        <text x="52" y="${b1L2 ? 140 : 148}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">${esc(b1L1)}</text>
+        ${b1L2 ? `<text x="52" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">${esc(b1L2)}</text>` : ''}
+        <text x="268" y="${b2L2 ? 200 : 208}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">${esc(b2L1)}</text>
+        ${b2L2 ? `<text x="268" y="215" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">${esc(b2L2)}</text>` : ''}
+        <text x="146" y="334" text-anchor="end" font-size="13.5" font-weight="800" fill="#f7e24b">THỜI GIAN</text>
+        <text x="146" y="354" text-anchor="end" font-size="10.5" fill="#ffffff">${esc(tParts[0] || '')}</text>
+        <text x="146" y="370" text-anchor="end" font-size="10.5" fill="#ffffff">${esc(tParts[1] || '')}</text>
+        <text x="174" y="334" text-anchor="start" font-size="13.5" font-weight="800" fill="#f7e24b">ĐỊA ĐIỂM</text>
+        <text x="174" y="354" text-anchor="start" font-size="10" fill="#ffffff">Hoàng thành Thăng Long,</text>
+        <text x="174" y="368" text-anchor="start" font-size="10" fill="#ffffff">19C Hoàng Diệu,</text>
+        <text x="174" y="382" text-anchor="start" font-size="10" fill="#ffffff">Ba Đình, Hà Nội.</text>
+      </g>
+    `);
+  }
+  return parts.join('');
+}
+
+$('#heroPoster').innerHTML = buildPosterMarkup();
+
+// 7 Tasks step-by-step practice viewer
+const TASKS = [
+  {
+    name: 'Nhiệm vụ 1: Vẽ nền (Hình 15.2a–e)',
+    steps: [
+      { title: 'Bước 1 · Vẽ hình chữ nhật màu xanh (H.15.2a)', desc: 'Dùng công cụ Hình chữ nhật vẽ hình chữ nhật màu xanh làm phần nền phía dưới của tờ rơi.', svg: `<rect x="110" y="95" width="220" height="110" fill="#15a889"/>` },
+      { title: 'Bước 2 · Tạo dây tam giác & nhân bản để riêng 1 dây (H.15.2b)', desc: 'Vẽ một hình tam giác ngược → Duplicate và dịch chuyển sang cạnh nhau tạo dây tam giác. Tiếp tục Duplicate cả dây thành 2 dây, để riêng 1 dây cho Nhiệm vụ 2.', svg: `<polygon points="212,55 228,55 220,70" fill="none" stroke="#173e36" stroke-width="2"/>${Array.from({length:12},(_,i)=>`<polygon points="${100+i*20},135 ${120+i*20},135 ${110+i*20},155" fill="none" stroke="#173e36" stroke-width="1.8"/>`).join('')}<text x="220" y="195" text-anchor="middle" font-size="13" fill="#5c6f66">Duplicate cả dây để giữ riêng 1 dây cho Nhiệm vụ 2</text>` },
+      { title: 'Bước 3 · Chọn cả dây tam giác ban đầu và thực hiện Union', desc: 'Quét chọn tất cả các tam giác trong dây ban đầu và chọn Path / Union (Ctrl + +) để gộp chúng thành một đối tượng cắt duy nhất.', svg: `${Array.from({length:12},(_,i)=>`<polygon points="${100+i*20},125 ${120+i*20},125 ${110+i*20},148" fill="#c9502d" fill-opacity="0.22" stroke="#c9502d" stroke-width="1.8"/>`).join('')}<text x="220" y="188" text-anchor="middle" font-size="13" fill="#c9502d" font-weight="700">Path / Union → 1 đối tượng dây răng cưa</text>` },
+      { title: 'Bước 4 · Xếp lên đỉnh hình chữ nhật xanh → Difference (H.15.2c)', desc: 'Đặt dây tam giác đã Union đè lên cạnh trên hình chữ nhật xanh rồi thực hiện Path / Difference để tạo viền răng cưa đẹp mắt.', svg: `<path d="M100,115 ${Array.from({length:12},(_,i)=>`L${110+i*20},132 L${120+i*20},115`).join(' ')} V225 H100 Z" fill="#15a889"/>` },
+      { title: 'Bước 5 · Ghép với hình chữ nhật nền vàng (H.15.2d–e)', desc: 'Vẽ hình chữ nhật màu vàng có chiều rộng bằng hình chữ nhật xanh, sau đó đặt phần nền xanh răng cưa ở Bước 4 xuống phía dưới.', svg: `<rect x="140" y="25" width="160" height="240" fill="#f5c936"/><path d="M140,185 ${Array.from({length:10},(_,i)=>`L${148+i*16},196 L${156+i*16},185`).join(' ')} V265 H140 Z" fill="#15a889"/>` }
+    ]
+  },
+  {
+    name: 'Nhiệm vụ 2: Vẽ dây cờ tam giác (Hình 15.3a–c)',
+    steps: [
+      { title: 'Bước 1 · Cắt lấy một số tam giác từ dây dự phòng (H.15.3a)', desc: 'Lấy dây tam giác đã để riêng ở Nhiệm vụ 1, giữ lại số tam giác phù hợp (ví dụ 8–10 lá cờ).', svg: `${Array.from({length:8},(_,i)=>`<polygon points="${120+i*25},115 ${145+i*25},115 ${132.5+i*25},145" fill="none" stroke="#173e36" stroke-width="2"/>`).join('')}` },
+      { title: 'Bước 2 · Group và co dãn vừa khít chiều rộng khung (H.15.3b)', desc: 'Nhóm các tam giác lại bằng lệnh Group (Ctrl + G), sau đó co dãn để dây tam giác lớn hơn và có chiều rộng vừa khít khung nền đã vẽ.', svg: `${Array.from({length:8},(_,i)=>`<polygon points="${60+i*40},90 ${100+i*40},90 ${80+i*40},165" fill="none" stroke="#173e36" stroke-width="2.2"/>`).join('')}<rect x="58" y="88" width="324" height="79" fill="none" stroke="#2a6592" stroke-dasharray="5 4"/>` },
+      { title: 'Bước 3 · Ungroup, tô nhiều màu và đặt lên trên cùng (H.15.3c)', desc: 'Bỏ nhóm bằng lệnh Ungroup (Shift + Ctrl + G) để tô màu riêng từng tam giác, rồi xếp dây cờ lên cạnh trên cùng của cụm nền tờ rơi.', svg: `${['#7e4a38','#42a5c5','#e66c37','#233b52','#d9483b','#17a589','#2b435c','#e67e35'].map((col,i)=>`<polygon points="${60+i*40},90 ${100+i*40},90 ${80+i*40},165" fill="${col}"/>`).join('')}` }
+    ]
+  },
+  {
+    name: 'Nhiệm vụ 3: Vẽ sách và giá sách (Hình 15.4a–d)',
+    steps: [
+      { title: 'Bước 1 · Vẽ hình chữ nhật làm gáy sách (H.15.4a)', desc: 'Vẽ một hình chữ nhật đứng làm gáy sách: chiều cao ứng với độ cao quyển sách, chiều rộng ứng với độ dày quyển sách.', svg: `<rect x="185" y="45" width="70" height="200" fill="#2c598e"/>` },
+      { title: 'Bước 2 · Tạo độ cong mép gáy bằng chuyển sắc (H.15.4b)', desc: 'Thêm một hình chữ nhật mảnh cùng chiều cao ở rìa ngoài, tô màu chuyển sắc (Linear gradient) từ đậm hơn ở mép ngoài sang cùng màu gáy sách ở phía trong.', svg: `<defs><linearGradient id="spG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#143254"/><stop offset="100%" stop-color="#2c598e"/></linearGradient></defs><rect x="185" y="45" width="70" height="200" fill="#2c598e"/><rect x="185" y="45" width="16" height="200" fill="url(#spG)"/>` },
+      { title: 'Bước 3 · Thêm vạch trang trí, dấu sao/tròn và tên sách (H.15.4c)', desc: 'Thêm các vạch màu đậm/nhạt phía trên và dưới, thêm dấu sao/tròn cho sách cùng bộ, hoặc thêm tên sách quay dọc theo gáy.', svg: `<g transform="translate(150,55)"><rect y="18" width="24" height="7" fill="#c9353a"/><rect y="35" width="70" height="6" fill="#c9353a"/><rect y="48" width="70" height="4" fill="#c9353a"/><rect y="150" width="22" height="16" fill="#c9353a"/><rect y="170" width="70" height="4" fill="#c9353a"/></g>` },
+      { title: 'Bước 4 · Ghép hoàn thiện 1 quyển sách (H.15.4d)', desc: 'Sắp xếp các chi tiết trang trí lên gáy sách, tô màu hài hoà rồi nhân bản và thay đổi kích thước, màu sắc để có nhiều quyển sách khác nhau.', svg: `<g transform="translate(185,45)"><rect width="70" height="200" fill="#2c598e"/><rect width="14" height="200" fill="#18385c"/><rect y="28" width="70" height="8" fill="#d94238"/><rect y="44" width="70" height="5" fill="#d94238"/><rect y="170" width="70" height="14" fill="#d94238"/></g>` },
+      { title: 'Bước 5 · Vẽ giá sách, xếp sách nghiêng tự nhiên & Group', desc: 'Vẽ giá sách bằng hình chữ nhật nằm ngang; xếp các quyển sách lên giá, xoay nghiêng một vài quyển cho tự nhiên; gom nhóm (Group) cả cụm đặt lên nền.', svg: `<g transform="translate(70,15) scale(1.12)"><g transform="translate(30,62) rotate(-8)"><rect width="26" height="114" fill="#2c4d7a"/><rect width="5" height="114" fill="#1b3454"/><rect y="16" width="26" height="6" fill="#d94238"/></g><g transform="translate(65,62)"><rect width="26" height="114" fill="#eb7a3a"/><rect width="5" height="114" fill="#c25c22"/></g><g transform="translate(96,52)"><rect width="24" height="124" fill="#d94348"/><rect width="4" height="124" fill="#a82a2f"/></g><g transform="translate(125,68)"><rect width="28" height="108" fill="#2c756d"/><rect width="5" height="108" fill="#1a4f49"/></g><g transform="translate(158,58)"><rect width="24" height="118" fill="#7d4a3a"/></g><rect x="18" y="174" width="184" height="10" rx="2" fill="#8a5332"/></g>` }
+    ]
+  },
+  {
+    name: 'Nhiệm vụ 4: Nhập các đoạn văn bản (Hình 15.5)',
+    steps: [
+      { title: 'Bước 1 · Nhập từng đoạn văn bản thành các đối tượng riêng', desc: 'Dùng công cụ Văn bản (A) nhập riêng từng cụm: HỘI SÁCH HÀ NỘI; THỜI GIAN; ĐỊA ĐIỂM; 8H–21H; 12–17/10/2030; Hoàng thành Thăng Long; 19C Hoàng Diệu, Ba Đình, Hà Nội; Vào cửa tự do; Giảm giá tới 70%.', svg: `<g fill="none" stroke="#5c6f66" stroke-dasharray="4 3" font-family="Segoe UI,Arial"><rect x="75" y="25" width="180" height="30"/><text x="85" y="46" fill="#173e36" stroke="none" font-size="15" font-weight="800">HỘI SÁCH HÀ NỘI</text><rect x="75" y="65" width="110" height="26"/><text x="85" y="83" fill="#173e36" stroke="none" font-size="13" font-weight="700">THỜI GIAN</text><rect x="200" y="65" width="110" height="26"/><text x="210" y="83" fill="#173e36" stroke="none" font-size="13" font-weight="700">ĐỊA ĐIỂM</text><rect x="75" y="100" width="90" height="24"/><text x="83" y="117" fill="#173e36" stroke="none" font-size="12">8H – 21H</text><rect x="175" y="100" width="135" height="24"/><text x="183" y="117" fill="#173e36" stroke="none" font-size="12">12–17/10/2030</text><rect x="75" y="134" width="235" height="24"/><text x="83" y="151" fill="#173e36" stroke="none" font-size="12">Hoàng thành Thăng Long</text><rect x="75" y="168" width="275" height="24"/><text x="83" y="185" fill="#173e36" stroke="none" font-size="12">19C Hoàng Diệu, Ba Đình, Hà Nội</text><rect x="75" y="202" width="115" height="24"/><text x="83" y="219" fill="#173e36" stroke="none" font-size="12">Vào cửa tự do</text><rect x="205" y="202" width="135" height="24"/><text x="213" y="219" fill="#173e36" stroke="none" font-size="12">Giảm giá tới 70%</text></g>` },
+      { title: 'Bước 2 · Định dạng cỡ chữ, màu sắc và xếp vào vị trí', desc: 'Chọn phông đậm, cỡ lớn màu xanh đậm cho tiêu đề HỘI SÁCH HÀ NỘI; chữ vàng nổi bật cho THỜI GIAN / ĐỊA ĐIỂM; chữ trắng rõ nét cho các thông tin chi tiết.', svg: `<rect x="40" y="25" width="360" height="80" rx="8" fill="#f5c936"/><text x="220" y="75" text-anchor="middle" font-size="28" font-weight="900" fill="#233754">HỘI SÁCH HÀ NỘI</text><rect x="40" y="120" width="360" height="135" rx="8" fill="#15a889"/><text x="195" y="158" text-anchor="end" font-size="16" font-weight="800" fill="#f7e24b">THỜI GIAN</text><text x="195" y="184" text-anchor="end" font-size="13" fill="#fff">8H – 21H</text><text x="195" y="204" text-anchor="end" font-size="13" fill="#fff">12–17/10/2030</text><text x="235" y="158" font-size="16" font-weight="800" fill="#f7e24b">ĐỊA ĐIỂM</text><text x="235" y="184" font-size="12.5" fill="#fff">Hoàng thành Thăng Long,</text><text x="235" y="204" font-size="12.5" fill="#fff">19C Hoàng Diệu, Ba Đình, Hà Nội.</text>` }
+    ]
+  },
+  {
+    name: 'Nhiệm vụ 5: Vẽ bóng hội thoại (Hình 15.6a–c)',
+    steps: [
+      { title: 'Bước 1 · Vẽ hình elip và hình tam giác (H.15.6a)', desc: 'Dùng công cụ Hình tròn/elip vẽ một hình elip và công cụ Đa giác (Corners = 3) vẽ một hình tam giác nhọn nhỏ làm đuôi bóng thoại.', svg: `<ellipse cx="195" cy="130" rx="85" ry="52" fill="none" stroke="#173e36" stroke-width="2.5"/><polygon points="248,148 310,192 260,174" fill="none" stroke="#c9502d" stroke-width="2.5"/>` },
+      { title: 'Bước 2 · Xếp chồng hai hình và chọn Path / Union (H.15.6b)', desc: 'Xếp phần gốc tam giác chồng vào cạnh dưới hình elip, chọn cả hai hình rồi thực hiện Path / Union để gộp liền mạch.', svg: `<path d="M195,78 A85,52 0 1,1 262,164 L306,192 L248,173 A85,52 0 0,1 195,78 Z" fill="#eef4ee" stroke="#173e36" stroke-width="2.5"/>` },
+      { title: 'Bước 3 · Tinh chỉnh, tô màu và đặt cụm chữ lên trên (H.15.6c)', desc: 'Tô màu xanh ngọc (không viền), đặt hai bóng hội thoại vào vị trí hai bên kệ sách, đặt cụm chữ "Vào cửa tự do" và "Giảm giá tới 70%" lên lớp trên của bóng.', svg: `<g><ellipse cx="130" cy="135" rx="68" ry="42" fill="#1ba89b"/><polygon points="172,155 204,192 146,170" fill="#1ba89b"/><text x="130" y="131" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Vào cửa</text><text x="130" y="151" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">tự do</text></g><g><ellipse cx="315" cy="145" rx="74" ry="44" fill="#1ba89b"/><polygon points="270,168 238,200 294,182" fill="#1ba89b"/><text x="315" y="141" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Giảm giá</text><text x="315" y="161" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">tới 70%</text></g>` }
+    ]
+  },
+  {
+    name: 'Nhiệm vụ 6: Vẽ đoạn nét đứt phân cách (Hình 15.7)',
+    steps: [
+      { title: 'Bước 1 · Chọn công cụ Pen vẽ đoạn thẳng đứng', desc: 'Chọn công cụ Pen trên hộp công cụ, giữ phím Ctrl (để thẳng đứng tuyệt đối) rồi vẽ đoạn thẳng ngăn cách giữa vùng Thời gian và Địa điểm.', svg: `<rect x="40" y="55" width="360" height="175" rx="10" fill="#15a889"/><line x1="220" y1="82" x2="220" y2="205" stroke="#ffffff" stroke-width="2.5"/><text x="195" y="115" text-anchor="end" font-size="16" font-weight="800" fill="#f7e24b">THỜI GIAN</text><text x="245" y="115" font-size="16" font-weight="800" fill="#f7e24b">ĐỊA ĐIỂM</text>` },
+      { title: 'Bước 2 · Chỉnh Width = 1 mm và Dashes nét đứt (H.15.7)', desc: 'Mở hộp thoại Fill and Stroke → chọn trang Stroke style → đặt Width là 1.000 mm và chọn kiểu nét đứt ở mục Dashes.', svg: `<rect x="40" y="55" width="360" height="175" rx="10" fill="#15a889"/><line x1="220" y1="82" x2="220" y2="205" stroke="#ffffff" stroke-width="3.2" stroke-dasharray="10 8"/><text x="195" y="115" text-anchor="end" font-size="16" font-weight="800" fill="#f7e24b">THỜI GIAN</text><text x="245" y="115" font-size="16" font-weight="800" fill="#f7e24b">ĐỊA ĐIỂM</text><text x="220" y="255" text-anchor="middle" font-size="13" fill="#5c6f66">Stroke style → Width: 1.000 mm · Dashes: — — — —</text>` },
+      { title: 'Bước 3 · Căn chỉnh bố cục hoàn thiện toàn bộ tờ rơi', desc: 'Kiểm tra lại căn lề, màu chữ, thứ tự lớp của tất cả 6 nhóm đối tượng để thu được sản phẩm hoàn chỉnh như Hình 15.1.', svg: `<g transform="translate(132,12) scale(0.62)">${buildPosterMarkup()}</g>` }
+    ]
+  },
+  {
+    name: 'Nhiệm vụ 7: Xuất tệp đồ hoạ điểm ảnh PNG (Hình 15.8)',
+    steps: [
+      { title: 'Bước 1 · Mở hộp thoại File / Export PNG Image (Shift + Ctrl + E)', desc: 'Sau khi hoàn tất sản phẩm, chọn lệnh File / Export PNG Image để xuất tệp vectơ sang định dạng ảnh điểm ảnh .png dễ chia sẻ và in ấn.', svg: `<rect x="65" y="22" width="310" height="245" rx="10" fill="#f4f6f2" stroke="#9eb09d" stroke-width="2"/><rect x="65" y="22" width="310" height="32" rx="10" fill="#173e36"/><text x="82" y="43" font-size="13" font-weight="700" fill="#dcf68a">Export PNG Image (Shift+Ctrl+E)</text><text x="85" y="76" font-size="12" font-weight="700" fill="#173e36">1. Export area (Vùng xuất ảnh):</text><rect x="85" y="86" width="60" height="24" rx="5" fill="#245d49"/><text x="115" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Page</text><rect x="152" y="86" width="66" height="24" rx="5" fill="#fff" stroke="#b9c6b8"/><text x="185" y="102" text-anchor="middle" font-size="11.5" fill="#333">Drawing</text><rect x="225" y="86" width="68" height="24" rx="5" fill="#2a6592"/><text x="259" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Selection</text><rect x="300" y="86" width="58" height="24" rx="5" fill="#fff" stroke="#b9c6b8"/><text x="329" y="102" text-anchor="middle" font-size="11.5" fill="#333">Custom</text><text x="85" y="136" font-size="12" font-weight="700" fill="#173e36">2. Image size (Kích thước &amp; độ phân giải):</text><text x="85" y="156" font-size="11.5" fill="#444">Width: 379 px · Height: 883 px · 200.00 dpi</text><text x="85" y="186" font-size="12" font-weight="700" fill="#173e36">3. Filename (Tên tệp &amp; đường dẫn):</text><rect x="85" y="194" width="205" height="24" rx="4" fill="#fff" stroke="#b9c6b8"/><text x="92" y="210" font-size="11" fill="#333">C:\\Quang_cao\\To_roi.png</text><rect x="298" y="194" width="62" height="24" rx="4" fill="#e5ece4" stroke="#9eb09d"/><text x="329" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#173e36">Export As...</text><rect x="285" y="232" width="75" height="26" rx="6" fill="#c9502d"/><text x="322" y="249" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Export</text>` },
+      { title: 'Bước 2 · Chọn đúng Export area, Image size, Filename rồi bấm Export', desc: 'Chú ý 3 nhóm thông số: Export area (Page: cả trang in đóng khung; Selection: chỉ đối tượng đang chọn); Image size (Width, Height pixels và dpi); Filename (đường dẫn & tên tệp .png) → nháy Export!', svg: `<rect x="45" y="38" width="160" height="210" rx="8" fill="#edf3ea" stroke="#245d49" stroke-width="2"/><text x="125" y="65" text-anchor="middle" font-size="13" font-weight="800" fill="#245d49">Page (Trang in)</text><text x="125" y="86" text-anchor="middle" font-size="11.5" fill="#5c6f66">Xuất toàn bộ khung</text><text x="125" y="102" text-anchor="middle" font-size="11.5" fill="#5c6f66">trang giấy in</text><g transform="translate(88,118) scale(0.24)">${buildPosterMarkup()}</g><rect x="235" y="38" width="160" height="210" rx="8" fill="#fff4eb" stroke="#c9502d" stroke-width="2"/><text x="315" y="65" text-anchor="middle" font-size="13" font-weight="800" fill="#c9502d">Selection</text><text x="315" y="86" text-anchor="middle" font-size="11.5" fill="#5c6f66">Chỉ xuất riêng</text><text x="315" y="102" text-anchor="middle" font-size="11.5" fill="#5c6f66">đối tượng đang chọn</text><g transform="translate(262,126) scale(0.42)"><rect width="60" height="160" fill="#eb7a3a"/><rect x="70" y="10" width="54" height="150" fill="#d94348"/><rect x="134" y="20" width="60" height="140" fill="#2c756d"/><rect x="-15" y="160" width="230" height="16" fill="#8a5332"/></g>` }
+    ]
+  }
+];
+
+let curTask = 0, curStep = 0, autoTimer = null;
+const stepChecks = {};
+function stopAuto() { clearInterval(autoTimer); autoTimer = null; $('#stepAuto').textContent = '▶ Tự chạy'; }
+function renderPractice() {
+  const t = TASKS[curTask], s = t.steps[curStep];
+  $('#stepTag').textContent = `BƯỚC ${curStep + 1} / ${t.steps.length}`;
+  $('#stepTitle').textContent = s.title;
+  $('#stepDesc').textContent = s.desc;
+  $('#practiceSVG').innerHTML = s.svg;
+  $('#practiceCap').textContent = t.name;
+  $('#stepPrev').disabled = curStep === 0;
+  $('#stepNext').disabled = curStep === t.steps.length - 1;
+  $('#stepCheck').checked = !!stepChecks[`${curTask}-${curStep}`];
+  $$('#taskTabs button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === curTask)));
+  const dots = $('#stepDots');
+  dots.replaceChildren();
+  t.steps.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = stepChecks[`${curTask}-${i}`] ? '✓' : String(i + 1);
+    if (i === curStep) b.setAttribute('aria-current', 'step');
+    if (stepChecks[`${curTask}-${i}`]) b.classList.add('done');
+    b.onclick = () => { stopAuto(); curStep = i; renderPractice(); };
+    dots.appendChild(b);
+  });
+}
+$$('#taskTabs button').forEach(b => b.onclick = () => { stopAuto(); curTask = Number(b.dataset.task); curStep = 0; renderPractice(); });
+$('#stepPrev').onclick = () => { stopAuto(); curStep = Math.max(0, curStep - 1); renderPractice(); };
+$('#stepNext').onclick = () => { stopAuto(); curStep = Math.min(TASKS[curTask].steps.length - 1, curStep + 1); renderPractice(); };
+$('#stepCheck').onchange = e => { stepChecks[`${curTask}-${curStep}`] = e.target.checked; renderPractice(); };
+$('#stepAuto').onclick = () => {
+  if (autoTimer) { stopAuto(); return; }
+  $('#stepAuto').textContent = '⏸ Dừng';
+  autoTimer = setInterval(() => { curStep = (curStep + 1) % TASKS[curTask].steps.length; renderPractice(); }, 2000);
+};
+renderPractice();
+
+// Interactive Poster Studio & Export PNG simulator
+function getStudioConfig() {
+  const flags = {};
+  $$('#layerToggles input').forEach(cb => flags[cb.dataset.grp] = cb.checked);
+  return {
+    ...flags,
+    title: $('#pTitle').value || 'HỘI SÁCH HÀ NỘI',
+    b1: $('#pB1').value || 'Vào cửa tự do',
+    b2: $('#pB2').value || 'Giảm giá tới 70%',
+    time: $('#pTime').value || '8H–21H | 12–17/10/2030',
+    colTop: $('#pColTop').value,
+    colBot: $('#pColBot').value
+  };
+}
+
+function updateStudio() {
+  const cfg = getStudioConfig();
+  $('#studioPoster').innerHTML = buildPosterMarkup(cfg);
+  const area = $('#expArea').value;
+  const dpi = Number($('#expDpi').value);
+  const scale = dpi / 96;
+  const baseW = area === 'selection' ? 240 : 320;
+  const baseH = area === 'selection' ? 160 : 420;
+  const outW = Math.round(baseW * scale);
+  const outH = Math.round(baseH * scale);
+  $('#expMetrics').innerHTML = `
+    <span class="metric-chip">Area: ${area.toUpperCase()}</span>
+    <span class="metric-chip">Width: ${outW} px</span>
+    <span class="metric-chip">Height: ${outH} px</span>
+    <span class="metric-chip">DPI: ${dpi}</span>
+  `;
+}
+
+$$('#layerToggles input').forEach(cb => cb.onchange = updateStudio);
+['#pTitle', '#pB1', '#pB2', '#pTime', '#pColTop', '#pColBot', '#expArea', '#expDpi'].forEach(s => $(s).addEventListener('input', updateStudio));
+
+$('#resetPosterBtn').onclick = () => {
+  $$('#layerToggles input').forEach(cb => cb.checked = true);
+  $('#pTitle').value = 'HỘI SÁCH HÀ NỘI';
+  $('#pB1').value = 'Vào cửa tự do';
+  $('#pB2').value = 'Giảm giá tới 70%';
+  $('#pTime').value = '8H–21H | 12–17/10/2030';
+  $('#pColTop').value = '#f5c936';
+  $('#pColBot').value = '#15a889';
+  $('#expArea').value = 'page';
+  $('#expDpi').value = '200';
+  $('#expStatus').textContent = '';
+  updateStudio();
+};
+
+function currentExportSVG() {
+  const cfg = getStudioConfig();
+  const area = $('#expArea').value;
+  if (area === 'selection') {
+    const selCfg = { ...cfg, bg: false, flags: false, texts: false, bubbles: false, divider: false, books: true };
+    return { vb: '40 130 240 160', w: 240, h: 160, body: buildPosterMarkup(selCfg) };
+  }
+  return { vb: '0 0 320 420', w: 320, h: 420, body: buildPosterMarkup(cfg) };
+}
+
+$('#exportSvgBtn').onclick = () => {
+  const { vb, body } = currentExportSVG();
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${body}</svg>`;
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+  a.href = url; a.download = 'to_roi_hoi_sach.svg'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+  $('#expStatus').textContent = '✓ Đã tải tệp vectơ to_roi_hoi_sach.svg (mở và chỉnh tiếp được trong Inkscape).';
+};
+
+$('#exportPngBtn').onclick = () => {
+  const dpi = Number($('#expDpi').value);
+  const scale = dpi / 96;
+  const { vb, w, h, body } = currentExportSVG();
+  const outW = Math.round(w * scale), outH = Math.round(h * scale);
+  const xml = `<svg xmlns="http://www.w3.org/2000/svg" width="${outW}" height="${outH}" viewBox="${vb}">${body}</svg>`;
+  const img = new Image();
+  const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = outW; canvas.height = outH;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, outW, outH);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(blob => {
+      if (!blob) return;
+      const dl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = dl; a.download = `To_roi_${dpi}dpi.png`; a.click();
+      setTimeout(() => URL.revokeObjectURL(dl), 1200);
+      $('#expStatus').textContent = `✓ Đã xuất tệp đồ hoạ điểm ảnh To_roi_${dpi}dpi.png (${outW} × ${outH} px, ${dpi} dpi)!`;
+    }, 'image/png');
+  };
+  img.src = url;
+};
+updateStudio();
+
+// Quiz 10 câu (Bài 15 + Tổng hợp Chủ đề 4)
+const QUIZ = [
+  ['Trước khi bắt tay vào vẽ một tờ rơi quảng bá (như Tờ rơi Hội chợ sách), việc quan trọng cần làm đầu tiên là gì?', ['Vẽ ngẫu nhiên thật nhiều hình khối', 'Xác định thông tin cần truyền tải, thứ tự quan trọng, hình ảnh minh hoạ và chia nhỏ các nhóm đối tượng', 'Xuất tệp PNG ngay lập tức', 'Chỉ chọn một phông chữ duy nhất'], 1, 'SGK trang 82: Lập kế hoạch thông tin, bố cục và chia nhỏ thành các nhóm đối tượng giúp thiết kế sáng sủa, dễ quản lí.'],
+  ['Để tạo mép răng cưa cho hình chữ nhật nền xanh ở Nhiệm vụ 1 (Hình 15.2), ta đã kết hợp cặp phép ghép nào?', ['Intersection và Cut Path', 'Union (hợp dây tam giác) rồi Difference (cắt cạnh trên hình chữ nhật xanh)', 'Division và Exclusion', 'Put on Path và Remove Manual Kerns'], 1, 'SGK trang 83: Hợp các tam giác bằng Union, đặt lên đỉnh hình chữ nhật xanh rồi dùng Difference để khoét răng cưa.'],
+  ['Vì sao trong Nhiệm vụ 2 (Vẽ dây cờ tam giác), ta dùng Group trước khi co dãn, rồi lại Ungroup sau đó?', ['Để xoá bớt tam giác', 'Group để co dãn đều cả dây vừa khít khung nền; sau đó Ungroup để tô màu riêng cho từng lá cờ', 'Vì Inkscape không cho tô màu hình tam giác', 'Để biến dây cờ thành ảnh bitmap'], 1, 'SGK trang 83: Group giúp co dãn đồng bộ cả dây; Ungroup tách ra để tô màu khác nhau cho mỗi tam giác.'],
+  ['Trong Nhiệm vụ 3 (Vẽ gáy sách H.15.4), làm thế nào để tạo cảm giác độ cong ở mép gáy sách?', ['Chỉ vẽ đường viền đen thật dày', 'Thêm hình chữ nhật mảnh ở rìa và tô màu chuyển sắc (rìa ngoài đậm hơn, phía trong trùng màu gáy)', 'Dùng công cụ Văn bản', 'Dùng phép cắt Cut Path'], 1, 'SGK trang 83: Chuyển sắc từ đậm ở rìa ngoài vào trùng màu gáy sách tạo hiệu ứng ánh sáng cong khối 3D.'],
+  ['Trong Nhiệm vụ 5 (Vẽ bóng hội thoại H.15.6), bóng hội thoại được ghép từ hai hình cơ bản nào?', ['Hình tròn và hình sao bằng Difference', 'Hình elip và hình tam giác bằng phép hợp Union', 'Hai hình chữ nhật bằng Intersection', 'Hình đa giác và đường nét đứt'], 1, 'SGK trang 84: Vẽ hình elip và hình tam giác, xếp chồng nhau rồi chọn Union.'],
+  ['Trong Nhiệm vụ 6 (Vẽ đoạn nét đứt giữa Thời gian và Địa điểm), ta điều chỉnh độ dày Width và kiểu nét đứt Dashes ở đâu?', ['Bảng chọn File / Save', 'Hộp thoại Fill and Stroke → trang Stroke style', 'Hộp thoại Fill and Stroke → trang Fill', 'Bảng chọn Text / Put on Path'], 1, 'SGK trang 84 (Hình 15.7): Mở Fill and Stroke → Stroke style → chỉnh Width = 1 và Dashes là kiểu nét đứt.'],
+  ['Để xuất sản phẩm hoàn thiện từ Inkscape ra tệp đồ hoạ điểm ảnh PNG, ta chọn lệnh và phím tắt nào?', ['File / Save (Ctrl + S)', 'File / Export PNG Image (Shift + Ctrl + E)', 'File / New (Ctrl + N)', 'Path / Object to Path'], 1, 'SGK trang 85: Chọn File / Export PNG Image (Shift + Ctrl + E) để xuất ra tệp đồ hoạ điểm ảnh PNG.'],
+  ['Trong hộp thoại Export PNG Image, chọn vùng xuất Export area là "Page" có ý nghĩa gì?', ['Chỉ xuất riêng đối tượng đang được chọn', 'Xuất toàn bộ phần nằm trong khung trang giấy in được đóng khung', 'Chỉ xuất các đối tượng văn bản', 'Xoá khung trang giấy in'], 1, 'SGK trang 85: Page là vùng trang giấy in được đóng khung; Selection là chỉ xuất các đối tượng đang chọn.'],
+  ['Khi muốn chỉ xuất duy nhất cụm "Sách và giá sách" trong tờ rơi ra một tệp PNG riêng biệt, em chọn Export area nào?', ['Page', 'Selection (sau khi đã chọn cụm sách và giá sách)', 'Custom cố định 10×10', 'Không thể xuất riêng được'], 1, 'Selection chỉ xuất tệp ảnh cho các đối tượng đang được chọn trên vùng làm việc.'],
+  ['Trong mục Image size của hộp thoại Export PNG Image, thông số dpi cho biết điều gì?', ['Tên thư mục lưu tệp', 'Độ phân giải của ảnh xuất ra (càng cao ảnh càng nhiều điểm ảnh và sắc nét hơn khi in)', 'Số lớp layer của bản vẽ', 'Số lượng màu sắc tối đa'], 1, 'Image size quản lí kích thước (Width, Height theo pixel) và độ phân giải (dpi — dots per inch) của ảnh xuất ra.']
+];
+const KEY = 'tin10-bai15-v1';
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
+const qWrap = $('#quizWrap');
+QUIZ.forEach((q, i) => {
+  const fs = document.createElement('fieldset');
+  fs.className = 'quiz-item';
+  fs.innerHTML = `<legend>Câu ${i + 1}. ${q[0]}</legend>`;
+  q[1].forEach((opt, j) => {
+    const lbl = document.createElement('label');
+    lbl.className = 'q-opt';
+    const inp = document.createElement('input');
+    inp.type = 'radio'; inp.name = 'q' + i; inp.value = j;
+    if (saved[i] === j) inp.checked = true;
+    inp.onchange = () => { saved[i] = j; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {} };
+    lbl.append(inp, document.createTextNode(`${'ABCD'[j]}. ${opt}`));
+    fs.appendChild(lbl);
+  });
+  const fb = document.createElement('div');
+  fb.className = 'feedback'; fb.id = 'qfb-' + i;
+  fs.appendChild(fb);
+  qWrap.appendChild(fs);
+});
+$('#gradeBtn').onclick = () => {
+  let okCount = 0;
+  QUIZ.forEach((q, i) => {
+    const ok = saved[i] === q[2];
+    if (ok) okCount++;
+    const fb = $('#qfb-' + i);
+    fb.textContent = `${ok ? '✓ Chính xác!' : saved[i] === undefined ? '✗ Chưa chọn đáp án.' : '✗ Chưa đúng.'} Đáp án: ${'ABCD'[q[2]]}. ${q[3]}`;
+    fb.classList.toggle('error', !ok);
+  });
+  $('#quizScore').textContent = `Kết quả: ${okCount} / ${QUIZ.length} câu đúng (${Math.round(okCount * 10 / QUIZ.length * 10) / 10} điểm)`;
+};
+$('#resetQuizBtn').onclick = () => {
+  saved = [];
+  try { localStorage.removeItem(KEY); } catch {}
+  $$('#quizWrap input[type=radio]').forEach(i => i.checked = false);
+  QUIZ.forEach((_, i) => { $('#qfb-' + i).textContent = ''; $('#qfb-' + i).classList.remove('error'); });
+  $('#quizScore').textContent = '';
+};
+</script>
+</body>
+</html>

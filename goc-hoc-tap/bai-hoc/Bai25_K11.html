@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16303c">
+<meta name="description" content="Bài 25: Phần mềm chỉnh sửa ảnh – Chủ đề 7: Phần mềm chỉnh sửa ảnh và làm video (Tin học 11 Kết nối tri thức).">
+<title>Bài 25: Phần mềm chỉnh sửa ảnh | Tin học 11</title>
+<style>
+
+:root{
+  --bg:#f5f3ec;
+  --paper:#fffefb;
+  --ink:#17323b;
+  --muted:#51666d;
+  --line:#d9dfd6;
+  --teal:#0e6f69;
+  --teal-dark:#0a534f;
+  --soft:#e5f1ee;
+  --navy:#16303c;
+  --coral:#cc4f32;
+  --amber:#f4c85d;
+  --studio:#1c242b;
+  --studio-2:#252f38;
+  --studio-line:#374652;
+  --studio-ink:#e7eff2;
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn{
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 15px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font-weight:650;text-decoration:none;line-height:1.35;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+button:hover:not(:disabled),.btn:hover{border-color:var(--teal);background:var(--soft)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.primary:hover:not(:disabled){background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.accent-btn{background:var(--coral);color:#fff;border-color:var(--coral)}
+.accent-btn:hover:not(:disabled){background:#a93d24;color:#fff;border-color:#a93d24}
+.small-btn{padding:6px 11px;font-size:.82rem;border-radius:8px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #e07a32;outline-offset:3px}
+.skip{position:fixed;top:-90px;left:12px;z-index:90;background:#fff;padding:10px 14px;border-radius:8px;border:2px solid var(--teal)}
+.skip:focus{top:10px}
+
+.topbar{
+  position:sticky;top:0;z-index:30;
+  border-bottom:1px solid var(--line);
+  background:#fffefbf2;backdrop-filter:blur(10px);
+}
+.topinner{
+  max-width:1420px;margin:auto;padding:11px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.86rem;letter-spacing:.03em;white-space:nowrap}
+.brandmark{
+  width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--amber);
+  display:grid;place-items:center;font-size:1rem;flex-shrink:0;
+}
+.toplinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toplinks a{
+  font-size:.79rem;font-weight:650;text-decoration:none;color:var(--muted);
+  padding:5px 9px;border-radius:7px;border:1px solid transparent;
+}
+.toplinks a:hover{background:var(--soft);color:var(--teal)}
+.toplinks a[aria-current="page"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.top-tools{display:flex;gap:6px;align-items:center}
+.top-tools button{padding:6px 10px;font-size:.78rem}
+
+.layout{
+  max-width:1420px;margin:auto;padding:28px 26px 64px;
+  display:grid;grid-template-columns:232px minmax(0,1fr);gap:34px;
+}
+.sidebar{position:sticky;top:82px;align-self:start}
+.eyebrow{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.course-name{font-size:1.08rem;font-weight:800;margin:8px 0 16px;line-height:1.3}
+.sidenav{display:grid;gap:4px}
+.sidenav a{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;
+  text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:500;
+}
+.sidenav a:hover,.sidenav a.active{background:#dfeee9;color:var(--teal);font-weight:650}
+.navnum{
+  font:700 .73rem Consolas,monospace;color:var(--teal);
+  min-width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+}
+.sidenav a.done .navnum{background:var(--teal);color:#fff}
+.progressbox{
+  padding:16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;margin:20px 0 10px;
+}
+.xp{font-size:1.55rem;letter-spacing:-.03em}
+.xp small{font-size:.82rem;color:var(--muted);font-weight:600}
+.progress{height:8px;background:#e4eae4;overflow:hidden;border-radius:10px;margin:10px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#21a69a);transition:width .3s}
+.hint,.small{font-size:.84rem}
+.muted,.hint{color:var(--muted)}
+.reset{border:0;background:none;padding:8px 0;font-size:.8rem;color:var(--muted);justify-content:flex-start}
+.reset:hover{background:none;color:var(--coral)}
+
+main{min-width:0}
+.hero{
+  border-radius:22px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) 235px;align-items:center;gap:24px;
+  background:linear-gradient(135deg,#152e3a 0%,#1d4b52 60%,#126963 100%);
+  color:#fff;padding:34px 36px;box-shadow:0 16px 40px -22px rgba(21,46,58,.45);
+}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(1.85rem,3.1vw,2.75rem);line-height:1.15;letter-spacing:-.03em;margin:12px 0 14px}
+.hero p{font-size:.98rem;color:#d6e9e7;margin:0;max-width:58ch}
+.hero .actions{margin-top:22px}
+.hero .btn-hero{background:var(--amber);border-color:var(--amber);color:#17323b;font-weight:750}
+.hero .btn-hero:hover{background:#ffd878;border-color:#ffd878}
+.hero .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;color:#b5d9d6;font-size:.76rem;margin-top:16px}
+.hero-art svg{width:100%;height:auto;display:block}
+
+.intro-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 28px}
+.intro-item{
+  display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:13px;background:var(--paper);font-size:.85rem;align-items:flex-start;
+}
+.intro-item b{font:800 1.15rem Consolas,monospace;color:var(--coral);line-height:1.2}
+
+.section{margin:34px 0;scroll-margin-top:84px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-size:1.52rem;line-height:1.28;letter-spacing:-.02em;margin:4px 0 0}
+.section-head p{font-size:.91rem;color:var(--muted);margin:6px 0 0;max-width:72ch}
+.points{
+  margin-top:6px;white-space:nowrap;font-size:.74rem;font-weight:750;
+  padding:4px 10px;border:1px solid #b9dacd;border-radius:20px;color:var(--teal);background:var(--soft);
+}
+
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin:13px 0;box-shadow:0 4px 18px -12px rgba(23,50,59,.14);
+}
+.card.tint{background:#eef5f2;border-color:#cde0d8}
+.card.warm{background:#fff8e8;border-color:#ecd7a7}
+.card h3{font-size:1.08rem;margin:0 0 10px;line-height:1.35}
+.card h4{font-size:.96rem;margin:14px 0 6px}
+.card p{margin:7px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2>.card,.grid3>.card{margin:0}
+
+.note{
+  padding:13px 16px;border:1px solid #e7d4a3;background:#fff8e1;
+  color:#5f4b18;border-radius:11px;margin:14px 0;font-size:.89rem;
+}
+.callout{
+  padding:15px 18px;background:var(--soft);border-left:4px solid var(--teal);
+  border-radius:0 11px 11px 0;margin:14px 0;font-size:.9rem;
+}
+.tag{
+  font-size:.71rem;padding:3px 9px;background:var(--soft);color:var(--teal);
+  border-radius:6px;display:inline-block;font-weight:750;letter-spacing:.03em;
+}
+.tag.coral{background:#fceae5;color:var(--coral)}
+kbd{
+  font:700 .8rem Consolas,monospace;border:1px solid #c3cfc8;border-bottom-width:3px;
+  border-radius:5px;padding:1px 6px;background:#f7f9f6;color:var(--ink);white-space:nowrap;
+}
+code{
+  font-family:Consolas,"Courier New",monospace;font-size:.92em;
+  background:#eaf2ee;color:var(--teal-dark);padding:1px 5px;border-radius:5px;
+}
+
+.row,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.actions{margin-top:14px}
+label{display:block;font-weight:650;font-size:.88rem;margin-bottom:5px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;min-width:0;padding:9px 11px;border:1px solid #b9c9c1;border-radius:8px;
+  min-height:42px;color:var(--ink);background:#fff;
+}
+textarea{min-height:110px;resize:vertical}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+input[type=color]{width:46px;height:36px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}
+
+.pair-row{
+  display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center;
+  padding:13px 0;border-bottom:1px solid var(--line);
+}
+.pair-row:last-of-type{border-bottom:0}
+.pair-row label{margin:0;font-weight:500;font-size:.92rem}
+.good{border-color:#2e8562!important;background:#ebf8f0!important}
+.bad{border-color:#c65646!important;background:#fff0ec!important}
+.feedback{
+  padding:12px 14px;border-radius:10px;background:#e9f2fa;color:#235271;
+  font-size:.89rem;margin-top:12px;overflow-wrap:anywhere;
+}
+.feedback:empty{display:none}
+.feedback.good{background:#e6f6ec;color:#145f42}
+.feedback.bad{background:#ffefeb;color:#933229}
+
+fieldset{min-width:0}
+fieldset.question{
+  padding:19px 21px;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);margin:13px 0;
+}
+legend{padding:0 6px;font-size:.98rem;font-weight:700;color:var(--ink)}
+.options{display:grid;gap:8px;margin-top:8px}
+.options button{width:100%;text-align:left;justify-content:flex-start;font-weight:500;font-size:.91rem;padding:10px 13px}
+.letter{
+  display:grid;place-items:center;width:27px;height:27px;flex-shrink:0;
+  font:700 .78rem Consolas,monospace;border:1px solid var(--line);border-radius:6px;background:#f7faf8;
+}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf4f0;font-size:.8rem;color:var(--muted);font-weight:700}
+
+/* Interactive Studio Shell (GIMP / VideoPad mockups) */
+.studio{
+  background:var(--studio);color:var(--studio-ink);border-radius:16px;
+  border:1px solid var(--studio-line);overflow:hidden;margin:14px 0;
+  box-shadow:0 12px 30px -16px rgba(10,20,28,.55);
+}
+.studio-bar{
+  background:#151b21;border-bottom:1px solid var(--studio-line);
+  padding:9px 14px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:.78rem;color:#b2c4ce;
+}
+.studio-dots{display:inline-flex;gap:6px;align-items:center}
+.studio-dots i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#506473}
+.studio-dots i:first-child{background:#e06b58}
+.studio-dots i:nth-child(2){background:#eab852}
+.studio-dots i:nth-child(3){background:#57b57c}
+.studio-body{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:16px;align-items:start}
+.studio-canvas-wrap{
+  background:repeating-conic-gradient(#2d3740 0% 25%,#232b33 0% 50%) 50%/18px 18px;
+  border:1px solid var(--studio-line);border-radius:11px;padding:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:280px;
+}
+.studio-canvas-wrap canvas{
+  max-width:100%;height:auto;border-radius:6px;display:block;
+  box-shadow:0 6px 20px rgba(0,0,0,.38);touch-action:none;
+}
+.studio-panel{
+  background:var(--studio-2);border:1px solid var(--studio-line);
+  border-radius:11px;padding:14px;font-size:.84rem;
+}
+.studio-panel h4{margin:0 0 10px;font-size:.88rem;color:#fff;letter-spacing:.02em}
+.studio-panel label{color:#c9d8e0;font-size:.8rem;margin:8px 0 3px}
+.studio-panel select,.studio-panel input[type=text],.studio-panel input[type=number]{
+  background:#182027;color:#eef5f7;border-color:#445564;min-height:36px;padding:6px 9px;font-size:.83rem;
+}
+.studio-panel button{
+  background:#2d3a45;color:#eef5f7;border-color:#495b6b;font-size:.8rem;padding:7px 11px;
+}
+.studio-panel button:hover:not(:disabled){background:#384957;border-color:#74c7bf}
+.studio-panel button.active,.studio-panel button.primary{
+  background:var(--teal);border-color:var(--teal);color:#fff;
+}
+.studio-panel .sval{float:right;font-family:Consolas,monospace;color:var(--amber);font-weight:700}
+.studio-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.studio-tabs button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.steps-list{list-style:none;padding:0;margin:10px 0;counter-reset:st}
+.steps-list li{
+  counter-increment:st;position:relative;padding:0 0 12px 36px;font-size:.91rem;
+}
+.steps-list li::before{
+  content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font:700 .75rem Consolas,monospace;padding:2px 6px;border-radius:6px;
+  background:var(--soft);color:var(--teal);
+}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:.89rem;font-weight:500;margin:8px 0;cursor:pointer}
+.checkline input{margin-top:3px}
+
+details.guide{
+  border:1px solid var(--line);border-radius:11px;padding:12px 15px;
+  background:#fbfcfa;margin:12px 0;
+}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:.9rem}
+details.guide .guide-body{margin-top:10px;font-size:.89rem;color:var(--ink)}
+
+.cert{
+  padding:26px;background:linear-gradient(135deg,#e4f4ee,#f7f5e6);
+  border:1px solid #a6d1c0;border-radius:18px;text-align:center;margin:26px 0;
+}
+.cert h2{margin:6px 0 8px}
+[hidden]{display:none!important}
+.toast{
+  position:fixed;z-index:60;bottom:22px;left:50%;transform:translateX(-50%);
+  padding:12px 20px;border-radius:12px;background:#143640;color:#fff;
+  box-shadow:0 10px 28px rgba(10,30,38,.38);font-size:.89rem;max-width:92vw;
+}
+.footer{
+  border-top:1px solid var(--line);padding:20px 0;margin-top:26px;
+  font-size:.8rem;color:var(--muted);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+dialog{
+  max-width:440px;width:calc(100% - 32px);border:1px solid var(--line);
+  padding:24px;border-radius:16px;color:var(--ink);background:var(--paper);
+}
+dialog::backdrop{background:rgba(15,34,42,.45)}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:198px minmax(0,1fr);gap:24px;padding:22px}
+  .hero{grid-template-columns:1fr 165px;padding:26px}
+  .studio-body{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .layout{display:block;padding:16px}
+  .sidebar{position:static}
+  .sidebar>.eyebrow,.course-name,.sidebar>.side-note{display:none}
+  .sidenav{display:flex;overflow-x:auto;gap:4px;padding-bottom:8px}
+  .sidenav a{white-space:nowrap;font-size:.8rem;padding:7px 10px}
+  .progressbox{display:flex;align-items:center;gap:14px;padding:10px 14px;margin:6px 0 10px}
+  .xp{font-size:1.15rem;white-space:nowrap}
+  .progressbox .progress{flex:1;min-width:45px;margin:0}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .topinner{padding:10px 16px}
+}
+@media(max-width:560px){
+  .hero{grid-template-columns:1fr;padding:22px}
+  .hero-art{display:none}
+  .intro-strip{grid-template-columns:1fr;gap:8px}
+  .card{padding:16px}
+  .pair-row{grid-template-columns:1fr;gap:7px}
+  .navnum{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.sidebar,.hero-art,button,.btn,.toast,dialog,.no-print{display:none!important}
+  .layout{display:block;padding:0}
+  .hero{background:#fff;color:#000;border:1px solid #bbb;display:block;padding:16px}
+  .hero p,.hero .eyebrow,.hero-meta{color:#444}
+  .card,.studio{break-inside:avoid;box-shadow:none}
+  .studio{background:#fff;color:#000;border-color:#bbb}
+  .grid2,.grid3{display:block}
+  .card{margin:10px 0}
+  details.guide:not([open])>*:not(summary){display:block}
+}
+
+
+.gimp-mock{
+  background:#1f272e;border:1px solid #3c4d5b;border-radius:14px;overflow:hidden;
+  color:#e4eef2;font-size:.82rem;
+}
+.gimp-menu{
+  background:#161c21;padding:7px 12px;border-bottom:1px solid #354450;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.gimp-body{
+  display:grid;grid-template-columns:140px minmax(0,1fr) 165px;gap:6px;padding:8px;min-height:275px;
+}
+.gimp-zone{
+  border:2px solid #415564;border-radius:9px;background:#26313a;color:#e7f0f3;
+  padding:9px;text-align:left;display:flex;flex-direction:column;gap:5px;
+  align-items:flex-start;justify-content:flex-start;font-weight:600;width:100%;
+}
+.gimp-zone:hover,.gimp-zone[aria-pressed="true"]{
+  border-color:#f4c85d;background:#2e3d49;color:#fff;
+}
+.gimp-badge{
+  display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:#cc4f32;color:#fff;font:700 .75rem Consolas,monospace;flex-shrink:0;
+}
+.gimp-left{display:flex;flex-direction:column;gap:6px}
+.dpi-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.dpi-card{
+  background:#182027;border:1px solid #374652;border-radius:10px;padding:10px;text-align:center;
+}
+.dpi-paper{
+  width:100%;aspect-ratio:1/1;background:#fff;border-radius:6px;overflow:hidden;
+  position:relative;margin-bottom:6px;border:1px solid #556876;
+}
+.dpi-paper svg{position:absolute;top:0;left:0;transform-origin:top left}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:740px){.gimp-body{grid-template-columns:1fr}.dpi-cards{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+<header class="topbar">
+  <div class="topinner">
+    <div class="brand"><span class="brandmark" aria-hidden="true">◈</span>TIN HỌC 11 · CHỦ ĐỀ 7</div>
+    <nav class="toplinks" aria-label="Chuyển bài trong Chủ đề 7"><a href="tin-hoc-11.html">Thư viện ↗</a><a href="Bai25_K11.html" aria-current="page">Bài 25</a><a href="Bai26_K11.html">Bài 26</a><a href="Bai27_K11.html">Bài 27</a><a href="Bai28_K11.html">Bài 28</a><a href="Bai29_K11.html">Bài 29</a><a href="Bai30_K11.html">Bài 30</a><a href="Bai31_K11.html">Bài 31</a></nav>
+    <div class="top-tools no-print">
+      <button type="button" data-print>In bài</button>
+      <button type="button" id="full-btn" aria-label="Toàn màn hình">⛶</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">Chủ đề 7 · Ứng dụng tin học</div>
+    <div class="course-name">Ảnh số & làm quen GIMP</div>
+    <nav class="sidenav" aria-label="Các phần trong bài"><a href="#batdau"><span class="navnum">00</span>Tổng quan</a><a href="#khoidong"><span class="navnum">01</span>Khởi động</a><a href="#tram1" data-station="dpi"><span class="navnum">02</span>Ảnh số & Độ phân giải</a><a href="#tram2" data-station="gimpui"><span class="navnum">03</span>Giao diện GIMP</a><a href="#thuchanh" data-station="lab25"><span class="navnum">04</span>Xưởng xoay & cắt ảnh</a><a href="#kiemtra" data-station="quiz25"><span class="navnum">05</span>Luyện tập & Tự kiểm tra</a><a href="#vandung"><span class="navnum">06</span>Vận dụng</a></nav>
+    <div class="progressbox">
+      <strong class="xp"><span id="xp-count">0</span><small> / 100 XP</small></strong>
+      <div class="progress" id="progressbar" role="progressbar" aria-label="Tiến độ hoàn thành" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-fill" style="width:0%"></span>
+      </div>
+      <div class="hint" id="progress-caption">0/4 trạm hoàn thành</div>
+    </div>
+    <div class="hint side-note" id="storage-status">Tự lưu trên trình duyệt này.</div>
+    <button type="button" class="reset" id="reset-open">↺ Bắt đầu lại bài này</button>
+    <div class="hint side-note">Mỗi trạm cộng điểm một lần.<br>Em có thể thử lại thoải mái.</div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="batdau">
+      <div>
+        <div class="eyebrow">Chủ đề 7 · Bài 25 · Trang 116–121</div>
+        <h1>Từng điểm ảnh.<br>Nên một khung hình đẹp.</h1>
+        <p>Hiểu bản chất ảnh bitmap, độ phân giải DPI/Megapixel, làm quen giao diện GIMP và thực hành phóng to, thu nhỏ, xoay thẳng, cắt ảnh, xuất tệp JPG.</p>
+        <div class="actions">
+          <a class="btn btn-hero" href="#tram1">Bắt đầu khám phá ↗</a>
+          <a class="btn btn-ghost" href="#thuchanh">Tới xưởng thực hành</a>
+        </div>
+        <div class="hero-meta">
+          <span>4 trạm tích điểm</span>
+          <span>Mô phỏng trực tiếp trên trình duyệt</span>
+          <span>Dùng được ngoại tuyến</span>
+        </div>
+      </div>
+      <div class="hero-art"><svg viewBox="0 0 260 235" role="img" aria-label="Minh họa chỉnh sửa ảnh: lưới pixel, xoay thẳng và cắt ảnh">
+  <rect x="18" y="20" width="224" height="195" rx="18" fill="#1b3b45" stroke="#3c6e78" stroke-width="1.5"/>
+  <g transform="translate(130 118) rotate(-7)">
+    <rect x="-78" y="-56" width="156" height="112" rx="8" fill="#2c5f72" stroke="#9ad7cf" stroke-width="2"/>
+    <rect x="-78" y="14" width="156" height="42" rx="0" fill="#2e735c"/>
+    <circle cx="42" cy="-26" r="15" fill="#f4c85d"/>
+    <path d="M-66 16 L-34 -18 L-6 16 Z" fill="#184b44"/>
+    <path d="M-24 16 L8 -26 L44 16 Z" fill="#246358"/>
+    <rect x="-56" y="-2" width="38" height="24" fill="#f5ede0"/>
+    <polygon points="-60,-2 -37,-18 -14,-2" fill="#cc4f32"/>
+  </g>
+  <rect x="64" y="64" width="132" height="106" fill="none" stroke="#f4c85d" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <g fill="#f4c85d">
+    <rect x="59" y="59" width="10" height="10"/><rect x="191" y="59" width="10" height="10"/>
+    <rect x="59" y="165" width="10" height="10"/><rect x="191" y="165" width="10" height="10"/>
+  </g>
+  <rect x="28" y="182" width="84" height="24" rx="6" fill="#f4c85d"/>
+  <text x="70" y="198" text-anchor="middle" fill="#17323b" font-family="Consolas,monospace" font-size="11" font-weight="700">300 DPI · XCF</text>
+  <rect x="172" y="30" width="58" height="22" rx="6" fill="#0e6f69"/>
+  <text x="201" y="45" text-anchor="middle" fill="#fff" font-family="Consolas,monospace" font-size="10" font-weight="700">GIMP</text>
+</svg></div>
+    </section>
+
+    <div class="intro-strip"><div class="intro-item"><b>01</b><span>Hiểu khái niệm ảnh số, điểm ảnh (pixel), độ phân giải (dpi/ppi) và megapixel.</span></div><div class="intro-item"><b>02</b><span>Nhận biết 5 thành phần giao diện GIMP chế độ một cửa sổ và định dạng .xcf.</span></div><div class="intro-item"><b>03</b><span>Thực hành phóng to, thu nhỏ, đổi kích thước/độ phân giải, xoay, cắt và xuất ảnh JPG.</span></div></div>
+    <noscript><div class="note">Hãy bật JavaScript để sử dụng các phòng thí nghiệm mô phỏng và câu hỏi tương tác.</div></noscript>
+
+    
+<section class="section" id="khoidong">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Khởi động · Tình huống Hình 25.1 &amp; Hoạt động 1</div>
+      <h2>Vì sao bức ảnh đẹp vẫn cần chỉnh sửa?</h2>
+      <p>Quan sát tình huống mở đầu và giải mã thông số "Megapixel" thường thấy khi quảng cáo điện thoại.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card warm">
+      <span class="tag coral">TÌNH HUỐNG MỞ ĐẦU</span>
+      <h3 style="margin-top:8px">Bức ảnh dãy nhà bị nghiêng (Hình 25.1)</h3>
+      <p>Khi chụp ảnh ngoài trời, bức ảnh đôi khi bị nghiêng đường chân trời và dính nhiều chi tiết thừa ở rìa. Nếu chỉ muốn lấy phần hình ảnh <strong>dãy nhà thẳng, gọn gàng</strong>, em cần dùng phần mềm chỉnh sửa ảnh (như GIMP) với 2 thao tác cơ bản: <strong>Xoay ảnh (Rotate)</strong> và <strong>Cắt ảnh (Crop)</strong>.</p>
+    </div>
+    <div class="card">
+      <span class="tag">HOẠT ĐỘNG 1 · MEGAPIXEL LÀ GÌ?</span>
+      <h3 style="margin-top:8px">Camera càng nhiều Megapixel nghĩa là sao?</h3>
+      <p><strong>Megapixel (MP)</strong> là đơn vị đo số lượng điểm ảnh của bức ảnh do máy ảnh chụp được (<code>1 MP = 1.000.000 điểm ảnh</code>). Ví dụ camera chụp ảnh <code>2560 × 1920 pixel</code> có <code>4.915.200</code> điểm ảnh ≈ <strong>5 megapixel</strong>.</p>
+      <p class="small muted">Số điểm ảnh càng lớn cho phép ghi nhận nhiều chi tiết hơn và in ảnh khổ lớn rõ nét hơn (tuy nhiên dung lượng tệp cũng lớn hơn).</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram1">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 1 · Trạm 01</div>
+      <h2>Giới thiệu ảnh số, Pixel &amp; Độ phân giải (DPI)</h2>
+      <p>Thử nghiệm trực tiếp hộp thoại <strong>Scale Image</strong> mô phỏng Hình 25.4 và so sánh kết quả in ở Hình 25.5.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <span class="tag">ẢNH BITMAP &amp; PIXEL</span>
+      <h3 style="margin-top:8px">Biểu diễn số của hình ảnh</h3>
+      <p>Ảnh bitmap (<code>.bmp</code>, <code>.jpeg</code>, <code>.png</code>, <code>.gif</code>, <code>.psd</code>...) là tập hợp các <strong>điểm ảnh (pixel)</strong> hình vuông nhỏ tại vị trí <code>(x, y)</code>, mang giá trị hữu hạn, rời rạc biểu thị màu sắc, mật độ và cường độ.</p>
+    </div>
+    <div class="card">
+      <span class="tag">ĐỘ PHÂN GIẢI (DPI / PPI)</span>
+      <h3 style="margin-top:8px">Số điểm ảnh trên 1 inch</h3>
+      <p><strong>dpi</strong> (<em>dots per inch</em>) hay <strong>ppi</strong> (<em>pixels per inch</em>) quyết định độ rõ nét khi in. Ảnh dùng để in thường cần tối thiểu <strong>300 dpi</strong>. Cùng kích thước, độ phân giải càng cao thì ảnh càng nét và dung lượng càng lớn.</p>
+    </div>
+    <div class="card">
+      <span class="tag">CÔNG THỨC QUY ĐỔI</span>
+      <h3 style="margin-top:8px">Kích thước in &amp; Số pixel</h3>
+      <p><code>Số pixel = Kích thước (inch) × DPI</code><br><code>Kích thước (inch) = Số pixel ÷ DPI</code><br><span class="small muted">1 inch ≈ 2,54 cm. VD: 4 × 6 inch ≈ 10 × 15 cm ở 300 dpi = 1200 × 1800 px.</span></p>
+    </div>
+  </div>
+
+  <div class="studio">
+    <div class="studio-bar">
+      <span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Scale Image Simulator · Mô phỏng Hình 25.4 &amp; 25.5</strong></span>
+      <span>1 inch = 2,54 cm</span>
+    </div>
+    <div class="studio-body">
+      <div>
+        <div class="studio-panel" style="margin-bottom:12px">
+          <h4>So sánh cùng ảnh 3120 × 3120 px in trên cùng cỡ giấy (Hình 25.5)</h4>
+          <p class="small" style="color:#b7cbd4;margin-top:0">Cùng số điểm ảnh: DPI càng cao → kích thước ảnh in ra càng nhỏ nhưng mật độ điểm ảnh dày và sắc nét hơn.</p>
+          <div class="dpi-cards">
+            <div class="dpi-card">
+              <div class="dpi-paper">
+                <svg viewBox="0 0 100 100" style="width:240%;height:240%">
+                  <rect width="100" height="100" fill="#fce89a"/>
+                  <circle cx="50" cy="50" r="34" fill="#f0a818"/><circle cx="50" cy="50" r="18" fill="#593215"/>
+                  <g fill="#f7c92a"><circle cx="50" cy="12" r="10"/><circle cx="80" cy="25" r="10"/><circle cx="88" cy="52" r="10"/><circle cx="75" cy="79" r="10"/><circle cx="50" cy="88" r="10"/><circle cx="24" cy="78" r="10"/><circle cx="12" cy="50" r="10"/><circle cx="22" cy="24" r="10"/></g>
+                </svg>
+              </div>
+              <strong style="color:#f4c85d">72 dpi</strong><br><span class="small" style="color:#b7cbd4">43,3 × 43,3 in (quá lớn, bị tràn giấy)</span>
+            </div>
+            <div class="dpi-card">
+              <div class="dpi-paper">
+                <svg viewBox="0 0 100 100" style="width:100%;height:100%">
+                  <rect width="100" height="100" fill="#fce89a"/>
+                  <circle cx="50" cy="50" r="34" fill="#f0a818"/><circle cx="50" cy="50" r="18" fill="#593215"/>
+                  <g fill="#f7c92a"><circle cx="50" cy="12" r="10"/><circle cx="80" cy="25" r="10"/><circle cx="88" cy="52" r="10"/><circle cx="75" cy="79" r="10"/><circle cx="50" cy="88" r="10"/><circle cx="24" cy="78" r="10"/><circle cx="12" cy="50" r="10"/><circle cx="22" cy="24" r="10"/></g>
+                </svg>
+              </div>
+              <strong style="color:#7de2be">300 dpi (Chuẩn in)</strong><br><span class="small" style="color:#b7cbd4">10,4 × 10,4 in (vừa vặn, rõ nét)</span>
+            </div>
+            <div class="dpi-card">
+              <div class="dpi-paper">
+                <svg viewBox="0 0 100 100" style="width:52%;height:52%;top:24%;left:24%">
+                  <rect width="100" height="100" fill="#fce89a"/>
+                  <circle cx="50" cy="50" r="34" fill="#f0a818"/><circle cx="50" cy="50" r="18" fill="#593215"/>
+                  <g fill="#f7c92a"><circle cx="50" cy="12" r="10"/><circle cx="80" cy="25" r="10"/><circle cx="88" cy="52" r="10"/><circle cx="75" cy="79" r="10"/><circle cx="50" cy="88" r="10"/><circle cx="24" cy="78" r="10"/><circle cx="12" cy="50" r="10"/><circle cx="22" cy="24" r="10"/></g>
+                </svg>
+              </div>
+              <strong style="color:#9ad7f5">600 dpi</strong><br><span class="small" style="color:#b7cbd4">5,2 × 5,2 in (nhỏ đi một nửa mỗi chiều)</span>
+            </div>
+          </div>
+        </div>
+        <div class="studio-panel" id="scale-result-box" aria-live="polite"></div>
+      </div>
+
+      <div class="studio-panel">
+        <h4>Máy tính Scale Image</h4>
+        <label for="calc-mode">Chế độ thay đổi</label>
+        <select id="calc-mode">
+          <option value="dpi">Đổi DPI (giữ nguyên số pixel — Hình 25.4b)</option>
+          <option value="size">Đổi kích thước in (giữ DPI → pixel đổi — Hình 25.4c)</option>
+        </select>
+        <div class="calc-grid">
+          <div><label for="px-w">Chiều rộng (px)</label><input id="px-w" type="number" min="100" max="20000" value="3120"></div>
+          <div><label for="px-h">Chiều cao (px)</label><input id="px-h" type="number" min="100" max="20000" value="3120"></div>
+        </div>
+        <label for="dpi-val">Độ phân giải (pixels/in) <span class="sval" id="dpi-out">300 dpi</span></label>
+        <input id="dpi-val" type="range" min="72" max="600" step="1" value="300">
+        <div id="scale-factor-wrap" hidden>
+          <label for="size-scale">Tỉ lệ kích thước in <span class="sval" id="scale-out">50%</span></label>
+          <input id="size-scale" type="range" min="25" max="200" step="5" value="50">
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button type="button" data-preset="3120,3120,72">H25.4a (72 dpi)</button>
+          <button type="button" data-preset="3120,3120,300">H25.4b (300 dpi)</button>
+          <button type="button" data-preset="1200,1800,300">VD 4×6 in</button>
+          <button type="button" data-preset="1200,1800,400">VD 400 dpi</button>
+          <button type="button" data-preset="3000,2000,300">LT1 (3000×2000)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dpi-quick-quiz"></div>
+</section>
+
+<section class="section" id="tram2">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 2 · Trạm 02</div>
+      <h2>Làm quen phần mềm GIMP &amp; Giao diện một cửa sổ</h2>
+      <p>GIMP (<em>GNU Image Manipulation Program</em>) là phần mềm chỉnh sửa ảnh nguồn mở, miễn phí. Nháy lần lượt đủ <strong>5 vùng giao diện</strong> (Hình 25.2) để hoàn thành trạm.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="callout">
+    <strong>Ghi nhớ về định dạng tệp &amp; chế độ cửa sổ:</strong> Tệp chính của GIMP có phần mở rộng <code>.xcf</code> (lưu nhiều lớp ảnh, độ trong suốt và toàn bộ dự án). GIMP vẫn mở và xuất được các tệp <code>.bmp</code>, <code>.jpeg</code>, <code>.png</code>... Để chuyển từ nhiều cửa sổ rời sang một cửa sổ duy nhất, chọn <strong>Windows → Single-window Mode</strong>.
+  </div>
+
+  <div class="gimp-mock">
+    <div class="gimp-menu">
+      <button type="button" class="gimp-zone" data-zone="1" aria-pressed="false" style="width:auto;flex-direction:row;align-items:center;padding:5px 10px">
+        <span class="gimp-badge">1</span>
+        <span>File · Edit · Select · View · Image · Layer · Colors · Tools · Filters · Windows · Help</span>
+      </button>
+      <span class="small" style="color:#9eb5c0">GIMP 2.10 · Single-window Mode</span>
+    </div>
+    <div class="gimp-body">
+      <div class="gimp-left">
+        <button type="button" class="gimp-zone" data-zone="2" aria-pressed="false">
+          <span class="row"><span class="gimp-badge">2</span><span>Bảng công cụ</span></span>
+          <span style="font-size:.95rem;letter-spacing:4px;color:#9ed4cd">⬚ ◯ ✂<br>🔍 ↻ 🖌<br>🪣 🩹 🧽</span>
+        </button>
+        <button type="button" class="gimp-zone" data-zone="3" aria-pressed="false" style="flex:1">
+          <span class="row"><span class="gimp-badge">3</span><span>Hộp tuỳ chọn công cụ</span></span>
+          <span class="small" style="color:#b7cbd4">Zoom · Direction (Ctrl)<br>◉ Zoom in · ○ Zoom out</span>
+        </button>
+      </div>
+      <button type="button" class="gimp-zone" data-zone="4" aria-pressed="false" style="justify-content:center;align-items:center;background:#1b2832">
+        <span class="row"><span class="gimp-badge">4</span><span>Vùng hiển thị ảnh</span></span>
+        <svg viewBox="0 0 260 150" style="width:100%;max-width:290px;border-radius:6px;margin-top:6px" aria-hidden="true">
+          <rect width="260" height="150" fill="#77a9d6"/>
+          <rect y="95" width="260" height="55" fill="#467a57"/>
+          <circle cx="210" cy="36" r="18" fill="#f7d66b"/>
+          <path d="M10 95 L65 40 L120 95 Z" fill="#2d6452"/>
+          <path d="M90 95 L160 28 L235 95 Z" fill="#245349"/>
+          <line x1="130" y1="0" x2="130" y2="150" stroke="#f4c85d" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="64" y="138" text-anchor="middle" fill="#fff" font-size="10">Ảnh trước</text>
+          <text x="195" y="138" text-anchor="middle" fill="#f4c85d" font-size="10">Split view (Sau)</text>
+        </svg>
+      </button>
+      <button type="button" class="gimp-zone" data-zone="5" aria-pressed="false">
+        <span class="row"><span class="gimp-badge">5</span><span>Các hộp chức năng</span></span>
+        <span class="small" style="color:#b7cbd4"><strong>Phần trên:</strong> Brushes · Patterns · Gradients</span>
+        <span class="small" style="color:#b7cbd4;border-top:1px solid #3c4d5b;padding-top:6px;width:100%"><strong>Phần dưới:</strong> Layers · Channels · Paths<br>👁 IMG_2018.jpg</span>
+      </button>
+    </div>
+  </div>
+  <div class="feedback" id="gimp-zone-fb" role="status">Nháy vào từng vùng số ① đến ⑤ ở trên để khám phá chức năng (đã xem: 0/5).</div>
+</section>
+
+<section class="section" id="thuchanh">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 3 · Thực hành · Trạm 03</div>
+      <h2>Xưởng mô phỏng GIMP: Zoom, Xoay thẳng, Cắt &amp; Xuất ảnh</h2>
+      <p>Thực hành ngay Nhiệm vụ 1 &amp; Nhiệm vụ 3 (Hình 25.6–25.10): xoay ảnh dãy nhà đang nghiêng <code>-5°</code> về thẳng đứng, kéo khung cắt bỏ viền thừa rồi bấm <strong>Áp dụng cắt (Enter)</strong>.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="studio">
+    <div class="studio-bar">
+      <span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">GIMP Studio · day_nha_nghieng.jpg</strong></span>
+      <span id="lab25-status">Góc xoay: 0.0° · Zoom: 100%</span>
+    </div>
+    <div class="studio-body">
+      <div class="studio-canvas-wrap">
+        <canvas id="canvas25" width="520" height="350" aria-label="Vùng hiển thị ảnh dãy nhà đang nghiêng để thực hành xoay và cắt"></canvas>
+        <div class="small" style="color:#b2c4ce">Bật <strong>Crop (Shift+C)</strong> để kéo chỉnh khung cắt màu vàng ngay trên ảnh hoặc dùng thanh trượt bên phải.</div>
+      </div>
+      <div class="studio-panel">
+        <h4>Công cụ cơ bản</h4>
+        <div class="actions" style="margin-top:0;margin-bottom:8px">
+          <button type="button" id="b25-zoom-in">🔍 Zoom in</button>
+          <button type="button" id="b25-zoom-out">🔎 Zoom out</button>
+          <button type="button" id="b25-guide" class="active">┊ Đường gióng</button>
+        </div>
+
+        <label for="b25-angle">Xoay ảnh · Rotate (<kbd>Shift+R</kbd>) <span class="sval" id="b25-angle-val">0.0°</span></label>
+        <input id="b25-angle" type="range" min="-15" max="15" step="0.5" value="0">
+        <p class="small" style="color:#a4bcc7;margin:4px 0 8px">Mẹo Hình 25.6–25.7: Dãy nhà bị nghiêng sang trái 5°, hãy xoay <strong>+5.0°</strong> cho thẳng theo đường gióng đứng.</p>
+
+        <label for="b25-crop-margin">Khung cắt · Crop (<kbd>Shift+C</kbd>) <span class="sval" id="b25-crop-val">10%</span></label>
+        <input id="b25-crop-margin" type="range" min="0" max="28" step="1" value="10">
+
+        <div class="actions">
+          <button type="button" id="b25-toggle-crop">✂ Bật khung Crop</button>
+          <button type="button" id="b25-apply-crop" class="primary">↵ Cắt ảnh (Enter)</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="b25-reset">↺ Reset ảnh gốc</button>
+          <button type="button" id="b25-export">↓ Export (.jpg)</button>
+        </div>
+        <div class="feedback" id="b25-lab-fb" role="status" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <span class="tag">NHIỆM VỤ 1 (TR. 119)</span>
+      <h3 style="margin-top:8px">Mở tệp, Zoom in / Zoom out</h3>
+      <ol class="steps-list">
+        <li>Khởi động GIMP và chọn <code>File → Open</code> mở ảnh.</li>
+        <li>Chọn nút <strong>Zoom</strong> trong bảng công cụ; chọn <em>Zoom in</em> hoặc <em>Zoom out</em> ở hộp tuỳ chọn.</li>
+        <li>Nháy vào vị trí cần phóng to/thu nhỏ (hoặc giữ <kbd>Ctrl</kbd> + cuộn chuột).</li>
+      </ol>
+      <label class="checkline"><input type="checkbox" data-check="b25_nv1">Em đã thực hành Nhiệm vụ 1 trên GIMP.</label>
+    </div>
+    <div class="card">
+      <span class="tag">NHIỆM VỤ 2 (TR. 119)</span>
+      <h3 style="margin-top:8px">Đổi kích thước &amp; Độ phân giải</h3>
+      <ol class="steps-list">
+        <li>Mở tệp ảnh cần chỉnh thông số.</li>
+        <li>Chọn <code>Image → Scale Image</code>.</li>
+        <li>Đổi <em>Width / Height</em> hoặc <em>X / Y resolution</em> (pixels/in) rồi nhấn <strong>Scale</strong>.</li>
+      </ol>
+      <label class="checkline"><input type="checkbox" data-check="b25_nv2">Em đã thực hành Nhiệm vụ 2 trên GIMP.</label>
+    </div>
+    <div class="card">
+      <span class="tag">NHIỆM VỤ 3 (TR. 120–121)</span>
+      <h3 style="margin-top:8px">Xoay, Cắt &amp; Export JPG</h3>
+      <ol class="steps-list">
+        <li>Nhấn <kbd>Shift+R</kbd> xoay thẳng ảnh → nhấn <strong>Rotate</strong>.</li>
+        <li>Nhấn <kbd>Shift+C</kbd> kéo khung giữ lại → nhấn <kbd>Enter</kbd> cắt ảnh.</li>
+        <li>Chọn <code>File → Export</code>, gõ <code>anh1.jpg</code> (hoặc chọn <em>Select File Type</em>) → nhấn <strong>Export</strong>.</li>
+      </ol>
+      <label class="checkline"><input type="checkbox" data-check="b25_nv3">Em đã thực hành Nhiệm vụ 3 trên GIMP.</label>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kiemtra">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Củng cố · Trạm 04</div>
+      <h2>Luyện tập SGK (tr. 121) &amp; Tự kiểm tra</h2>
+      <p>Hoàn thành bảng tính Luyện tập 1 và trả lời đủ 6 câu trắc nghiệm để nhận +25 XP cuối cùng.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+
+  <div class="card tint">
+    <h3>Luyện tập 1 (SGK tr. 121): Tính kích thước ảnh 3000 × 2000 pixel theo độ phân giải</h3>
+    <p class="small muted">Nhập chiều rộng và chiều cao theo đơn vị <strong>inch</strong> (làm tròn 2 chữ số thập phân, dùng dấu chấm, VD: <code>41.67</code>).</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Câu</th><th>Độ phân giải</th><th>Chiều rộng (inch)</th><th>Chiều cao (inch)</th></tr></thead>
+        <tbody>
+          <tr><td>a)</td><td><strong>72 dpi</strong></td><td><input type="number" step="0.01" id="lt1_a_w" placeholder="3000 ÷ 72"></td><td><input type="number" step="0.01" id="lt1_a_h" placeholder="2000 ÷ 72"></td></tr>
+          <tr><td>b)</td><td><strong>150 dpi</strong></td><td><input type="number" step="0.01" id="lt1_b_w" placeholder="3000 ÷ 150"></td><td><input type="number" step="0.01" id="lt1_b_h" placeholder="2000 ÷ 150"></td></tr>
+          <tr><td>c)</td><td><strong>300 dpi</strong></td><td><input type="number" step="0.01" id="lt1_c_w" placeholder="3000 ÷ 300"></td><td><input type="number" step="0.01" id="lt1_c_h" placeholder="2000 ÷ 300"></td></tr>
+          <tr><td>d)</td><td><strong>600 dpi</strong></td><td><input type="number" step="0.01" id="lt1_d_w" placeholder="3000 ÷ 600"></td><td><input type="number" step="0.01" id="lt1_d_h" placeholder="2000 ÷ 600"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="check-lt1">Kiểm tra đáp số</button>
+      <button type="button" id="fill-lt1">Xem lời giải mẫu</button>
+    </div>
+    <div class="feedback" id="lt1-fb" role="status"></div>
+  </div>
+
+  <div id="quiz25-box"></div>
+</section>
+
+<section class="section" id="vandung">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Vận dụng (SGK tr. 121)</div>
+      <h2>Tính DPI để in đẹp trên cỡ giấy 8,5 × 11 inch</h2>
+      <p>Chọn một bức ảnh em đã chụp, xoay và cắt cho đẹp, sau đó ghi lại kích thước pixel và tính độ phân giải phù hợp khi in trên khổ giấy Letter (8,5 × 11 inch).</p>
+    </div>
+  </div>
+  <div class="card">
+    <label for="vd25-note">Ghi chép bài Vận dụng của em</label>
+    <textarea id="vd25-note" data-draft placeholder="1. Ảnh em chọn và kích thước sau khi xoay/cắt (VD: 2550 × 3300 pixel):&#10;2. Tính DPI tối đa theo chiều ngang (W ÷ 8.5) và chiều dọc (H ÷ 11):&#10;3. Kết luận độ phân giải nên đặt để ảnh in vừa giấy và đạt ≥ 300 dpi:"></textarea>
+    <details class="guide">
+      <summary>Xem gợi ý công thức tính DPI cho giấy 8,5 × 11 inch</summary>
+      <div class="guide-body">
+        Giả sử sau khi cắt ảnh dọc thu được <code>W × H</code> pixel. Để ảnh không bị tràn ra ngoài khổ giấy <code>8,5 × 11 inch</code>, cần chọn <code>DPI = max(W / 8.5, H / 11)</code> (nếu ảnh ngang thì xoay giấy thành <code>11 × 8,5 inch</code>). Ví dụ ảnh <code>2550 × 3300 px</code> đặt <code>300 dpi</code> sẽ in vừa khít <code>8,5 × 11 inch</code> với chất lượng sắc nét!
+      </div>
+    </details>
+    <div class="actions">
+      <button type="button" class="primary" data-report>↓ Tải kết quả &amp; ghi chú</button>
+      <button type="button" data-print>In bài học</button>
+    </div>
+  </div>
+</section>
+
+
+    <div class="cert" id="certificate" hidden>
+      <div class="eyebrow">Hoàn thành bài học</div>
+      <h2>Chúc mừng! Em đã chinh phục đủ 4 trạm · 100 XP</h2>
+      <p>Em có thể tải tệp kết quả để lưu lại quá trình học hoặc chuyển sang bài tiếp theo trong Chủ đề 7.</p>
+      <div class="actions" style="justify-content:center">
+        <button type="button" class="primary" data-report>↓ Tải kết quả học tập</button>
+        <a class="btn primary" href="Bai26_K11.html">Sang Bài 26 →</a>
+      </div>
+    </div>
+
+    <div class="actions no-print" style="justify-content:space-between;margin-top:24px">
+      <a class="btn primary" href="Bai26_K11.html">Sang Bài 26 →</a>
+    </div>
+
+    <footer class="footer">
+      <span>GV Tăng Ngọc Phụng · Trường THPT Nguyễn Khuyến</span>
+      <span>Tin học 11 (Kết nối tri thức) · Chủ đề 7 · Bài 25 (tr. 116–121)</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title" style="margin-top:0">Bắt đầu lại bài học?</h2>
+  <p>Điểm, câu trả lời và ghi chú của bài này trên trình duyệt sẽ được xoá để em làm lại từ đầu.</p>
+  <button type="button" data-report>↓ Tải kết quả trước khi xoá</button>
+  <div class="actions">
+    <button type="button" id="reset-cancel">Giữ lại</button>
+    <button type="button" class="primary" id="reset-confirm">Bắt đầu lại</button>
+  </div>
+</dialog>
+
+<script>
+const CONFIG = {"key": "bai25", "title": "Bài 25: Phần mềm chỉnh sửa ảnh", "short": "Ảnh số & làm quen GIMP", "label": "Chủ đề 7 · Bài 25 · Trang 116–121", "heading": "Từng điểm ảnh.<br>Nên một khung hình đẹp.", "subtitle": "Hiểu bản chất ảnh bitmap, độ phân giải DPI/Megapixel, làm quen giao diện GIMP và thực hành phóng to, thu nhỏ, xoay thẳng, cắt ảnh, xuất tệp JPG.", "start": "tram1", "pages": "Bài 25 (tr. 116–121)", "goals": ["Hiểu khái niệm ảnh số, điểm ảnh (pixel), độ phân giải (dpi/ppi) và megapixel.", "Nhận biết 5 thành phần giao diện GIMP chế độ một cửa sổ và định dạng .xcf.", "Thực hành phóng to, thu nhỏ, đổi kích thước/độ phân giải, xoay, cắt và xuất ảnh JPG."], "stations": ["dpi", "gimpui", "lab25", "quiz25"], "nav": [["batdau", "Tổng quan"], ["khoidong", "Khởi động"], ["tram1", "Ảnh số & Độ phân giải", "dpi"], ["tram2", "Giao diện GIMP", "gimpui"], ["thuchanh", "Xưởng xoay & cắt ảnh", "lab25"], ["kiemtra", "Luyện tập & Tự kiểm tra", "quiz25"], ["vandung", "Vận dụng"]], "activities": [{"type": "quiz", "target": "dpi-quick-quiz", "station": "dpi", "label": "Trạm 01 · Ảnh số & Độ phân giải", "rows": [{"id": "d1", "q": "Câu hỏi SGK (tr. 117): Một ảnh có kích thước 600 × 600 pixel nếu in với độ phân giải 100 dpi có kích thước (chiều rộng, chiều cao) gấp mấy lần ảnh đó in với độ phân giải 200 dpi?", "o": ["Mỗi chiều gấp 2 lần (6 × 6 inch so với 3 × 3 inch; diện tích gấp 4 lần)", "Mỗi chiều nhỏ hơn một nửa (3 × 3 inch so với 6 × 6 inch)", "Kích thước in giống hệt nhau vì cùng 600 × 600 pixel"], "a": 0, "why": "Kích thước in = Số pixel ÷ DPI. Ở 100 dpi: 600/100 = 6 inch; ở 200 dpi: 600/200 = 3 inch. Vậy mỗi chiều gấp 2 lần (diện tích gấp 4 lần)."}, {"id": "d2", "q": "Camera chụp ảnh có kích thước 2560 × 1920 pixel (= 4.915.200 điểm ảnh) thường được gọi là camera bao nhiêu megapixel?", "o": ["Khoảng 2 megapixel", "Khoảng 5 megapixel", "Khoảng 25 megapixel"], "a": 1, "why": "1 megapixel = 1 triệu điểm ảnh. 4.915.200 điểm ảnh xấp xỉ 5 triệu điểm ảnh → camera 5 megapixel."}]}, {"type": "quiz", "target": "quiz25-box", "station": "quiz25", "label": "Trạm 04 · Tự kiểm tra Bài 25", "rows": [{"id": "q25_1", "q": "Để xử lí một bức ảnh bị thiếu sáng, em sử dụng phần mềm nào sau đây? (SGK tr. 118)", "o": ["GIMP", "Inkscape", "PowerPoint"], "a": 0, "why": "GIMP là phần mềm chỉnh sửa ảnh bitmap chuyên dụng (xử lí ánh sáng, màu sắc, cắt ghép ảnh chụp). Inkscape dùng vẽ vector, PowerPoint dùng trình chiếu."}, {"id": "q25_2", "q": "Để chuyển giao diện GIMP sang chế độ hiển thị một cửa sổ, em thực hiện lệnh nào?", "o": ["File → Single-window Mode", "Windows → Single-window Mode", "Edit → Preferences → Export"], "a": 1, "why": "Mặc định GIMP có thể hiển thị nhiều cửa sổ rời; chọn Windows → Single-window Mode để gộp vào một cửa sổ."}, {"id": "q25_3", "q": "Khi thay đổi độ phân giải (X/Y resolution) trong hộp thoại Scale Image của GIMP mà giữ nguyên số điểm ảnh (VD: từ 72 dpi lên 300 dpi), điều gì xảy ra?", "o": ["Số điểm ảnh giữ nguyên, kích thước in (inch) giảm đi", "Số điểm ảnh tăng gấp 4 lần, kích thước in giữ nguyên", "Ảnh bị cắt bớt một nửa"], "a": 0, "why": "Theo Hình 25.4a–b: 3120×3120 px ở 72 dpi có kích thước 43,3×43,3 inch; tăng lên 300 dpi thì kích thước còn 10,4×10,4 inch nhưng số điểm ảnh vẫn là 3120×3120."}, {"id": "q25_4", "q": "Phím tắt để chọn công cụ Xoay ảnh (Rotate) và Cắt ảnh (Crop) trong GIMP lần lượt là:", "o": ["Ctrl+R và Ctrl+C", "Shift+R và Shift+C", "Alt+R và Alt+C"], "a": 1, "why": "Trong GIMP, nhấn Shift+R để xoay ảnh và Shift+C để cắt ảnh; nhấn Enter để xác nhận cắt, Esc để huỷ."}, {"id": "q25_5", "q": "Muốn xuất tệp ảnh đang chỉnh sửa trong GIMP ra định dạng .jpg để gửi bạn bè, em phải dùng lệnh nào?", "o": ["File → Save", "File → Export (hoặc Export As)", "Image → Scale Image"], "a": 1, "why": "Lưu ý SGK tr. 121: Lệnh File → Save trong GIMP chỉ dùng để lưu tệp dự án ở định dạng .xcf. Muốn xuất .jpg/.png phải dùng File → Export."}, {"id": "q25_6", "q": "Luyện tập 2 (SGK tr. 121): In một ảnh ở độ phân giải 300 dpi thu được ảnh cỡ 10 × 10 inch. Để ảnh in ra có cỡ 5 × 5 inch (với cùng ảnh đó), cần in ở độ phân giải nào?", "o": ["Thấp hơn 300 dpi (150 dpi)", "Cao hơn 300 dpi (600 dpi)", "Giữ nguyên 300 dpi"], "a": 1, "why": "Ảnh có 3000 × 3000 pixel. Muốn kích thước in giảm một nửa còn 5 × 5 inch thì mật độ điểm ảnh phải tăng gấp đôi: 3000 ÷ 5 = 600 dpi."}]}]};
+
+'use strict';
+if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    const rad = Math.min(Number(r) || 0, Math.abs(w) / 2, Math.abs(h) / 2);
+    this.moveTo(x + rad, y);
+    this.arcTo(x + w, y, x + w, y + h, rad);
+    this.arcTo(x + w, y + h, x, y + h, rad);
+    this.arcTo(x, y + h, x, y, rad);
+    this.arcTo(x, y, x + w, y, rad);
+    this.closePath();
+    return this;
+  };
+}
+const $ = id => document.getElementById(id);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORAGE = 'tin11-' + CONFIG.key + '-v1';
+let data = {awards:[], answers:{}, drafts:{}, checks:{}}, storageOK = true;
+try {
+  const s = JSON.parse(localStorage.getItem(STORAGE) || 'null');
+  if (s && typeof s === 'object' && !Array.isArray(s)) {
+    for (const k of ['answers','drafts','checks']) {
+      if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k])) data[k] = s[k];
+    }
+    if (Array.isArray(s.awards)) {
+      data.awards = [...new Set(s.awards.filter(x => CONFIG.stations.includes(x)))];
+    }
+  }
+} catch(e) { storageOK = false; }
+
+function save() {
+  try { localStorage.setItem(STORAGE, JSON.stringify(data)); storageOK = true; }
+  catch(e) { storageOK = false; }
+  const st = $('storage-status');
+  if (st) st.textContent = storageOK ? 'Tự lưu trên trình duyệt này.' : 'Không lưu được: hãy tải kết quả trước khi đóng.';
+}
+let toastTimer;
+function toast(t) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = t; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
+}
+function feedback(id, text, ok = null) {
+  const el = $(id); if (!el) return;
+  el.textContent = text;
+  el.className = 'feedback' + (ok === true ? ' good' : ok === false ? ' bad' : '');
+}
+function updateProgress() {
+  const total = CONFIG.stations.length;
+  const n = data.awards.length;
+  const xp = Math.round((n / total) * 100);
+  if ($('xp-count')) $('xp-count').textContent = xp;
+  if ($('progress-fill')) $('progress-fill').style.width = xp + '%';
+  if ($('progressbar')) $('progressbar').setAttribute('aria-valuenow', xp);
+  if ($('progress-caption')) $('progress-caption').textContent = n + '/' + total + ' trạm hoàn thành';
+  $$('[data-station]').forEach(e => e.classList.toggle('done', data.awards.includes(e.dataset.station)));
+  if ($('certificate')) $('certificate').hidden = n !== total;
+}
+function award(station, label) {
+  if (!CONFIG.stations.includes(station) || data.awards.includes(station)) return;
+  data.awards.push(station);
+  save();
+  updateProgress();
+  toast('+25 XP · Hoàn thành ' + (label || 'một trạm') + '!');
+}
+function downloadFile(name, content, type = 'text/plain;charset=utf-8') {
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', content], {type}));
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function exportReport() {
+  const lines = [
+    CONFIG.title,
+    'Thời gian xuất: ' + new Date().toLocaleString('vi-VN'),
+    'Điểm tích luỹ: ' + Math.round((data.awards.length / CONFIG.stations.length) * 100) + '/100 XP',
+    'Các trạm hoàn thành: ' + (data.awards.join(', ') || '(chưa có)'),
+    ''
+  ];
+  $$('textarea[data-draft], input[data-draft]').forEach(el => {
+    const lbl = document.querySelector('label[for="' + el.id + '"]')?.textContent || el.id;
+    lines.push('--- ' + lbl + ' ---', el.value || '(chưa nhập)', '');
+  });
+  if (typeof window.EXTRA_REPORT === 'function') {
+    lines.push(window.EXTRA_REPORT());
+  }
+  lines.push('--- CHI TIẾT BÀI LÀM (JSON) ---', JSON.stringify(data, null, 2));
+  downloadFile(CONFIG.key + '-ket-qua.txt', lines.join('\n'));
+}
+
+function mountQuestions(target, list, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = list.map((q, i) =>
+    '<fieldset class="question"><legend>' + esc((i + 1) + '. ' + q.q) + '</legend>' +
+    '<div class="options">' +
+    q.o.map((o, j) =>
+      '<button type="button" aria-pressed="false" data-q="' + q.id + '" data-choice="' + j + '">' +
+      '<span class="letter">' + String.fromCharCode(65 + j) + '</span><span>' + esc(o) + '</span></button>'
+    ).join('') +
+    '</div><div id="f-' + q.id + '" class="feedback" role="status"></div></fieldset>'
+  ).join('');
+
+  function paint(q) {
+    const a = data.answers[q.id];
+    if (!Number.isInteger(a) || a < 0 || a >= q.o.length) return;
+    root.querySelectorAll('[data-q="' + q.id + '"]').forEach(b => {
+      const chosen = Number(b.dataset.choice) === a;
+      b.classList.toggle('good', chosen && a === q.a);
+      b.classList.toggle('bad', chosen && a !== q.a);
+      b.setAttribute('aria-pressed', String(chosen));
+    });
+    feedback('f-' + q.id, (a === q.a ? 'Chính xác! ' : 'Chưa đúng, em thử chọn lại nhé. ') + q.why, a === q.a);
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const q = list.find(x => x.id === b.dataset.q); if (!q) return;
+    data.answers[q.id] = Number(b.dataset.choice);
+    paint(q); save();
+    if (station && list.every(x => data.answers[x.id] === x.a)) award(station, label);
+  });
+  list.forEach(paint);
+}
+
+function mountMatching(target, rows, opts, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = rows.map((r, i) =>
+    '<div class="pair-row"><label for="m-' + r.id + '">' + esc((i + 1) + '. ' + r.t) + '</label>' +
+    '<select id="m-' + r.id + '"><option value="">Chọn đáp án…</option>' +
+    opts.map((o, j) => '<option value="' + j + '">' + esc(o) + '</option>').join('') +
+    '</select></div>'
+  ).join('') +
+  '<div class="actions"><button type="button" class="primary" id="check-' + target + '">Kiểm tra ghép nối</button></div>' +
+  '<div class="feedback" id="fb-' + target + '" role="status"></div>';
+
+  rows.forEach(r => {
+    const el = $('m-' + r.id);
+    el.value = String(data.drafts[el.id] ?? '');
+    el.addEventListener('change', () => {
+      data.drafts[el.id] = el.value;
+      el.classList.remove('good', 'bad');
+      feedback('fb-' + target, '');
+      save();
+    });
+  });
+  $('check-' + target).addEventListener('click', () => {
+    let n = 0; const hints = [];
+    rows.forEach(r => {
+      const el = $('m-' + r.id);
+      const ok = el.value === String(r.a);
+      el.classList.toggle('good', ok);
+      el.classList.toggle('bad', !ok);
+      if (ok) n++; else hints.push(r.h);
+    });
+    const ok = n === rows.length;
+    feedback('fb-' + target, n + '/' + rows.length + ' câu đúng. ' + (ok ? 'Em đã ghép chính xác toàn bộ!' : hints.slice(0, 3).join(' ')), ok);
+    if (ok && station) award(station, label);
+  });
+}
+
+(CONFIG.activities || []).forEach(a => {
+  if (a.type === 'matching') mountMatching(a.target, a.rows, a.options, a.station, a.label);
+  else mountQuestions(a.target, a.rows, a.station, a.label);
+});
+
+$$('[data-draft]').forEach(el => {
+  el.value = typeof data.drafts[el.id] === 'string' ? data.drafts[el.id] : '';
+  el.addEventListener('input', () => { data.drafts[el.id] = el.value; save(); });
+});
+$$('[data-check]').forEach(el => {
+  const k = el.dataset.check;
+  el.checked = data.checks[k] === true;
+  el.addEventListener('change', () => { data.checks[k] = el.checked; save(); });
+});
+$$('[data-report]').forEach(el => el.addEventListener('click', exportReport));
+$$('[data-print]').forEach(el => el.addEventListener('click', () => window.print()));
+
+if ($('full-btn')) {
+  $('full-btn').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+}
+if ($('reset-open')) {
+  $('reset-open').addEventListener('click', () => $('reset-dialog').showModal());
+  $('reset-cancel').addEventListener('click', () => $('reset-dialog').close());
+  $('reset-confirm').addEventListener('click', () => {
+    try { localStorage.removeItem(STORAGE); } catch(e) {}
+    location.reload();
+  });
+}
+if ('IntersectionObserver' in window) {
+  const ob = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        $$('.sidenav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    }
+  }, {rootMargin: '-12% 0px -65% 0px'});
+  $$('main > section[id]').forEach(s => ob.observe(s));
+}
+updateProgress();
+save();
+
+
+// --- Scale Image Calculator ---
+function updateScaleCalc() {
+  const mode = $('calc-mode').value;
+  $('scale-factor-wrap').hidden = mode !== 'size';
+  const pw = Math.max(100, Number($('px-w').value) || 3120);
+  const ph = Math.max(100, Number($('px-h').value) || 3120);
+  const dpi = Number($('dpi-val').value) || 300;
+  const pct = Number($('size-scale').value) || 50;
+  $('dpi-out').textContent = dpi + ' dpi';
+  $('scale-out').textContent = pct + '%';
+
+  let outW = pw, outH = ph, inW = pw / dpi, inH = ph / dpi;
+  let explain = 'Khi chỉ thay đổi độ phân giải (DPI), số điểm ảnh giữ nguyên; kích thước in thay đổi tỉ lệ nghịch với DPI.';
+  if (mode === 'size') {
+    const f = pct / 100;
+    inW = (pw / dpi) * f;
+    inH = (ph / dpi) * f;
+    outW = Math.round(pw * f);
+    outH = Math.round(ph * f);
+    explain = 'Khi thay đổi kích thước in (giữ nguyên DPI), số điểm ảnh thay đổi tỉ lệ thuận theo kích thước (Hình 25.4c).';
+  }
+  const mp = (outW * outH / 1e6).toFixed(2);
+  const quality = dpi >= 300 ? 'Đạt chuẩn in sắc nét (≥ 300 dpi)' : (dpi >= 150 ? 'Mức trung bình (nên tăng lên 300 dpi nếu in)' : 'Thấp (phù hợp xem màn hình, in dễ vỡ hạt)');
+  $('scale-result-box').innerHTML =
+    '<h4>Kết quả tính toán tức thì</h4>' +
+    '<p style="margin:4px 0"><strong>Số điểm ảnh:</strong> <span style="color:#f4c85d">' + outW + ' × ' + outH + ' px</span> (' + mp + ' Megapixel)</p>' +
+    '<p style="margin:4px 0"><strong>Kích thước in:</strong> <span style="color:#7de2be">' + inW.toFixed(2) + ' × ' + inH.toFixed(2) + ' inch</span> (' + (inW * 2.54).toFixed(1) + ' × ' + (inH * 2.54).toFixed(1) + ' cm)</p>' +
+    '<p style="margin:4px 0"><strong>Đánh giá in ấn:</strong> ' + quality + '</p>' +
+    '<p class="small" style="color:#b7cbd4;margin-bottom:0">' + explain + '</p>';
+}
+['calc-mode','px-w','px-h','dpi-val','size-scale'].forEach(id => $(id).addEventListener('input', updateScaleCalc));
+$$('[data-preset]').forEach(btn => btn.addEventListener('click', () => {
+  const [w, h, d] = btn.dataset.preset.split(',').map(Number);
+  $('calc-mode').value = 'dpi';
+  $('px-w').value = w; $('px-h').value = h; $('dpi-val').value = d;
+  updateScaleCalc();
+}));
+updateScaleCalc();
+
+// --- GIMP UI Explorer ---
+const GZ = {
+  1: '① Thanh bảng chọn: chứa các lệnh thường dùng liên quan đến tệp ảnh, mở/lưu/xuất ảnh, chỉnh sửa, màu sắc, bộ lọc và Windows → Single-window Mode.',
+  2: '② Bảng công cụ: chứa các công cụ cơ bản như di chuyển, chọn vùng, cắt ảnh (Crop), xoay (Rotate), phóng to (Zoom), thêm chữ, cọ vẽ...',
+  3: '③ Hộp tuỳ chọn công cụ: nằm ngay dưới bảng công cụ, hiển thị các thuộc tính riêng của công cụ đang chọn (ví dụ Zoom in / Zoom out).',
+  4: '④ Vùng hiển thị ảnh: hiển thị ảnh đang chỉnh sửa; hỗ trợ chế độ xem trước chia đôi (Split view) để so sánh ảnh trước và sau chỉnh sửa.',
+  5: '⑤ Các hộp chức năng: phần trên chứa cọ vẽ (Brushes), mẫu màu (Patterns), chuyển màu (Gradients); phần dưới chứa hộp quản lí lớp ảnh (Layers), kênh màu (Channels)...'
+};
+const seenZones = new Set(Array.isArray(data.drafts.gimpZones) ? data.drafts.gimpZones : []);
+function refreshZones(lastKey) {
+  $$('.gimp-zone').forEach(b => b.setAttribute('aria-pressed', String(seenZones.has(Number(b.dataset.zone)))));
+  const done = seenZones.size >= 5;
+  const txt = (lastKey ? GZ[lastKey] + ' ' : '') + '(Đã khám phá ' + seenZones.size + '/5 vùng).';
+  feedback('gimp-zone-fb', txt, done ? true : null);
+  if (done) award('gimpui', 'Trạm 02 · Giao diện GIMP');
+}
+$$('.gimp-zone').forEach(b => b.addEventListener('click', () => {
+  const k = Number(b.dataset.zone);
+  seenZones.add(k);
+  data.drafts.gimpZones = [...seenZones];
+  save();
+  refreshZones(k);
+}));
+if (seenZones.size) refreshZones(null);
+
+// --- Interactive Rotate & Crop Canvas Lab (Nhiệm vụ 1 & 3) ---
+const c25 = $('canvas25'), ctx25 = c25.getContext('2d');
+let st25 = {angle: 0, zoom: 1, guide: true, showCrop: false, margin: 10, cropped: false};
+
+function drawTiltedPhoto(ctx, w, h) {
+  ctx.save();
+  ctx.translate(w / 2, h / 2);
+  ctx.rotate((-5 * Math.PI) / 180); // Ảnh gốc bị nghiêng -5 độ như Hình 25.6
+  // Bầu trời xanh
+  const sky = ctx.createLinearGradient(0, -h, 0, h * 0.25);
+  sky.addColorStop(0, '#2e6db4');
+  sky.addColorStop(1, '#9cc8f0');
+  ctx.fillStyle = sky;
+  ctx.fillRect(-w, -h, w * 2, h * 1.4);
+  // Mây trắng
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  ctx.beginPath(); ctx.ellipse(-110, -95, 58, 16, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(95, -110, 68, 18, 0, 0, Math.PI * 2); ctx.fill();
+  // Đường & sân phía dưới
+  ctx.fillStyle = '#4e595e';
+  ctx.fillRect(-w, 72, w * 2, h);
+  ctx.fillStyle = '#3c6e47';
+  ctx.fillRect(-w, 58, w * 2, 18);
+  // Dãy nhà phố (cần làm thẳng!)
+  const houses = [
+    {x: -175, bw: 72, bh: 92, wall: '#e8d7be', roof: '#b84a34'},
+    {x: -102, bw: 80, bh: 112, wall: '#f2e8d5', roof: '#9e3e2d'},
+    {x: -20,  bw: 78, bh: 100, wall: '#dfd5c3', roof: '#516c7a'},
+    {x: 60,   bw: 84, bh: 122, wall: '#efe2cb', roof: '#b85432'}
+  ];
+  houses.forEach(hs => {
+    ctx.fillStyle = hs.wall;
+    ctx.fillRect(hs.x, 60 - hs.bh, hs.bw, hs.bh);
+    ctx.strokeStyle = '#6f6255'; ctx.lineWidth = 1.5;
+    ctx.strokeRect(hs.x, 60 - hs.bh, hs.bw, hs.bh);
+    ctx.fillStyle = hs.roof;
+    ctx.beginPath();
+    ctx.moveTo(hs.x - 6, 60 - hs.bh);
+    ctx.lineTo(hs.x + hs.bw / 2, 60 - hs.bh - 28);
+    ctx.lineTo(hs.x + hs.bw + 6, 60 - hs.bh);
+    ctx.closePath(); ctx.fill();
+    // Cửa sổ
+    ctx.fillStyle = '#3b647d';
+    for (let r = 0; r < 2; r++) {
+      for (let col = 0; col < 2; col++) {
+        ctx.fillRect(hs.x + 12 + col * (hs.bw / 2 - 4), 60 - hs.bh + 18 + r * 30, 18, 18);
+      }
+    }
+  });
+  // Cây thông cao phía phải (đối tượng chuẩn để căn đường thẳng đứng)
+  ctx.fillStyle = '#5c3c24';
+  ctx.fillRect(158, 18, 12, 48);
+  ctx.fillStyle = '#1f5939';
+  [[164,-98,42],[164,-68,54],[164,-34,64],[164,0,72]].forEach(([tx, ty, tw]) => {
+    ctx.beginPath();
+    ctx.moveTo(tx, ty);
+    ctx.lineTo(tx - tw / 2, ty + 40);
+    ctx.lineTo(tx + tw / 2, ty + 40);
+    ctx.closePath(); ctx.fill();
+  });
+  // Góc cành cây tối thừa bên trái (chi tiết cần cắt bỏ)
+  ctx.fillStyle = '#16241c';
+  ctx.beginPath(); ctx.arc(-235, -75, 58, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(-215, -30, 38, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function render25() {
+  const W = c25.width, H = c25.height;
+  ctx25.clearRect(0, 0, W, H);
+  // Nền caro trong suốt khi xoay
+  for (let y = 0; y < H; y += 16) {
+    for (let x = 0; x < W; x += 16) {
+      ctx25.fillStyle = ((x + y) / 16) % 2 === 0 ? '#404c56' : '#303a42';
+      ctx25.fillRect(x, y, 16, 16);
+    }
+  }
+  const m = st25.margin / 100;
+  const cx = W * m, cy = H * m, cw = W * (1 - 2 * m), ch = H * (1 - 2 * m);
+
+  ctx25.save();
+  if (st25.cropped) {
+    // Phóng phần đã cắt ra đầy khung
+    const sx = W / cw, sy = H / ch;
+    ctx25.scale(sx, sy);
+    ctx25.translate(-cx, -cy);
+  }
+  ctx25.translate(W / 2, H / 2);
+  ctx25.scale(st25.zoom, st25.zoom);
+  ctx25.rotate((st25.angle * Math.PI) / 180);
+  ctx25.translate(-W / 2, -H / 2);
+  drawTiltedPhoto(ctx25, W, H);
+  ctx25.restore();
+
+  if (st25.guide && !st25.cropped) {
+    ctx25.save();
+    ctx25.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx25.setLineDash([7, 5]);
+    ctx25.lineWidth = 2;
+    ctx25.beginPath(); ctx25.moveTo(W * 0.81, 0); ctx25.lineTo(W * 0.81, H); ctx25.stroke();
+    ctx25.beginPath(); ctx25.moveTo(0, H * 0.67); ctx25.lineTo(W, H * 0.67); ctx25.stroke();
+    ctx25.restore();
+  }
+  if (st25.showCrop && !st25.cropped) {
+    ctx25.save();
+    ctx25.fillStyle = 'rgba(0,0,0,0.52)';
+    ctx25.fillRect(0, 0, W, cy);
+    ctx25.fillRect(0, cy + ch, W, H - cy - ch);
+    ctx25.fillRect(0, cy, cx, ch);
+    ctx25.fillRect(cx + cw, cy, W - cx - cw, ch);
+    ctx25.strokeStyle = '#f4c85d';
+    ctx25.lineWidth = 2.5;
+    ctx25.strokeRect(cx, cy, cw, ch);
+    ctx25.restore();
+  }
+  $('b25-angle-val').textContent = (st25.angle > 0 ? '+' : '') + st25.angle.toFixed(1) + '°';
+  $('b25-crop-val').textContent = st25.margin + '%';
+  $('lab25-status').textContent = 'Góc xoay: ' + (st25.angle > 0 ? '+' : '') + st25.angle.toFixed(1) + '° · Zoom: ' + Math.round(st25.zoom * 100) + '%' + (st25.cropped ? ' · ĐÃ CẮT' : '');
+}
+$('b25-angle').addEventListener('input', e => { st25.angle = Number(e.target.value); st25.cropped = false; render25(); });
+$('b25-crop-margin').addEventListener('input', e => { st25.margin = Number(e.target.value); st25.showCrop = true; st25.cropped = false; render25(); });
+$('b25-zoom-in').addEventListener('click', () => { st25.zoom = Math.min(2, +(st25.zoom + 0.2).toFixed(1)); render25(); });
+$('b25-zoom-out').addEventListener('click', () => { st25.zoom = Math.max(0.6, +(st25.zoom - 0.2).toFixed(1)); render25(); });
+$('b25-guide').addEventListener('click', e => { st25.guide = !st25.guide; e.target.classList.toggle('active', st25.guide); render25(); });
+$('b25-toggle-crop').addEventListener('click', () => { st25.showCrop = !st25.showCrop; st25.cropped = false; render25(); });
+$('b25-apply-crop').addEventListener('click', () => {
+  if (st25.margin < 6) {
+    feedback('b25-lab-fb', 'Hãy kéo khung cắt ít nhất 6% để bỏ hết các góc trống khi xoay ảnh.', false);
+    return;
+  }
+  st25.cropped = true;
+  st25.showCrop = false;
+  render25();
+  const straight = Math.abs(st25.angle - 5) <= 1.5;
+  if (straight) {
+    feedback('b25-lab-fb', 'Tuyệt vời! Dãy nhà đã được xoay thẳng (+5°) và cắt gọn viền thừa. Em có thể bấm Export (.jpg) để tải ảnh về.', true);
+    award('lab25', 'Trạm 03 · Xưởng xoay & cắt ảnh');
+  } else {
+    feedback('b25-lab-fb', 'Em đã cắt ảnh thành công, nhưng dãy nhà vẫn còn hơi nghiêng (góc xoay hiện tại: ' + st25.angle + '°). Hãy Reset và xoay khoảng +5.0° nhé!', false);
+  }
+});
+$('b25-reset').addEventListener('click', () => {
+  st25 = {angle: 0, zoom: 1, guide: true, showCrop: false, margin: 10, cropped: false};
+  $('b25-angle').value = 0; $('b25-crop-margin').value = 10;
+  feedback('b25-lab-fb', '');
+  render25();
+});
+$('b25-export').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = c25.toDataURL('image/jpeg', 0.92);
+  a.download = 'anh1.jpg';
+  a.click();
+  toast('Đã xuất tệp anh1.jpg (mô phỏng File → Export)!');
+});
+render25();
+
+// --- Luyện tập 1 Checker ---
+const LT1_ANS = [
+  ['lt1_a_w', 41.67], ['lt1_a_h', 27.78],
+  ['lt1_b_w', 20],    ['lt1_b_h', 13.33],
+  ['lt1_c_w', 10],    ['lt1_c_h', 6.67],
+  ['lt1_d_w', 5],     ['lt1_d_h', 3.33]
+];
+$('check-lt1').addEventListener('click', () => {
+  let okCount = 0;
+  LT1_ANS.forEach(([id, ans]) => {
+    const el = $(id);
+    const val = Number(el.value);
+    const ok = el.value.trim() !== '' && Math.abs(val - ans) <= 0.08;
+    el.classList.toggle('good', ok);
+    el.classList.toggle('bad', !ok);
+    if (ok) okCount++;
+  });
+  feedback('lt1-fb', okCount + '/8 ô chính xác. ' + (okCount === 8 ? 'Chuẩn xác! Em đã nắm vững cách đổi từ pixel & DPI sang inch.' : 'Nhắc công thức: Kích thước (inch) = Số điểm ảnh ÷ DPI.'), okCount === 8);
+});
+$('fill-lt1').addEventListener('click', () => {
+  LT1_ANS.forEach(([id, ans]) => { $(id).value = ans; $(id).classList.remove('bad'); $(id).classList.add('good'); });
+  feedback('lt1-fb', 'Lời giải: a) 41,67 × 27,78 in · b) 20 × 13,33 in · c) 10 × 6,67 in · d) 5 × 3,33 in.', true);
+});
+
+</script>
+</body>
+</html>
