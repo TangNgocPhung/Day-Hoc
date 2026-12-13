@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e36">
+<meta name="description" content="Tin học 10 - Chủ đề 1: Máy tính và xã hội tri thức. Bài giảng tương tác Bài 1 đến Bài 7: thông tin và dữ liệu, thiết bị thông minh, dữ liệu văn bản, hệ nhị phân, dữ liệu lôgic, âm thanh và hình ảnh, thiết bị số thông dụng.">
+<title>Chủ đề 1 · Máy tính và xã hội tri thức | Tin học 10</title>
+<style>
+:root{
+  --bg:#f5f5ef;--paper:#ffffff;--ink:#173e36;--text:#283b36;--muted:#5c6f66;
+  --line:#d9e2d8;--accent:#dcf68a;--green:#245d49;--soft:#edf3ea;--warm:#fff3d6;
+  --orange:#c9502d;--blue:#2a6592;--red:#a72d35;--gold:#f3c84d;--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+a{color:inherit}
+.shell{max-width:1220px;margin:auto;padding:0 28px}
+.top{position:sticky;top:0;z-index:20;background:rgba(245,245,239,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.brand b{display:inline-grid;place-items:center;background:var(--ink);color:var(--accent);width:40px;height:36px;border-radius:10px;font-size:14px}
+.nav{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.nav a{padding:7px 11px;text-decoration:none;font-size:13.5px;font-weight:700;border-radius:9px;color:var(--ink);white-space:nowrap}
+.nav a:hover{background:var(--soft)}
+.nav a.cur{background:var(--ink);color:var(--accent)}
+.nav a.done:not(.cur)::after{content:" ✓";color:var(--green)}
+.tools{display:flex;gap:7px}
+.icon-btn{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--ink)}
+.icon-btn:hover{border-color:var(--green);background:var(--soft)}
+.crumb{font-size:13.5px;margin:18px 0 0;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumb a{text-decoration:none;font-weight:600;color:var(--green)}
+.crumb a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:26px 0 30px}
+.eyebrow{font-size:12px;letter-spacing:1.8px;font-weight:800;color:var(--orange);text-transform:uppercase}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.1;letter-spacing:-1.6px;margin:14px 0 16px;color:var(--ink)}
+h1 em{font-style:normal;background:var(--accent);padding:0 8px;border-radius:10px}
+.lead{font-size:17.5px;color:var(--muted);max-width:560px;margin:0 0 18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:11px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;transition:transform .15s,background .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px);background:#265646}
+.btn.light{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.light:hover:not(:disabled){background:var(--soft);border-color:var(--green)}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.lime{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.lesson-map{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lesson-map a{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;transition:border-color .15s,transform .15s}
+.lesson-map a:hover{border-color:var(--green);transform:translateY(-2px)}
+.lesson-map a b{flex-shrink:0;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--accent);font-size:15px}
+.lesson-map a span{font-size:14px;font-weight:700;color:var(--ink);line-height:1.35}
+.lesson-map a small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.lesson-map a.done b{background:var(--accent);color:var(--ink)}
+.lesson-map a.wide-link{grid-column:1/-1;background:var(--warm);border-color:#ebd6a4}
+section{margin-bottom:52px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.kicker{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kicker b{background:var(--ink);color:var(--accent);min-width:28px;height:28px;padding:0 6px;border-radius:8px;display:inline-grid;place-items:center;letter-spacing:0}
+h2{font-size:clamp(25px,3vw,33px);line-height:1.22;letter-spacing:-.7px;color:var(--ink);margin:8px 0 0}
+h3{font-size:19.5px;line-height:1.35;color:var(--ink);margin:0 0 11px}
+h4{font-size:16px;color:var(--ink);margin:14px 0 8px}
+p{margin:0 0 13px}
+ul.clean{margin:6px 0 12px;padding-left:20px}
+ul.clean li{margin:4px 0}
+.tag{font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--ink);white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+.wide{grid-column:1/-1}
+.stack>*+*{margin-top:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}
+.card.tint{background:var(--soft)}
+.card.warm{background:var(--warm);border-color:#ebd6a4}
+.card.dark{background:var(--ink);color:#dfece4;border-color:var(--ink)}
+.card.dark h3,.card.dark h4{color:var(--accent)}
+.intro{color:var(--muted);font-size:15px}
+.small{font-size:13px;color:var(--muted)}
+.mono{font-family:Consolas,'IBM Plex Mono',monospace}
+.callout{background:#e8f1e9;border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.callout.remember{background:#fff8e1;border-left:4px dashed #d69d1e;border-radius:12px;border-top:1px dashed #e2bd62;border-right:1px dashed #e2bd62;border-bottom:1px dashed #e2bd62}
+.callout.remember::before{content:"GHI NHỚ";display:block;font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:#a3740f;margin-bottom:4px}
+.callout.remember ul{margin:0;padding-left:20px}
+.callout.activity{background:#fff5eb;border-left:4px solid var(--orange)}
+.act-badge{display:inline-block;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:3px 9px;border-radius:6px;margin-bottom:8px}
+.act-badge.green{background:var(--green)}
+.act-badge.blue{background:var(--blue)}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--ink);font-weight:700}
+tr.hl td{background:#fff3c4}
+code{font-family:Consolas,monospace;font-size:.92em;background:#ebf1e8;padding:2px 6px;border-radius:6px;color:var(--ink)}
+.feedback{margin-top:12px;padding:12px 15px;border-radius:11px;background:#e6f2e8;border-left:4px solid var(--green);font-size:14.5px}
+.feedback.error{background:#fff0eb;border-left-color:var(--red);color:#8f252c}
+.feedback:empty{display:none}
+.choices{display:grid;gap:9px;margin-top:10px}
+.choices.two{grid-template-columns:1fr 1fr}
+.choice-btn{text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:500}
+.choice-btn:hover{border-color:var(--green);background:var(--soft)}
+.choice-btn.right{border:2px solid #267b45;background:#e4f5e9;font-weight:600}
+.choice-btn.wrong{border:2px solid var(--red);background:#ffefec}
+.mcq{margin:14px 0}
+.mcq .q{font-weight:700;color:var(--ink);margin-bottom:4px}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:11px}
+summary{cursor:pointer;font-weight:700;color:var(--green);font-size:14.5px}
+details>div{margin-top:10px;font-size:15px}
+.qa-list{counter-reset:qa;list-style:none;padding:0;margin:0}
+.qa-list>li{counter-increment:qa;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 52px;margin-bottom:12px;position:relative}
+.qa-list>li::before{content:counter(qa);position:absolute;left:14px;top:13px;width:27px;height:27px;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:800;display:grid;place-items:center;font-size:14px}
+.qa-list>li details{margin-top:8px}
+
+/* Lesson head */
+.lesson[hidden]{display:none}
+.lesson-head{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;background:var(--ink);color:#dfece4;border-radius:24px;padding:28px 30px;margin:8px 0 38px;box-shadow:0 12px 0 #dfe6d9}
+.lesson-head .eyebrow{color:var(--accent)}
+.lesson-head h2{color:#fff;font-size:clamp(28px,3.6vw,42px);margin:10px 0 12px}
+.lesson-head p{color:#c7dccf}
+.lesson-head .goals-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
+.lesson-head .goals-box b{color:var(--accent);font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+.lesson-head ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+.lesson-head li{margin:5px 0}
+.warmup{background:var(--warm);color:var(--text);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
+.warmup b{color:var(--orange)}
+.lesson-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:10px}
+.done-btn.on{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+
+/* Sorter */
+.s-item{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:8px 0;flex-wrap:wrap}
+.s-label{font-weight:600;color:var(--ink)}
+.s-btns{display:flex;gap:6px;flex-wrap:wrap}
+.s-btns button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600}
+.s-btns button:hover{border-color:var(--green)}
+.s-btns button.pick{background:var(--ink);color:#fff;border-color:var(--ink)}
+.s-item.ok{border-color:#267b45;background:#eef8f0}
+.s-item.no{border-color:var(--red);background:#fff4f1}
+.s-why{flex-basis:100%;font-size:13.5px;color:var(--muted)}
+.s-why:empty{display:none}
+.s-score{margin-top:6px;font-weight:700;color:var(--green)}
+
+/* Numeric answer */
+.numq{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.numq input,.inp{padding:8px 10px;border:1px solid #c1cec0;border-radius:9px;background:#fff;min-width:0}
+.numq input{width:170px}
+.numq .feedback{flex-basis:100%;margin-top:4px}
+
+/* Widgets */
+.pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.step-card{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:14px;text-align:left;color:var(--text);transition:all .2s;position:relative}
+.step-card b{display:block;color:var(--ink);font-size:15.5px}
+.step-card small{color:var(--muted);font-size:13px}
+.step-card.on{border-color:var(--orange);background:#fff5eb;transform:translateY(-3px);box-shadow:0 6px 0 #f1dcc9}
+.step-card .num{position:absolute;top:10px;right:12px;font-weight:800;color:var(--orange)}
+.sim-out{background:#f4f7f1;border:1px dashed #b9c8b7;border-radius:14px;padding:14px;min-height:60px;font-size:15px}
+.big-data{font-size:54px;font-weight:800;color:var(--ink);text-align:center;letter-spacing:-1px;line-height:1.1;margin:10px 0}
+.ctx-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.ctx-btns button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.info-out{text-align:center;font-size:20px;font-weight:700;color:var(--green);min-height:34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.unit-table td:last-child{font-family:Consolas,monospace;text-align:right}
+.unit-table tr.src td{background:#fff3c4;font-weight:700}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0;position:relative}
+.timeline::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:3px;background:var(--line)}
+.tl-node{position:relative;background:none;border:none;text-align:center;padding:0;color:var(--ink)}
+.tl-node i{display:block;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:var(--paper);border:3px solid var(--line);font-style:normal;font-weight:800;line-height:38px;position:relative;z-index:1}
+.tl-node span{font-size:13px;font-weight:700;display:block}
+.tl-node small{font-size:12px;color:var(--muted)}
+.tl-node[aria-pressed=true] i{background:var(--orange);border-color:var(--orange);color:#fff}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13.5px;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--green)}
+.bar{display:flex;height:42px;border-radius:12px;overflow:hidden;margin:10px 0;font-size:13px;font-weight:700}
+.bar div{display:grid;place-items:center;color:#fff;padding:0 8px;text-align:center;line-height:1.2}
+.order-items{display:flex;gap:8px;flex-wrap:wrap}
+.order-items button{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:9px 12px;font-size:14px;color:var(--ink);font-weight:600;text-align:left}
+.order-items button[disabled]{opacity:.45}
+.order-seq{display:grid;gap:7px;margin-top:12px}
+.order-seq div{padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14.5px}
+.order-seq div.ok{background:#e4f5e9;border-left:4px solid #267b45}
+.order-seq div.no{background:#ffefec;border-left:4px solid var(--red)}
+.ascii-out td,.ascii-out th{font-size:14px}
+.utf-view{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.utf-view span{display:inline-flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 6px;border-radius:8px;font-weight:700;font-size:17px;line-height:1.2}
+.utf-view small{font-size:10.5px;font-weight:700}
+.b1{background:#e4f5e9;color:#1d6a3b}.b2{background:#fff3c4;color:#8a5d00}.b3{background:#ffe1d6;color:#9a3412}.b4{background:#e7e0ff;color:#4c2fa0}
+.alpha{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.alpha span{width:34px;height:36px;display:grid;place-items:center;border-radius:8px;font-weight:800;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.alpha span.vn{background:var(--accent);border-color:var(--green)}
+.alpha span.en{background:#e7eef7;border-color:#9cb4d0}
+.bits{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.bit{width:62px;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 0;text-align:center;color:var(--ink)}
+.bit b{display:block;font-size:24px;font-family:Consolas,monospace}
+.bit small{font-size:11.5px;color:var(--muted)}
+.bit.on{background:var(--ink);border-color:var(--ink);color:var(--accent)}
+.bit.on small{color:#b9d1c5}
+.div-table{font-family:Consolas,monospace;font-size:14.5px}
+.div-table td{padding:5px 12px}
+.div-table td.r{color:var(--orange);font-weight:800}
+.colcalc{font-family:Consolas,monospace;font-size:19px;line-height:1.45;display:inline-block;background:#fbfcf8;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:10px 0}
+.colcalc div{white-space:pre;text-align:right}
+.colcalc .carry{color:var(--orange);font-size:14px}
+.colcalc .rule{border-top:2px solid var(--ink);margin:2px 0}
+.colcalc .res{font-weight:800;color:var(--green)}
+.toggle{min-width:54px;border:2px solid var(--line);background:var(--paper);border-radius:11px;padding:7px 10px;font-weight:800;color:var(--ink)}
+.toggle.on{background:var(--green);border-color:var(--green);color:#fff}
+.logic-out{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.logic-out div{background:var(--soft);border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.logic-out div b{display:block;font-size:26px;font-family:Consolas,monospace}
+.logic-out div.t b{color:var(--green)}.logic-out div.f b{color:var(--red)}
+.plane{width:100%;max-width:360px;display:block;margin:auto;background:#fff;border:1px solid var(--line);border-radius:14px;cursor:crosshair;touch-action:manipulation}
+.circuit{width:100%;max-width:430px;display:block;background:#fff;border:1px solid var(--line);border-radius:14px}
+.wave{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:14px}
+.slider-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:600}
+.slider-row input[type=range]{flex:1;min-width:140px;accent-color:var(--green)}
+.swatch-big{height:130px;border-radius:16px;border:1px solid var(--line);display:grid;place-items:center;font:700 15px Consolas,monospace}
+.gray-strip{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:10px 0}
+.gray-strip span{flex:1}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);font-weight:600}
+.stat b{display:block;font-size:18px;color:var(--ink)}
+.flip{perspective:900px;border:none;background:none;padding:0;text-align:left;min-height:130px}
+.flip-in{position:relative;width:100%;height:100%;min-height:130px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.flip-f{background:var(--paper);align-items:center;text-align:center;font-weight:700;color:var(--ink)}
+.flip-f .ico{font-size:38px;line-height:1.1}
+.flip-b{background:var(--ink);color:#dfece4;transform:rotateY(180deg);font-size:14px}
+.flip-b b{color:var(--accent)}
+
+/* Phone simulator */
+.phone-lab{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+.phone{position:relative;width:250px;height:500px;margin:0 22px}
+.phone-body{position:absolute;inset:0;background:#20302b;border-radius:38px;padding:12px;box-shadow:0 10px 0 #cfd9cc}
+.screen{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#2c6b5a,#163a32 60%,#0f2a24);color:#fff;transition:filter .3s}
+.screen.off{filter:brightness(0)}
+.side-btn{position:absolute;width:9px;background:#3b4f48;border:none;border-radius:4px;padding:0}
+.side-btn:hover,.hot:hover,.side-btn.flash,.hot.flash{box-shadow:0 0 0 3px var(--gold)}
+.sb-power{right:-14px;top:150px;height:58px}
+.sb-up{left:-14px;top:120px;height:46px}
+.sb-down{left:-14px;top:176px;height:46px}
+.hot{border:none;background:transparent;color:inherit;padding:0;border-radius:8px}
+.p-status{position:absolute;top:0;left:0;right:0;height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:11px;font-weight:700;width:100%}
+.p-clock{position:absolute;top:40px;left:18px;text-align:left}
+.p-clock b{font-size:40px;font-weight:300;line-height:1}
+.p-clock small{display:block;font-size:11px;opacity:.85}
+.p-apps{position:absolute;top:150px;left:14px;right:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px}
+.p-app{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px}
+.p-app i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:800;color:#fff}
+.p-dock{position:absolute;bottom:52px;left:12px;right:12px;height:52px;background:rgba(255,255,255,.14);border-radius:18px;display:flex;justify-content:space-around;align-items:center}
+.p-dock i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:16px;color:#fff}
+.p-nav{position:absolute;bottom:8px;left:12px;right:12px;height:34px;display:flex;justify-content:space-around;align-items:center}
+.p-nav .hot{width:48px;height:30px;font-size:18px;font-weight:700;color:#fff}
+.p-overlay{position:absolute;inset:26px 0 44px;background:#f5f5ef;color:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;font-size:14px}
+.p-overlay.show{display:flex}
+.p-vol{position:absolute;left:10px;top:120px;width:12px;height:110px;background:rgba(255,255,255,.25);border-radius:8px;display:none;overflow:hidden}
+.p-vol.show{display:block}
+.p-vol span{position:absolute;bottom:0;left:0;right:0;background:var(--accent)}
+.phone-info{min-height:150px}
+.challenge{background:var(--warm);border-radius:14px;padding:12px 14px;margin-top:14px}
+
+/* File manager */
+.fm{max-width:420px;border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden}
+.fm-top{background:var(--soft);padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.fm-top button{border:none;background:none;font-size:18px;color:var(--ink);padding:0 6px}
+.fm-crumb{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.fm-crumb span{background:var(--ink);color:#fff;border-radius:6px;padding:1px 7px;font-size:12px}
+.fm-list{min-height:260px;max-height:330px;overflow:auto}
+.fm-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #eef2ec;cursor:pointer;font-size:14px}
+.fm-row:hover{background:#f7faf5}
+.fm-row .ico{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.fm-row .ico.folder{background:#f3d27a}
+.fm-row .ico.img{background:#b9d6f2}
+.fm-row .ico.store{background:#dce8d8}
+.fm-row .meta{flex:1;min-width:0}
+.fm-row .meta b{display:block;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-row .meta small{color:var(--muted);font-size:12px}
+.fm-row input{width:18px;height:18px;accent-color:var(--green)}
+.fm-bar{display:flex;justify-content:space-around;background:var(--ink);padding:8px 4px}
+.fm-bar button{background:none;border:none;color:#fff;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px}
+.fm-bar button:disabled{opacity:.35}
+.fm-msg{font-size:13.5px;padding:8px 14px;background:#fff8e1;min-height:36px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:10px;background:var(--soft);margin:7px 0;cursor:pointer;font-size:15px}
+.checklist input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
+
+/* Quiz */
+.quiz-item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;background:var(--paper)}
+.quiz-item legend{font-weight:700;color:var(--ink);padding:0 6px;font-size:15.5px}
+.q-opt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--soft);margin:7px 0;cursor:pointer;font-size:15px}
+.q-opt input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
+.score-pill{font-size:26px;font-weight:800;color:var(--green);margin:14px 0 0}
+footer{padding:24px 0 36px;border-top:1px solid var(--line);margin-top:32px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:transform .3s;z-index:50;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:960px){
+  .hero,.grid,.lesson-head,.phone-lab{grid-template-columns:1fr}
+  .grid.three,.grid.four{grid-template-columns:1fr 1fr}
+  .top-row{flex-wrap:wrap;padding:10px 0}
+  .nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+  .phone{margin:0 auto}
+}
+@media(max-width:600px){
+  .shell{padding:0 16px}
+  .choices.two,.grid.three,.grid.four,.lesson-map,.pipeline,.timeline{grid-template-columns:1fr}
+  .timeline::before{display:none}
+  .logic-out{grid-template-columns:1fr 1fr}
+  .bit{width:40px}.bit b{font-size:19px}
+}
+@media print{
+  .top,.tools,.lesson-foot,.lesson-map,#quizActions,.toast{display:none!important}
+  .lesson[hidden]{display:block!important}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .card,.lesson-head{break-inside:avoid;box-shadow:none}
+  .lesson-head,.card.dark{background:#f2f2f2;color:#000}
+  .lesson-head h2,.lesson-head p,.lesson-head .eyebrow,.card.dark h3{color:#000}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-row">
+    <a href="#tong-quan" class="brand"><b>CĐ1</b> Tin học 10</a>
+    <nav class="nav" aria-label="Các bài trong chủ đề">
+      <a href="#bai1" data-go="bai1">Bài 1</a>
+      <a href="#bai2" data-go="bai2">Bài 2</a>
+      <a href="#bai3" data-go="bai3">Bài 3</a>
+      <a href="#bai4" data-go="bai4">Bài 4</a>
+      <a href="#bai5" data-go="bai5">Bài 5</a>
+      <a href="#bai6" data-go="bai6">Bài 6</a>
+      <a href="#bai7" data-go="bai7">Bài 7</a>
+      <a href="#on-tap" data-go="on-tap">Ôn tập</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="printBtn" type="button">In bài</button>
+      <button class="icon-btn" id="fullBtn" type="button" title="Toàn màn hình">⛶ Trình chiếu</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="tong-quan">
+  <div class="crumb">
+    <a href="index.html">← Thư viện bài giảng</a>
+    <span>/</span>
+    <span>Tin học 10 · Chủ đề 1</span>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Chủ đề 1 · SGK Tin học 10 trang 6–37</div>
+      <h1>Máy tính và<br>xã hội <em>tri thức.</em></h1>
+      <p class="lead">Từ một con số 39°C đến bức ảnh 16,7 triệu màu — mọi thứ trong máy tính đều là những dãy bit 0 và 1. Chủ đề này giúp em hiểu máy tính biểu diễn, lưu trữ, xử lí thông tin như thế nào và vì sao tin học thay đổi cả xã hội.</p>
+      <div class="actions">
+        <a class="btn" href="#bai1" data-go="bai1">Bắt đầu từ Bài 1 →</a>
+        <a class="btn light" href="#on-tap" data-go="on-tap">Ôn tập cả chủ đề</a>
+      </div>
+    </div>
+    <div class="lesson-map" id="lessonMap">
+      <a href="#bai1" data-go="bai1"><b>1</b><span>Thông tin và xử lí thông tin<small>Dữ liệu · đơn vị lưu trữ · thiết bị số</small></span></a>
+      <a href="#bai2" data-go="bai2"><b>2</b><span>Thiết bị thông minh &amp; tin học với xã hội<small>CMCN 4.0 · IoT · thành tựu tin học</small></span></a>
+      <a href="#bai3" data-go="bai3"><b>3</b><span>Kiểu dữ liệu &amp; dữ liệu văn bản<small>ASCII · Unicode · UTF-8</small></span></a>
+      <a href="#bai4" data-go="bai4"><b>4</b><span>Hệ nhị phân &amp; dữ liệu số nguyên<small>Đổi cơ số · cộng, nhân nhị phân</small></span></a>
+      <a href="#bai5" data-go="bai5"><b>5</b><span>Dữ liệu lôgic<small>AND · OR · XOR · NOT</small></span></a>
+      <a href="#bai6" data-go="bai6"><b>6</b><span>Dữ liệu âm thanh &amp; hình ảnh<small>Lấy mẫu · RGB · độ sâu màu</small></span></a>
+      <a href="#bai7" data-go="bai7"><b>7</b><span>Thực hành thiết bị số thông dụng<small>Điện thoại thông minh · quản lí tệp</small></span></a>
+      <a href="#on-tap" data-go="on-tap" class="wide-link"><b>★</b><span>Ôn tập &amp; tự kiểm tra chủ đề<small>20 câu trắc nghiệm có chấm điểm</small></span></a>
+    </div>
+  </div>
+
+<!-- ============================ BÀI 1 ============================ -->
+<article class="lesson" id="bai1" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Bài 1 · SGK trang 6–10</div>
+      <h2>Thông tin và xử lí thông tin</h2>
+      <p>Tin học là khoa học nghiên cứu các phương pháp và quá trình xử lí thông tin tự động bằng các phương tiện kĩ thuật, chủ yếu bằng máy tính.</p>
+      <div class="warmup"><b>Khởi động:</b> Trong máy tính, thông tin được biểu diễn bằng các dãy bit (0 và 1), máy tính xử lí dữ liệu là các dãy bit trong bộ nhớ. Vậy <b>dữ liệu</b> và <b>thông tin</b> khác nhau như thế nào?</div>
+    </div>
+    <div class="goals-box">
+      <b>Sau bài này em sẽ</b>
+      <ul>
+        <li>Phân biệt được thông tin và dữ liệu.</li>
+        <li>Chuyển đổi giữa các đơn vị lưu trữ dữ liệu.</li>
+        <li>Nêu được sự ưu việt của việc lưu trữ, xử lí và truyền thông tin bằng thiết bị số.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>1</b> Thông tin và dữ liệu</div><h2>Máy tính xử lí thông tin ra sao?</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <h3>a) Quá trình xử lí thông tin</h3>
+        <p>Thông tin là tất cả những gì mang lại cho chúng ta hiểu biết. Máy tính <b>không tự nhận thức</b> được mà chỉ là công cụ hỗ trợ con người trong quá trình nhận thức.</p>
+        <p class="small">Nhấn vào từng bước để xem giải thích.</p>
+        <div class="pipeline" id="b1Steps">
+          <button class="step-card" type="button" data-i="0"><span class="num">1</span><b>Tiếp nhận dữ liệu</b><small>Từ thiết bị hoặc bàn phím</small></button>
+          <button class="step-card" type="button" data-i="1"><span class="num">2</span><b>Xử lí dữ liệu</b><small>Biến đổi dữ liệu trong bộ nhớ</small></button>
+          <button class="step-card" type="button" data-i="2"><span class="num">3</span><b>Đưa ra kết quả</b><small>Hiển thị hoặc lưu lại</small></button>
+        </div>
+        <div class="sim-out" id="b1StepInfo">Chọn một bước ở trên.</div>
+      </div>
+      <div class="card tint">
+        <span class="act-badge green">Mô phỏng</span>
+        <h3>Máy tính xử lí bảng điểm</h3>
+        <p class="small">Nhập điểm các môn (cách nhau bởi dấu phẩy), rồi cho máy tính "chạy" 3 bước.</p>
+        <div class="row"><input class="inp" id="b1Scores" value="8, 7.5, 9, 6.5, 8.5" style="flex:1"><button class="btn sm" type="button" id="b1Run">Chạy ▶</button></div>
+        <div class="pipeline" style="margin-top:12px" id="b1SimSteps">
+          <div class="step-card"><span class="num">1</span><b>Dữ liệu vào</b><small id="b1s1">…</small></div>
+          <div class="step-card"><span class="num">2</span><b>Xử lí</b><small id="b1s2">…</small></div>
+          <div class="step-card"><span class="num">3</span><b>Thông tin ra</b><small id="b1s3">…</small></div>
+        </div>
+        <p class="small">Trong máy tính, xử lí thông tin chính là <b>xử lí dữ liệu</b>. Đầu vào và đầu ra đều có thể là dữ liệu hoặc thông tin.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>b) Phân biệt dữ liệu và thông tin</h3>
+        <div class="callout activity">
+          <span class="act-badge">Hoạt động 1</span>
+          <p><b>Có thể đồng nhất thông tin với dữ liệu được không?</b> Có các ý kiến về dữ liệu của một bài giảng môn Tin học:</p>
+          <ul class="clean">
+            <li><b>An:</b> Bài ghi trong vở của em là dữ liệu.</li>
+            <li><b>Minh:</b> Tệp bài soạn bằng Word của cô giáo là dữ liệu.</li>
+            <li><b>Khoa:</b> Dữ liệu là tệp video ghi lại tiết giảng của cô giáo.</li>
+          </ul>
+          <div class="mcq" data-answer="3" data-explain="Bài ghi trong vở, tệp bài soạn hay video ghi lại tiết giảng đều là <b>dữ liệu của cùng một thông tin</b> (bài giảng). Một thông tin có thể có nhiều loại dữ liệu khác nhau.">
+            <p class="q">Theo em, bạn nào nói đúng?</p>
+            <div class="choices two">
+              <button class="choice-btn" type="button">A. Chỉ An</button>
+              <button class="choice-btn" type="button">B. Chỉ Minh</button>
+              <button class="choice-btn" type="button">C. Chỉ Khoa</button>
+              <button class="choice-btn" type="button">D. Cả ba bạn đều đúng</button>
+            </div>
+            <div class="feedback"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card warm">
+        <span class="act-badge">Thử nghiệm</span>
+        <h3>Một dữ liệu – nhiều thông tin</h3>
+        <p class="small">Dữ liệu "39°C" mang thông tin gì? Hãy chọn bộ dữ liệu chứa nó.</p>
+        <div class="big-data">39°C</div>
+        <div class="ctx-btns" id="b1Ctx">
+          <button class="btn sm light" type="button" data-c="0" aria-pressed="false">Bộ dữ liệu thời tiết</button>
+          <button class="btn sm light" type="button" data-c="1" aria-pressed="false">Bệnh án của bệnh nhân</button>
+          <button class="btn sm light" type="button" data-c="2" aria-pressed="false">Không có ngữ cảnh</button>
+        </div>
+        <div class="info-out" id="b1CtxOut">?</div>
+        <p class="small" id="b1CtxNote">Thông tin là <b>ý nghĩa</b> của dữ liệu.</p>
+      </div>
+    </div>
+
+    <div class="grid four" style="margin-top:20px">
+      <div class="card"><h4>Nhiều dữ liệu → 1 thông tin</h4><p class="small">Bài ghi, tệp bài soạn, video tiết giảng đều là dữ liệu của <b>một</b> bài giảng.</p></div>
+      <div class="card"><h4>Thiếu dữ liệu → sai thông tin</h4><p class="small">Thông tin có <b>tính toàn vẹn</b>: chỉ hiểu đúng khi có đầy đủ dữ liệu.</p></div>
+      <div class="card"><h4>1 bộ dữ liệu → nhiều thông tin</h4><p class="small">Dữ liệu thời tiết có thể cho biết phân bố lượng mưa, hoặc để dự báo thời tiết ngày mai.</p></div>
+      <div class="card"><h4>Nhiều bộ dữ liệu → 1 kết luận</h4><p class="small">Dữ liệu băng tan ở Bắc Cực hay cường độ bão nhiệt đới đều cho thấy Trái Đất nóng lên.</p></div>
+    </div>
+
+    <div class="callout remember">
+      <ul>
+        <li>Trong máy tính, <b>dữ liệu</b> là thông tin đã được đưa vào máy tính để máy tính có thể nhận biết và xử lí được.</li>
+        <li><b>Thông tin là ý nghĩa của dữ liệu.</b> Thông tin và dữ liệu có tính độc lập tương đối: một thông tin có thể được thể hiện bởi nhiều loại dữ liệu; một dữ liệu có thể mang nhiều thông tin khác nhau.</li>
+        <li>Thông tin có tính toàn vẹn. Dữ liệu không đầy đủ có thể làm thông tin sai lệch, thậm chí không xác định được.</li>
+      </ul>
+    </div>
+    <h3>Câu hỏi</h3>
+    <ol class="qa-list">
+      <li>Em hãy cho một ví dụ về thông tin có nhiều cách thể hiện dữ liệu khác nhau.
+        <details><summary>Gợi ý</summary><div>Thông tin "lịch thi học kì": có thể là tờ thông báo dán ở bảng tin (văn bản giấy), tệp PDF gửi qua Zalo (văn bản số), lời cô chủ nhiệm đọc trên loa (âm thanh) hay ảnh chụp lịch thi (hình ảnh).</div></details></li>
+      <li>Em hãy cho một ví dụ về dữ liệu thể hiện nhiều thông tin khác nhau. Tính toàn vẹn của thông tin được thể hiện như thế nào trong ví dụ này?
+        <details><summary>Gợi ý</summary><div>Dữ liệu "10" có thể là điểm 10 môn Toán, lớp 10 hay 10 giờ. Chỉ khi có đủ dữ liệu đi kèm (môn học, ngữ cảnh…) ta mới hiểu đúng thông tin — đó là tính toàn vẹn của thông tin.</div></details></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>2</b> Đơn vị lưu trữ dữ liệu</div><h2>Từ bit đến Yottabyte</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <p>Máy tính tổ chức lưu trữ và truy cập dữ liệu theo nhóm bit. <b>Byte là đơn vị dữ liệu nhỏ nhất mà máy tính truy cập được. Một byte gồm 8 bit.</b></p>
+        <p>Bộ nhớ được tổ chức thành các đơn vị có độ dài bằng bội của byte (2, 4 hay 8 byte). Ví dụ đơn vị nhớ 4 byte có thể biểu diễn một số thực, hai số nguyên 16 bit hoặc đúng 4 kí tự La tinh.</p>
+        <p>Các đơn vị đo dữ liệu hơn kém nhau <b>2<sup>10</sup> = 1024 lần</b>.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Đơn vị</th><th>Kí hiệu</th><th>Lượng dữ liệu</th><th>Đơn vị</th><th>Kí hiệu</th><th>Lượng dữ liệu</th></tr></thead>
+          <tbody>
+            <tr><td>bit</td><td>bit</td><td>1 bit</td><td>Terabyte</td><td>TB</td><td>2<sup>10</sup> GB</td></tr>
+            <tr><td>Byte</td><td>B</td><td>8 bit</td><td>Petabyte</td><td>PB</td><td>2<sup>10</sup> TB</td></tr>
+            <tr><td>Kilobyte</td><td>KB</td><td>2<sup>10</sup> B</td><td>Exabyte</td><td>EB</td><td>2<sup>10</sup> PB</td></tr>
+            <tr><td>Megabyte</td><td>MB</td><td>2<sup>10</sup> KB</td><td>Zettabyte</td><td>ZB</td><td>2<sup>10</sup> EB</td></tr>
+            <tr><td>Gigabyte</td><td>GB</td><td>2<sup>10</sup> MB</td><td>Yottabyte</td><td>YB</td><td>2<sup>10</sup> ZB</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">Bảng 1.1. Các đơn vị lưu trữ dữ liệu</p>
+      </div>
+      <div class="card tint">
+        <span class="act-badge green">Công cụ</span>
+        <h3>Máy đổi đơn vị lưu trữ</h3>
+        <div class="row">
+          <input class="inp" id="b1Val" type="number" value="1" min="0" step="any" style="width:130px">
+          <select class="inp" id="b1Unit"></select>
+        </div>
+        <div class="table-wrap"><table class="unit-table" id="b1UnitTable"></table></div>
+        <p class="small">Mẹo: đổi sang đơn vị nhỏ hơn thì <b>nhân</b> 1024, sang đơn vị lớn hơn thì <b>chia</b> 1024 (riêng byte ↔ bit là 8).</p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>Câu hỏi 1</h3>
+        <div class="mcq" data-answer="1" data-explain="Byte là đơn vị dữ liệu gồm 8 bit, cũng là đơn vị nhỏ nhất mà máy tính truy cập được.">
+          <p class="q">Định nghĩa nào về Byte là đúng?</p>
+          <div class="choices two">
+            <button class="choice-btn" type="button">A. Là một kí tự.</button>
+            <button class="choice-btn" type="button">B. Là đơn vị dữ liệu 8 bit.</button>
+            <button class="choice-btn" type="button">C. Là đơn vị đo tốc độ của máy tính.</button>
+            <button class="choice-btn" type="button">D. Là một dãy 8 chữ số.</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Câu hỏi 2. Quy đổi các lượng tin sau ra KB</h3>
+        <div class="numq" data-ans="3072" data-explain="3 × 1024 = 3072 KB"><label>a) 3 MB =</label><input inputmode="decimal" aria-label="3 MB bằng bao nhiêu KB"><span>KB</span><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+        <div class="numq" data-ans="2097152" data-explain="2 × 1024 × 1024 = 2 097 152 KB"><label>b) 2 GB =</label><input inputmode="decimal" aria-label="2 GB bằng bao nhiêu KB"><span>KB</span><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+        <div class="numq" data-ans="2" data-explain="2048 : 1024 = 2 KB"><label>c) 2048 B =</label><input inputmode="decimal" aria-label="2048 B bằng bao nhiêu KB"><span>KB</span><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>3</b> Lưu trữ, xử lí và truyền thông bằng thiết bị số</div><h2>Vì sao thiết bị số ưu việt?</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <div class="callout activity" style="margin-top:0">
+          <span class="act-badge">Hoạt động 2</span>
+          <p>Các thiết bị làm việc với thông tin số như lưu trữ, truyền dữ liệu hay xử lí thông tin số đều được gọi là <b>thiết bị số</b>. Thiết bị nào dưới đây là thiết bị số?</p>
+        </div>
+        <div class="sorter" data-cats="Thiết bị số|Không phải">
+          <div class="s-item" data-ok="1" data-why="Đồng hồ cơ không dùng dữ liệu số. Thiết bị số tương ứng: đồng hồ điện tử, đồng hồ thông minh.">a) Đồng hồ (kim, cơ)</div>
+          <div class="s-item" data-ok="1" data-why="Đĩa than ghi âm thanh dạng tương tự (analog). Thiết bị số tương ứng: đĩa CD, tệp nhạc MP3 trong điện thoại.">b) Đĩa hát (đĩa than)</div>
+          <div class="s-item" data-ok="0" data-why="Bộ thu phát wifi truyền dữ liệu số.">c) Bộ thu phát wifi</div>
+          <div class="s-item" data-ok="0" data-why="Thẻ nhớ lưu trữ dữ liệu số.">d) Thẻ nhớ</div>
+          <div class="s-item" data-ok="0" data-why="Máy tính xách tay lưu trữ, xử lí và truyền dữ liệu số.">e) Máy tính xách tay</div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card dark">
+          <h3>Ba ưu điểm lớn</h3>
+          <div class="chip-row" id="b1Adv">
+            <button class="chip" type="button" data-k="0" aria-pressed="true">Về lưu trữ</button>
+            <button class="chip" type="button" data-k="1" aria-pressed="false">Về xử lí</button>
+            <button class="chip" type="button" data-k="2" aria-pressed="false">Về truyền thông</button>
+          </div>
+          <div id="b1AdvOut" style="font-size:15px"></div>
+        </div>
+        <div class="callout remember" style="margin:0">
+          <ul>
+            <li>Giúp xử lí thông tin rất nhanh, độ chính xác cao và có thể làm việc liên tục.</li>
+            <li>Lưu trữ dữ liệu dung lượng lớn, giá thành rẻ, tìm kiếm nhanh và dễ dàng.</li>
+            <li>Truyền tin với tốc độ rất lớn.</li>
+            <li>Thực hiện tự động nhiều công việc chính xác, chi phí thấp và tiện lợi.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>Câu hỏi 1. Thư bưu điện hay thư điện tử?</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Tiêu chí</th><th>Thư bưu điện</th><th>Thư điện tử</th></tr></thead>
+          <tbody>
+            <tr><td>Tốc độ</td><td>Vài ngày</td><td>Vài giây</td></tr>
+            <tr><td>Chi phí</td><td>Tem, phong bì, vận chuyển</td><td>Gần như miễn phí</td></tr>
+            <tr><td>Lưu trữ</td><td>Dễ thất lạc, chiếm chỗ</td><td>Lưu lâu dài, tìm kiếm nhanh</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card tint">
+        <span class="act-badge green">Câu hỏi 2</span>
+        <h3>Số hoá thư viện trường</h3>
+        <div class="slider-row"><span>Số cuốn sách:</span><input type="range" id="b1Books" min="100" max="10000" step="100" value="2000"><b id="b1BooksOut">2000</b></div>
+        <div class="slider-row"><span>Mỗi cuốn (MB):</span><input type="range" id="b1BookMB" min="5" max="200" step="5" value="50"><b id="b1BookMBOut">50</b></div>
+        <div class="stat-row" id="b1LibStats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>★</b> Luyện tập · Vận dụng</div><h2>Áp dụng kiến thức</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <span class="act-badge blue">Luyện tập 1</span>
+        <p>Từ dữ liệu điểm các môn học của học sinh, có thể rút ra những thông tin gì? Mô tả sơ bộ xử lí để rút ra một thông tin.</p>
+        <details><summary>Gợi ý</summary><div>Có thể rút ra: điểm trung bình, xếp loại học lực, môn học tốt nhất/yếu nhất, học sinh có điểm cao nhất lớp… Ví dụ tính điểm trung bình: cộng điểm các môn rồi chia cho số môn; so sánh với ngưỡng để xếp loại (xem mô phỏng bảng điểm ở mục 1).</div></details>
+      </div>
+      <div class="card">
+        <span class="act-badge blue">Luyện tập 2</span>
+        <p>Các tệp ảnh trong thẻ nhớ máy ảnh có kích thước: <span class="mono">10 144 KB, 9 888 KB, 10 016 KB, 9 440 KB</span>. Thẻ nhớ <b>16 GB</b> chứa được tối đa bao nhiêu ảnh (tính theo độ lớn trung bình)?</p>
+        <div class="numq" data-ans="1699" data-tol="1" data-explain="Trung bình = (10144 + 9888 + 10016 + 9440) : 4 = 9872 KB. 16 GB = 16 × 1024 × 1024 = 16 777 216 KB. 16 777 216 : 9872 ≈ 1699,5 → tối đa khoảng <b>1699 ảnh</b>."><label>Số ảnh ≈</label><input inputmode="numeric" aria-label="Số ảnh tối đa"><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+      </div>
+      <div class="card">
+        <span class="act-badge">Vận dụng 1</span>
+        <p>Thẻ căn cước công dân gắn chip có thông tin được in trên thẻ, đồng thời được mã hoá trong QR code và ghi vào chip nhớ. Theo em, điều đó có lợi gì?</p>
+        <details><summary>Gợi ý</summary><div>Đọc thông tin nhanh, chính xác bằng máy (không phải nhập tay); khó làm giả; tra cứu, xác thực tự động khi làm thủ tục hành chính, ngân hàng; giảm giấy tờ, tiết kiệm thời gian.</div></details>
+      </div>
+      <div class="card">
+        <span class="act-badge">Vận dụng 2</span>
+        <p>Hãy tìm hiểu và mô tả vai trò của thiết bị số trong việc làm thay đổi cơ bản việc chụp ảnh.</p>
+        <details><summary>Gợi ý</summary><div>Máy ảnh số, điện thoại thay cho phim: xem ảnh ngay, chụp hàng nghìn ảnh không tốn phim, chỉnh sửa trên máy tính, chia sẻ tức thời qua Internet, lưu trữ đám mây, gắn thông tin thời gian, vị trí vào ảnh…</div></details>
+      </div>
+    </div>
+  </section>
+  <div class="lesson-foot" data-lesson="bai1"></div>
+</article>
+
+<!-- ============================ BÀI 2 ============================ -->
+<article class="lesson" id="bai2" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Bài 2 · SGK trang 11–15</div>
+      <h2>Vai trò của thiết bị thông minh và tin học đối với xã hội</h2>
+      <p>Chúng ta từng nghe rất nhiều thứ gắn với từ "smart": smart TV, smartphone, smartwatch… Đó là tên gọi của các thiết bị thông minh.</p>
+      <div class="warmup"><b>Khởi động:</b> Máy tính xách tay có phải là thiết bị thông minh không?</div>
+    </div>
+    <div class="goals-box">
+      <b>Sau bài này em sẽ</b>
+      <ul>
+        <li>Nhận biết được một số thiết bị thông minh thông dụng. Nêu được ví dụ cụ thể.</li>
+        <li>Biết vai trò của thiết bị thông minh trong xã hội và cuộc cách mạng công nghiệp lần thứ tư.</li>
+        <li>Biết vai trò của tin học đối với xã hội. Nêu được ví dụ.</li>
+        <li>Biết các thành tựu nổi bật của ngành tin học.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>1</b> Thiết bị thông minh</div><h2>Thiết bị nào "thông minh"?</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 1</span><p>Thiết bị nào sau đây là thiết bị thông minh?</p></div>
+        <div class="sorter" data-cats="Thông minh|Không">
+          <div class="s-item" data-ok="1" data-why="Không có khả năng kết nối, không hoạt động tự chủ.">a) Đồng hồ lịch vạn niên</div>
+          <div class="s-item" data-ok="0" data-why="Điện thoại thông minh: hoạt động tự chủ nhờ phần mềm, kết nối wifi, bluetooth, 4G…">b) Điện thoại di động (thông minh)</div>
+          <div class="s-item" data-ok="0" data-why="Tự động truyền dữ liệu qua Internet, chỉ ghi hình khi phát hiện chuyển động.">c) Camera kết nối Internet</div>
+          <div class="s-item" data-ok="1" data-why="Máy ảnh số (thông thường) không hoạt động tự chủ, không tự kết nối trao đổi dữ liệu.">d) Máy ảnh số</div>
+        </div>
+      </div>
+      <div class="card tint">
+        <h3>a) Thiết bị thông minh là một hệ thống xử lí thông tin</h3>
+        <p>Thiết bị thông minh là các thiết bị điện tử có thể <b>hoạt động tự chủ</b> ở một mức độ nhất định nhờ các phần mềm điều khiển được cài đặt sẵn, và có khả năng <b>tương tác với thiết bị khác</b> một cách tự động qua mạng không dây (bluetooth, wifi…) để tiếp nhận, xử lí và truyền dữ liệu.</p>
+        <p>Một số thiết bị còn "bắt chước" hành vi, tư duy của con người: người máy giao tiếp bằng ngôn ngữ tự nhiên, xe tự hành dự đoán va chạm để giảm tốc… Khả năng đó gọi chung là <b>trí tuệ nhân tạo (AI – Artificial Intelligence)</b>.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>b) Vai trò của thiết bị thông minh trong cuộc cách mạng công nghiệp lần thứ tư</h3>
+      <p class="small">Nhấn vào từng mốc để xem đặc điểm của các cuộc cách mạng công nghiệp (CMCN).</p>
+      <div class="timeline" id="b2Tl">
+        <button class="tl-node" type="button" data-i="0" aria-pressed="false"><i>1</i><span>CMCN lần 1</span><small>cuối XVIII – đầu XIX</small></button>
+        <button class="tl-node" type="button" data-i="1" aria-pressed="false"><i>2</i><span>CMCN lần 2</span><small>cuối XIX – đầu XX</small></button>
+        <button class="tl-node" type="button" data-i="2" aria-pressed="false"><i>3</i><span>CMCN lần 3</span><small>cuối XX – đầu XXI</small></button>
+        <button class="tl-node" type="button" data-i="3" aria-pressed="true"><i>4</i><span>CMCN lần 4 (4.0)</span><small>đầu thế kỉ XXI</small></button>
+      </div>
+      <div class="sim-out" id="b2TlOut"></div>
+      <h4>Các công nghệ nền tảng của CMCN 4.0</h4>
+      <div class="chip-row" id="b2Tech">
+        <button class="chip" type="button" data-k="0" aria-pressed="false">Trí tuệ nhân tạo (AI)</button>
+        <button class="chip" type="button" data-k="1" aria-pressed="false">Kết nối vạn vật (IoT)</button>
+        <button class="chip" type="button" data-k="2" aria-pressed="false">Điện toán đám mây</button>
+        <button class="chip" type="button" data-k="3" aria-pressed="false">Dữ liệu lớn (Big Data)</button>
+      </div>
+      <div class="sim-out" id="b2TechOut">Chọn một công nghệ để xem giải thích.</div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="card warm">
+        <h3>Nền kinh tế tri thức</h3>
+        <p>Tri thức – yếu tố trí tuệ của con người – ngày càng chiếm tỉ trọng lớn trong giá trị sản phẩm. Ví dụ giá thành một chiếc điện thoại thông minh:</p>
+        <div class="bar"><div style="background:#7d8f86;width:45%">Nguyên vật liệu, nhân công<br>&lt; một nửa</div><div style="background:var(--green);flex:1">Thiết kế, phần mềm, bản quyền công nghệ = giá trị tri thức</div></div>
+        <p class="small">Nền kinh tế tri thức chủ yếu dựa vào tri thức, lấy tri thức làm động lực tăng trưởng. CMCN 4.0 thúc đẩy mạnh mẽ nền kinh tế tri thức.</p>
+      </div>
+      <div class="card">
+        <h3>Ví dụ: xe tự hành</h3>
+        <p>Các cảm biến thông minh thu thập dữ liệu về biển báo, phương tiện, đường đi, chướng ngại vật → tính toán tốc độ, hướng đi tối ưu <b>trong thế giới ảo</b> → gửi quyết định cho xe thực hiện <b>trong thế giới thực</b>.</p>
+        <p class="small">CMCN 4.0 làm mờ ranh giới giữa hệ thống thực (thế giới vật lí) và hệ thống ảo (không gian số).</p>
+      </div>
+    </div>
+    <div class="callout remember">
+      <ul>
+        <li>Thiết bị thông minh là thiết bị điện tử có thể hoạt động tự chủ không cần sự can thiệp của con người, tự thích ứng với hoàn cảnh và có khả năng kết nối với các thiết bị khác để trao đổi dữ liệu.</li>
+        <li>Thiết bị thông minh đóng vai trò chủ chốt trong các hệ thống IoT – một nội dung cơ bản của cuộc cách mạng công nghiệp 4.0.</li>
+      </ul>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Câu hỏi 1. Thiết bị nào trong Hình 2.3 là thiết bị thông minh?</h3>
+        <div class="sorter" data-cats="Thông minh|Không">
+          <div class="s-item" data-ok="1" data-why="Cân điện tử chỉ cân và hiển thị, không tự kết nối trao đổi dữ liệu.">a) Cân điện tử</div>
+          <div class="s-item" data-ok="0" data-why="Kết nối với điện thoại qua bluetooth, tự động trao đổi dữ liệu.">b) Đồng hồ kết nối với điện thoại qua bluetooth</div>
+          <div class="s-item" data-ok="1" data-why="Máy tính cầm tay chỉ tính toán theo phím bấm, không kết nối.">c) Máy tính cầm tay</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Câu hỏi 2</h3>
+        <p>Ngoài những thiết bị đã nêu trong bài, nhà em có những thiết bị thông minh nào?</p>
+        <details><summary>Gợi ý</summary><div>Smart TV, loa thông minh, robot hút bụi, camera an ninh wifi, khoá cửa vân tay kết nối điện thoại, bóng đèn/ổ cắm thông minh, máy lọc không khí điều khiển qua app…</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>2</b> Các thành tựu của tin học</div><h2>Tin học thay đổi xã hội</h2></div></div>
+    <div class="callout activity"><span class="act-badge">Hoạt động 2</span> <b>Vai trò của tin học đối với xã hội.</b> Cuộc sống sẽ thay đổi như thế nào nếu không có máy tính và các thiết bị thông minh? <details><summary>Thử hình dung</summary><div>Không có thanh toán điện tử, không bản đồ số, không học trực tuyến, ngân hàng ghi sổ tay, dự báo thời tiết kém chính xác, thư từ mất nhiều ngày…</div></details></div>
+    <div class="grid">
+      <div class="card">
+        <h3>a) Đóng góp của tin học với xã hội</h3>
+        <p class="small">Mỗi ví dụ dưới đây thuộc lĩnh vực ứng dụng nào?</p>
+        <div class="sorter" data-cats="Quản lí|Tự động hoá|Bài toán KH-KT|Cách làm việc|Giao tiếp">
+          <div class="s-item" data-ok="0" data-why="Ngân hàng quản lí tài khoản và giao dịch của khách hàng.">Ngân hàng theo dõi tài khoản, giao dịch</div>
+          <div class="s-item" data-ok="1" data-why="Robot làm việc ở môi trường nguy hiểm là thành công của tự động hoá.">Robot làm việc trong nhà máy điện hạt nhân</div>
+          <div class="s-item" data-ok="2" data-why="Máy tính hỗ trợ tính toán, mô phỏng trong nghiên cứu khoa học.">Giải mã gen, dự báo thời tiết</div>
+          <div class="s-item" data-ok="3" data-why="Chế bản trên máy tính thay công nghệ in sắp chữ – ngành nghề thay đổi hoàn toàn.">Chế bản trên máy tính thay sắp chữ chì</div>
+          <div class="s-item" data-ok="4" data-why="Mạng xã hội là môi trường giao tiếp cộng đồng tiện lợi.">Trao đổi qua Zalo, Facebook, diễn đàn</div>
+          <div class="s-item" data-ok="3" data-why="Dạy học, mua hàng trực tuyến là thay đổi cách thức làm việc.">Dạy học, mua hàng trực tuyến</div>
+        </div>
+      </div>
+      <div class="card tint">
+        <h3>b) Một số thành tựu phát triển của Tin học</h3>
+        <p class="small">Sắp xếp các thành tựu theo đúng thứ tự thời gian: nhấn lần lượt từ <b>sớm nhất</b> đến <b>muộn nhất</b>.</p>
+        <div class="order-game" id="b2Order">
+          <div class="order-items"></div>
+          <div class="order-seq"></div>
+          <div class="row" style="margin-top:10px"><button class="btn sm light" type="button" data-reset>Làm lại</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid three" style="margin-top:20px">
+      <div class="card"><h4>Hệ điều hành</h4><p class="small">OS/360 (1964) trên dòng máy IBM/360 đưa ra hầu hết nguyên lí của hệ điều hành hiện đại. DOS, Windows (PC); macOS (Mac); Android, iOS (di động); UNIX (máy tính lớn).</p></div>
+      <div class="card"><h4>Mạng và Internet</h4><p class="small">Giao thức TCP/IP (1983) cho phép kết nối toàn cầu. World Wide Web (1992) giúp phổ cập Internet. Internet chia sẻ cả thông tin, phần cứng và phần mềm.</p></div>
+      <div class="card"><h4>Ngôn ngữ lập trình bậc cao</h4><p class="small">Chỉ cần thể hiện thuật toán, không cần biết lệnh máy. FORTRAN (1957) là ngôn ngữ bậc cao đầu tiên; sau đó Cobol, C, Pascal, Python…</p></div>
+      <div class="card"><h4>Hệ quản trị cơ sở dữ liệu</h4><p class="small">Ra đời cuối những năm 60; sau 1970 có HQT CSDL dạng bảng: DB2, SQL Server, Oracle, MySQL…</p></div>
+      <div class="card"><h4>Nghiên cứu khoa học</h4><p class="small">Trí tuệ nhân tạo, dữ liệu lớn… được ứng dụng trong nhiều lĩnh vực.</p></div>
+      <div class="card"><h4>Phần cứng</h4><p class="small">Máy tính, thiết bị ngoại vi và thiết bị số phát triển mạnh mẽ giúp tin học phát triển vượt bậc.</p></div>
+    </div>
+    <div class="callout remember">
+      <ul>
+        <li>Tin học đem lại thay đổi trong mọi lĩnh vực: quản lí điều hành, tự động hoá sản xuất, giải quyết bài toán khoa học kĩ thuật, thay đổi cách thức làm việc và thói quen giao tiếp cộng đồng.</li>
+        <li>Sự phát triển của phần cứng, phần mềm hệ thống, phần mềm công cụ, phần mềm ứng dụng, hệ quản trị CSDL… và mạng máy tính, Internet làm máy tính trở thành phần không thể thiếu trong xã hội hiện đại.</li>
+      </ul>
+    </div>
+    <ol class="qa-list">
+      <li><b>Câu hỏi 1.</b> Tin học đã giúp gì cho em trong học tập?<details><summary>Gợi ý</summary><div>Tra cứu tài liệu, học trực tuyến, làm bài trên máy, soạn báo cáo, thuyết trình, nộp bài qua mạng, phần mềm mô phỏng thí nghiệm, từ điển, dịch thuật…</div></details></li>
+      <li><b>Câu hỏi 2.</b> Em hãy cho ví dụ về một số ứng dụng trực tuyến.<details><summary>Gợi ý</summary><div>Google Docs, Google Meet/Zoom, Shopee, ngân hàng điện tử, Dịch vụ công trực tuyến, VNeID, bản đồ Google Maps, hệ thống học trực tuyến LMS…</div></details></li>
+      <li><b>Luyện tập 1.</b> Thiết bị thông minh nào có thể nhận dạng được hình ảnh?<details><summary>Gợi ý</summary><div>Camera an ninh nhận diện khuôn mặt, điện thoại mở khoá bằng khuôn mặt, xe tự hành nhận dạng biển báo, máy chấm công nhận diện khuôn mặt, camera giao thông nhận dạng biển số.</div></details></li>
+      <li><b>Luyện tập 2.</b> Nêu tác dụng của các phần mềm tin học văn phòng.<details><summary>Gợi ý</summary><div>Soạn thảo văn bản (Word), tính toán và quản lí số liệu với bảng tính (Excel), tạo bài trình chiếu (PowerPoint), quản lí thư, lịch… giúp nâng cao chất lượng và hiệu quả công việc hành chính.</div></details></li>
+      <li><b>Vận dụng 1.</b> Hệ thống giám sát giao thông nhờ camera thông minh: tìm hiểu cách kết nối các thiết bị và lợi ích của hệ thống.<details><summary>Gợi ý</summary><div>Camera kết nối mạng truyền hình ảnh về trung tâm; phần mềm nhận dạng biển số, phát hiện vi phạm, ùn tắc. Lợi ích: phạt nguội chính xác, điều tiết giao thông kịp thời, giảm tai nạn.</div></details></li>
+      <li><b>Vận dụng 2.</b> Lợi ích của xe tự hành giúp hạn chế ô nhiễm, ùn tắc và giảm chi phí.<details><summary>Gợi ý</summary><div>Không cần sở hữu xe cá nhân → ít xe trên đường, giảm ùn tắc; lái xe tối ưu tiết kiệm nhiên liệu, giảm khí thải; giảm chi phí mua, gửi xe; giảm tai nạn do lỗi con người.</div></details></li>
+    </ol>
+  </section>
+  <div class="lesson-foot" data-lesson="bai2"></div>
+</article>
+
+<!-- ============================ BÀI 3 ============================ -->
+<article class="lesson" id="bai3" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Bài 3 · SGK trang 16–19</div>
+      <h2>Một số kiểu dữ liệu và dữ liệu văn bản</h2>
+      <p>Thông tin đưa vào máy tính phải được mã hoá thành dữ liệu nhị phân. Tuỳ bản chất của thông tin mà dữ liệu có cách biểu diễn riêng, từ đó hình thành các kiểu dữ liệu khác nhau.</p>
+      <div class="warmup"><b>Khởi động:</b> Vậy trong máy tính có các kiểu dữ liệu nào?</div>
+    </div>
+    <div class="goals-box">
+      <b>Sau bài này em sẽ</b>
+      <ul>
+        <li>Nêu được các loại thông tin và các kiểu dữ liệu sẽ gặp trong chương trình tin học phổ thông.</li>
+        <li>Biết được các bảng mã thông dụng ASCII và Unicode.</li>
+        <li>Giải thích được sơ lược về việc số hoá văn bản.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>1</b> Phân loại và biểu diễn thông tin</div><h2>Các kiểu dữ liệu</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 1</span><p><b>Phân loại thông tin</b> trên thẻ căn cước công dân: nhóm có thể <i>tách ghép, so sánh</i> (văn bản), nhóm thực hiện được <i>phép tính số học</i> (số) và nhóm <i>hình ảnh</i>.</p></div>
+        <div class="sorter" data-cats="Văn bản|Số|Hình ảnh">
+          <div class="s-item" data-ok="0" data-why="Số căn cước là mã định danh: tìm kiếm, so sánh chứ không cộng trừ → văn bản.">Số căn cước: 001000456789</div>
+          <div class="s-item" data-ok="0" data-why="Họ tên là dãy kí tự.">Họ và tên: Nguyễn Thành Công</div>
+          <div class="s-item" data-ok="0,1" data-why="Có thể lưu dạng văn bản; nếu cần tính tuổi thì ngày sinh được xử lí như dữ liệu số (ngày tháng).">Ngày sinh: 01/01/2000</div>
+          <div class="s-item" data-ok="0" data-why="Dãy kí tự.">Quê quán, Nơi thường trú</div>
+          <div class="s-item" data-ok="2" data-why="Ảnh chân dung là dữ liệu hình ảnh.">Ảnh chân dung</div>
+        </div>
+      </div>
+      <div class="card tint">
+        <p>Khi đưa vào máy tính, thông tin được chuyển thành dữ liệu. Dữ liệu cần được <b>phân loại</b> cho phù hợp với các phép xử lí: dữ liệu số có thể tính toán và so sánh; dữ liệu văn bản có thể tách, ghép, so sánh.</p>
+        <p>Việc mã hoá thông tin thành dữ liệu nhị phân gọi là <b>biểu diễn thông tin</b>.</p>
+        <h4>Hình 3.2. Phân loại các kiểu dữ liệu (nhấn để xem ví dụ)</h4>
+        <div class="chip-row" id="b3Types" style="justify-content:center">
+          <button class="chip" type="button" data-k="0" aria-pressed="false">Văn bản</button>
+          <button class="chip" type="button" data-k="1" aria-pressed="false">Số</button>
+          <button class="chip" type="button" data-k="2" aria-pressed="false">Lôgic</button>
+          <button class="chip" type="button" data-k="3" aria-pressed="false">Đa phương tiện</button>
+        </div>
+        <div class="sim-out" id="b3TypesOut">Dữ liệu được chia thành 4 nhóm kiểu.</div>
+      </div>
+    </div>
+    <div class="callout remember"><ul>
+      <li>Biểu diễn thông tin trong máy tính là cách mã hoá thông tin.</li>
+      <li>Các kiểu dữ liệu thường gặp là văn bản, số, hình ảnh, âm thanh và lôgic.</li>
+      <li>Phân loại dữ liệu để có cách biểu diễn phù hợp, tạo thuận lợi cho việc xử lí thông tin trong máy tính.</li>
+    </ul></div>
+    <div class="grid">
+      <div class="card">
+        <div class="mcq" data-answer="1" data-explain="Số căn cước dùng để định danh, tra cứu, so sánh — không dùng để tính toán, nên là <b>kiểu văn bản</b>.">
+          <p class="q">Câu hỏi 1. Số căn cước công dân có kiểu số hay kiểu văn bản?</p>
+          <div class="choices two"><button class="choice-btn" type="button">A. Kiểu số</button><button class="choice-btn" type="button">B. Kiểu văn bản</button></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+      <div class="card"><p><b>Câu hỏi 2.</b> Kiểu số thực dùng để biểu diễn các số có phần thập phân. Cho ví dụ một loại hồ sơ có dữ liệu kiểu số thực.</p>
+        <details><summary>Gợi ý</summary><div>Sổ điểm (điểm trung bình 8,25), hồ sơ sức khoẻ (chiều cao 1,65 m; cân nặng 52,5 kg; nhiệt độ 37,2°C), hoá đơn tiền điện (đơn giá 1 984,5 đồng/kWh).</div></details></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>2</b> Biểu diễn dữ liệu văn bản</div><h2>Bảng mã ASCII và Unicode</h2></div></div>
+    <div class="card">
+      <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 2</span><p><b>Bảng chữ cái tiếng Anh và tiếng Việt.</b> Bảng chữ cái tiếng Anh có những kí tự nào? Kí tự tiếng Việt nào có trong bảng chữ cái tiếng Anh? Có bao nhiêu kí tự như vậy?</p></div>
+      <div class="alpha" id="b3Alpha"></div>
+      <p class="small"><span class="tag" style="background:#e7eef7">Chỉ có trong tiếng Anh</span> <span class="tag">Có ở cả hai</span> <span class="tag" style="background:var(--accent)">Chỉ có trong tiếng Việt</span></p>
+      <div class="row"><button class="btn sm light" type="button" id="b3AlphaBtn">Hiện đáp án</button><span id="b3AlphaOut" class="small"></span></div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>a) Bảng mã ASCII</h3>
+        <p><b>ASCII</b> (American Standard Code for Information Interchange, đọc là "as-ki") ban đầu dùng mã <b>7 bit</b> → 2<sup>7</sup> = 128 kí tự, chỉ đủ cho tiếng Anh.</p>
+        <p>Bảng mã được mở rộng thành <b>8 bit</b> (ASCII mở rộng) → 256 kí tự; 128 vị trí thêm vào là phần mở rộng để các quốc gia dùng cho kí tự riêng.</p>
+        <p>Mã nhị phân của một kí tự = ghép 4 bit chỉ số hàng với 4 bit chỉ số cột. Ví dụ "A" (số thứ tự 65) có mã <span class="mono">01000001</span>.</p>
+      </div>
+      <div class="card tint">
+        <span class="act-badge green">Công cụ</span>
+        <h3>Tra mã kí tự</h3>
+        <div class="row"><input class="inp" id="b3Ascii" value="SGK" maxlength="16" style="flex:1" aria-label="Nhập kí tự cần tra mã"></div>
+        <div class="table-wrap"><table class="ascii-out"><thead><tr><th>Kí tự</th><th>Mã thập phân</th><th>Mã nhị phân 8 bit</th><th>Ghi chú</th></tr></thead><tbody id="b3AsciiOut"></tbody></table></div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>b) Unicode và tiếng Việt trong Unicode</h3>
+        <p>Tiếng Việt có <b>134 nguyên âm có dấu thanh và phụ âm "đ"</b> (kể cả chữ hoa) không có sẵn trong ASCII gốc, mà phần mở rộng chỉ có 128 vị trí. Các nước dùng chữ tượng hình (Trung Quốc, Nhật Bản) cần hàng chục nghìn kí tự.</p>
+        <p>Đầu những năm 1980, <b>Unicode</b> ra đời – bộ mã hợp nhất cho mọi quốc gia, dùng nhiều hơn 8 bit cho mỗi kí tự, mã hoá được hàng trăm nghìn kí tự.</p>
+        <ul class="clean">
+          <li>Năm 2001: TCVN 6909:2001 – bộ mã kí tự tiếng Việt 16 bit, phù hợp Unicode.</li>
+          <li>Năm 2017: bắt buộc dùng <b>UTF-8</b>: 1 byte cho chữ La tinh không dấu; 2 byte cho nguyên âm có dấu và đ, Đ; 3 byte cho một số ít kí tự đặc biệt.</li>
+        </ul>
+      </div>
+      <div class="card warm">
+        <span class="act-badge">Thử nghiệm</span>
+        <h3>Đếm byte theo UTF-8</h3>
+        <textarea class="inp" id="b3Utf" rows="2" style="width:100%" aria-label="Nhập văn bản để đếm byte">Tin học ơi, xin chào!</textarea>
+        <div class="utf-view" id="b3UtfView"></div>
+        <p class="small"><span class="tag b1">1 byte</span> <span class="tag b2">2 byte</span> <span class="tag b3">3 byte</span> <span class="tag b4">4 byte</span></p>
+        <div class="stat-row" id="b3UtfStat"></div>
+        <p class="small">Lưu ý: trên thực tế, các chữ như á, ê, ơ, ư, đ dùng 2 byte, còn nhiều chữ có dấu thanh như ả, ệ, ữ nằm ở vùng mã Unicode cao hơn nên dùng 3 byte — vì thế đáp án đúng là "từ 1 đến 3 byte".</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>c) Số hoá văn bản</h3>
+      <p>Tệp văn bản là định dạng lưu trữ ở bộ nhớ ngoài. Việc số hoá văn bản được thực hiện bằng các phần mềm soạn thảo như Word (Microsoft) hay Writer (OpenOffice). Gần đây còn có thể nhập văn bản bằng <b>nhận dạng tiếng nói</b>: chỉ cần đọc, máy tính nhận dạng âm thanh và tạo ra văn bản.</p>
+    </div>
+    <div class="callout remember"><ul>
+      <li>Bảng mã ASCII mở rộng sử dụng 8 bit để biểu diễn một kí tự.</li>
+      <li>Unicode là bảng mã hợp nhất quốc tế, cho phép tạo ra các ứng dụng đa ngôn ngữ. Mỗi kí tự Unicode có thể được mã hoá bởi nhiều byte.</li>
+    </ul></div>
+    <div class="grid">
+      <div class="card">
+        <p><b>Câu hỏi 1.</b> Xác định mã nhị phân và mã thập phân của các kí tự S, G, K.</p>
+        <details><summary>Đáp án</summary><div><span class="mono">S = 83 = 01010011<br>G = 71 = 01000111<br>K = 75 = 01001011</span><br><span class="small">Kiểm tra lại bằng công cụ "Tra mã kí tự" ở trên.</span></div></details>
+        <div class="mcq" data-answer="3" data-explain="UTF-8 dùng 1 byte cho chữ không dấu, 2 byte cho nguyên âm có dấu và đ, Đ, 3 byte cho một số kí tự đặc biệt.">
+          <p class="q">Câu hỏi 2. Trong Unicode, mỗi kí tự tiếng Việt theo UTF-8 được biểu diễn bởi bao nhiêu byte?</p>
+          <div class="choices two"><button class="choice-btn" type="button">A. 1 byte.</button><button class="choice-btn" type="button">B. 2 byte.</button><button class="choice-btn" type="button">C. 4 byte.</button><button class="choice-btn" type="button">D. Từ 1 đến 3 byte.</button></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="act-badge blue">Luyện tập 1</span>
+        <p>Ghép thông tin trên giấy phép lái xe với kiểu dữ liệu thích hợp.</p>
+        <div class="sorter" data-cats="Số|Văn bản|Hình ảnh|Âm thanh">
+          <div class="s-item" data-ok="2" data-why="Ảnh chân dung → hình ảnh.">Ảnh</div>
+          <div class="s-item" data-ok="1" data-why="Số GPLX là mã định danh, không dùng để tính toán → văn bản.">Số (GPLX)</div>
+          <div class="s-item" data-ok="1" data-why="Dãy kí tự.">Họ tên</div>
+          <div class="s-item" data-ok="1,0" data-why="Thường lưu dạng văn bản; có thể coi là dữ liệu số (ngày tháng) khi cần tính toán.">Ngày sinh</div>
+          <div class="s-item" data-ok="1" data-why="Dãy kí tự.">Quốc tịch</div>
+          <div class="s-item" data-ok="1" data-why="Dãy kí tự.">Nơi cư trú</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <div class="mcq" data-answer="2" data-explain="Unicode là bảng mã chung cho mọi quốc gia, giải quyết thiếu vị trí cho bộ kí tự và đáp ứng nhu cầu dùng nhiều ngôn ngữ đồng thời.">
+        <p class="q">Luyện tập 2. Tại sao cần xây dựng bảng mã Unicode?</p>
+        <div class="choices">
+          <button class="choice-btn" type="button">A. Để đảm bảo bình đẳng cho mọi quốc gia trong ứng dụng tin học.</button>
+          <button class="choice-btn" type="button">B. Bảng mã ASCII mã hoá mỗi kí tự bởi 1 byte; thiết bị lưu trữ ngày càng rẻ nên không cần dùng bộ kí tự mã hoá bởi 1 byte.</button>
+          <button class="choice-btn" type="button">C. Dùng một bảng mã chung cho mọi quốc gia, giải quyết vấn đề thiếu vị trí cho bộ kí tự của một số quốc gia, đáp ứng nhu cầu dùng nhiều ngôn ngữ đồng thời trong cùng một ứng dụng.</button>
+          <button class="choice-btn" type="button">D. Dùng cho các quốc gia sử dụng chữ tượng hình.</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+      <ol class="qa-list" style="margin-top:14px">
+        <li><b>Vận dụng 1.</b> Tìm hiểu bảng mã VSCII (TCVN 5712:1993): có đủ cho tất cả kí tự tiếng Việt không? Có bảo toàn bảng mã ASCII 7 bit không?<details><summary>Gợi ý suy luận</summary><div>Phần mở rộng 8 bit chỉ có 128 vị trí, trong khi tiếng Việt cần 134 nguyên âm có dấu và đ, Đ. Hãy tra cứu xem VSCII xử lí chuyện thiếu chỗ như thế nào (dùng thêm vị trí của các mã điều khiển, hay chia thành nhiều bảng VN1, VN2, VN3) và các kí tự in được của ASCII 7 bit có được giữ nguyên hay không.</div></details></li>
+        <li><b>Vận dụng 2.</b> Ngoài Times New Roman, những phông chữ nào đã thiết kế cho tiếng Việt Unicode?<details><summary>Gợi ý</summary><div>Arial, Calibri, Cambria, Tahoma, Verdana, Segoe UI, Roboto, Noto Sans, Be Vietnam Pro… Hãy gõ thử "Tiếng Việt có dấu: ằ ẵ ỹ Ữ" với từng phông để kiểm tra.</div></details></li>
+      </ol>
+    </div>
+  </section>
+  <div class="lesson-foot" data-lesson="bai3"></div>
+</article>
+
+<!-- ============================ BÀI 4 ============================ -->
+<article class="lesson" id="bai4" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Bài 4 · SGK trang 20–23</div>
+      <h2>Hệ nhị phân và dữ liệu số nguyên</h2>
+      <p>Trong hệ thập phân, 513 = 5 × 10<sup>2</sup> + 1 × 10<sup>1</sup> + 3 × 10<sup>0</sup>. Tương tự, 13 = 1 × 2<sup>3</sup> + 1 × 2<sup>2</sup> + 0 × 2<sup>1</sup> + 1 × 2<sup>0</sup> với các hệ số chỉ là 0 hay 1.</p>
+      <div class="warmup"><b>Khởi động:</b> Có thể thể hiện 13 bởi <span class="mono">1101</span> được không? Việc thể hiện giá trị của một số bằng dãy bit có lợi gì?</div>
+    </div>
+    <div class="goals-box">
+      <b>Sau bài này em sẽ</b>
+      <ul>
+        <li>Biết được hệ nhị phân và biểu diễn số nguyên trong máy tính.</li>
+        <li>Giải thích được ứng dụng của hệ nhị phân trong tin học.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>1</b> Hệ nhị phân và biểu diễn số nguyên</div><h2>Mỗi số là một dãy bit</h2></div></div>
+    <div class="card">
+      <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 1</span><p>Hãy viết số <b>19</b> thành tổng các luỹ thừa của 2. Gợi ý: bật các "công tắc" 16, 8, 4, 2, 1 để tách dần 19 cho đến hết.</p></div>
+      <div class="bits" id="b4Bits"></div>
+      <div class="stat-row">
+        <div class="stat">Nhị phân<b class="mono" id="b4Bin">00000000</b></div>
+        <div class="stat">Thập phân<b id="b4Dec">0</b></div>
+        <div class="stat" style="flex:1">Phân tích<b id="b4Exp" style="font-size:15px">0</b></div>
+      </div>
+      <div class="row"><span class="small">Thử thách: tạo số</span><b id="b4Target" style="font-size:22px;color:var(--orange)">19</b><button class="btn sm light" type="button" id="b4NewTarget">Số khác</button><span id="b4TargetMsg" class="small"></span></div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>a) Hệ nhị phân</h3>
+        <p>19 = 2<sup>4</sup> + 2<sup>1</sup> + 2<sup>0</sup> = 1×2<sup>4</sup> + 0×2<sup>3</sup> + 0×2<sup>2</sup> + 1×2<sup>1</sup> + 1×2<sup>0</sup>.</p>
+        <p>Hệ đếm cơ số 2 (hệ nhị phân) có các đặc điểm:</p>
+        <ul class="clean">
+          <li>Chỉ dùng hai chữ số 0 và 1 (chữ số nhị phân).</li>
+          <li>Mỗi số biểu diễn bởi một dãy các chữ số nhị phân.</li>
+          <li>Một chữ số ở một hàng có giá trị gấp 2 lần chính chữ số đó ở hàng liền kề bên phải → chữ số 1 ở vị trí thứ k (từ phải sang) mang giá trị 2<sup>k−1</sup>.</li>
+        </ul>
+        <p>19 có biểu diễn nhị phân 10011, viết 19<sub>10</sub> = 10011<sub>2</sub>.</p>
+      </div>
+      <div class="card tint">
+        <h3>b) Đổi thập phân → nhị phân</h3>
+        <p class="small">Chia liên tiếp cho 2, viết các số dư theo chiều <b>từ dưới lên</b>.</p>
+        <div class="row"><input class="inp" id="b4D2B" type="number" min="0" max="1000000" value="19" style="width:140px" aria-label="Số thập phân"><button class="btn sm" type="button" id="b4D2BBtn">Đổi</button></div>
+        <div class="table-wrap"><table class="div-table" id="b4DivTable"></table></div>
+        <div class="feedback" id="b4D2BOut"></div>
+        <h4>Đổi nhị phân → thập phân</h4>
+        <div class="row"><input class="inp mono" id="b4B2D" value="1101" style="width:170px" aria-label="Số nhị phân"><button class="btn sm" type="button" id="b4B2DBtn">Đổi</button></div>
+        <div class="feedback" id="b4B2DOut"></div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>c) Biểu diễn số nguyên trong máy tính</h3>
+        <p>Có hai phương pháp biểu diễn số: dấu phẩy tĩnh và dấu phẩy động (dùng cho số rất lớn, rất nhỏ hoặc có phần thập phân).</p>
+        <p><b>Số nguyên không dấu</b>: chính là biểu diễn trong hệ cơ số 2, dùng một hay nhiều byte. Ví dụ 19 = 10011 → bổ sung 3 bit 0 bên trái cho đủ 8 bit; 620 = 1001101100<sub>2</sub> phải dùng 2 byte (bổ sung 6 bit 0).</p>
+        <p><b>Số nguyên có dấu</b>: dành 1 bit tận cùng bên trái làm bit dấu (+ là 0, − là 1). Có ba cách mã hoá: <b>mã thuận</b> (dấu – lượng), <b>mã bù 1</b> (mã đảo), <b>mã bù 2</b>. Số dương giống nhau ở cả ba cách.</p>
+      </div>
+      <div class="card warm">
+        <span class="act-badge">Thử nghiệm</span>
+        <h3>Ba cách mã hoá số có dấu (8 bit)</h3>
+        <div class="slider-row"><span>Số n =</span><input type="range" id="b4Sign" min="-127" max="127" value="-19"><b id="b4SignVal" style="min-width:44px">-19</b></div>
+        <div class="table-wrap"><table id="b4SignTable"></table></div>
+        <p class="small">Ví dụ SGK: 19 có mã 00010011 ở cả ba cách; −19 có mã thuận 10010011, mã bù 1 11101100, mã bù 2 11101101.</p>
+      </div>
+    </div>
+    <div class="callout remember"><ul>
+      <li>Hệ nhị phân chỉ dùng hai chữ số 0 và 1. Mọi số đều có thể biểu diễn được trong hệ nhị phân → có thể biểu diễn số trong máy tính.</li>
+      <li>Biểu diễn số nguyên dương trong máy tính: đổi sang hệ nhị phân rồi đưa vào bộ nhớ. Số nguyên có dấu có nhiều kiểu biểu diễn khác nhau.</li>
+    </ul></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Câu hỏi 1. Đổi sang hệ nhị phân</h3>
+        <div class="numq" data-ans="1101" data-type="bin"><label>a) 13 =</label><input class="mono" aria-label="13 sang nhị phân"><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+        <div class="numq" data-ans="10011011" data-type="bin"><label>b) 155 =</label><input class="mono" aria-label="155 sang nhị phân"><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+        <div class="numq" data-ans="1001100" data-type="bin"><label>c) 76 =</label><input class="mono" aria-label="76 sang nhị phân"><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+      </div>
+      <div class="card">
+        <h3>Câu hỏi 2. Đổi sang hệ thập phân</h3>
+        <div class="numq" data-ans="51"><label class="mono">a) 110011 =</label><input inputmode="numeric" aria-label="110011 sang thập phân"><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+        <div class="numq" data-ans="155"><label class="mono">b) 10011011 =</label><input inputmode="numeric" aria-label="10011011 sang thập phân"><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+        <div class="numq" data-ans="78"><label class="mono">c) 1001110 =</label><input inputmode="numeric" aria-label="1001110 sang thập phân"><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>2</b> Các phép tính số học trong hệ nhị phân</div><h2>Cộng và nhân như hệ thập phân</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 2</span><p>Chuyển các toán hạng sang hệ nhị phân: a) 26 + 27 = 53; b) 5 × 7 = 35. (Ví dụ 3 + 4 = 7 thành 11 + 100 = 111.)</p>
+          <details><summary>Đáp án</summary><div class="mono">a) 11010 + 11011 = 110101<br>b) 101 × 111 = 100011</div></details></div>
+        <h3>a) Bảng cộng và nhân</h3>
+        <div class="table-wrap"><table style="text-align:center"><thead><tr><th>x</th><th>y</th><th>x + y</th><th>x × y</th></tr></thead>
+          <tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td><b>10</b></td><td>1</td></tr></tbody></table></div>
+        <p class="small"><b>b) Cộng:</b> thực hiện từ phải sang trái; 1 + 1 = 10 → ghi 0, nhớ 1; nếu cộng hai bit 1 mà có nhớ 1 thì được 11 → ghi 1, nhớ 1.<br><b>c) Nhân:</b> nhân thừa số thứ nhất lần lượt với từng chữ số của thừa số thứ hai (từ phải sang trái), đặt kết quả căn phải theo vị trí chữ số, rồi cộng tất cả lại.</p>
+      </div>
+      <div class="card tint">
+        <span class="act-badge green">Máy tính nhị phân</span>
+        <div class="row">
+          <input class="inp mono" id="b4A" value="11011" style="width:140px" aria-label="Số nhị phân thứ nhất">
+          <select class="inp" id="b4Op" aria-label="Phép tính"><option value="+">+</option><option value="*">×</option></select>
+          <input class="inp mono" id="b4B" value="11010" style="width:140px" aria-label="Số nhị phân thứ hai">
+          <button class="btn sm" type="button" id="b4CalcBtn">Tính</button>
+        </div>
+        <div id="b4CalcOut"></div>
+        <p class="small" id="b4CalcCheck"></p>
+      </div>
+    </div>
+    <div class="callout remember"><ul>
+      <li>Các phép tính số học trên hệ nhị phân cũng tương tự như trên hệ thập phân.</li>
+      <li>Máy tính biểu diễn số trên hệ nhị phân nên thực hiện các phép tính trực tiếp trên hệ nhị phân → tính toán số học trong máy tính là ứng dụng của hệ nhị phân.</li>
+    </ul></div>
+    <div class="grid">
+      <div class="card">
+        <h3>Câu hỏi. Thực hiện trong hệ nhị phân</h3>
+        <div class="numq" data-ans="1000110" data-type="bin"><label class="mono">a) 101101 + 11001 =</label><input class="mono" aria-label="Kết quả phép cộng"><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+        <div class="numq" data-ans="110101101" data-type="bin"><label class="mono">b) 100111 × 1011 =</label><input class="mono" aria-label="Kết quả phép nhân"><button class="btn sm light" type="button">Kiểm tra</button><div class="feedback"></div></div>
+      </div>
+      <div class="card warm">
+        <span class="act-badge blue">Luyện tập</span>
+        <h3>Quy trình tính toán trên máy tính (Hình 4.4)</h3>
+        <div class="row">
+          <input class="inp" id="b4Pa" type="number" min="0" value="125" style="width:100px" aria-label="Số thứ nhất">
+          <select class="inp" id="b4Pop" aria-label="Phép tính"><option value="+">+</option><option value="*">×</option></select>
+          <input class="inp" id="b4Pb" type="number" min="0" value="17" style="width:100px" aria-label="Số thứ hai">
+          <button class="btn sm" type="button" id="b4ProcBtn">Thực hiện</button>
+        </div>
+        <div class="pipeline" style="margin-top:12px">
+          <div class="step-card"><span class="num">01</span><b>Mã hoá dữ liệu</b><small id="b4P1">Thập phân → nhị phân</small></div>
+          <div class="step-card"><span class="num">02</span><b>Tính trong hệ nhị phân</b><small id="b4P2">…</small></div>
+          <div class="step-card"><span class="num">03</span><b>Giải mã kết quả</b><small id="b4P3">Nhị phân → thập phân</small></div>
+        </div>
+        <p class="small">Bài tập SGK: 1) 125 + 17; 250 + 175; 75 + 112. 2) 15 × 6; 11 × 9; 125 × 4.</p>
+      </div>
+    </div>
+    <ol class="qa-list" style="margin-top:20px">
+      <li><b>Vận dụng 1.</b> Tìm hiểu cách đổi phần thập phân của một số sang hệ nhị phân.<details><summary>Gợi ý</summary><div>Nhân liên tiếp phần thập phân với 2, lấy phần nguyên (0 hoặc 1) theo thứ tự <b>từ trên xuống</b>. Ví dụ 0,625: 0,625×2 = 1,25 → 1; 0,25×2 = 0,5 → 0; 0,5×2 = 1,0 → 1. Vậy 0,625<sub>10</sub> = 0,101<sub>2</sub>.</div></details></li>
+      <li><b>Vận dụng 2.</b> Mã bù 2 được lập như thế nào? Dùng để làm gì?<details><summary>Gợi ý</summary><div>Với số âm −n: viết n dạng nhị phân đủ số bit → đảo tất cả các bit (được mã bù 1) → cộng thêm 1. Mã bù 2 giúp máy tính thực hiện phép trừ bằng phép cộng (a − b = a + bù2(b)) và chỉ có một cách biểu diễn số 0. Thử với thanh trượt ở trên!</div></details></li>
+    </ol>
+  </section>
+  <div class="lesson-foot" data-lesson="bai4"></div>
+</article>
+
+<!-- ============================ BÀI 5 ============================ -->
+<article class="lesson" id="bai5" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Bài 5 · SGK trang 24–27</div>
+      <h2>Dữ liệu lôgic</h2>
+      <p>Thiết kế mạch điện tử của máy tính liên quan đến lôgic toán. Nhà toán học người Anh George Boole (1815 – 1864) đã xây dựng nên đại số lôgic, trong đó có các phép toán liên quan đến "đúng", "sai".</p>
+      <div class="warmup"><b>Khởi động:</b> Phép toán trên các yếu tố "đúng", "sai" là các phép toán nào?</div>
+    </div>
+    <div class="goals-box">
+      <b>Sau bài này em sẽ</b>
+      <ul>
+        <li>Biết được giá trị chân lí và các phép toán lôgic AND, OR, NOT.</li>
+        <li>Biết được biểu diễn dữ liệu lôgic.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>1</b> Giá trị chân lí và phép toán lôgic</div><h2>Đúng hay sai?</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 1</span><p>Dự báo: <b>"Ngày mai trời lạnh và có mưa"</b>. Trường hợp nào dự báo là đúng?</p></div>
+        <div class="table-wrap"><table id="b5Weather"><thead><tr><th>Trời lạnh</th><th>Có mưa</th><th>Dự báo</th></tr></thead><tbody></tbody></table></div>
+        <button class="btn sm" type="button" id="b5WeatherBtn">Kiểm tra</button>
+        <div class="feedback" id="b5WeatherOut"></div>
+      </div>
+      <div class="card tint">
+        <h3>a) Lôgic mệnh đề</h3>
+        <p><b>Mệnh đề</b> là một khẳng định có tính chất hoặc đúng hoặc sai. Giá trị "Đúng"/"Sai" là <b>giá trị chân lí</b> (giá trị lôgic). <b>Đại lượng lôgic</b> chỉ nhận giá trị lôgic; thường biểu diễn "Đúng" là 1, "Sai" là 0.</p>
+        <div class="sorter" data-cats="Đúng (1)|Sai (0)">
+          <div class="s-item" data-ok="0" data-why="Mệnh đề đúng.">"Hà Nội là Thủ đô của Việt Nam"</div>
+          <div class="s-item" data-ok="1" data-why="9 = 3 × 3 nên không là số nguyên tố.">"9 là số nguyên tố"</div>
+          <div class="s-item" data-ok="1" data-why="Biểu thức so sánh cũng là mệnh đề.">"3 &gt; 5"</div>
+          <div class="s-item" data-ok="0" data-why="Mệnh đề đúng.">"2 × 3 = 6"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>b) Các phép toán lôgic cơ bản</h3>
+        <p><b>AND</b> (nhân lôgic), <b>OR</b> (cộng lôgic), <b>XOR</b> (eXclusive OR – cộng loại trừ) và <b>NOT</b> (phủ định).</p>
+        <p class="small">Bật/tắt p và q để xem kết quả; dòng tương ứng trong bảng được tô sáng.</p>
+        <div class="row"><span>p =</span><button class="toggle" type="button" id="b5p">1</button><span>q =</span><button class="toggle" type="button" id="b5q">1</button></div>
+        <div class="logic-out" id="b5Logic"></div>
+        <div class="table-wrap"><table id="b5Truth" style="text-align:center"><thead><tr><th>p</th><th>q</th><th>p AND q</th><th>p OR q</th><th>p XOR q</th><th>NOT p</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card tint">
+        <h3>Thứ tự ưu tiên</h3>
+        <p>Biểu thức lôgic là dãy các đại lượng lôgic nối với nhau bằng phép toán lôgic, có thể có dấu ngoặc. Ví dụ: <code>p AND (q OR r)</code>.</p>
+        <ul class="clean"><li>Phép toán trong ngoặc ưu tiên cao nhất.</li><li>Không có ngoặc: <b>NOT</b> thực hiện trước.</li><li>AND và OR ngang nhau, thực hiện tuần tự từ trái sang phải.</li></ul>
+        <h4>Phép toán trên dãy bit (Hình 5.3)</h4>
+        <div class="row"><input class="inp mono" id="b5A" value="10010011" maxlength="8" style="width:120px" aria-label="Dãy bit A">
+          <select class="inp" id="b5Op" aria-label="Phép toán"><option>OR</option><option>AND</option><option>XOR</option></select>
+          <input class="inp mono" id="b5B" value="00100010" maxlength="8" style="width:120px" aria-label="Dãy bit B"></div>
+        <div class="colcalc" id="b5BitOut"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div class="grid">
+        <div>
+          <span class="act-badge green">Mặt phẳng toạ độ</span>
+          <h3>Biểu thức lôgic mô tả hình</h3>
+          <div class="chip-row" id="b5Shape">
+            <button class="chip" type="button" data-k="0" aria-pressed="true">Hình 5.2 – hình vuông</button>
+            <button class="chip" type="button" data-k="1" aria-pressed="false">Hình 5.4 – nửa tròn + chữ nhật</button>
+          </div>
+          <p id="b5ShapeExpr" class="mono" style="font-size:14px"></p>
+          <p class="small">Nhấn vào một điểm bất kì trên mặt phẳng để tính giá trị biểu thức tại điểm đó.</p>
+          <div class="feedback" id="b5PointOut"></div>
+        </div>
+        <svg class="plane" id="b5Plane" viewBox="-1.6 -1.6 3.2 3.2" role="img" aria-label="Mặt phẳng toạ độ, nhấn để thử điểm"></svg>
+      </div>
+    </div>
+
+    <div class="callout remember"><ul>
+      <li>Các giá trị lôgic gồm "Đúng" và "Sai", thể hiện tương ứng bởi 1 và 0.</li>
+      <li>p AND q chỉ đúng khi cả p và q đều đúng.</li>
+      <li>p OR q đúng khi ít nhất một trong p hoặc q đúng.</li>
+      <li>p XOR q chỉ đúng khi p và q có giá trị khác nhau.</li>
+      <li>NOT p đúng nếu p sai và sai nếu p đúng.</li>
+    </ul></div>
+    <div class="grid">
+      <div class="card"><p><b>Câu hỏi 1.</b> p là "Hùng khéo tay", q là "Hùng chăm chỉ". Diễn giải "p AND NOT q" và "p OR q".</p>
+        <details><summary>Gợi ý</summary><div><b>p AND NOT q</b>: "Hùng khéo tay nhưng không chăm chỉ" – có thể nói khi Hùng làm đồ thủ công rất đẹp nhưng hay bỏ dở bài tập.<br><b>p OR q</b>: "Hùng khéo tay hoặc chăm chỉ" – ví dụ khi chọn bạn vào đội làm mô hình: chỉ cần có ít nhất một trong hai phẩm chất.</div></details></div>
+      <div class="card">
+        <div class="mcq" data-answer="2" data-explain="Với p = 0, q = 0: NOT q = 1, nên p AND NOT q = 0 AND 1 = <b>0</b>, không phải 1.">
+          <p class="q">Câu hỏi 2. Bảng giá trị của p AND NOT q — phương án nào có kết quả sai?</p>
+          <div class="choices two"><button class="choice-btn" type="button">A. p=0, q=1 → 0</button><button class="choice-btn" type="button">B. p=1, q=0 → 1</button><button class="choice-btn" type="button">C. p=0, q=0 → 1</button><button class="choice-btn" type="button">D. p=1, q=1 → 0</button></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>2</b> Biểu diễn dữ liệu lôgic</div><h2>Chỉ cần 1 bit</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <p>Những sự vật, hiện tượng có hai trạng thái đối lập như "sáng/tối", "bật/tắt", "có/không"… đều có thể coi là thể hiện của đại lượng lôgic "Đúng/Sai".</p>
+        <p>Trong Tin học, chỉ cần <b>1 bit</b> để biểu diễn dữ liệu lôgic (1 là "Đúng", 0 là "Sai"). Một số ngôn ngữ có quy ước riêng: Python coi số 0 là "Sai", số khác 0 là "Đúng"; có ngôn ngữ dùng kí tự "T" và "F" (True, False).</p>
+      </div>
+      <div class="card tint">
+        <span class="act-badge green">Python nghĩ gì?</span>
+        <div class="row"><code>bool(</code><input class="inp mono" id="b5Py" type="number" value="0" style="width:110px" aria-label="Một số"><code>)</code><b id="b5PyOut" class="mono" style="font-size:20px">False</b></div>
+        <p class="small">Thử 0, 5, −3, 0.1… Chỉ có 0 cho kết quả False.</p>
+      </div>
+    </div>
+    <div class="callout remember"><ul>
+      <li>Chỉ cần 1 bit để biểu diễn dữ liệu lôgic, bit bằng 1 cho giá trị đúng và bit bằng 0 cho giá trị sai.</li>
+      <li>Có thể biểu diễn dữ liệu lôgic theo các cách khác miễn là tạo ra hai trạng thái đối lập.</li>
+    </ul></div>
+    <div class="card">
+      <span class="act-badge">Vận dụng</span>
+      <h3>Mạch điện công tắc – bóng đèn</h3>
+      <p class="small">Công tắc đóng = 1, mở = 0; đèn sáng = 1, tắt = 0. Bật/tắt K1, K2 để tìm quy luật.</p>
+      <div class="grid">
+        <div>
+          <h4>a) Hình 5.5 – mắc nối tiếp</h4>
+          <svg class="circuit" id="b5Series" viewBox="0 0 430 170"></svg>
+          <div class="row" style="margin-top:8px"><button class="toggle" type="button" data-c="s" data-k="0">K1: 0</button><button class="toggle" type="button" data-c="s" data-k="1">K2: 0</button><b id="b5SeriesOut"></b></div>
+        </div>
+        <div>
+          <h4>b) Hình 5.6 – mắc song song</h4>
+          <svg class="circuit" id="b5Parallel" viewBox="0 0 430 170"></svg>
+          <div class="row" style="margin-top:8px"><button class="toggle" type="button" data-c="p" data-k="0">K1: 0</button><button class="toggle" type="button" data-c="p" data-k="1">K2: 0</button><b id="b5ParallelOut"></b></div>
+        </div>
+      </div>
+      <details><summary>Kết luận</summary><div>a) Mắc nối tiếp: <b>Đèn = K1 AND K2</b>. b) Mắc song song: <b>Đèn = K1 OR K2</b>.</div></details>
+    </div>
+    <ol class="qa-list" style="margin-top:20px">
+      <li><b>Câu hỏi.</b> Tìm vài ví dụ về thông tin có hai giá trị đối lập, có thể quy về kiểu lôgic.<details><summary>Gợi ý</summary><div>Đạt/Không đạt, Có mặt/Vắng, Nam/Nữ (trong một số hồ sơ), Đã nộp học phí/Chưa nộp, Đèn bật/tắt, Cửa mở/đóng.</div></details></li>
+      <li><b>Luyện tập 1.</b> Viết biểu thức lôgic mô tả Hình 5.4.<details><summary>Đáp án</summary><div class="mono">(x² + y² ≤ 1 AND y ≥ 0) OR (|x| ≤ 1 AND −1 ≤ y ≤ 0)</div><div class="small">Kiểm tra bằng mặt phẳng toạ độ ở trên (chọn Hình 5.4).</div></details></li>
+      <li><b>Luyện tập 2.</b> Tại sao p AND NOT p luôn bằng 0, còn p OR NOT p luôn bằng 1?<details><summary>Đáp án</summary><div>p và NOT p luôn có giá trị ngược nhau: một cái bằng 1 thì cái kia bằng 0. AND chỉ bằng 1 khi cả hai bằng 1 → không bao giờ xảy ra → luôn 0. OR bằng 1 khi ít nhất một bằng 1 → luôn xảy ra → luôn 1.</div></details></li>
+    </ol>
+  </section>
+  <div class="lesson-foot" data-lesson="bai5"></div>
+</article>
+
+<!-- ============================ BÀI 6 ============================ -->
+<article class="lesson" id="bai6" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Bài 6 · SGK trang 28–32</div>
+      <h2>Dữ liệu âm thanh và hình ảnh</h2>
+      <p>Âm thanh và hình ảnh là hai dạng thông tin quan trọng của đa phương tiện (multimedia) mà con người tiếp nhận qua các giác quan.</p>
+      <div class="warmup"><b>Khởi động:</b> Những thông tin này được lưu trong máy tính như thế nào?</div>
+    </div>
+    <div class="goals-box">
+      <b>Sau bài này em sẽ</b>
+      <ul>
+        <li>Giải thích được việc số hoá âm thanh.</li>
+        <li>Giải thích được việc số hoá hình ảnh.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>1</b> Biểu diễn âm thanh</div><h2>Từ sóng âm đến dãy số</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 1</span><p><b>Bản chất của âm thanh.</b> Âm thanh truyền đi bằng sóng âm, có đồ thị liên tục dạng hình sin (trục hoành: thời gian, trục tung: biên độ) – gọi là tín hiệu âm thanh <b>tương tự (analog)</b>. Để xử lí hiệu quả, âm thanh trong máy tính cần được <b>số hoá</b>.</p></div>
+        <h3>a) Số hoá âm thanh – phương pháp PCM</h3>
+        <p>Điều chế mã xung (Pulse Code Modulation):</p>
+        <ol class="clean">
+          <li><b>Lấy mẫu:</b> lấy giá trị biên độ ở những thời điểm rời rạc, cách đều nhau. Khoảng thời gian giữa hai lần lấy mẫu là <b>chu kì lấy mẫu</b>.</li>
+          <li><b>Biểu diễn giá trị mẫu:</b> chọn thang gồm một số mức đều nhau (ví dụ 256 = 2<sup>8</sup> mức), quy đổi biên độ theo thang và làm tròn → mỗi mẫu là một số 0…255, ghi trong 1 byte.</li>
+          <li><b>Biểu diễn âm thanh:</b> dãy giá trị đã quy đổi, ví dụ 128, 192, 242, 255, 235, 210…</li>
+        </ol>
+        <p class="small">Thiết bị ghi âm dùng mạch <b>ADC</b> (Analog to Digital Converter) chuyển tín hiệu tương tự → số; thiết bị phát dùng <b>DAC</b> (Digital to Analog Converter) tạo lại tín hiệu tương tự cho loa, tai nghe. Số bit cần để biểu diễn 1 giây âm thanh gọi là <b>tốc độ bit (bit-rate)</b>.</p>
+      </div>
+      <div class="card tint">
+        <span class="act-badge green">Phòng thí nghiệm</span>
+        <h3>Lấy mẫu sóng âm</h3>
+        <canvas id="b6Wave" class="wave" width="640" height="280" aria-label="Đồ thị sóng âm và tín hiệu số hoá"></canvas>
+        <div class="slider-row"><span>Số mẫu (chu kì lấy mẫu càng nhỏ → càng nhiều mẫu):</span><input type="range" id="b6N" min="6" max="120" value="24"><b id="b6NOut">24</b></div>
+        <div class="slider-row"><span>Số bit mỗi mẫu:</span><input type="range" id="b6Bits" min="1" max="8" value="3"><b id="b6BitsOut">3 bit = 8 mức</b></div>
+        <div class="stat-row" id="b6Stats"></div>
+        <p class="small mono" id="b6Samples"></p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>b) Các định dạng lưu trữ âm thanh</h3>
+        <p>PCM cho chất lượng khá trung thực nhưng kích thước tệp lớn. Có hai phương pháp giảm kích thước tệp:</p>
+        <div class="grid">
+          <div class="card tint" style="padding:16px"><h4 style="margin-top:0">Nén không mất mát</h4><p class="small">Nén dữ liệu nhưng không làm giảm chất lượng → định dạng <b>lossless</b>.</p></div>
+          <div class="card warm" style="padding:16px"><h4 style="margin-top:0">Bỏ bớt thông tin</h4><p class="small">Chất lượng chấp nhận được. <b>MP3</b> giảm kích thước khoảng 10 lần so với WAV (PCM) mà chất lượng giảm không đáng kể.</p></div>
+        </div>
+      </div>
+      <div class="card warm">
+        <span class="act-badge">Máy tính dung lượng âm thanh</span>
+        <div class="row"><label>Tốc độ bit</label><input class="inp" id="b6Rate" type="number" value="1411" style="width:100px" aria-label="Tốc độ bit Kb/s"><span>Kb/s</span></div>
+        <div class="row" style="margin-top:8px"><label>Dung lượng</label><input class="inp" id="b6Size" type="number" value="650" style="width:100px" aria-label="Dung lượng MB"><span>MB</span></div>
+        <div class="feedback" id="b6RateOut"></div>
+        <p class="small">Quy ước trong bài: 1 Kb = 1024 bit, 1 MB = 1024 × 1024 byte.</p>
+      </div>
+    </div>
+    <div class="callout remember"><ul>
+      <li>Âm thanh được số hoá bằng cách lấy mẫu biên độ tín hiệu theo chu kì lấy mẫu. Chu kì lấy mẫu càng nhỏ, thang lấy mẫu càng chi tiết, âm thanh càng trung thực nhưng cần nhiều không gian lưu trữ.</li>
+      <li>Có nhiều định dạng âm thanh giúp giảm không gian lưu trữ trên cơ sở nén không mất mát (lossless) hoặc giảm chất lượng ở mức chấp nhận được.</li>
+    </ul></div>
+    <ol class="qa-list">
+      <li><b>Câu hỏi 1.</b> Khi số hoá âm thanh, chu kì lấy mẫu tăng thì lượng thông tin lưu trữ tăng hay giảm?<details><summary>Đáp án</summary><div><b>Giảm</b>: chu kì lấy mẫu tăng → số mẫu trong 1 giây giảm → ít dữ liệu hơn (nhưng âm thanh kém trung thực hơn). Kéo thanh "Số mẫu" ở phòng thí nghiệm để thấy.</div></details></li>
+      <li><b>Câu hỏi 2.</b> Tốc độ bit 128 Kb/s (128 Kbps) nghĩa là gì?<details><summary>Đáp án</summary><div>Mỗi giây âm thanh cần 128 kilobit dữ liệu để biểu diễn.</div></details></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>2</b> Biểu diễn hình ảnh</div><h2>Điểm ảnh, RGB và độ sâu màu</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 2</span><p><b>Tạo màu như thế nào?</b> Ba màu cơ bản <b style="color:#c0392b">đỏ</b>, <b style="color:#1f8a3b">xanh lá cây (lục)</b>, <b style="color:#1f5fbf">xanh dương (lam)</b> phối hợp theo các "liều lượng" khác nhau tạo ra tất cả các màu – gọi là hệ màu <b>RGB</b> (Red – Green – Blue).</p></div>
+        <div class="slider-row"><span style="color:#c0392b">R</span><input type="range" id="b6R" min="0" max="255" value="255"><b id="b6RV" class="mono">255</b></div>
+        <div class="slider-row"><span style="color:#1f8a3b">G</span><input type="range" id="b6G" min="0" max="255" value="200"><b id="b6GV" class="mono">200</b></div>
+        <div class="slider-row"><span style="color:#1f5fbf">B</span><input type="range" id="b6B" min="0" max="255" value="60"><b id="b6BV" class="mono">60</b></div>
+        <div class="chip-row" id="b6Presets">
+          <button class="chip" type="button" data-rgb="255,255,255">Trắng</button><button class="chip" type="button" data-rgb="255,0,0">Đỏ</button><button class="chip" type="button" data-rgb="0,255,0">Lục</button><button class="chip" type="button" data-rgb="0,0,255">Lam</button><button class="chip" type="button" data-rgb="255,255,0">Vàng</button><button class="chip" type="button" data-rgb="0,0,0">Đen</button>
+        </div>
+        <div class="swatch-big" id="b6Swatch"></div>
+        <p class="mono small" id="b6RGBbin" style="margin-top:8px"></p>
+      </div>
+      <div class="card tint">
+        <p>Màn hình LCD/OLED dùng ba diode cạnh nhau phát ba màu RGB để tạo thành một <b>điểm ảnh (pixel – picture element)</b>. Ảnh lưu thông tin theo từng điểm ảnh gọi là <b>ảnh bitmap</b>.</p>
+        <p>Số bit để mã hoá màu của một điểm ảnh là <b>độ sâu màu (bit depth)</b>. Độ sâu càng lớn, màu sắc càng tinh tế.</p>
+        <ul class="clean">
+          <li><b>Ảnh màu</b> thông dụng: 24 bit, mỗi màu cơ bản 8 bit (256 sắc độ) → 256<sup>3</sup> ≈ <b>16,7 triệu</b> màu.</li>
+          <li><b>Ảnh xám</b> (grayscale): phổ biến 256 mức (8 bit).</li>
+          <li><b>Ảnh đen trắng</b>: chỉ đen và trắng, độ sâu màu 1.</li>
+        </ul>
+        <h4>Độ sâu màu ảnh xám → số mức xám</h4>
+        <div class="slider-row"><span>Độ sâu:</span><input type="range" id="b6Depth" min="1" max="8" value="2"><b id="b6DepthOut">2 bit = 4 mức</b></div>
+        <div class="gray-strip" id="b6Gray"></div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>Biểu diễn ảnh bitmap &amp; các định dạng</h3>
+        <p>Ảnh bitmap nguyên gốc lưu trong tệp <b>.bmp</b> – rất tốn bộ nhớ. Hai cách giải quyết: nén không mất mát, hoặc bỏ bớt thông tin (mất mát một phần chất lượng).</p>
+        <div class="table-wrap"><table><thead><tr><th>Định dạng</th><th>Đặc điểm</th></tr></thead><tbody>
+          <tr><td><b>.bmp</b></td><td>Lưu từng điểm ảnh, không nén – tệp lớn nhất.</td></tr>
+          <tr><td><b>.jpeg</b></td><td>Nén có mất mát chất lượng nhưng tệp khá nhỏ, ít tốn thời gian truyền và không gian lưu trữ.</td></tr>
+          <tr><td><b>.png</b></td><td>Nén tốt, không mất mát chất lượng, có thể có nền trong suốt để chồng ảnh.</td></tr>
+        </tbody></table></div>
+        <p class="small">Số hoá hình ảnh bằng các thiết bị số: máy ảnh số, máy quét, điện thoại thông minh…</p>
+      </div>
+      <div class="card warm">
+        <span class="act-badge">Máy tính dung lượng ảnh</span>
+        <div class="row"><input class="inp" id="b6W" type="number" value="1920" style="width:90px" aria-label="Chiều rộng"> × <input class="inp" id="b6H" type="number" value="1080" style="width:90px" aria-label="Chiều cao"> điểm ảnh</div>
+        <div class="row" style="margin-top:8px"><label>Độ sâu màu</label><select class="inp" id="b6D" aria-label="Độ sâu màu"><option value="1">1 bit (đen trắng)</option><option value="8">8 bit (ảnh xám)</option><option value="24" selected>24 bit (ảnh màu)</option></select></div>
+        <div class="feedback" id="b6ImgOut"></div>
+      </div>
+    </div>
+    <div class="callout remember"><ul>
+      <li>Ảnh màu thông dụng trong máy tính là ảnh theo hệ RGB. Mỗi điểm ảnh mã hoá bởi 24 bit, mỗi màu cơ bản 8 bit mô tả sắc độ từ 0 (đen) đến 255 (đậm nhất).</li>
+      <li>Ảnh xám thông dụng có độ sâu màu 8 bit, cho 256 sắc độ xám khác nhau.</li>
+      <li>Có nhiều định dạng tệp hình ảnh khác nhau. Mỗi định dạng có mức lưu trữ và hiệu ứng thể hiện khác nhau.</li>
+    </ul></div>
+    <div class="grid">
+      <div class="card">
+        <div class="mcq" data-answer="1" data-explain="Màn hình tạo màu từ ba màu ánh sáng Đỏ – Lục – Lam (RGB). CMY/CMYK là hệ màu dùng cho in ấn.">
+          <p class="q">Câu hỏi 1. Hình ảnh hiển thị trên màn hình máy tính sử dụng hệ màu nào?</p>
+          <div class="choices two"><button class="choice-btn" type="button">A. Đỏ – Lam – Vàng (RBY)</button><button class="choice-btn" type="button">B. Đỏ – Lục – Lam (RGB)</button><button class="choice-btn" type="button">C. Xanh lơ – Hồng sẫm – Vàng (CMY)</button><button class="choice-btn" type="button">D. Xanh lơ – Hồng sẫm – Vàng – Đen (CMYK)</button></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="mcq" data-answer="3" data-explain="Web dùng được nhiều định dạng ảnh: .png, .gif, .svg, .webp… nên khẳng định D là sai.">
+          <p class="q">Câu hỏi 2. Điều nào sai khi nói về ảnh định dạng ".jpeg"?</p>
+          <div class="choices"><button class="choice-btn" type="button">A. Kích thước tệp nhỏ, giảm được chi phí lưu trữ.</button><button class="choice-btn" type="button">B. Kích thước tệp nhỏ nên khi dùng với web tải về nhanh hơn.</button><button class="choice-btn" type="button">C. Tuy kích thước giảm đáng kể so với ảnh bitmap nhưng chất lượng ảnh đủ tốt.</button><button class="choice-btn" type="button">D. Công nghệ web không dùng được với các định dạng ảnh khác với ".jpeg".</button></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+    <ol class="qa-list" style="margin-top:20px">
+      <li><b>Luyện tập 1.</b> Bảng quảng cáo LED (mỗi bóng LED là một điểm ảnh, chỉ sáng hoặc tắt). Độ sâu màu của ảnh này là bao nhiêu?<details><summary>Đáp án</summary><div><b>1 bit</b> – mỗi điểm ảnh chỉ có 2 trạng thái: sáng hoặc tắt.</div></details></li>
+      <li><b>Luyện tập 2.</b> Nhạc CD có tốc độ bit 1411 Kb/s. Đĩa CD 650 MB nghe được bao lâu?<details><summary>Đáp án</summary><div>650 MB = 650 × 1024 × 8 Kb = 5 324 800 Kb. Thời gian ≈ 5 324 800 : 1411 ≈ 3774 giây ≈ <b>63 phút</b> (khoảng 1 giờ). Thử lại bằng "Máy tính dung lượng âm thanh".</div></details></li>
+      <li><b>Vận dụng 1.</b> Ý nghĩa của các lựa chọn tải nhạc 128 Kbps, 320 Kbps, Lossless?<details><summary>Gợi ý</summary><div>128 Kbps: chất lượng tiêu chuẩn, tệp nhỏ. 320 Kbps: nhiều dữ liệu hơn mỗi giây → chất lượng cao hơn, tệp lớn hơn (khoảng 2,5 lần). Lossless: nén không mất mát, giữ nguyên chất lượng gốc, tệp lớn nhất.</div></details></li>
+      <li><b>Vận dụng 2.</b> Dùng Paint lưu một hình với 4 định dạng .png, .jpeg, .bmp, .gif và so sánh độ lớn.<details><summary>Dự đoán</summary><div>Thường: .bmp lớn nhất (không nén); .png nhỏ hơn nhiều (nén không mất mát); .jpeg nhỏ (nén có mất mát); .gif nhỏ nhưng chỉ tối đa 256 màu nên ảnh chụp bị giảm màu. Hãy kiểm chứng trên máy!</div></details></li>
+    </ol>
+  </section>
+  <div class="lesson-foot" data-lesson="bai6"></div>
+</article>
+
+<!-- ============================ BÀI 7 ============================ -->
+<article class="lesson" id="bai7" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Bài 7 · SGK trang 33–37</div>
+      <h2>Thực hành sử dụng thiết bị số thông dụng</h2>
+      <p>Sự phát triển của công nghệ thông tin và vi điện tử dẫn tới hàng loạt thiết bị số hỗ trợ cá nhân, còn gọi là trợ thủ số cá nhân.</p>
+      <div class="warmup"><b>Khởi động:</b> Em có biết tên gọi của máy tính bảng, máy đọc sách, điện thoại thông minh, đồng hồ thông minh và công dụng của chúng?</div>
+    </div>
+    <div class="goals-box">
+      <b>Sau bài này em sẽ</b>
+      <ul>
+        <li>Biết được thiết bị số cá nhân thông dụng thường có những gì.</li>
+        <li>Biết một số tính năng tiêu biểu của thiết bị số cá nhân thông dụng.</li>
+        <li>Khai thác một số ứng dụng và dữ liệu trên máy tính bảng, điện thoại thông minh.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>1</b> Trợ thủ số cá nhân</div><h2>PDA – Personal Digital Assistant</h2></div></div>
+    <div class="grid four" id="b7Flip">
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">▭</span>Thiết bị 1</div><div class="flip-b"><b>Máy tính bảng</b>Màn hình lớn, cảm ứng; học tập, giải trí, làm việc.</div></div></button>
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">📖</span>Thiết bị 2</div><div class="flip-b"><b>Máy đọc sách</b>Màn hình mực điện tử, đọc sách số lâu không mỏi mắt.</div></div></button>
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">📱</span>Thiết bị 3</div><div class="flip-b"><b>Điện thoại thông minh</b>Gọi, nhắn tin, chụp ảnh, Internet, cài ứng dụng.</div></div></button>
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">⌚</span>Thiết bị 4</div><div class="flip-b"><b>Đồng hồ thông minh</b>Xem giờ, đếm bước, đo nhịp tim, nhận thông báo.</div></div></button>
+    </div>
+    <p class="small" style="margin-top:8px">Nhấn vào từng thẻ để lật.</p>
+    <div class="grid" style="margin-top:14px">
+      <div class="card">
+        <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 1</span><p>Liệt kê một số thiết bị có thể là trợ thủ số cá nhân và các ứng dụng tiêu biểu đi kèm.</p></div>
+        <p><b>Trợ thủ số cá nhân (PDA)</b> là thiết bị số tích hợp một số chức năng hữu ích cho người dùng. Ban đầu PDA có: sổ lịch, đồng hồ, báo thức, danh bạ, danh sách việc cần làm, ghi nhớ (notes), máy tính bỏ túi…</p>
+        <p>Ngày nay PDA tích hợp thêm nghe nhạc, ghi âm, xem phim, gọi điện, chụp ảnh, quay phim, tìm đường, điều khiển thiết bị từ xa; có cổng USB, thẻ nhớ, bluetooth, wifi. Phần lớn chạy hệ điều hành <b>iOS</b> (Apple) hoặc <b>Android</b> (Google).</p>
+      </div>
+      <div class="card tint">
+        <div class="callout remember" style="margin-top:0"><ul><li>Trợ thủ số cá nhân hay PDA là thiết bị số tích hợp nhiều chức năng và phần mềm ứng dụng hữu ích cho người dùng với đặc điểm quan trọng là nhỏ gọn, có khả năng kết nối mạng.</li></ul></div>
+        <div class="mcq" data-answer="2" data-explain="Hồng ngoại là kết nối cũ, hầu như không còn phổ biến trên PDA hiện nay; wifi, bluetooth, USB đều phổ biến.">
+          <p class="q">Kết nối nào không phải là kết nối phổ biến trên các PDA hiện nay?</p>
+          <div class="choices two"><button class="choice-btn" type="button">A. Wifi.</button><button class="choice-btn" type="button">B. Bluetooth.</button><button class="choice-btn" type="button">C. Hồng ngoại.</button><button class="choice-btn" type="button">D. USB.</button></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>2</b> Thực hành sử dụng thiết bị số cá nhân</div><h2>Điện thoại thông minh mô phỏng</h2></div></div>
+    <div class="card">
+      <p><b>Nhiệm vụ 1 &amp; 2.</b> Nhận biết các nút bấm, khởi động điện thoại, làm quen màn hình chính. Hãy nhấn vào nút bấm, thanh, biểu tượng trên điện thoại mô phỏng.</p>
+      <div class="phone-lab">
+        <div class="phone" id="phone">
+          <div class="phone-body">
+            <div class="screen" id="pScreen">
+              <button class="hot p-status" type="button" data-part="status"><span id="pTime">16:10</span><span>▂▄▆ ◔ 92%</span></button>
+              <div class="p-clock"><b id="pBig">16:10</b><small>Thứ Năm, 19 tháng 6 · Hà Nội 22°C</small></div>
+              <div class="p-apps">
+                <button class="hot p-app" type="button" data-part="app" data-app="Âm nhạc"><i style="background:#e0567a">♪</i>Music</button>
+                <button class="hot p-app" type="button" data-part="app" data-app="Trình duyệt Chrome"><i style="background:#3b7ddd">◎</i>Chrome</button>
+                <button class="hot p-app" type="button" data-part="app" data-app="CH Play (chợ ứng dụng)"><i style="background:#1f9d6b">▶</i>CH Play</button>
+                <button class="hot p-app" type="button" data-part="app" data-app="Máy ảnh"><i style="background:#555">◉</i>Máy ảnh</button>
+                <button class="hot p-app" type="button" data-part="app" data-app="Zoom (học trực tuyến)"><i style="background:#2d8cff">▣</i>Zoom</button>
+                <button class="hot p-app" type="button" data-part="app" data-app="Google Drive (lưu trữ đám mây)"><i style="background:#f4b400">△</i>Drive</button>
+              </div>
+              <div class="p-dock" id="pDock">
+                <button class="hot" type="button" data-part="dock" data-app="Điện thoại"><i style="background:#2fa84f">✆</i></button>
+                <button class="hot" type="button" data-part="dock" data-app="Danh bạ"><i style="background:#2f6fd8">☺</i></button>
+                <button class="hot" type="button" data-part="dock" data-app="Tin nhắn"><i style="background:#f08a24">✉</i></button>
+                <button class="hot" type="button" data-part="dock" data-app="Lịch"><i style="background:#8a4fd8">▦</i></button>
+              </div>
+              <div class="p-nav">
+                <button class="hot" type="button" data-part="overview" aria-label="Nút Tổng quan">|||</button>
+                <button class="hot" type="button" data-part="home" aria-label="Nút Home">○</button>
+                <button class="hot" type="button" data-part="back" aria-label="Nút Quay lại">&lt;</button>
+              </div>
+              <div class="p-overlay" id="pOverlay"></div>
+              <div class="p-vol" id="pVol"><span id="pVolLvl" style="height:50%"></span></div>
+            </div>
+          </div>
+          <button class="side-btn sb-up" type="button" data-part="volup" aria-label="Nút tăng âm lượng"></button>
+          <button class="side-btn sb-down" type="button" data-part="voldown" aria-label="Nút giảm âm lượng"></button>
+          <button class="side-btn sb-power" type="button" data-part="power" aria-label="Nút khoá"></button>
+        </div>
+        <div>
+          <div class="sim-out phone-info" id="pInfo"><b>Hướng dẫn:</b> Nhấn nút khoá (cạnh phải), nút âm lượng (cạnh trái), thanh trạng thái, biểu tượng ứng dụng, thanh truy cập nhanh và các nút trên thanh điều hướng.</div>
+          <div class="challenge">
+            <b>Thử thách:</b> <span id="pChallenge">Nhấn "Bắt đầu" để nhận yêu cầu.</span>
+            <div class="row" style="margin-top:8px"><button class="btn sm orange" type="button" id="pChallengeBtn">Bắt đầu</button><span class="small" id="pScore"></span></div>
+          </div>
+          <p class="small" style="margin-top:12px"><b>Nhiệm vụ 3.</b> Một số chức năng thiết yếu: Gọi điện, Nhắn tin, Quản lí danh bạ. Ứng dụng thường có sẵn: Chụp ảnh, Trình duyệt, Email, Lịch, Báo thức, Chợ phần mềm… Có thể cài thêm Zoom, MS Teams, Google Meet; lưu trữ đám mây OneDrive, Google Drive…</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>Nhiệm vụ 4. Ứng dụng quản lí tệp</h3>
+        <p class="small">Hệ thống tệp tổ chức theo cấu trúc phân cấp như trên máy tính. Nhấn vào thư mục để mở, tích chọn tệp để <b>di chuyển, sao chép, chia sẻ hoặc xoá</b>. Nhấn tên tệp ảnh để xem thông tin.</p>
+        <div class="fm" id="fm">
+          <div class="fm-top"><button type="button" id="fmBack" aria-label="Quay lại">‹</button><div class="fm-crumb" id="fmCrumb"></div><span style="margin-left:auto"><button class="btn sm lime" type="button" id="fmShot">📷 Chụp ảnh</button></span></div>
+          <div class="fm-list" id="fmList"></div>
+          <div class="fm-msg" id="fmMsg">Bắt đầu từ danh sách bộ nhớ.</div>
+          <div class="fm-bar">
+            <button type="button" id="fmMove" disabled>⇥<span>Di chuyển</span></button>
+            <button type="button" id="fmCopy" disabled>⧉<span>Sao chép</span></button>
+            <button type="button" id="fmPaste" disabled>⎘<span>Dán vào đây</span></button>
+            <button type="button" id="fmShare" disabled>⤴<span>Chia sẻ</span></button>
+            <button type="button" id="fmDel" disabled>🗑<span>Xoá</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="card tint">
+        <h3>Phiếu thực hành</h3>
+        <div class="checklist" id="b7Check">
+          <label><input type="checkbox"> Nhận biết nút khoá, nút âm lượng; khởi động và nhận biết hệ điều hành của điện thoại.</label>
+          <label><input type="checkbox"> Nhận biết thanh trạng thái, biểu tượng ứng dụng, thanh truy cập nhanh, thanh điều hướng.</label>
+          <label><input type="checkbox"> Bấm Home, vuốt màn hình trái/phải/lên, bấm Quay lại và Tổng quan.</label>
+          <label><input type="checkbox"> Mở một ứng dụng học trực tuyến (Zoom, Google Meet…), tham gia buổi học do thầy cô thiết lập.</label>
+          <label><input type="checkbox"> Mở và đăng kí dịch vụ lưu trữ đám mây (OneDrive, Google Drive).</label>
+          <label><input type="checkbox"> Tìm ứng dụng quản lí tệp (File Manager, My Files, Files…), mở thư mục DCIM › Camera.</label>
+          <label><input type="checkbox"> Chụp một ảnh, tìm đến ảnh trong hệ thống quản lí tệp, xem rồi xoá ảnh.</label>
+        </div>
+        <p class="small" id="b7CheckOut"></p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <div class="mcq" data-answer="3" data-explain="Cả A, B, C đều là điểm khác biệt của điện thoại thông minh.">
+          <p class="q">Luyện tập 1. Điện thoại thông minh khác điện thoại thường ở điểm nào?</p>
+          <div class="choices"><button class="choice-btn" type="button">A. Có khả năng thực hiện một số tính toán phức tạp.</button><button class="choice-btn" type="button">B. Có khả năng cài đặt phần mềm ứng dụng nên có thể truy cập Internet và hiển thị dữ liệu đa phương tiện.</button><button class="choice-btn" type="button">C. Có hệ điều hành với các tính năng "thông minh" hơn so với điện thoại thường.</button><button class="choice-btn" type="button">D. Tất cả các đáp án trên.</button></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+      <div class="card">
+        <ol class="qa-list">
+          <li><b>Luyện tập 2.</b> Chụp một tấm ảnh, vào hệ thống quản lí tệp tìm thư mục chứa ảnh, mở xem rồi xoá. <span class="small">(Thử trước với nút "📷 Chụp ảnh" trong mô phỏng.)</span></li>
+          <li><b>Vận dụng 1.</b> Kết nối điện thoại với máy tính để sao chép ảnh vào thư mục trên máy tính.<details><summary>Gợi ý</summary><div>Cắm cáp USB → trên điện thoại chọn chế độ "Truyền tệp (MTP)" → trên máy tính mở This PC › tên điện thoại › DCIM › Camera → sao chép ảnh sang thư mục mong muốn.</div></details></li>
+          <li><b>Vận dụng 2–3.</b> Lưu ảnh trên dịch vụ đám mây; gửi ảnh qua phần mềm học trực tuyến như Zoom.<details><summary>Gợi ý</summary><div>Mở Google Drive/OneDrive › nút + › Tải lên › chọn ảnh. Trong Zoom, mở cửa sổ Chat › biểu tượng tệp › chọn ảnh để gửi.</div></details></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <div class="lesson-foot" data-lesson="bai7"></div>
+</article>
+
+<!-- ============================ ÔN TẬP ============================ -->
+<article class="lesson" id="on-tap" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Ôn tập Chủ đề 1</div>
+      <h2>Tự kiểm tra: Máy tính và xã hội tri thức</h2>
+      <p>20 câu trắc nghiệm bao quát Bài 1 – Bài 7. Chọn đáp án rồi nhấn "Chấm điểm". Câu trả lời được lưu trên trình duyệt của em.</p>
+    </div>
+    <div class="goals-box">
+      <b>Sơ đồ kiến thức</b>
+      <ul>
+        <li>Dữ liệu ≠ thông tin; byte = 8 bit; các đơn vị hơn kém 1024 lần.</li>
+        <li>Thiết bị thông minh, IoT, CMCN 4.0; thành tựu tin học.</li>
+        <li>Kiểu dữ liệu: văn bản (ASCII, Unicode/UTF-8), số (nhị phân), lôgic (1 bit), đa phương tiện (lấy mẫu, RGB).</li>
+        <li>Trợ thủ số cá nhân, thao tác trên điện thoại thông minh.</li>
+      </ul>
+    </div>
+  </div>
+  <section>
+    <div id="quizWrap"></div>
+    <div class="actions" id="quizActions"><button class="btn" type="button" id="gradeBtn">Chấm điểm</button><button class="btn light" type="button" id="resetQuizBtn">Làm lại</button></div>
+    <p class="score-pill" id="quizScore"></p>
+  </section>
+  <div class="lesson-foot" data-lesson="on-tap"></div>
+</article>
+
+  <footer>
+    <span>Tin học 10 · Chủ đề 1: Máy tính và xã hội tri thức · Bài giảng tương tác bám sát SGK.</span>
+    <span><a href="index.html">Thư viện bài giảng</a> · <a href="chu-de-2-mang-may-tinh-va-internet.html">Chủ đề 2 →</a></span>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400); };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const fmt = n => Number.isFinite(n) ? n.toLocaleString('vi-VN', { maximumFractionDigits: 3 }) : '—';
+
+$('#printBtn').onclick = () => window.print();
+$('#fullBtn').onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); };
+
+/* ---------- Lesson router ---------- */
+const LESSONS = ['bai1', 'bai2', 'bai3', 'bai4', 'bai5', 'bai6', 'bai7', 'on-tap'];
+const NAMES = { bai1: 'Bài 1', bai2: 'Bài 2', bai3: 'Bài 3', bai4: 'Bài 4', bai5: 'Bài 5', bai6: 'Bài 6', bai7: 'Bài 7', 'on-tap': 'Ôn tập' };
+const DONE_KEY = 'th10-cd1-done';
+let done = store.get(DONE_KEY, []);
+function refreshDone() {
+  $$('[data-go]').forEach(a => a.classList.toggle('done', done.includes(a.dataset.go)));
+  $$('.done-btn').forEach(b => { const on = done.includes(b.dataset.l); b.classList.toggle('on', on); b.textContent = on ? '✓ Đã học xong' : 'Đánh dấu đã học xong'; });
+}
+$$('.lesson-foot').forEach(f => {
+  const id = f.dataset.lesson, i = LESSONS.indexOf(id);
+  const prev = LESSONS[i - 1], next = LESSONS[i + 1];
+  f.innerHTML = `${prev ? `<a class="btn light sm" href="#${prev}" data-go="${prev}">← ${NAMES[prev]}</a>` : '<a class="btn light sm" href="#tong-quan">↑ Tổng quan</a>'}
+    <button class="btn sm light done-btn" type="button" data-l="${id}"></button>
+    ${next ? `<a class="btn sm" href="#${next}" data-go="${next}">${NAMES[next]} →</a>` : '<a class="btn sm" href="chu-de-2-mang-may-tinh-va-internet.html">Chủ đề 2 →</a>'}`;
+});
+$$('.done-btn').forEach(b => b.onclick = () => {
+  const id = b.dataset.l;
+  done = done.includes(id) ? done.filter(x => x !== id) : [...done, id];
+  store.set(DONE_KEY, done); refreshDone();
+  if (done.includes(id)) toast('Tuyệt! Đã ghi nhận em học xong ' + NAMES[id] + '.');
+});
+function showLesson(id, scroll) {
+  if (!LESSONS.includes(id)) return;
+  $$('.lesson').forEach(l => l.hidden = l.id !== id);
+  $$('.nav a').forEach(a => a.classList.toggle('cur', a.dataset.go === id));
+  if (scroll) $('#' + id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-go]');
+  if (!a) return;
+  e.preventDefault();
+  history.replaceState(null, '', '#' + a.dataset.go);
+  showLesson(a.dataset.go, true);
+});
+function routeFromHash() {
+  const h = location.hash.slice(1);
+  if (LESSONS.includes(h)) { showLesson(h, true); return; }
+  showLesson('bai1', false);
+}
+window.addEventListener('hashchange', routeFromHash);
+refreshDone();
+routeFromHash();
+
+/* ---------- Generic: MCQ ---------- */
+$$('.mcq').forEach(m => {
+  const ans = +m.dataset.answer, fb = m.querySelector('.feedback');
+  const btns = $$('.choice-btn', m);
+  btns.forEach((b, i) => b.onclick = () => {
+    btns.forEach(x => x.classList.remove('right', 'wrong'));
+    const ok = i === ans;
+    b.classList.add(ok ? 'right' : 'wrong');
+    fb.className = 'feedback' + (ok ? '' : ' error');
+    fb.innerHTML = ok ? '✓ Chính xác! ' + (m.dataset.explain || '') : '✗ Chưa đúng, em thử lại nhé.';
+  });
+});
+
+/* ---------- Generic: sorter ---------- */
+$$('.sorter').forEach(s => {
+  const cats = s.dataset.cats.split('|');
+  const items = $$('.s-item', s);
+  const score = document.createElement('div'); score.className = 's-score';
+  items.forEach(it => {
+    const ok = it.dataset.ok.split(',').map(Number), why = it.dataset.why || '';
+    it.innerHTML = `<span class="s-label">${it.innerHTML}</span><span class="s-btns"></span><span class="s-why"></span>`;
+    const box = it.querySelector('.s-btns');
+    cats.forEach((c, ci) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+      b.onclick = () => {
+        $$('button', box).forEach(x => x.classList.remove('pick')); b.classList.add('pick');
+        const good = ok.includes(ci);
+        it.classList.toggle('ok', good); it.classList.toggle('no', !good);
+        it.querySelector('.s-why').innerHTML = good ? '✓ ' + why : '✗ Chưa đúng – em thử lựa chọn khác.';
+        update();
+      };
+      box.appendChild(b);
+    });
+  });
+  function update() { const n = items.filter(i => i.classList.contains('ok')).length; score.textContent = `Đúng ${n}/${items.length}` + (n === items.length ? ' — Tuyệt vời!' : ''); }
+  s.appendChild(score); update();
+});
+
+/* ---------- Generic: numeric / binary answer ---------- */
+$$('.numq').forEach(q => {
+  const inp = q.querySelector('input'), fb = q.querySelector('.feedback'), btn = q.querySelector('button');
+  const check = () => {
+    const raw = inp.value.trim();
+    if (!raw) { fb.className = 'feedback error'; fb.textContent = 'Em hãy nhập câu trả lời.'; return; }
+    let ok;
+    if (q.dataset.type === 'bin') {
+      const v = raw.replace(/\s/g, '').replace(/^0+(?=.)/, '');
+      ok = v === q.dataset.ans;
+    } else {
+      let s = raw.replace(/\s/g, '');
+      if ((s.match(/\./g) || []).length > 1 || /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+      s = s.replace(',', '.');
+      const v = parseFloat(s), tol = +(q.dataset.tol || 0);
+      ok = q.dataset.ans.split('|').some(a => Math.abs(v - +a) <= tol);
+    }
+    fb.className = 'feedback' + (ok ? '' : ' error');
+    fb.innerHTML = ok ? '✓ Chính xác! ' + (q.dataset.explain || '') : '✗ Chưa đúng, em kiểm tra lại cách tính nhé.';
+  };
+  btn.onclick = check;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+});
+
+/* ================= BÀI 1 ================= */
+const STEP_INFO = [
+  '<b>Bước 1 – Tiếp nhận dữ liệu.</b> Hai cách thường gặp: từ các thiết bị (ví dụ tệp hình ảnh từ máy quét là dữ liệu) hoặc từ bàn phím do con người nhập (khi soạn văn bản, thông tin của người nhập chuyển thành dữ liệu).',
+  '<b>Bước 2 – Xử lí dữ liệu.</b> Biến đổi dữ liệu trong bộ nhớ máy tính để tạo ra dữ liệu mới. Ví dụ từ nhiệt độ trung bình nhiều năm, phần mềm chuyên dụng cho biết khuynh hướng Trái Đất đang nóng dần lên.',
+  '<b>Bước 3 – Đưa ra kết quả.</b> Hai cách: thể hiện dưới dạng văn bản, âm thanh, hình ảnh… mà con người hiểu được (dữ liệu đã chuyển thành thông tin); hoặc lưu lên vật mang tin như thẻ nhớ, hay chuyển thành đầu vào cho một hoạt động xử lí khác.'
+];
+$$('#b1Steps .step-card').forEach(b => b.onclick = () => {
+  $$('#b1Steps .step-card').forEach(x => x.classList.toggle('on', x === b));
+  $('#b1StepInfo').innerHTML = STEP_INFO[+b.dataset.i];
+});
+$('#b1Run').onclick = () => {
+  const nums = $('#b1Scores').value.split(/[,;\s]+/).map(x => parseFloat(x.replace(',', '.'))).filter(Number.isFinite);
+  const cards = $$('#b1SimSteps .step-card');
+  cards.forEach(c => c.classList.remove('on'));
+  ['#b1s1', '#b1s2', '#b1s3'].forEach(s => $(s).textContent = '…');
+  if (!nums.length) { $('#b1s1').textContent = 'Không có dữ liệu hợp lệ!'; cards[0].classList.add('on'); return; }
+  const avg = nums.reduce((a, b) => a + b, 0) / nums.length;
+  const rank = avg >= 8 ? 'Tốt' : avg >= 6.5 ? 'Khá' : avg >= 5 ? 'Đạt' : 'Chưa đạt';
+  const seq = [
+    () => { $('#b1s1').innerHTML = `${nums.length} số được lưu dạng nhị phân, ví dụ ${nums[0]} …`; },
+    () => { $('#b1s2').innerHTML = `Cộng: ${fmt(nums.reduce((a, b) => a + b, 0))}; chia ${nums.length} → ${fmt(avg)}`; },
+    () => { $('#b1s3').innerHTML = `<b>Điểm TB ${fmt(Math.round(avg * 100) / 100)} – mức ${rank}</b>`; }
+  ];
+  seq.forEach((f, i) => setTimeout(() => { cards.forEach((c, j) => c.classList.toggle('on', j === i)); f(); }, i * 900));
+};
+const CTX = [
+  ['Trời rất nóng', 'Trong bộ dữ liệu thời tiết, 39°C mang thông tin "trời rất nóng".'],
+  ['Sốt cao', 'Trong bệnh án, cùng dữ liệu 39°C lại mang thông tin "sốt cao".'],
+  ['Không xác định được!', 'Thiếu dữ liệu đi kèm → không xác định chính xác được thông tin. Đó là tính <b>toàn vẹn</b> của thông tin.']
+];
+$$('#b1Ctx button').forEach(b => b.onclick = () => {
+  $$('#b1Ctx button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const c = CTX[+b.dataset.c];
+  $('#b1CtxOut').textContent = c[0]; $('#b1CtxNote').innerHTML = c[1];
+});
+const UNITS = [['bit', 'bit'], ['Byte', 'B'], ['Kilobyte', 'KB'], ['Megabyte', 'MB'], ['Gigabyte', 'GB'], ['Terabyte', 'TB'], ['Petabyte', 'PB'], ['Exabyte', 'EB'], ['Zettabyte', 'ZB'], ['Yottabyte', 'YB']];
+const unitBits = i => i === 0 ? 1 : 8 * Math.pow(1024, i - 1);
+$('#b1Unit').innerHTML = UNITS.map((u, i) => `<option value="${i}" ${i === 3 ? 'selected' : ''}>${u[1]} (${u[0]})</option>`).join('');
+const fmtBig = n => (n !== 0 && (n >= 1e15 || n < 1e-6)) ? n.toExponential(4).replace('e+', ' × 10^').replace('e-', ' × 10^-') : fmt(n);
+function unitConv() {
+  const v = parseFloat($('#b1Val').value) || 0, from = +$('#b1Unit').value, bits = v * unitBits(from);
+  $('#b1UnitTable').innerHTML = '<tr><th>Đơn vị</th><th style="text-align:right">Giá trị</th></tr>' +
+    UNITS.map((u, i) => `<tr class="${i === from ? 'src' : ''}"><td>${u[1]}</td><td>${fmtBig(bits / unitBits(i))}</td></tr>`).join('');
+}
+$('#b1Val').oninput = unitConv; $('#b1Unit').onchange = unitConv; unitConv();
+const ADV = [
+  'Một <b>đĩa cứng 2 TB</b> chứa lượng thông tin ngang một thư viện sách của trường đại học. Internet kết nối nhiều thiết bị số tạo thành kho lưu trữ khổng lồ; tìm kiếm thông tin dễ dàng, nhanh chóng.',
+  'Máy tính cỡ trung bình thực hiện <b>vài chục tỉ phép tính/giây</b>; siêu máy tính đạt <b>hàng trăm triệu tỉ phép tính/giây</b> – đủ để dự báo thời tiết từ dữ liệu hàng trăm trạm khí tượng. Tính nhanh, chính xác, ổn định, máy chủ làm việc liên tục nhiều năm.',
+  'Trước đây telex chỉ đạt <b>60 từ/phút</b>. Ngày nay cáp quang gia đình đạt <b>vài chục Mb/s</b> (vài triệu kí tự/giây): xem phim qua Internet, tương tác trên mạng xã hội "tức thời".'
+];
+$$('#b1Adv .chip').forEach(c => c.onclick = () => { $$('#b1Adv .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); $('#b1AdvOut').innerHTML = ADV[+c.dataset.k]; });
+$('#b1AdvOut').innerHTML = ADV[0];
+function libCalc() {
+  const n = +$('#b1Books').value, mb = +$('#b1BookMB').value, gb = n * mb / 1024;
+  $('#b1BooksOut').textContent = n; $('#b1BookMBOut').textContent = mb;
+  $('#b1LibStats').innerHTML = `<div class="stat">Tổng dung lượng<b>${fmt(n * mb)} MB</b></div><div class="stat">Quy ra<b>≈ ${fmt(Math.round(gb * 100) / 100)} GB</b></div>
+    <div class="stat" style="background:${gb <= 256 ? '#e4f5e9' : '#ffefec'}">Thẻ nhớ 256 GB<b>${gb <= 256 ? 'Chứa được ✓' : 'Không đủ ✗'}</b></div>`;
+}
+$('#b1Books').oninput = libCalc; $('#b1BookMB').oninput = libCalc; libCalc();
+
+/* ================= BÀI 2 ================= */
+const TL = [
+  '<b>CMCN lần thứ nhất</b> (cuối thế kỉ XVIII – đầu XIX): chuyển từ lao động thủ công sang cơ giới với dấu ấn là <b>động cơ hơi nước</b>.',
+  '<b>CMCN lần thứ hai</b> (cuối thế kỉ XIX – đầu XX): công nghiệp phát triển; <b>điện năng</b> được dùng phổ biến; sản xuất dây chuyền tập trung.',
+  '<b>CMCN lần thứ ba</b> (cuối thế kỉ XX – đầu XXI): <b>máy tính</b> hỗ trợ con người trong hoạt động trí tuệ; tin học làm thay đổi cuộc sống.',
+  '<b>CMCN lần thứ tư (4.0)</b> (đầu thế kỉ XXI): dựa trên nền tảng <b>công nghệ số</b>, tích hợp công nghệ thông minh; <b>hệ thống IoT và hệ thống kết hợp thực – ảo</b> trở nên phổ biến.'
+];
+$$('#b2Tl .tl-node').forEach(n => n.onclick = () => { $$('#b2Tl .tl-node').forEach(x => x.setAttribute('aria-pressed', x === n)); $('#b2TlOut').innerHTML = TL[+n.dataset.i]; });
+$('#b2TlOut').innerHTML = TL[3];
+const TECH = [
+  '<b>Trí tuệ nhân tạo (AI):</b> khả năng "bắt chước" một vài hành vi hay cách tư duy của con người – ví dụ người máy giao tiếp bằng ngôn ngữ tự nhiên, xe tự hành dự đoán va chạm.',
+  '<b>Kết nối vạn vật (Internet of Things – IoT):</b> kết nối các thiết bị thông minh để thu thập, xử lí thông tin tự động, tức thời trên diện rộng: giám sát giao thông, cảnh báo thiên tai, lái xe tự động, điều khiển sản xuất trong nhà máy…',
+  '<b>Điện toán đám mây (Cloud Computing):</b> chia sẻ tài nguyên (phần cứng, phần mềm) qua Internet theo nhu cầu (sẽ học kĩ ở Bài 8).',
+  '<b>Dữ liệu lớn (Big Data):</b> khả năng xử lí trong thời gian chấp nhận được những khối lượng dữ liệu cực lớn, không ngừng gia tăng, không ngừng biến đổi.'
+];
+$$('#b2Tech .chip').forEach(c => c.onclick = () => { $$('#b2Tech .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); $('#b2TechOut').innerHTML = TECH[+c.dataset.k]; });
+
+function orderGame(root, items) {
+  const box = root.querySelector('.order-items'), seq = root.querySelector('.order-seq');
+  let picked = [];
+  const render = () => {
+    const sh = items.map((t, i) => ({ t, i })).sort(() => Math.random() - .5);
+    box.innerHTML = ''; seq.innerHTML = ''; picked = [];
+    sh.forEach(o => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = o.t[1];
+      b.onclick = () => {
+        b.disabled = true; picked.push(o.i);
+        const d = document.createElement('div'); d.textContent = `${picked.length}. ${o.t[1]}`; seq.appendChild(d);
+        if (picked.length === items.length) {
+          let n = 0;
+          $$('div', seq).forEach((d, k) => { const ok = picked[k] === k; if (ok) n++; d.className = ok ? 'ok' : 'no'; d.textContent = `${k + 1}. ${items[picked[k]][1]} — ${items[picked[k]][0]}${ok ? ' ✓' : ' ✗'}`; });
+          const r = document.createElement('div'); r.innerHTML = n === items.length ? '<b>Hoàn toàn chính xác!</b>' : `<b>Đúng ${n}/${items.length}.</b> Thứ tự đúng: ` + items.map(x => `${x[1]} (${x[0]})`).join(' → ');
+          seq.appendChild(r);
+        }
+      };
+      box.appendChild(b);
+    });
+  };
+  root.querySelector('[data-reset]').onclick = render; render();
+}
+orderGame($('#b2Order'), [
+  ['1957', 'FORTRAN – ngôn ngữ lập trình bậc cao đầu tiên'],
+  ['1964', 'Hệ điều hành OS/360 trên máy IBM/360'],
+  ['cuối thập niên 1960', 'Hệ quản trị cơ sở dữ liệu đầu tiên'],
+  ['1983', 'Giao thức TCP/IP – Internet kết nối toàn cầu'],
+  ['1992', 'World Wide Web phổ cập Internet']
+]);
+
+/* ================= BÀI 3 ================= */
+const TYPES = [
+  '<b>Văn bản:</b> họ tên, địa chỉ, số căn cước, số điện thoại… – có thể tách, ghép, so sánh.',
+  '<b>Số:</b> số nguyên (sĩ số lớp 42), số thực (điểm 8,25) – tính toán và so sánh.',
+  '<b>Lôgic:</b> chỉ nhận Đúng/Sai: đã nộp bài?, đạt hay chưa đạt? (Bài 5).',
+  '<b>Đa phương tiện:</b> âm thanh, hình ảnh: ảnh thẻ, bản ghi âm, video (Bài 6).'
+];
+$$('#b3Types .chip').forEach(c => c.onclick = () => { $$('#b3Types .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); $('#b3TypesOut').innerHTML = TYPES[+c.dataset.k]; });
+const EN = 'abcdefghijklmnopqrstuvwxyz'.split(''), VN = 'a ă â b c d đ e ê g h i k l m n o ô ơ p q r s t u ư v x y'.split(' ');
+const ALL = [...new Set([...EN, ...VN])].sort((a, b) => a.localeCompare(b, 'vi'));
+$('#b3Alpha').innerHTML = ALL.map(c => `<span data-c="${c}">${c.toUpperCase()}</span>`).join('');
+$('#b3AlphaBtn').onclick = () => {
+  $$('#b3Alpha span').forEach(s => { const c = s.dataset.c, e = EN.includes(c), v = VN.includes(c); s.className = e && v ? '' : e ? 'en' : 'vn'; });
+  const both = EN.filter(c => VN.includes(c));
+  $('#b3AlphaOut').innerHTML = `Tiếng Anh có 26 chữ cái. Có <b>${both.length}</b> chữ cái tiếng Việt nằm trong bảng chữ cái tiếng Anh (không có F, J, W, Z); 7 chữ ă, â, đ, ê, ô, ơ, ư chỉ có trong tiếng Việt. Ngoài ra mỗi nguyên âm có dấu thanh (á, ằ, ỹ…) cũng là một kí tự riêng.`;
+};
+const bin8 = n => n.toString(2).padStart(8, '0');
+function asciiTool() {
+  const chars = Array.from($('#b3Ascii').value);
+  $('#b3AsciiOut').innerHTML = chars.map(ch => {
+    const cp = ch.codePointAt(0);
+    if (cp < 128) return `<tr><td><b>${ch === ' ' ? '␣' : ch}</b></td><td>${cp}</td><td class="mono">${bin8(cp)}</td><td class="small">ASCII 7 bit</td></tr>`;
+    const bytes = new TextEncoder().encode(ch);
+    return `<tr><td><b>${ch}</b></td><td>U+${cp.toString(16).toUpperCase().padStart(4, '0')}</td><td class="mono">${Array.from(bytes).map(bin8).join(' ')}</td><td class="small">Không có trong ASCII gốc – UTF-8 dùng ${bytes.length} byte</td></tr>`;
+  }).join('') || '<tr><td colspan="4" class="small">Hãy nhập kí tự.</td></tr>';
+}
+$('#b3Ascii').oninput = asciiTool; asciiTool();
+function utfTool() {
+  const chars = Array.from($('#b3Utf').value), enc = new TextEncoder();
+  let total = 0; const cnt = [0, 0, 0, 0];
+  $('#b3UtfView').innerHTML = chars.map(ch => { const n = enc.encode(ch).length; total += n; cnt[n - 1]++; return `<span class="b${n}">${ch === ' ' ? '␣' : ch.replace(/</g, '&lt;')}<small>${n}B</small></span>`; }).join('');
+  $('#b3UtfStat').innerHTML = `<div class="stat">Số kí tự<b>${chars.length}</b></div><div class="stat">Tổng số byte<b>${total}</b></div><div class="stat">1 byte / 2 byte / 3+ byte<b>${cnt[0]} / ${cnt[1]} / ${cnt[2] + cnt[3]}</b></div>`;
+}
+$('#b3Utf').oninput = utfTool; utfTool();
+
+/* ================= BÀI 4 ================= */
+let bitVal = 0, target = 19;
+const bitsBox = $('#b4Bits');
+for (let k = 7; k >= 0; k--) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'bit'; b.dataset.k = k;
+  b.innerHTML = `<b>0</b><small>2<sup>${k}</sup>=${1 << k}</small>`;
+  b.onclick = () => { bitVal ^= (1 << k); renderBits(); };
+  bitsBox.appendChild(b);
+}
+function renderBits() {
+  $$('.bit', bitsBox).forEach(b => { const on = (bitVal >> +b.dataset.k) & 1; b.classList.toggle('on', !!on); b.querySelector('b').textContent = on; });
+  $('#b4Bin').textContent = bin8(bitVal); $('#b4Dec').textContent = bitVal;
+  const parts = []; for (let k = 7; k >= 0; k--) if ((bitVal >> k) & 1) parts.push(`2<sup>${k}</sup>`);
+  $('#b4Exp').innerHTML = parts.length ? `${bitVal} = ${parts.join(' + ')}` : '0';
+  $('#b4TargetMsg').innerHTML = bitVal === target ? `<b style="color:var(--green)">✓ Chính xác! ${target} = ${bitVal.toString(2)}<sub>2</sub></b>` : '';
+}
+$('#b4NewTarget').onclick = () => { target = 1 + Math.floor(Math.random() * 255); $('#b4Target').textContent = target; renderBits(); };
+renderBits();
+function d2b() {
+  let n = Math.floor(Math.abs(+$('#b4D2B').value || 0)); const orig = n;
+  if (n > 1e9) { $('#b4D2BOut').textContent = 'Số quá lớn.'; return; }
+  const rows = []; if (n === 0) rows.push([0, 0, 0]);
+  while (n > 0) { rows.push([n, Math.floor(n / 2), n % 2]); n = Math.floor(n / 2); }
+  $('#b4DivTable').innerHTML = '<tr><th>Số bị chia</th><th>: 2 = thương</th><th>dư</th></tr>' + rows.map((r, i) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${r[2]}${i === 0 ? ' ← d₀' : i === rows.length - 1 ? ' ← dₖ' : ''}</td></tr>`).join('');
+  $('#b4D2BOut').innerHTML = `Viết số dư từ dưới lên: <b class="mono">${orig}<sub>10</sub> = ${orig.toString(2)}<sub>2</sub></b>`;
+}
+$('#b4D2BBtn').onclick = d2b; $('#b4D2B').addEventListener('keydown', e => { if (e.key === 'Enter') d2b(); }); d2b();
+function b2d() {
+  const s = $('#b4B2D').value.trim();
+  if (!/^[01]+$/.test(s) || s.length > 30) { $('#b4B2DOut').className = 'feedback error'; $('#b4B2DOut').textContent = 'Chỉ nhập các chữ số 0 và 1 (tối đa 30 chữ số).'; return; }
+  const k = s.length; const terms = s.split('').map((d, i) => `${d}×2<sup>${k - 1 - i}</sup>`);
+  $('#b4B2DOut').className = 'feedback';
+  $('#b4B2DOut').innerHTML = `<span class="mono">${s}<sub>2</sub></span> = ${terms.join(' + ')} = <b>${parseInt(s, 2)}</b>`;
+}
+$('#b4B2DBtn').onclick = b2d; $('#b4B2D').addEventListener('keydown', e => { if (e.key === 'Enter') b2d(); }); b2d();
+function signedTable() {
+  const n = +$('#b4Sign').value; $('#b4SignVal').textContent = n;
+  const a = Math.abs(n), mag = a.toString(2).padStart(7, '0');
+  let thuan, bu1, bu2;
+  if (n >= 0) { thuan = bu1 = bu2 = '0' + mag; }
+  else { thuan = '1' + mag; bu1 = '1' + mag.split('').map(c => c === '0' ? '1' : '0').join(''); bu2 = ((256 + n) & 255).toString(2).padStart(8, '0'); }
+  const show = s => `<span class="mono"><b style="color:var(--orange)">${s[0]}</b>${s.slice(1)}</span>`;
+  $('#b4SignTable').innerHTML = `<tr><th>Cách mã hoá</th><th>8 bit (bit đỏ là bit dấu)</th></tr>
+    <tr><td>Mã thuận (dấu – lượng)</td><td>${show(thuan)}</td></tr>
+    <tr><td>Mã bù 1 (mã đảo)</td><td>${show(bu1)}${n < 0 ? ' <span class="small">← đảo 7 bit lượng</span>' : ''}</td></tr>
+    <tr><td>Mã bù 2</td><td>${show(bu2)}${n < 0 ? ' <span class="small">← mã bù 1 cộng thêm 1</span>' : ''}</td></tr>`;
+}
+$('#b4Sign').oninput = signedTable; signedTable();
+function addBin(a, b) {
+  const L = Math.max(a.length, b.length) + 1; a = a.padStart(L, '0'); b = b.padStart(L, '0');
+  let carry = 0, res = '', carries = ' '.repeat(L).split('');
+  for (let i = L - 1; i >= 0; i--) { const s = +a[i] + +b[i] + carry; res = (s % 2) + res; carry = s >> 1; if (carry && i > 0) carries[i - 1] = '1'; }
+  return { res: res.replace(/^0+(?=.)/, ''), carries: carries.join('') };
+}
+function binCalc() {
+  const a = $('#b4A').value.trim(), b = $('#b4B').value.trim(), op = $('#b4Op').value, out = $('#b4CalcOut');
+  if (!/^[01]{1,16}$/.test(a) || !/^[01]{1,16}$/.test(b)) { out.innerHTML = '<div class="feedback error">Chỉ nhập số nhị phân (0, 1), tối đa 16 chữ số.</div>'; $('#b4CalcCheck').textContent = ''; return; }
+  const A = a.replace(/^0+(?=.)/, ''), B = b.replace(/^0+(?=.)/, '');
+  let html, resBin;
+  if (op === '+') {
+    const r = addBin(A, B); resBin = r.res; const W = Math.max(resBin.length, A.length, B.length) + 2;
+    html = `<div class="carry">${r.carries.replace(/^ +/, m => m).padStart(W)}</div><div>${A.padStart(W)}</div><div>+${B.padStart(W - 1)}</div><div class="rule"></div><div class="res">${resBin.padStart(W)}</div>`;
+    html = html.replace('<div class="carry">', '<div class="carry" title="Các số nhớ">');
+  } else {
+    const parts = B.split('').reverse().map((d, i) => d === '1' ? A + '0'.repeat(i) : '0'.repeat(A.length + i));
+    resBin = (parseInt(A, 2) * parseInt(B, 2)).toString(2); const W = Math.max(resBin.length, A.length + B.length) + 2;
+    html = `<div>${A.padStart(W)}</div><div>×${B.padStart(W - 1)}</div><div class="rule"></div>` +
+      parts.map((p, i) => `<div>${(i === parts.length - 1 && parts.length > 1 ? '+' : ' ')}${p.slice(0, p.length - i).padStart(W - 1 - i)}${' '.repeat(i)}</div>`).join('') +
+      `<div class="rule"></div><div class="res">${resBin.padStart(W)}</div>`;
+  }
+  out.innerHTML = `<div class="colcalc">${html}</div>`;
+  const dA = parseInt(A, 2), dB = parseInt(B, 2);
+  $('#b4CalcCheck').innerHTML = `Kiểm tra trong hệ thập phân: ${dA} ${op === '+' ? '+' : '×'} ${dB} = <b>${op === '+' ? dA + dB : dA * dB}</b> = ${resBin}<sub>2</sub> ✓`;
+}
+$('#b4CalcBtn').onclick = binCalc; binCalc();
+$('#b4ProcBtn').onclick = () => {
+  const a = Math.floor(Math.abs(+$('#b4Pa').value || 0)), b = Math.floor(Math.abs(+$('#b4Pb').value || 0)), op = $('#b4Pop').value;
+  const r = op === '+' ? a + b : a * b, cards = $$('.step-card', $('#b4ProcBtn').closest('.card'));
+  $('#b4P1').innerHTML = `${a} → <span class="mono">${a.toString(2)}</span><br>${b} → <span class="mono">${b.toString(2)}</span>`;
+  $('#b4P2').innerHTML = `<span class="mono">${a.toString(2)} ${op === '+' ? '+' : '×'} ${b.toString(2)} = ${r.toString(2)}</span>`;
+  $('#b4P3').innerHTML = `<span class="mono">${r.toString(2)}</span> → <b>${r}</b>`;
+  cards.forEach((c, i) => { c.classList.remove('on'); setTimeout(() => { cards.forEach((x, j) => x.classList.toggle('on', j === i)); }, i * 600); });
+};
+
+/* ================= BÀI 5 ================= */
+const W_ROWS = [['Đúng', 'Đúng', 'Đúng'], ['Đúng', 'Sai', 'Sai'], ['Sai', 'Đúng', 'Sai'], ['Sai', 'Sai', 'Sai']];
+$('#b5Weather tbody').innerHTML = W_ROWS.map((r, i) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td><select class="inp" data-i="${i}" aria-label="Dự báo dòng ${i + 1}"><option value="">?</option><option>Đúng</option><option>Sai</option></select></td></tr>`).join('');
+$('#b5WeatherBtn').onclick = () => {
+  let n = 0; $$('#b5Weather select').forEach(s => { const ok = s.value === W_ROWS[+s.dataset.i][2]; if (ok) n++; s.style.borderColor = ok ? '#267b45' : 'var(--red)'; });
+  const fb = $('#b5WeatherOut'); fb.className = 'feedback' + (n === 4 ? '' : ' error');
+  fb.innerHTML = n === 4 ? '✓ Chính xác! Chỉ khi <b>cả hai</b> mệnh đề "trời lạnh" và "có mưa" đều đúng thì dự báo mới đúng – đây chính là phép <b>AND</b>.' : `Đúng ${n}/4 dòng. Gợi ý: "lạnh <b>và</b> có mưa" chỉ đúng khi cả hai cùng xảy ra.`;
+};
+let P = 1, Q = 1;
+const LOG = (p, q) => [p & q, p | q, p ^ q, 1 - p];
+$('#b5Truth tbody').innerHTML = [[1, 1], [1, 0], [0, 1], [0, 0]].map(([p, q]) => `<tr data-r="${p}${q}"><td>${p}</td><td>${q}</td>${LOG(p, q).map(v => `<td>${v}</td>`).join('')}</tr>`).join('');
+function renderLogic() {
+  $('#b5p').textContent = P; $('#b5q').textContent = Q; $('#b5p').classList.toggle('on', !!P); $('#b5q').classList.toggle('on', !!Q);
+  const v = LOG(P, Q), names = ['p AND q', 'p OR q', 'p XOR q', 'NOT p'];
+  $('#b5Logic').innerHTML = v.map((x, i) => `<div class="${x ? 't' : 'f'}">${names[i]}<b>${x}</b></div>`).join('');
+  $$('#b5Truth tbody tr').forEach(r => r.classList.toggle('hl', r.dataset.r === `${P}${Q}`));
+}
+$('#b5p').onclick = () => { P = 1 - P; renderLogic(); }; $('#b5q').onclick = () => { Q = 1 - Q; renderLogic(); }; renderLogic();
+function bitOp() {
+  const a = $('#b5A').value.trim(), b = $('#b5B').value.trim(), op = $('#b5Op').value;
+  if (!/^[01]{8}$/.test(a) || !/^[01]{8}$/.test(b)) { $('#b5BitOut').innerHTML = '<div style="font-size:14px;color:var(--red)">Mỗi dãy gồm đúng 8 bit 0/1.</div>'; return; }
+  const r = a.split('').map((x, i) => { const p = +x, q = +b[i]; return op === 'AND' ? p & q : op === 'OR' ? p | q : p ^ q; }).join('');
+  $('#b5BitOut').innerHTML = `<div>${a.split('').join(' ')}</div><div>${op.padEnd(4)}${b.split('').join(' ')}</div><div class="rule"></div><div class="res">${r.split('').join(' ')}</div>`;
+}
+['#b5A', '#b5B', '#b5Op'].forEach(s => $(s).addEventListener('input', bitOp)); bitOp();
+let shape = 0;
+const SHAPES = [
+  { expr: 'p AND q, với p = (|x| ≤ 1), q = (|y| ≤ 1)', test: (x, y) => { const p = Math.abs(x) <= 1, q = Math.abs(y) <= 1; return { v: p && q, d: `p = ${+p}, q = ${+q} → p AND q = ${+(p && q)}` }; } },
+  { expr: '(x² + y² ≤ 1 AND y ≥ 0) OR (|x| ≤ 1 AND −1 ≤ y ≤ 0)', test: (x, y) => { const a = x * x + y * y <= 1 && y >= 0, b = Math.abs(x) <= 1 && y <= 0 && y >= -1; return { v: a || b, d: `Nửa tròn: ${+a}, Chữ nhật: ${+b} → OR = ${+(a || b)}` }; } }
+];
+function drawPlane(pt) {
+  const svg = $('#b5Plane');
+  const fill = shape === 0 ? '<rect x="-1" y="-1" width="2" height="2" fill="#c9d8c4"/>' : '<path d="M-1 0 A1 1 0 0 0 1 0 L1 -1 L-1 -1 Z" fill="#c9d8c4"/>';
+  let g = '';
+  for (let i = -1; i <= 1; i++) g += `<line x1="${i}" y1="-1.6" x2="${i}" y2="1.6" stroke="#eef2ec" stroke-width=".01"/><line x1="-1.6" y1="${i}" x2="1.6" y2="${i}" stroke="#eef2ec" stroke-width=".01"/>`;
+  svg.innerHTML = `<g transform="scale(1,-1)">${g}${fill}<line x1="-1.55" y1="0" x2="1.55" y2="0" stroke="#173e36" stroke-width=".015"/><line x1="0" y1="-1.55" x2="0" y2="1.55" stroke="#173e36" stroke-width=".015"/>
+    ${pt ? `<circle cx="${pt.x}" cy="${pt.y}" r=".05" fill="${pt.v ? '#267b45' : '#a72d35'}" stroke="#fff" stroke-width=".015"/>` : ''}</g>
+    <text x="1.45" y="-.06" font-size=".12" fill="#173e36">x</text><text x=".05" y="-1.45" font-size=".12" fill="#173e36">y</text>
+    <text x=".95" y=".15" font-size=".1" fill="#5c6f66">1</text><text x="-1.1" y=".15" font-size=".1" fill="#5c6f66">−1</text><text x=".05" y="-.95" font-size=".1" fill="#5c6f66">1</text><text x=".05" y="1.08" font-size=".1" fill="#5c6f66">−1</text>`;
+  $('#b5ShapeExpr').textContent = SHAPES[shape].expr;
+}
+$('#b5Plane').addEventListener('click', e => {
+  const svg = $('#b5Plane'), p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  const q = p.matrixTransform(svg.getScreenCTM().inverse()); const x = Math.round(q.x * 100) / 100, y = Math.round(-q.y * 100) / 100;
+  const r = SHAPES[shape].test(x, y); drawPlane({ x, y, v: r.v });
+  const fb = $('#b5PointOut'); fb.className = 'feedback' + (r.v ? '' : ' error');
+  fb.innerHTML = `Điểm (${x}; ${y}): ${r.d} → điểm <b>${r.v ? 'thuộc' : 'không thuộc'}</b> hình.`;
+});
+$$('#b5Shape .chip').forEach(c => c.onclick = () => { shape = +c.dataset.k; $$('#b5Shape .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); $('#b5PointOut').textContent = ''; drawPlane(); });
+drawPlane();
+$('#b5Py').oninput = () => { const v = parseFloat($('#b5Py').value); $('#b5PyOut').textContent = Number.isFinite(v) && v !== 0 ? 'True' : 'False'; $('#b5PyOut').style.color = Number.isFinite(v) && v !== 0 ? 'var(--green)' : 'var(--red)'; };
+$('#b5Py').oninput();
+const K = { s: [0, 0], p: [0, 0] };
+const sw = (x, y, closed, label) => `<g><circle cx="${x}" cy="${y}" r="4" fill="#173e36"/><circle cx="${x + 40}" cy="${y}" r="4" fill="#173e36"/>
+  <line x1="${x}" y1="${y}" x2="${x + 40}" y2="${y}" stroke="#173e36" stroke-width="4" stroke-linecap="round" transform="rotate(${closed ? 0 : -28} ${x} ${y})"/>
+  <text x="${x + 20}" y="${y + 24}" text-anchor="middle" font-size="14" font-weight="700" fill="#173e36">${label}</text></g>`;
+const lamp = (x, y, on) => `<g><circle cx="${x}" cy="${y}" r="20" fill="${on ? '#ffd84d' : '#eef0ea'}" stroke="#173e36" stroke-width="2.5"/>${on ? `<circle cx="${x}" cy="${y}" r="34" fill="#ffd84d" opacity=".3"/>` : ''}<path d="M${x - 8} ${y + 4} q8 -14 16 0" fill="none" stroke="#173e36" stroke-width="2"/></g>`;
+function drawCircuits() {
+  const [a, b] = K.s, on = a && b;
+  $('#b5Series').innerHTML = `<path d="M30 130 V40 H80 M120 40 H170 M210 40 H330 M370 40 H400 V130 H30" fill="none" stroke="#5c6f66" stroke-width="3"/>
+    <circle cx="30" cy="130" r="14" fill="#fff" stroke="#5c6f66" stroke-width="2"/><text x="30" y="135" text-anchor="middle" font-size="14">~</text>
+    ${sw(80, 40, a, 'K1')}${sw(170, 40, b, 'K2')}${lamp(350, 40, on)}`;
+  $('#b5SeriesOut').innerHTML = `Đèn = ${on ? 1 : 0}`;
+  const [c, d] = K.p, on2 = c || d;
+  $('#b5Parallel').innerHTML = `<path d="M30 140 V30 H140 M180 30 H230 V100 H180 M140 100 H110 V30 M230 65 H330 M370 65 H400 V140 H30" fill="none" stroke="#5c6f66" stroke-width="3"/>
+    <circle cx="30" cy="140" r="14" fill="#fff" stroke="#5c6f66" stroke-width="2"/><text x="30" y="145" text-anchor="middle" font-size="14">~</text>
+    ${sw(140, 30, c, 'K1')}${sw(140, 100, d, 'K2')}${lamp(350, 65, on2)}`;
+  $('#b5ParallelOut').innerHTML = `Đèn = ${on2 ? 1 : 0}`;
+  $$('.toggle[data-c]').forEach(t => { const v = K[t.dataset.c][+t.dataset.k]; t.classList.toggle('on', !!v); t.textContent = `K${+t.dataset.k + 1}: ${v}`; });
+}
+$$('.toggle[data-c]').forEach(t => t.onclick = () => { const arr = K[t.dataset.c], k = +t.dataset.k; arr[k] = 1 - arr[k]; drawCircuits(); });
+drawCircuits();
+
+/* ================= BÀI 6 ================= */
+const sig = t => 0.55 * Math.sin(2 * Math.PI * 1.3 * t + 0.4) + 0.3 * Math.sin(2 * Math.PI * 3.1 * t);
+function drawWave() {
+  const c = $('#b6Wave'), ctx = c.getContext('2d'), W = c.width, H = c.height, pad = 30;
+  const N = +$('#b6N').value, bits = +$('#b6Bits').value, L = 2 ** bits;
+  $('#b6NOut').textContent = N; $('#b6BitsOut').textContent = `${bits} bit = ${L} mức`;
+  ctx.clearRect(0, 0, W, H);
+  const X = t => pad + t * (W - 2 * pad), Y = v => H / 2 - v * (H / 2 - pad);
+  ctx.strokeStyle = '#eef2ec'; ctx.lineWidth = 1;
+  for (let i = 0; i < L && L <= 64; i++) { const v = -1 + 2 * i / (L - 1); ctx.beginPath(); ctx.moveTo(pad, Y(v)); ctx.lineTo(W - pad, Y(v)); ctx.stroke(); }
+  ctx.strokeStyle = '#173e36'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(pad, H / 2); ctx.lineTo(W - pad, H / 2); ctx.stroke();
+  ctx.fillStyle = '#5c6f66'; ctx.font = '12px Segoe UI'; ctx.fillText('Thời gian', W - pad - 52, H / 2 - 6); ctx.fillText('Biên độ', 4, 16);
+  ctx.strokeStyle = '#245d49'; ctx.lineWidth = 2.5; ctx.beginPath();
+  for (let i = 0; i <= 400; i++) { const t = i / 400; i ? ctx.lineTo(X(t), Y(sig(t))) : ctx.moveTo(X(t), Y(sig(t))); } ctx.stroke();
+  const q = v => Math.round((v + 1) / 2 * (L - 1)), deq = k => -1 + 2 * k / (L - 1);
+  const samples = []; let err = 0;
+  ctx.strokeStyle = '#c9502d'; ctx.lineWidth = 2.5; ctx.beginPath();
+  for (let i = 0; i < N; i++) {
+    const t0 = i / N, t1 = (i + 1) / N, k = q(sig(t0)); samples.push(k);
+    const y = Y(deq(k)); i ? ctx.lineTo(X(t0), y) : ctx.moveTo(X(t0), y); ctx.lineTo(X(t1), y);
+    for (let j = 0; j < 10; j++) { const t = t0 + (t1 - t0) * j / 10; err += Math.abs(sig(t) - deq(k)); }
+  }
+  ctx.stroke();
+  ctx.fillStyle = '#c9502d'; samples.forEach((k, i) => { ctx.beginPath(); ctx.arc(X(i / N), Y(sig(i / N)), 3.5, 0, 7); ctx.fill(); });
+  const meanErr = err / (N * 10) / 2 * 100;
+  $('#b6Stats').innerHTML = `<div class="stat">Số mẫu<b>${N}</b></div><div class="stat">Số mức<b>${L}</b></div><div class="stat">Dữ liệu cần lưu<b>${N} × ${bits} = ${N * bits} bit</b></div><div class="stat">Sai lệch trung bình<b>${meanErr.toFixed(1)}%</b></div>`;
+  $('#b6Samples').textContent = 'Giá trị mẫu: ' + samples.slice(0, 10).map(k => `${k}(${k.toString(2).padStart(bits, '0')})`).join(', ') + (N > 10 ? ', …' : '');
+}
+$('#b6N').oninput = drawWave; $('#b6Bits').oninput = drawWave; drawWave();
+function rateCalc() {
+  const r = +$('#b6Rate').value, s = +$('#b6Size').value, out = $('#b6RateOut');
+  if (!(r > 0 && s > 0)) { out.className = 'feedback error'; out.textContent = 'Nhập số dương.'; return; }
+  const sec = s * 1024 * 8 / r; out.className = 'feedback';
+  out.innerHTML = `${fmt(s)} MB = ${fmt(s * 1024 * 8)} Kb → thời lượng ≈ ${fmt(Math.round(sec))} giây ≈ <b>${fmt(Math.round(sec / 60 * 10) / 10)} phút</b>`;
+}
+$('#b6Rate').oninput = rateCalc; $('#b6Size').oninput = rateCalc; rateCalc();
+function rgb() {
+  const r = +$('#b6R').value, g = +$('#b6G').value, b = +$('#b6B').value;
+  $('#b6RV').textContent = r; $('#b6GV').textContent = g; $('#b6BV').textContent = b;
+  const sw = $('#b6Swatch'); sw.style.background = `rgb(${r},${g},${b})`; sw.style.color = (r * .299 + g * .587 + b * .114) > 140 ? '#173e36' : '#fff';
+  sw.textContent = `(${r}, ${g}, ${b})`;
+  $('#b6RGBbin').innerHTML = `24 bit: <span style="color:#c0392b">${bin8(r)}</span> <span style="color:#1f8a3b">${bin8(g)}</span> <span style="color:#1f5fbf">${bin8(b)}</span>`;
+}
+['#b6R', '#b6G', '#b6B'].forEach(s => $(s).oninput = rgb);
+$$('#b6Presets .chip').forEach(c => c.onclick = () => { const [r, g, b] = c.dataset.rgb.split(','); $('#b6R').value = r; $('#b6G').value = g; $('#b6B').value = b; rgb(); });
+rgb();
+function gray() {
+  const d = +$('#b6Depth').value, L = 2 ** d; $('#b6DepthOut').textContent = `${d} bit = ${L} mức`;
+  $('#b6Gray').innerHTML = Array.from({ length: L }, (_, i) => { const v = Math.round(i * 255 / (L - 1)); return `<span style="background:rgb(${v},${v},${v})"></span>`; }).join('');
+}
+$('#b6Depth').oninput = gray; gray();
+function imgCalc() {
+  const w = +$('#b6W').value, h = +$('#b6H').value, d = +$('#b6D').value, out = $('#b6ImgOut');
+  if (!(w > 0 && h > 0)) { out.className = 'feedback error'; out.textContent = 'Nhập kích thước dương.'; return; }
+  const bytes = w * h * d / 8; out.className = 'feedback';
+  out.innerHTML = `${fmt(w)} × ${fmt(h)} = ${fmt(w * h)} điểm ảnh × ${d} bit = ${fmt(w * h * d)} bit = ${fmt(bytes)} byte ≈ <b>${fmt(Math.round(bytes / 1048576 * 100) / 100)} MB</b> (ảnh bitmap chưa nén)`;
+}
+['#b6W', '#b6H', '#b6D'].forEach(s => $(s).addEventListener('input', imgCalc)); imgCalc();
+
+/* ================= BÀI 7 ================= */
+$$('#b7Flip .flip').forEach(f => f.onclick = () => f.classList.toggle('on'));
+const PART = {
+  power: ['Nút khoá', 'Dùng để bật máy hoặc tắt màn hình. Nhấn lần nữa để bật lại màn hình.'],
+  volup: ['Nút tăng âm lượng', 'Tăng âm lượng. Một số máy có thêm nút bật/tắt âm thanh.'],
+  voldown: ['Nút giảm âm lượng', 'Giảm âm lượng.'],
+  status: ['Thanh trạng thái', 'Hiển thị tình trạng kết nối (sóng, wifi), thời gian hiện tại, tỉ lệ % pin còn lại…'],
+  app: ['Biểu tượng ứng dụng', 'Các ứng dụng (app) do nhà sản xuất cài sẵn hoặc người dùng cài đều được liệt kê. Khi màn hình hết chỗ sẽ có thêm các trang mới.'],
+  dock: ['Thanh truy cập nhanh', 'Chứa các ứng dụng hay dùng, được lặp lại ở cuối tất cả các trang của màn hình chính.'],
+  home: ['Nút Home (thanh điều hướng)', 'Trở về màn hình chính từ bất kì ứng dụng nào.'],
+  back: ['Nút Quay lại – Back (thanh điều hướng)', 'Quay lại màn hình/thao tác trước đó.'],
+  overview: ['Nút Tổng quan – Overview (thanh điều hướng)', 'Hiển thị danh sách tất cả các ứng dụng đang chạy.']
+};
+let volTimer, screenOn = true, vol = 5, openApp = null, recent = [];
+const ov = $('#pOverlay');
+function showOverlay(html) { ov.innerHTML = html; ov.classList.add('show'); }
+function hideOverlay() { ov.classList.remove('show'); }
+function info(part, extra) { const p = PART[part]; $('#pInfo').innerHTML = `<b>${p[0]}</b><br>${p[1]}${extra ? '<br><span class="small">' + extra + '</span>' : ''}`; }
+let chalTarget = null, chalScore = 0, chalCount = 0;
+const CHAL = ['power', 'volup', 'voldown', 'status', 'dock', 'home', 'back', 'overview', 'app'];
+function nextChal() { chalTarget = CHAL[Math.floor(Math.random() * CHAL.length)]; $('#pChallenge').innerHTML = `Hãy nhấn vào <b>${PART[chalTarget][0]}</b>.`; }
+$('#pChallengeBtn').onclick = () => { chalScore = 0; chalCount = 0; $('#pScore').textContent = ''; nextChal(); $('#pChallengeBtn').textContent = 'Chơi lại'; };
+$$('#phone [data-part]').forEach(el => el.addEventListener('click', () => {
+  const part = el.dataset.part;
+  el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 400);
+  if (chalTarget) {
+    chalCount++; if (part === chalTarget) chalScore++;
+    $('#pScore').textContent = `${part === chalTarget ? '✓ Đúng!' : '✗ Chưa đúng – đó là ' + PART[part][0]}  ·  Điểm: ${chalScore}/${chalCount}`;
+    if (chalCount >= 6) { $('#pChallenge').innerHTML = `<b>Hoàn thành!</b> Em đúng ${chalScore}/6 lần.`; chalTarget = null; } else nextChal();
+  }
+  if (part === 'power') { screenOn = !screenOn; $('#pScreen').classList.toggle('off', !screenOn); info(part, screenOn ? 'Màn hình đã bật.' : 'Màn hình đã tắt.'); return; }
+  if (!screenOn) { $('#pInfo').innerHTML = 'Màn hình đang tắt. Hãy nhấn <b>nút khoá</b> để bật.'; return; }
+  if (part === 'volup' || part === 'voldown') {
+    vol = Math.max(0, Math.min(10, vol + (part === 'volup' ? 1 : -1))); $('#pVolLvl').style.height = vol * 10 + '%'; $('#pVol').classList.add('show');
+    clearTimeout(volTimer); volTimer = setTimeout(() => $('#pVol').classList.remove('show'), 1200); info(part, 'Âm lượng: ' + vol + '/10'); return;
+  }
+  if (part === 'app' || part === 'dock') {
+    openApp = el.dataset.app; recent = [openApp, ...recent.filter(a => a !== openApp)].slice(0, 4);
+    showOverlay(`<b style="font-size:16px">${openApp}</b><p class="small">Ứng dụng đang mở.<br>Dùng nút Home hoặc Quay lại để thoát.</p>`); info(part, 'Đã mở: ' + openApp); return;
+  }
+  if (part === 'home') { hideOverlay(); openApp = null; info(part); return; }
+  if (part === 'back') { if (ov.classList.contains('show')) { hideOverlay(); info(part, 'Đã thoát khỏi màn hình đang mở.'); } else info(part, 'Đang ở màn hình chính.'); openApp = null; return; }
+  if (part === 'overview') { showOverlay(`<b>Ứng dụng đang chạy</b><div style="margin-top:8px">${recent.length ? recent.map(a => `<div style="background:#fff;border:1px solid #d9e2d8;border-radius:8px;padding:6px 10px;margin:5px 0">${a}</div>`).join('') : '<p class="small">Chưa có ứng dụng nào.</p>'}</div>`); info(part); return; }
+  info(part);
+}));
+const tick = () => { const t = new Date().toTimeString().slice(0, 5); $('#pTime').textContent = t; $('#pBig').textContent = t; };
+tick(); setInterval(tick, 15000);
+
+/* File manager */
+const FS = { name: 'root', kids: [
+  { name: 'Bộ nhớ trong', store: '105 GB / 512 GB', kids: [
+    { name: 'com.facebook.orca', kids: [] },
+    { name: 'DCIM', kids: [
+      { name: 'Camera', kids: [
+        { name: '2020-07-28 00-42-30.png', size: '696 KB', date: '28/07/2020 00:42' },
+        { name: '20191003_093329.jpg', size: '2,97 MB', date: '03/10/2019 09:33' },
+        { name: '20191003_093336.jpg', size: '2,70 MB', date: '03/10/2019 09:33' }
+      ] },
+      { name: 'Facebook', kids: [{ name: 'FB_IMG_1582.jpg', size: '180 KB', date: '28/02/2020 21:00' }] },
+      { name: 'Screenshots', kids: [{ name: 'Screenshot_0310.png', size: '420 KB', date: '10/03/2020 10:11' }] }
+    ] },
+    { name: 'Documents', kids: [] },
+    { name: 'Download', kids: [{ name: 'Tin-hoc-10.pdf', size: '5,2 MB', date: '03/09/2022 14:21' }] }
+  ] },
+  { name: 'Thẻ nhớ SD', store: 'Chưa gắn', kids: [] },
+  { name: 'OneDrive', store: '4,97 GB trống', kids: [{ name: 'Ảnh', kids: [] }] },
+  { name: 'Google Drive', store: '15 GB', kids: [] }
+] };
+let path = [FS], sel = new Set(), clip = null;
+const cur = () => path[path.length - 1];
+const isDir = n => Array.isArray(n.kids);
+function fmRender() {
+  const node = cur();
+  $('#fmCrumb').innerHTML = path.length === 1 ? '<b>Lưu trữ</b>' : path.slice(1).map(n => `<span>${n.name}</span>`).join(' ▸ ');
+  $('#fmList').innerHTML = node.kids.length ? node.kids.map((k, i) => {
+    const dir = isDir(k), cls = path.length === 1 ? 'store' : dir ? 'folder' : 'img';
+    const sub = path.length === 1 ? k.store : dir ? `${k.kids.length} mục` : `${k.date} · ${k.size}`;
+    return `<div class="fm-row" data-i="${i}">${path.length > 1 ? `<input type="checkbox" data-i="${i}" ${sel.has(k) ? 'checked' : ''} aria-label="Chọn ${k.name}">` : ''}<span class="ico ${cls}">${cls === 'store' ? '▤' : dir ? '▰' : '▧'}</span><span class="meta"><b>${k.name}</b><small>${sub}</small></span></div>`;
+  }).join('') : '<p class="small" style="padding:14px">Thư mục trống.</p>';
+  $$('#fmList .fm-row').forEach(r => r.addEventListener('click', e => {
+    const k = node.kids[+r.dataset.i];
+    if (e.target.matches('input')) { e.target.checked ? sel.add(k) : sel.delete(k); fmBar(); return; }
+    if (isDir(k)) { path.push(k); sel.clear(); fmRender(); fmMsg(`Đã mở "${k.name}".`); }
+    else fmMsg(`<b>${k.name}</b> · ${k.size} · chụp ${k.date}`);
+  }));
+  $('#fmBack').disabled = path.length === 1; fmBar();
+}
+function fmBar() {
+  const has = sel.size > 0;
+  ['#fmMove', '#fmCopy', '#fmShare', '#fmDel'].forEach(s => $(s).disabled = !has || path.length === 1);
+  $('#fmPaste').disabled = !clip || path.length === 1;
+}
+const fmMsg = h => $('#fmMsg').innerHTML = h;
+$('#fmBack').onclick = () => { if (path.length > 1) { path.pop(); sel.clear(); fmRender(); } };
+$('#fmDel').onclick = () => { const n = sel.size; cur().kids = cur().kids.filter(k => !sel.has(k)); sel.clear(); fmRender(); fmMsg(`Đã xoá ${n} mục.`); };
+$('#fmCopy').onclick = () => { clip = { items: [...sel].map(k => JSON.parse(JSON.stringify(k))), from: null }; sel.clear(); fmRender(); fmMsg('Đã sao chép. Mở thư mục đích rồi nhấn <b>Dán vào đây</b>.'); };
+$('#fmMove').onclick = () => { clip = { items: [...sel], from: cur() }; sel.clear(); fmRender(); fmMsg('Đã chọn để di chuyển. Mở thư mục đích rồi nhấn <b>Dán vào đây</b>.'); };
+$('#fmPaste').onclick = () => {
+  if (!clip) return;
+  if (clip.from) { if (clip.from === cur()) { fmMsg('Đây là thư mục gốc của tệp, hãy chọn thư mục khác.'); return; } clip.from.kids = clip.from.kids.filter(k => !clip.items.includes(k)); }
+  cur().kids.push(...clip.items); fmMsg(`Đã ${clip.from ? 'di chuyển' : 'dán'} ${clip.items.length} mục vào "${cur().name}".`); clip = null; fmRender();
+};
+$('#fmShare').onclick = () => { fmMsg(`Chia sẻ ${sel.size} mục qua: Zalo · Gmail · Bluetooth · Google Drive (mô phỏng).`); };
+$('#fmShot').onclick = () => {
+  const cam = FS.kids[0].kids[1].kids[0], d = new Date(), pad = x => String(x).padStart(2, '0');
+  cam.kids.push({ name: `IMG_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.jpg`, size: (2 + Math.random()).toFixed(2).replace('.', ',') + ' MB', date: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}` });
+  toast('📷 Đã chụp ảnh! Ảnh được lưu trong Bộ nhớ trong › DCIM › Camera.'); fmRender();
+};
+fmRender();
+const CK = 'th10-cd1-b7check', ckSaved = store.get(CK, []);
+$$('#b7Check input').forEach((c, i) => { c.checked = !!ckSaved[i]; c.onchange = () => { const v = $$('#b7Check input').map(x => x.checked); store.set(CK, v); ckOut(); }; });
+function ckOut() { const n = $$('#b7Check input').filter(x => x.checked).length, t = $$('#b7Check input').length; $('#b7CheckOut').textContent = `Đã hoàn thành ${n}/${t} nhiệm vụ.` + (n === t ? ' Xuất sắc!' : ''); }
+ckOut();
+
+/* ================= ÔN TẬP ================= */
+const QUIZ = [
+  ['Phát biểu nào đúng về dữ liệu và thông tin?', ['Dữ liệu và thông tin là một', 'Thông tin là ý nghĩa của dữ liệu', 'Một dữ liệu chỉ mang một thông tin', 'Thông tin không cần dữ liệu'], 1, 'Thông tin là ý nghĩa của dữ liệu; chúng có tính độc lập tương đối.'],
+  ['Đơn vị dữ liệu nhỏ nhất mà máy tính truy cập được là', ['bit', 'Byte', 'KB', 'Word'], 1, 'Máy tính truy cập dữ liệu theo nhóm bit; byte (8 bit) là đơn vị nhỏ nhất máy tính truy cập được.'],
+  ['1 GB bằng bao nhiêu KB?', ['1000 KB', '1024 KB', '1 048 576 KB', '1 073 741 824 KB'], 2, '1 GB = 1024 MB = 1024 × 1024 KB = 1 048 576 KB.'],
+  ['Thiết bị nào là thiết bị số?', ['Đồng hồ cơ', 'Đĩa hát than', 'Thẻ nhớ', 'Nhiệt kế thuỷ ngân'], 2, 'Thẻ nhớ lưu trữ dữ liệu số.'],
+  ['Thiết bị thông minh có đặc điểm nào?', ['Chỉ hoạt động khi con người điều khiển từng bước', 'Hoạt động tự chủ và có khả năng kết nối trao đổi dữ liệu', 'Không cần phần mềm', 'Luôn có màn hình cảm ứng'], 1, 'Thiết bị thông minh hoạt động tự chủ, tự thích ứng và kết nối với thiết bị khác.'],
+  ['Thiết bị thông minh đóng vai trò chủ chốt trong hệ thống nào của CMCN 4.0?', ['Máy hơi nước', 'Dây chuyền điện năng', 'IoT (kết nối vạn vật)', 'Telex'], 2, 'Thiết bị thông minh là thành phần chủ chốt của IoT.'],
+  ['Ngôn ngữ lập trình bậc cao đầu tiên được công bố chính thức năm 1957 là', ['Python', 'Pascal', 'C', 'FORTRAN'], 3, 'FORTRAN (1957).'],
+  ['Bảng mã ASCII mở rộng dùng bao nhiêu bit cho một kí tự?', ['7 bit', '8 bit', '16 bit', '32 bit'], 1, 'ASCII gốc 7 bit (128 kí tự), mở rộng 8 bit (256 kí tự).'],
+  ['Theo UTF-8, mỗi kí tự tiếng Việt được biểu diễn bởi', ['1 byte', '2 byte', '4 byte', 'Từ 1 đến 3 byte'], 3, 'Chữ không dấu 1 byte; chữ có dấu 2 hoặc 3 byte. Thử công cụ đếm byte ở Bài 3!'],
+  ['Số căn cước công dân nên được lưu ở kiểu dữ liệu', ['Số thực', 'Số nguyên', 'Văn bản', 'Lôgic'], 2, 'Dùng để định danh, tra cứu – không tính toán.'],
+  ['Số 25 trong hệ nhị phân là', ['11001', '10011', '11010', '10101'], 0, '25 = 16 + 8 + 1 = 11001₂.'],
+  ['Số nhị phân 101010 bằng bao nhiêu trong hệ thập phân?', ['40', '42', '44', '21'], 1, '32 + 8 + 2 = 42.'],
+  ['Kết quả 1011 + 110 trong hệ nhị phân là', ['10001', '10101', '1111', '11001'], 0, '11 + 6 = 17 = 10001₂.'],
+  ['Mã bù 2 (8 bit) của −1 là', ['10000001', '11111110', '11111111', '00000001'], 2, 'Mã thuận 10000001 → bù 1: 11111110 → cộng 1: 11111111.'],
+  ['p XOR q đúng khi', ['p, q cùng đúng', 'p, q cùng sai', 'p, q có giá trị khác nhau', 'ít nhất một trong p, q đúng'], 2, 'XOR là cộng loại trừ.'],
+  ['Giá trị của NOT(1 AND 0) OR 0 là', ['0', '1', 'Không xác định', '10'], 1, '1 AND 0 = 0 → NOT 0 = 1 → 1 OR 0 = 1.'],
+  ['Hai công tắc mắc nối tiếp điều khiển một bóng đèn tương ứng với phép toán', ['AND', 'OR', 'NOT', 'XOR'], 0, 'Đèn chỉ sáng khi cả hai công tắc cùng đóng.'],
+  ['Khi số hoá âm thanh, giảm chu kì lấy mẫu thì', ['Âm thanh kém trung thực, tệp nhỏ hơn', 'Âm thanh trung thực hơn, tệp lớn hơn', 'Không thay đổi', 'Tệp nhỏ hơn và trung thực hơn'], 1, 'Nhiều mẫu hơn → trung thực hơn nhưng cần nhiều không gian lưu trữ.'],
+  ['Ảnh màu RGB 24 bit có thể biểu diễn khoảng bao nhiêu màu?', ['256', '65 536', '16,7 triệu', '4 tỉ'], 2, '256³ = 16 777 216.'],
+  ['Kết nối nào không phổ biến trên các PDA hiện nay?', ['Wifi', 'Bluetooth', 'Hồng ngoại', 'USB'], 2, 'Hồng ngoại hầu như không còn được dùng.']
+];
+const QKEY = 'th10-cd1-quiz';
+let savedAns = store.get(QKEY, []);
+const qWrap = $('#quizWrap');
+QUIZ.forEach((q, i) => {
+  const fs = document.createElement('fieldset'); fs.className = 'quiz-item';
+  fs.innerHTML = `<legend>Câu ${i + 1}. ${q[0]}</legend>`;
+  q[1].forEach((opt, j) => {
+    const lbl = document.createElement('label'); lbl.className = 'q-opt';
+    const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'q' + i; inp.value = j;
+    if (savedAns[i] === j) inp.checked = true;
+    inp.onchange = () => { savedAns[i] = j; store.set(QKEY, savedAns); };
+    lbl.append(inp, document.createTextNode(`${'ABCD'[j]}. ${opt}`)); fs.appendChild(lbl);
+  });
+  const fb = document.createElement('div'); fb.className = 'feedback'; fb.id = 'qfb-' + i; fs.appendChild(fb);
+  qWrap.appendChild(fs);
+});
+$('#gradeBtn').onclick = () => {
+  let ok = 0;
+  QUIZ.forEach((q, i) => {
+    const pick = savedAns[i], good = pick === q[2]; if (good) ok++;
+    const fb = $('#qfb-' + i);
+    fb.textContent = `${good ? '✓ Chính xác!' : pick === undefined || pick === null ? '✗ Chưa chọn đáp án.' : '✗ Chưa đúng.'} Đáp án: ${'ABCD'[q[2]]}. ${q[3]}`;
+    fb.classList.toggle('error', !good);
+  });
+  $('#quizScore').textContent = `Kết quả: ${ok}/${QUIZ.length} câu đúng — ${Math.round(ok / QUIZ.length * 100) / 10} điểm`;
+  if (ok === QUIZ.length && !done.includes('on-tap')) { done.push('on-tap'); store.set(DONE_KEY, done); refreshDone(); }
+};
+$('#resetQuizBtn').onclick = () => {
+  savedAns = []; store.set(QKEY, []);
+  $$('#quizWrap input[type=radio]').forEach(i => i.checked = false);
+  QUIZ.forEach((_, i) => { const f = $('#qfb-' + i); f.textContent = ''; f.classList.remove('error'); });
+  $('#quizScore').textContent = '';
+};
+</script>
+</body>
+</html>

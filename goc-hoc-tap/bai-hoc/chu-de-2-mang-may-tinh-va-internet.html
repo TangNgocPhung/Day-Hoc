@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e36">
+<meta name="description" content="Tin học 10 - Chủ đề 2: Mạng máy tính và Internet. Bài giảng tương tác Bài 8, 9, 10: mạng LAN và Internet, điện toán đám mây, IoT, an toàn trên không gian mạng, phần mềm độc hại, khai thác tài nguyên trên Internet.">
+<title>Chủ đề 2 · Mạng máy tính và Internet | Tin học 10</title>
+<style>
+:root{
+  --bg:#f5f5ef;--paper:#ffffff;--ink:#173e36;--text:#283b36;--muted:#5c6f66;
+  --line:#d9e2d8;--accent:#dcf68a;--green:#245d49;--soft:#edf3ea;--warm:#fff3d6;
+  --orange:#c9502d;--blue:#2a6592;--red:#a72d35;--gold:#f3c84d;--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.65 'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+a{color:inherit}
+.shell{max-width:1220px;margin:auto;padding:0 28px}
+.top{position:sticky;top:0;z-index:20;background:rgba(245,245,239,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:16px;min-height:72px}
+.brand{font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.brand b{display:inline-grid;place-items:center;background:var(--ink);color:var(--accent);width:40px;height:36px;border-radius:10px;font-size:14px}
+.nav{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.nav a{padding:7px 11px;text-decoration:none;font-size:13.5px;font-weight:700;border-radius:9px;color:var(--ink);white-space:nowrap}
+.nav a:hover{background:var(--soft)}
+.nav a.cur{background:var(--ink);color:var(--accent)}
+.nav a.done:not(.cur)::after{content:" ✓";color:var(--green)}
+.tools{display:flex;gap:7px}
+.icon-btn{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--ink)}
+.icon-btn:hover{border-color:var(--green);background:var(--soft)}
+.crumb{font-size:13.5px;margin:18px 0 0;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumb a{text-decoration:none;font-weight:600;color:var(--green)}
+.crumb a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:26px 0 30px}
+.eyebrow{font-size:12px;letter-spacing:1.8px;font-weight:800;color:var(--orange);text-transform:uppercase}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.1;letter-spacing:-1.6px;margin:14px 0 16px;color:var(--ink)}
+h1 em{font-style:normal;background:var(--accent);padding:0 8px;border-radius:10px}
+.lead{font-size:17.5px;color:var(--muted);max-width:560px;margin:0 0 18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:11px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;transition:transform .15s,background .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px);background:#265646}
+.btn.light{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.light:hover:not(:disabled){background:var(--soft);border-color:var(--green)}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.lime{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.lesson-map{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lesson-map a{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;transition:border-color .15s,transform .15s}
+.lesson-map a:hover{border-color:var(--green);transform:translateY(-2px)}
+.lesson-map a b{flex-shrink:0;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--ink);color:var(--accent);font-size:15px}
+.lesson-map a span{font-size:14px;font-weight:700;color:var(--ink);line-height:1.35}
+.lesson-map a small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.lesson-map a.done b{background:var(--accent);color:var(--ink)}
+.lesson-map a.wide-link{grid-column:1/-1;background:var(--warm);border-color:#ebd6a4}
+section{margin-bottom:52px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.kicker{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kicker b{background:var(--ink);color:var(--accent);min-width:28px;height:28px;padding:0 6px;border-radius:8px;display:inline-grid;place-items:center;letter-spacing:0}
+h2{font-size:clamp(25px,3vw,33px);line-height:1.22;letter-spacing:-.7px;color:var(--ink);margin:8px 0 0}
+h3{font-size:19.5px;line-height:1.35;color:var(--ink);margin:0 0 11px}
+h4{font-size:16px;color:var(--ink);margin:14px 0 8px}
+p{margin:0 0 13px}
+ul.clean{margin:6px 0 12px;padding-left:20px}
+ul.clean li{margin:4px 0}
+.tag{font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--ink);white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+.wide{grid-column:1/-1}
+.stack>*+*{margin-top:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}
+.card.tint{background:var(--soft)}
+.card.warm{background:var(--warm);border-color:#ebd6a4}
+.card.dark{background:var(--ink);color:#dfece4;border-color:var(--ink)}
+.card.dark h3,.card.dark h4{color:var(--accent)}
+.intro{color:var(--muted);font-size:15px}
+.small{font-size:13px;color:var(--muted)}
+.mono{font-family:Consolas,'IBM Plex Mono',monospace}
+.callout{background:#e8f1e9;border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.callout.remember{background:#fff8e1;border-left:4px dashed #d69d1e;border-radius:12px;border-top:1px dashed #e2bd62;border-right:1px dashed #e2bd62;border-bottom:1px dashed #e2bd62}
+.callout.remember::before{content:"GHI NHỚ";display:block;font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:#a3740f;margin-bottom:4px}
+.callout.remember ul{margin:0;padding-left:20px}
+.callout.activity{background:#fff5eb;border-left:4px solid var(--orange)}
+.act-badge{display:inline-block;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:3px 9px;border-radius:6px;margin-bottom:8px}
+.act-badge.green{background:var(--green)}
+.act-badge.blue{background:var(--blue)}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--ink);font-weight:700}
+tr.hl td{background:#fff3c4}
+code{font-family:Consolas,monospace;font-size:.92em;background:#ebf1e8;padding:2px 6px;border-radius:6px;color:var(--ink)}
+.feedback{margin-top:12px;padding:12px 15px;border-radius:11px;background:#e6f2e8;border-left:4px solid var(--green);font-size:14.5px}
+.feedback.error{background:#fff0eb;border-left-color:var(--red);color:#8f252c}
+.feedback:empty{display:none}
+.choices{display:grid;gap:9px;margin-top:10px}
+.choices.two{grid-template-columns:1fr 1fr}
+.choice-btn{text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-size:15px;font-weight:500}
+.choice-btn:hover{border-color:var(--green);background:var(--soft)}
+.choice-btn.right{border:2px solid #267b45;background:#e4f5e9;font-weight:600}
+.choice-btn.wrong{border:2px solid var(--red);background:#ffefec}
+.mcq{margin:14px 0}
+.mcq .q{font-weight:700;color:var(--ink);margin-bottom:4px}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:11px}
+summary{cursor:pointer;font-weight:700;color:var(--green);font-size:14.5px}
+details>div{margin-top:10px;font-size:15px}
+.qa-list{counter-reset:qa;list-style:none;padding:0;margin:0}
+.qa-list>li{counter-increment:qa;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 52px;margin-bottom:12px;position:relative}
+.qa-list>li::before{content:counter(qa);position:absolute;left:14px;top:13px;width:27px;height:27px;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:800;display:grid;place-items:center;font-size:14px}
+.qa-list>li details{margin-top:8px}
+
+/* Lesson head */
+.lesson[hidden]{display:none}
+.lesson-head{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;background:var(--ink);color:#dfece4;border-radius:24px;padding:28px 30px;margin:8px 0 38px;box-shadow:0 12px 0 #dfe6d9}
+.lesson-head .eyebrow{color:var(--accent)}
+.lesson-head h2{color:#fff;font-size:clamp(28px,3.6vw,42px);margin:10px 0 12px}
+.lesson-head p{color:#c7dccf}
+.lesson-head .goals-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px}
+.lesson-head .goals-box b{color:var(--accent);font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+.lesson-head ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+.lesson-head li{margin:5px 0}
+.warmup{background:var(--warm);color:var(--text);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
+.warmup b{color:var(--orange)}
+.lesson-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:10px}
+.done-btn.on{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+
+/* Sorter */
+.s-item{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:8px 0;flex-wrap:wrap}
+.s-label{font-weight:600;color:var(--ink)}
+.s-btns{display:flex;gap:6px;flex-wrap:wrap}
+.s-btns button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600}
+.s-btns button:hover{border-color:var(--green)}
+.s-btns button.pick{background:var(--ink);color:#fff;border-color:var(--ink)}
+.s-item.ok{border-color:#267b45;background:#eef8f0}
+.s-item.no{border-color:var(--red);background:#fff4f1}
+.s-why{flex-basis:100%;font-size:13.5px;color:var(--muted)}
+.s-why:empty{display:none}
+.s-score{margin-top:6px;font-weight:700;color:var(--green)}
+
+/* Numeric answer */
+.numq{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.numq input,.inp{padding:8px 10px;border:1px solid #c1cec0;border-radius:9px;background:#fff;min-width:0}
+.numq input{width:170px}
+.numq .feedback{flex-basis:100%;margin-top:4px}
+
+/* Widgets */
+.pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.step-card{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:14px;text-align:left;color:var(--text);transition:all .2s;position:relative}
+.step-card b{display:block;color:var(--ink);font-size:15.5px}
+.step-card small{color:var(--muted);font-size:13px}
+.step-card.on{border-color:var(--orange);background:#fff5eb;transform:translateY(-3px);box-shadow:0 6px 0 #f1dcc9}
+.step-card .num{position:absolute;top:10px;right:12px;font-weight:800;color:var(--orange)}
+.sim-out{background:#f4f7f1;border:1px dashed #b9c8b7;border-radius:14px;padding:14px;min-height:60px;font-size:15px}
+.big-data{font-size:54px;font-weight:800;color:var(--ink);text-align:center;letter-spacing:-1px;line-height:1.1;margin:10px 0}
+.ctx-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.ctx-btns button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.info-out{text-align:center;font-size:20px;font-weight:700;color:var(--green);min-height:34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.unit-table td:last-child{font-family:Consolas,monospace;text-align:right}
+.unit-table tr.src td{background:#fff3c4;font-weight:700}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0;position:relative}
+.timeline::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:3px;background:var(--line)}
+.tl-node{position:relative;background:none;border:none;text-align:center;padding:0;color:var(--ink)}
+.tl-node i{display:block;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:var(--paper);border:3px solid var(--line);font-style:normal;font-weight:800;line-height:38px;position:relative;z-index:1}
+.tl-node span{font-size:13px;font-weight:700;display:block}
+.tl-node small{font-size:12px;color:var(--muted)}
+.tl-node[aria-pressed=true] i{background:var(--orange);border-color:var(--orange);color:#fff}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13.5px;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--green)}
+.bar{display:flex;height:42px;border-radius:12px;overflow:hidden;margin:10px 0;font-size:13px;font-weight:700}
+.bar div{display:grid;place-items:center;color:#fff;padding:0 8px;text-align:center;line-height:1.2}
+.order-items{display:flex;gap:8px;flex-wrap:wrap}
+.order-items button{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:9px 12px;font-size:14px;color:var(--ink);font-weight:600;text-align:left}
+.order-items button[disabled]{opacity:.45}
+.order-seq{display:grid;gap:7px;margin-top:12px}
+.order-seq div{padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14.5px}
+.order-seq div.ok{background:#e4f5e9;border-left:4px solid #267b45}
+.order-seq div.no{background:#ffefec;border-left:4px solid var(--red)}
+.ascii-out td,.ascii-out th{font-size:14px}
+.utf-view{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.utf-view span{display:inline-flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 6px;border-radius:8px;font-weight:700;font-size:17px;line-height:1.2}
+.utf-view small{font-size:10.5px;font-weight:700}
+.b1{background:#e4f5e9;color:#1d6a3b}.b2{background:#fff3c4;color:#8a5d00}.b3{background:#ffe1d6;color:#9a3412}.b4{background:#e7e0ff;color:#4c2fa0}
+.alpha{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.alpha span{width:34px;height:36px;display:grid;place-items:center;border-radius:8px;font-weight:800;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.alpha span.vn{background:var(--accent);border-color:var(--green)}
+.alpha span.en{background:#e7eef7;border-color:#9cb4d0}
+.bits{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.bit{width:62px;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 0;text-align:center;color:var(--ink)}
+.bit b{display:block;font-size:24px;font-family:Consolas,monospace}
+.bit small{font-size:11.5px;color:var(--muted)}
+.bit.on{background:var(--ink);border-color:var(--ink);color:var(--accent)}
+.bit.on small{color:#b9d1c5}
+.div-table{font-family:Consolas,monospace;font-size:14.5px}
+.div-table td{padding:5px 12px}
+.div-table td.r{color:var(--orange);font-weight:800}
+.colcalc{font-family:Consolas,monospace;font-size:19px;line-height:1.45;display:inline-block;background:#fbfcf8;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:10px 0}
+.colcalc div{white-space:pre;text-align:right}
+.colcalc .carry{color:var(--orange);font-size:14px}
+.colcalc .rule{border-top:2px solid var(--ink);margin:2px 0}
+.colcalc .res{font-weight:800;color:var(--green)}
+.toggle{min-width:54px;border:2px solid var(--line);background:var(--paper);border-radius:11px;padding:7px 10px;font-weight:800;color:var(--ink)}
+.toggle.on{background:var(--green);border-color:var(--green);color:#fff}
+.logic-out{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.logic-out div{background:var(--soft);border-radius:12px;padding:10px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.logic-out div b{display:block;font-size:26px;font-family:Consolas,monospace}
+.logic-out div.t b{color:var(--green)}.logic-out div.f b{color:var(--red)}
+.plane{width:100%;max-width:360px;display:block;margin:auto;background:#fff;border:1px solid var(--line);border-radius:14px;cursor:crosshair;touch-action:manipulation}
+.circuit{width:100%;max-width:430px;display:block;background:#fff;border:1px solid var(--line);border-radius:14px}
+.wave{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:14px}
+.slider-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:600}
+.slider-row input[type=range]{flex:1;min-width:140px;accent-color:var(--green)}
+.swatch-big{height:130px;border-radius:16px;border:1px solid var(--line);display:grid;place-items:center;font:700 15px Consolas,monospace}
+.gray-strip{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:10px 0}
+.gray-strip span{flex:1}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);font-weight:600}
+.stat b{display:block;font-size:18px;color:var(--ink)}
+.flip{perspective:900px;border:none;background:none;padding:0;text-align:left;min-height:130px}
+.flip-in{position:relative;width:100%;height:100%;min-height:130px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.flip-f{background:var(--paper);align-items:center;text-align:center;font-weight:700;color:var(--ink)}
+.flip-f .ico{font-size:38px;line-height:1.1}
+.flip-b{background:var(--ink);color:#dfece4;transform:rotateY(180deg);font-size:14px}
+.flip-b b{color:var(--accent)}
+
+/* Phone simulator */
+.phone-lab{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+.phone{position:relative;width:250px;height:500px;margin:0 22px}
+.phone-body{position:absolute;inset:0;background:#20302b;border-radius:38px;padding:12px;box-shadow:0 10px 0 #cfd9cc}
+.screen{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#2c6b5a,#163a32 60%,#0f2a24);color:#fff;transition:filter .3s}
+.screen.off{filter:brightness(0)}
+.side-btn{position:absolute;width:9px;background:#3b4f48;border:none;border-radius:4px;padding:0}
+.side-btn:hover,.hot:hover,.side-btn.flash,.hot.flash{box-shadow:0 0 0 3px var(--gold)}
+.sb-power{right:-14px;top:150px;height:58px}
+.sb-up{left:-14px;top:120px;height:46px}
+.sb-down{left:-14px;top:176px;height:46px}
+.hot{border:none;background:transparent;color:inherit;padding:0;border-radius:8px}
+.p-status{position:absolute;top:0;left:0;right:0;height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:11px;font-weight:700;width:100%}
+.p-clock{position:absolute;top:40px;left:18px;text-align:left}
+.p-clock b{font-size:40px;font-weight:300;line-height:1}
+.p-clock small{display:block;font-size:11px;opacity:.85}
+.p-apps{position:absolute;top:150px;left:14px;right:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px}
+.p-app{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px}
+.p-app i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:800;color:#fff}
+.p-dock{position:absolute;bottom:52px;left:12px;right:12px;height:52px;background:rgba(255,255,255,.14);border-radius:18px;display:flex;justify-content:space-around;align-items:center}
+.p-dock i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:16px;color:#fff}
+.p-nav{position:absolute;bottom:8px;left:12px;right:12px;height:34px;display:flex;justify-content:space-around;align-items:center}
+.p-nav .hot{width:48px;height:30px;font-size:18px;font-weight:700;color:#fff}
+.p-overlay{position:absolute;inset:26px 0 44px;background:#f5f5ef;color:var(--ink);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;font-size:14px}
+.p-overlay.show{display:flex}
+.p-vol{position:absolute;left:10px;top:120px;width:12px;height:110px;background:rgba(255,255,255,.25);border-radius:8px;display:none;overflow:hidden}
+.p-vol.show{display:block}
+.p-vol span{position:absolute;bottom:0;left:0;right:0;background:var(--accent)}
+.phone-info{min-height:150px}
+.challenge{background:var(--warm);border-radius:14px;padding:12px 14px;margin-top:14px}
+
+/* File manager */
+.fm{max-width:420px;border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden}
+.fm-top{background:var(--soft);padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.fm-top button{border:none;background:none;font-size:18px;color:var(--ink);padding:0 6px}
+.fm-crumb{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.fm-crumb span{background:var(--ink);color:#fff;border-radius:6px;padding:1px 7px;font-size:12px}
+.fm-list{min-height:260px;max-height:330px;overflow:auto}
+.fm-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #eef2ec;cursor:pointer;font-size:14px}
+.fm-row:hover{background:#f7faf5}
+.fm-row .ico{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.fm-row .ico.folder{background:#f3d27a}
+.fm-row .ico.img{background:#b9d6f2}
+.fm-row .ico.store{background:#dce8d8}
+.fm-row .meta{flex:1;min-width:0}
+.fm-row .meta b{display:block;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-row .meta small{color:var(--muted);font-size:12px}
+.fm-row input{width:18px;height:18px;accent-color:var(--green)}
+.fm-bar{display:flex;justify-content:space-around;background:var(--ink);padding:8px 4px}
+.fm-bar button{background:none;border:none;color:#fff;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px}
+.fm-bar button:disabled{opacity:.35}
+.fm-msg{font-size:13.5px;padding:8px 14px;background:#fff8e1;min-height:36px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:10px;background:var(--soft);margin:7px 0;cursor:pointer;font-size:15px}
+.checklist input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
+
+/* Quiz */
+.quiz-item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;background:var(--paper)}
+.quiz-item legend{font-weight:700;color:var(--ink);padding:0 6px;font-size:15.5px}
+.q-opt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:9px;background:var(--soft);margin:7px 0;cursor:pointer;font-size:15px}
+.q-opt input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}
+.score-pill{font-size:26px;font-weight:800;color:var(--green);margin:14px 0 0}
+footer{padding:24px 0 36px;border-top:1px solid var(--line);margin-top:32px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:transform .3s;z-index:50;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:960px){
+  .hero,.grid,.lesson-head,.phone-lab{grid-template-columns:1fr}
+  .grid.three,.grid.four{grid-template-columns:1fr 1fr}
+  .top-row{flex-wrap:wrap;padding:10px 0}
+  .nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+  .phone{margin:0 auto}
+}
+@media(max-width:600px){
+  .shell{padding:0 16px}
+  .choices.two,.grid.three,.grid.four,.lesson-map,.pipeline,.timeline{grid-template-columns:1fr}
+  .timeline::before{display:none}
+  .logic-out{grid-template-columns:1fr 1fr}
+  .bit{width:40px}.bit b{font-size:19px}
+}
+@media print{
+  .top,.tools,.lesson-foot,.lesson-map,#quizActions,.toast{display:none!important}
+  .lesson[hidden]{display:block!important}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .card,.lesson-head{break-inside:avoid;box-shadow:none}
+  .lesson-head,.card.dark{background:#f2f2f2;color:#000}
+  .lesson-head h2,.lesson-head p,.lesson-head .eyebrow,.card.dark h3{color:#000}
+}
+.flip,.flip-in{min-height:172px}
+/* ===== Chủ đề 2 widgets ===== */
+.net{width:100%;height:auto;display:block;background:#fbfcf8;border:1px solid var(--line);border-radius:16px}
+.net .dev{cursor:pointer}
+.net .dev rect{transition:stroke .15s}
+.net .dev:hover rect,.net .dev.sel rect{stroke:var(--orange);stroke-width:3}
+.net-log{font-size:14px;min-height:92px}
+.net-log div{padding:3px 0}
+.stack-diag{display:grid;gap:8px;margin:12px 0}
+.stack-diag button{border:2px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;background:var(--paper);color:var(--ink);font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.stack-diag button small{font-weight:500;color:var(--muted)}
+.stack-diag button[aria-pressed=true]{border-color:var(--orange);background:#fff5eb}
+.stack-diag .saas{margin:0 0}.stack-diag .paas{margin:0 22px 0 0}.stack-diag .iaas{margin:0 44px 0 0}
+.toll{position:relative;height:130px;background:linear-gradient(#dfe7dc 0 30%,#6d7a74 30% 100%);border-radius:14px;overflow:hidden;margin:10px 0}
+.toll .lane{position:absolute;left:0;right:0;top:78px;border-top:3px dashed #f3f3ea}
+.toll .car{position:absolute;top:58px;left:8px;font-size:40px;transition:left 1.4s ease-in-out;transform:scaleX(-1)}
+.toll .gate{position:absolute;left:58%;top:22px;width:12px;height:70px;background:#5c6f66;border-radius:4px}
+.toll .bar-arm{position:absolute;left:calc(58% + 6px);top:30px;width:130px;height:10px;background:repeating-linear-gradient(90deg,#c9502d 0 16px,#fff 16px 32px);transform-origin:0 50%;transition:transform .6s;border-radius:4px}
+.toll .bar-arm.open{transform:rotate(-75deg)}
+.toll .reader{position:absolute;left:calc(58% - 34px);top:8px;background:#173e36;color:var(--accent);font:700 11px Consolas,monospace;padding:3px 6px;border-radius:6px}
+.toll .reader.blink{animation:blink .4s 3}
+@keyframes blink{50%{background:var(--gold);color:var(--ink)}}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dev-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dev-tile{border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--paper);transition:all .25s}
+.dev-tile b{display:block;color:var(--ink);font-size:14.5px}
+.dev-tile span{font-size:13px;color:var(--muted)}
+.dev-tile.on{border-color:var(--green);background:#e7f5ea}
+.dev-tile.alert{border-color:var(--red);background:#fff0eb}
+.dev-tile .ico{font-size:26px;line-height:1.1}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:7px 0;font-size:14.5px;font-weight:600;flex-wrap:wrap}
+.gps td.v{cursor:pointer}
+.gps tr.pick td{background:#fff3c4}
+.gps tr.ok td{background:#e4f5e9}
+.gps tr.bad td{background:#ffefec}
+.msg-mock{max-width:420px;background:#eef3f8;border-radius:18px;padding:14px;border:1px solid #cfdbe7}
+.msg-mock .from{font-size:13px;color:var(--muted);margin-bottom:6px}
+.msg-bubble{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;line-height:1.6;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.flag{border-radius:5px;padding:0 2px;cursor:pointer;transition:background .15s}
+.flag:hover{background:#fff3c4}
+.flag.found{background:#ffd7cc;outline:2px solid var(--red)}
+.pw-meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}
+.pw-meter span{display:block;height:100%;width:0;transition:width .3s,background .3s}
+.crit{list-style:none;padding:0;margin:8px 0;font-size:14px}
+.crit li{padding:3px 0}
+.crit li::before{content:"○ ";color:var(--muted)}
+.crit li.ok::before{content:"● ";color:var(--green)}
+.crit li.ok{color:var(--ink)}
+.pc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:12px 0}
+.pc{border:2px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;background:var(--paper);font-size:12px;color:var(--muted);transition:all .3s}
+.pc i{display:block;font-style:normal;font-size:24px;line-height:1.2}
+.pc.patched{border-color:var(--blue);background:#e7eef7}
+.pc.inf{border-color:var(--red);background:#ffe1d6;color:#8f252c}
+.pc.spy{border-color:#8a4fd8;background:#efe7ff;color:#4c2fa0}
+.sel-table select{width:100%;padding:6px;border:1px solid #c1cec0;border-radius:8px;font-size:13.5px;background:#fff}
+.sel-table select.ok{border-color:#267b45;background:#eef8f0}
+.sel-table select.no{border-color:var(--red);background:#fff4f1}
+.win{border:1px solid #b9c3cc;border-radius:12px;overflow:hidden;background:#fff;font-family:'Segoe UI',system-ui,sans-serif;box-shadow:0 8px 24px rgba(23,62,54,.12)}
+.win-title{background:#f3f3f3;padding:8px 12px;font-size:13px;display:flex;justify-content:space-between;border-bottom:1px solid #e1e1e1}
+.win-body{display:grid;grid-template-columns:190px 1fr;min-height:330px}
+.win-side{background:#f7f7f7;padding:10px 6px;border-right:1px solid #e6e6e6}
+.win-side button{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 10px;border-radius:6px;font-size:13px;color:#222}
+.win-side button:hover{background:#e9e9e9}
+.win-side button.act{background:#e1ecf7;font-weight:700;color:#0b5cad}
+.win-main{padding:16px 20px;font-size:14px;color:#222}
+.win-main h4{margin:0 0 6px;font-size:20px;font-weight:600;color:#111}
+.win-main .wbtn{background:#0b6cbd;color:#fff;border:none;border-radius:4px;padding:6px 14px;font-size:13px}
+.win-main .wlink{background:none;border:none;color:#0b6cbd;padding:0;font-size:13px;text-decoration:underline}
+.win-main label{display:block;margin:8px 0;font-size:13.5px}
+.win-main label small{display:block;color:#666;margin-left:22px}
+.prog{height:6px;background:#e5e5e5;border-radius:4px;overflow:hidden;margin:10px 0}
+.prog span{display:block;height:100%;background:#0b6cbd;width:0}
+.hl-target{box-shadow:0 0 0 3px var(--gold)!important;border-radius:6px}
+.steps-guide li{margin:5px 0}
+.steps-guide li.done{color:var(--green);font-weight:700}
+.steps-guide li.done::after{content:" ✓"}
+.gt{border:1px solid #dadce0;border-radius:12px;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans-serif}
+.gt-top{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid #eee;align-items:center;flex-wrap:wrap}
+.gt-tab{border:1px solid #dadce0;background:#fff;border-radius:6px;padding:5px 10px;font-size:13px;color:#1a73e8;font-weight:600}
+.gt-tab.act{background:#e8f0fe;border-color:#1a73e8}
+.gt-langs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid #eee;font-size:13px;font-weight:700;color:#5f6368}
+.gt-langs select{border:none;font:inherit;color:#1a73e8;background:transparent;padding:10px 12px;text-transform:uppercase}
+.gt-swap{border:none;background:none;font-size:18px;color:#5f6368;padding:6px 10px}
+.gt-panes{display:grid;grid-template-columns:1fr 1fr;min-height:150px}
+.gt-in,.gt-out{padding:12px;position:relative}
+.gt-in textarea{width:100%;height:96px;border:none;resize:none;font:17px/1.4 'Segoe UI',Arial;color:#202124;outline:none}
+.gt-out{background:#f5f5f5;font-size:17px;color:#202124}
+.gt-icons{display:flex;gap:8px;align-items:center;margin-top:6px}
+.gt-icons button{border:none;background:#fff;border:1px solid #dadce0;border-radius:50%;width:34px;height:34px;font-size:15px}
+.gt-icons button.rec{background:#d93025;color:#fff;border-color:#d93025}
+.gt-file{padding:16px;display:none;font-size:14px}
+.gt [data-tip].tip-on{box-shadow:0 0 0 3px var(--orange)!important;position:relative;z-index:2;border-radius:6px}
+.tree{font-size:14px;max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+.tree ul{list-style:none;margin:0;padding-left:16px}
+.tree>ul{padding-left:0}
+.tree button{border:none;background:none;padding:4px 6px;border-radius:6px;font-size:14px;color:var(--ink);text-align:left}
+.tree button:hover{background:var(--soft)}
+.tree button.leaf{color:var(--blue)}
+.tree button.cur{background:var(--accent);font-weight:700}
+.res-card{display:flex;gap:14px;align-items:flex-start}
+.res-cover{width:86px;height:112px;border-radius:8px;background:linear-gradient(160deg,#2a6592,#173e36);color:#fff;display:grid;place-items:center;font-weight:800;text-align:center;font-size:13px;padding:6px;flex-shrink:0}
+@media(max-width:960px){.home-grid,.win-body{grid-template-columns:1fr}.win-side{display:flex;flex-wrap:wrap;border-right:none;border-bottom:1px solid #e6e6e6}.win-side button{width:auto}.pc-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:600px){.gt-panes,.dev-list{grid-template-columns:1fr}.pc-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-row">
+    <a href="#tong-quan" class="brand"><b>CĐ2</b> Tin học 10</a>
+    <nav class="nav" aria-label="Các bài trong chủ đề">
+      <a href="#bai8" data-go="bai8">Bài 8</a>
+      <a href="#bai9" data-go="bai9">Bài 9</a>
+      <a href="#bai10" data-go="bai10">Bài 10</a>
+      <a href="#on-tap" data-go="on-tap">Ôn tập</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="printBtn" type="button">In bài</button>
+      <button class="icon-btn" id="fullBtn" type="button" title="Toàn màn hình">⛶ Trình chiếu</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="tong-quan">
+  <div class="crumb">
+    <a href="index.html">← Thư viện bài giảng</a>
+    <span>/</span>
+    <span>Tin học 10 · Chủ đề 2</span>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Chủ đề 2 · SGK Tin học 10 trang 38–54</div>
+      <h1>Mạng máy tính<br>và <em>Internet.</em></h1>
+      <p class="lead">Một gói tin rời máy tính của em, đi qua bộ chuyển mạch, bộ định tuyến rồi vượt nửa vòng Trái Đất chỉ trong chớp mắt. Chủ đề này giúp em hiểu mạng hoạt động ra sao, khai thác đám mây, kết nối vạn vật – và tự bảo vệ mình trên không gian mạng.</p>
+      <div class="actions">
+        <a class="btn" href="#bai8" data-go="bai8">Bắt đầu từ Bài 8 →</a>
+        <a class="btn light" href="#on-tap" data-go="on-tap">Ôn tập cả chủ đề</a>
+      </div>
+    </div>
+    <div class="lesson-map" id="lessonMap">
+      <a href="#bai8" data-go="bai8" class="wide-link" style="background:var(--paper);border-color:var(--line)"><b>8</b><span>Mạng máy tính trong cuộc sống hiện đại<small>LAN · Internet · điện toán đám mây · IoT</small></span></a>
+      <a href="#bai9" data-go="bai9" class="wide-link" style="background:var(--paper);border-color:var(--line)"><b>9</b><span>An toàn trên không gian mạng<small>Nguy cơ trên mạng · virus, worm, trojan · Windows Defender</small></span></a>
+      <a href="#bai10" data-go="bai10" class="wide-link" style="background:var(--paper);border-color:var(--line)"><b>10</b><span>Thực hành khai thác tài nguyên trên Internet<small>Phần mềm dịch · kho học liệu mở</small></span></a>
+      <a href="#on-tap" data-go="on-tap" class="wide-link"><b>★</b><span>Ôn tập &amp; tự kiểm tra chủ đề<small>18 câu trắc nghiệm có chấm điểm</small></span></a>
+    </div>
+  </div>
+
+<!-- ============================ BÀI 8 ============================ -->
+<article class="lesson" id="bai8" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Bài 8 · SGK trang 38–43</div>
+      <h2>Mạng máy tính trong cuộc sống hiện đại</h2>
+      <p>Trong mạng máy tính, máy chủ, máy tính để bàn và máy in là các <b>thiết bị đầu cuối</b>; bộ chia (Hub), bộ chuyển mạch (Switch), bộ định tuyến (Router) là các <b>thiết bị kết nối</b>.</p>
+      <div class="warmup"><b>Khởi động:</b> Bộ định tuyến có một số cổng để cắm cáp mạng, có phân biệt các cổng LAN và cổng INTERNET. Tại sao phải phân biệt như vậy?</div>
+    </div>
+    <div class="goals-box">
+      <b>Sau bài này em sẽ</b>
+      <ul>
+        <li>Hiểu được sự khác biệt giữa mạng LAN và Internet.</li>
+        <li>Trình bày được những thay đổi về chất lượng cuộc sống, phương thức học tập và làm việc khi mạng máy tính được sử dụng rộng rãi.</li>
+        <li>Nêu được một số công nghệ dựa trên Internet như dịch vụ điện toán đám mây hay kết nối vạn vật (IoT).</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>1</b> Mạng LAN và Internet</div><h2>Gói tin đi đâu?</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 1</span><b>Phân biệt Internet với mạng LAN</b>
+          <div class="mcq" data-answer="2" data-explain="Internet là mạng diện rộng có quy mô toàn cầu.">
+            <p class="q">1. Phạm vi sử dụng của Internet là:</p>
+            <div class="choices"><button class="choice-btn" type="button">A. Chỉ trong gia đình.</button><button class="choice-btn" type="button">B. Chỉ trong một cơ quan.</button><button class="choice-btn" type="button">C. Toàn cầu.</button></div>
+            <div class="feedback"></div>
+          </div>
+          <div class="mcq" data-answer="2" data-explain="Điện thoại có thể vào Internet trực tiếp qua 3G/4G/5G hoặc gián tiếp qua wifi.">
+            <p class="q">2. Điện thoại thông minh được kết nối với Internet bằng cách nào?</p>
+            <div class="choices"><button class="choice-btn" type="button">A. Qua dịch vụ 3G, 4G, 5G.</button><button class="choice-btn" type="button">B. Kết nối gián tiếp qua wifi.</button><button class="choice-btn" type="button">C. Cả A và B.</button></div>
+            <div class="feedback"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card tint">
+        <p>Theo phạm vi địa lí, mạng máy tính chia thành <b>mạng cục bộ</b> (Local Area Network – <b>LAN</b>) và <b>mạng diện rộng</b> (Wide Area Network – <b>WAN</b>).</p>
+        <p>Mạng LAN có phạm vi nhỏ như gia đình, trường học, công ty. Mạng diện rộng được hình thành bằng cách liên kết các LAN hay các máy tính đơn lẻ.</p>
+        <p><b>Internet là mạng diện rộng có quy mô toàn cầu.</b> Cơ quan, trường học, gia đình lắp đặt mạng cục bộ rồi đăng kí với nhà cung cấp dịch vụ Internet để truy cập Internet.</p>
+        <p>Bộ chia hay bộ chuyển mạch <b>chỉ chuyển tiếp dữ liệu trong nội bộ LAN</b>. Bộ định tuyến dùng để <b>kết nối các LAN với nhau</b>: nếu địa chỉ nơi nhận không có trong LAN thì nó gửi theo cổng Internet.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <span class="act-badge green">Mô phỏng</span>
+      <h3>Theo dấu một gói tin</h3>
+      <p class="small">Chọn một đường gửi để xem gói tin đi qua những thiết bị nào. Nhấn vào từng thiết bị để xem vai trò của nó.</p>
+      <div class="row" style="margin-bottom:12px">
+        <button class="btn sm" type="button" data-route="printer">Máy tính → Máy in (cùng LAN)</button>
+        <button class="btn sm" type="button" data-route="web">Máy tính → Máy chủ web</button>
+        <button class="btn sm" type="button" data-route="school">Máy tính → Máy tính ở trường (LAN khác)</button>
+      </div>
+      <div class="grid" style="grid-template-columns:1.6fr 1fr">
+        <svg class="net" id="net" viewBox="0 0 760 340" role="img" aria-label="Mô hình hai mạng LAN nối qua Internet"></svg>
+        <div class="sim-out net-log" id="netLog">Chọn một đường gửi ở trên.</div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>So sánh mạng cục bộ và Internet</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th></th><th>Mạng cục bộ</th><th>Internet</th></tr></thead>
+          <tbody>
+            <tr><td><b>Phạm vi, quy mô</b></td><td>Cơ quan, gia đình.</td><td>Toàn cầu.</td></tr>
+            <tr><td><b>Cách kết nối</b></td><td>Trực tiếp trong mạng qua thiết bị kết nối như Hub, Switch, Wifi.</td><td>Kết nối qua các Router thông qua các nhà cung cấp dịch vụ kết nối.</td></tr>
+            <tr><td><b>Sở hữu</b></td><td>Có chủ sở hữu.</td><td>Không có chủ sở hữu.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small">Internet không của riêng ai, hoạt động mà không có cơ quan quản lí tập trung nào, nhưng có vài tổ chức phi lợi nhuận quốc tế điều phối tài nguyên (địa chỉ, tên miền) và tiêu chuẩn hoá các nền tảng kĩ thuật.</p>
+      </div>
+      <div class="card">
+        <h3>LAN hay Internet?</h3>
+        <div class="sorter" data-cats="Mạng LAN|Internet">
+          <div class="s-item" data-ok="0" data-why="Mạng trong phòng máy thuộc sở hữu của nhà trường.">Phòng máy tính của trường em</div>
+          <div class="s-item" data-ok="1" data-why="Internet không có chủ sở hữu.">Không thuộc sở hữu của riêng ai</div>
+          <div class="s-item" data-ok="0" data-why="Kết nối trực tiếp trong mạng qua Switch, Hub, Wifi.">Các máy nối với nhau qua một Switch</div>
+          <div class="s-item" data-ok="1" data-why="Kết nối các LAN qua Router, thông qua nhà cung cấp dịch vụ.">Kết nối qua Router và nhà cung cấp dịch vụ</div>
+          <div class="s-item" data-ok="1" data-why="Quy mô toàn cầu.">Xem trực tiếp trận đấu ở châu Âu</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <p><b>Câu hỏi.</b> Để kết nối điện thoại, máy tính hay ti vi với Internet, phải đăng kí qua một nhà cung cấp dịch vụ Internet như Viettel, FPT, VNPT… Em có biết nhà cung cấp dịch vụ Internet nào khác không? Em dùng dịch vụ của nhà cung cấp nào?</p>
+      <details><summary>Gợi ý</summary><div>Một số nhà cung cấp khác: MobiFone, SCTV, CMC Telecom, Vietnamobile… Em hãy hỏi bố mẹ hoặc xem trên modem/hoá đơn Internet của gia đình.</div></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>2</b> Vai trò của Internet</div><h2>Internet thay đổi cuộc sống</h2></div></div>
+    <div class="grid four">
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">💬</span>Giao tiếp cộng đồng</div><div class="flip-b">Liên lạc, chia sẻ kiến thức, kinh nghiệm, đưa ra ý tưởng và nhận phản hồi ngay lập tức, mọi lúc mọi nơi mà không cần tiếp xúc trực tiếp.</div></div></button>
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">🎓</span>Giáo dục</div><div class="flip-b">Kho thông tin khổng lồ: thư viện, bài giảng, bách khoa toàn thư. Học trực tuyến mọi lúc, mọi nơi – học tập suốt đời thành hiện thực.</div></div></button>
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">🎬</span>Giải trí</div><div class="flip-b">Xem phim, nghe nhạc trực tuyến, trò chơi trực tuyến, đọc truyện, xem thể thao trực tiếp, đặt vé du lịch…</div></div></button>
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">🩺</span>Sức khoẻ</div><div class="flip-b">Đặt lịch khám, khám từ xa (telemedicine), hồ sơ sức khoẻ điện tử, tra cứu thông tin y tế, ứng dụng theo dõi luyện tập.</div></div></button>
+    </div>
+    <p class="small" style="margin-top:8px">Nhấn vào từng thẻ để lật. Hai thẻ "Giải trí" và "Sức khoẻ" là gợi ý trả lời Câu hỏi 1, 2 của SGK.</p>
+    <div class="callout remember"><ul>
+      <li>Internet là một kho tri thức khổng lồ thường xuyên được cập nhật, có thể truy cập bất cứ ở đâu, bất cứ lúc nào.</li>
+      <li>Internet đã giúp con người có thể kết nối và giao tiếp với nhau một cách dễ dàng và tiện lợi.</li>
+      <li>Internet đã có ảnh hưởng sâu sắc tới mọi lĩnh vực của đời sống xã hội, làm thay đổi cách thức làm việc, học tập và giao tiếp với nhau.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>3</b> Điện toán đám mây</div><h2>Mua hay thuê qua Internet?</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 2</span><b>Mua hay sử dụng thuê bao?</b>
+          <p style="margin-top:8px"><b>Ví dụ 1.</b> Bạn An có rất nhiều ảnh nhưng ổ đĩa sắp hết chỗ. Thay vì mua thêm ổ cứng, An đăng kí dịch vụ lưu trữ trên Internet như Google Drive, Dropbox, fShare… Dùng ít thì không phải trả tiền, dùng nhiều tới một mức nào đó thì trả theo mức sử dụng.</p>
+          <p><b>Ví dụ 2.</b> Cô Bình làm tài liệu và di chuyển thường xuyên. Thay vì mua phần mềm Word cài ở nhà, cô dùng Google Docs chạy trên máy chủ của Google – soạn thảo bất cứ lúc nào, ở đâu, trên máy nào miễn là có Internet.</p>
+        </div>
+        <div class="mcq" data-answer="0" data-explain="An thuê <b>không gian lưu trữ</b> – tài nguyên phần cứng (ổ đĩa trên máy chủ).">
+          <p class="q">Câu hỏi 1a. Bạn An đã thuê bao dịch vụ cung cấp loại tài nguyên nào?</p>
+          <div class="choices"><button class="choice-btn" type="button">A. Phần cứng</button><button class="choice-btn" type="button">B. Phần mềm</button><button class="choice-btn" type="button">C. Dữ liệu</button></div>
+          <div class="feedback"></div>
+        </div>
+        <div class="mcq" data-answer="1" data-explain="Cô Bình thuê <b>phần mềm</b> soạn thảo Google Docs chạy trên máy chủ.">
+          <p class="q">Câu hỏi 1b. Cô Bình đã thuê bao dịch vụ cung cấp loại tài nguyên nào?</p>
+          <div class="choices"><button class="choice-btn" type="button">A. Phần cứng</button><button class="choice-btn" type="button">B. Phần mềm</button><button class="choice-btn" type="button">C. Dữ liệu</button></div>
+          <div class="feedback"></div>
+        </div>
+        <details><summary>Câu hỏi 2. So với tự mua sắm, thuê bao dịch vụ qua Internet có ích lợi gì?</summary><div>Không tốn tiền mua thiết bị, phần mềm ban đầu; dùng ít không mất tiền, dùng nhiều trả theo mức sử dụng; làm việc ở mọi nơi, trên mọi máy có Internet; không lo bảo trì, nâng cấp, dữ liệu được sao lưu an toàn.</div></details>
+      </div>
+      <div class="stack">
+        <div class="card tint">
+          <h3>a) Khái niệm</h3>
+          <p>Người dùng truy cập nhiều tài nguyên dùng chung (mạng, máy chủ, trung tâm lưu trữ, ứng dụng, dịch vụ…) mà không biết cụ thể chúng được triển khai ở đâu, chỉ hình dung "đâu đó trên mạng" – thường được nói ẩn dụ là "<b>đám mây</b>".</p>
+          <p>Việc chia sẻ tài nguyên mạng theo nhu cầu qua Internet miễn phí hoặc trả phí theo hạn mức sử dụng gọi là <b>dịch vụ điện toán đám mây</b> (dịch vụ đám mây). Người dùng phải đăng kí thuê bao, thoả thuận hạn mức sử dụng nếu trả phí và được cấp tài khoản truy cập.</p>
+          <p class="small">Google Docs, Dropbox… là những ví dụ điển hình của dịch vụ đám mây.</p>
+        </div>
+        <div class="card">
+          <h3>b) Các loại dịch vụ đám mây cơ bản</h3>
+          <p class="small">Nhấn vào từng tầng để xem giải thích.</p>
+          <div class="stack-diag" id="cloudStack">
+            <button type="button" class="saas" data-k="0" aria-pressed="false">SaaS <small>Software as a service – phần mềm như là dịch vụ</small></button>
+            <button type="button" class="paas" data-k="1" aria-pressed="false">PaaS <small>Platform as a service – nền tảng như là dịch vụ</small></button>
+            <button type="button" class="iaas" data-k="2" aria-pressed="false">IaaS <small>Infrastructure as a service – hạ tầng như là dịch vụ</small></button>
+          </div>
+          <div class="sim-out" id="cloudOut">Dịch vụ đám mây chủ yếu liên quan tới việc cho thuê tài nguyên phần mềm và phần cứng.</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>Phân loại dịch vụ đám mây</h3>
+        <div class="sorter" data-cats="SaaS|PaaS|IaaS">
+          <div class="s-item" data-ok="0" data-why="Thuê phần mềm ứng dụng soạn thảo.">Soạn thảo trên Google Docs</div>
+          <div class="s-item" data-ok="0" data-why="Phần mềm ứng dụng tạo lớp học ảo.">Tạo lớp học ảo bằng Zoom</div>
+          <div class="s-item" data-ok="1" data-why="Công ti đặt xe, giao hàng thuê nền tảng bản đồ số để làm ra sản phẩm của mình.">App đặt xe thuê nền tảng bản đồ số của Google</div>
+          <div class="s-item" data-ok="1" data-why="Phần mềm nền tảng để phát triển phần mềm ứng dụng khác.">Công ti làm website thuê phần mềm quản trị cơ sở dữ liệu</div>
+          <div class="s-item" data-ok="2" data-why="Thuê phần cứng (thiết bị lưu trữ) – ví dụ đơn giản nhất của IaaS.">Lưu trữ ảnh trên Dropbox, Google Drive</div>
+          <div class="s-item" data-ok="2" data-why="Máy chủ là một phần của hạ tầng CNTT.">Thuê máy chủ để chạy hệ thống của công ti</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>c) Lợi ích của dịch vụ đám mây</h3>
+        <div class="chip-row" id="cloudBen">
+          <button class="chip" type="button" data-k="0" aria-pressed="true">Mềm dẻo, sẵn sàng cao</button>
+          <button class="chip" type="button" data-k="1" aria-pressed="false">Chất lượng cao</button>
+          <button class="chip" type="button" data-k="2" aria-pressed="false">Kinh tế hơn</button>
+        </div>
+        <div class="sim-out" id="cloudBenOut"></div>
+        <div class="callout remember"><ul>
+          <li>Điện toán đám mây là việc phân phối các tài nguyên Công nghệ thông tin theo nhu cầu qua Internet với chính sách thanh toán theo mức sử dụng. SaaS, PaaS, IaaS là các loại hình dịch vụ chủ yếu.</li>
+          <li>Sử dụng dịch vụ đám mây linh hoạt hơn, tin cậy hơn, chi phí nói chung rẻ hơn so với tự mua sắm phần cứng và phần mềm.</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <p><b>Câu hỏi 1.</b> Báo điện tử giúp mọi người có thể đọc tin tức hằng ngày có phải là dịch vụ đám mây hay không?</p>
+        <details><summary>Gợi ý</summary><div>Thông thường <b>không</b>: người đọc chỉ xem thông tin do toà soạn đăng, không thuê bao để sử dụng tài nguyên phần mềm, nền tảng hay hạ tầng theo nhu cầu. (Bản thân toà soạn có thể thuê máy chủ đám mây để vận hành trang báo – khi đó toà soạn mới là người dùng dịch vụ đám mây.)</div></details>
+      </div>
+      <div class="card">
+        <div class="mcq" data-answer="0" data-explain="Gmail là phần mềm thư điện tử chạy trên máy chủ của Google, người dùng đăng kí tài khoản và dùng qua Internet – dịch vụ đám mây kiểu SaaS (miễn phí với cá nhân).">
+          <p class="q">Câu hỏi 2. Thư điện tử Gmail có phải là dịch vụ đám mây không?</p>
+          <div class="choices two"><button class="choice-btn" type="button">Có</button><button class="choice-btn" type="button">Không</button></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>4</b> Kết nối vạn vật (IoT)</div><h2>Khi đồ vật "nói chuyện" với nhau</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <div class="callout activity" style="margin-top:0"><span class="act-badge">Hoạt động 3</span><b>Công tơ điện tử làm việc như thế nào?</b>
+          <p style="margin-top:6px">Trước đây hằng tháng nhân viên điện lực phải đi đọc công tơ, ghi lại rồi nhập vào máy tính để lập hoá đơn. Công tơ điện tử được gắn vi xử lí để đọc chỉ số điện và đều đặn gửi về một đầu mối, từ đó chuyển về trung tâm dữ liệu qua Internet. Công tơ điện tử chính là một thiết bị thông minh.</p></div>
+        <div class="row"><button class="btn sm" type="button" id="meterBtn">Gửi chỉ số tự động ▶</button><span class="small">Chỉ số hiện tại: <b id="meterVal" class="mono">19606121</b></span></div>
+        <div class="pipeline" style="margin-top:12px" id="meterFlow">
+          <div class="step-card"><span class="num">1</span><b>Công tơ điện tử</b><small>Vi xử lí đọc chỉ số</small></div>
+          <div class="step-card"><span class="num">2</span><b>Đầu mối thu thập</b><small>Nhận dữ liệu từ nhiều công tơ</small></div>
+          <div class="step-card"><span class="num">3</span><b>Trung tâm dữ liệu</b><small>Qua Internet → lập hoá đơn</small></div>
+        </div>
+        <details><summary>Thảo luận: ích lợi của công tơ điện tử</summary><div>Không cần người đi ghi chỉ số → tiết kiệm nhân lực, chi phí; số liệu chính xác, tức thời, tránh sai sót khi ghi tay; theo dõi tình hình sử dụng điện liên tục, phát hiện sự cố, tổn thất nhanh; khách hàng tra cứu lượng điện tiêu thụ qua ứng dụng.</div></details>
+      </div>
+      <div class="card tint">
+        <p>Ý tưởng liên kết thiết bị thông minh là nguồn gốc của <b>kết nối vạn vật</b> (Internet of Things – <b>IoT</b>): liên kết các thiết bị thông minh để <b>tự động thu thập, trao đổi và xử lí dữ liệu</b> phục vụ các mục đích khác nhau.</p>
+        <h4>Một số lợi ích của IoT</h4>
+        <ul class="clean">
+          <li>Thu thập dữ liệu trên diện rộng nhờ mạng máy tính; làm việc ở nơi có điều kiện bất lợi mà con người không làm được (ví dụ giám sát lò phản ứng hạt nhân).</li>
+          <li>Hoạt động liên tục, tự động, cung cấp dữ liệu tức thời – đặc biệt quan trọng với hệ thống thời gian thực (real time), nơi một quyết định chậm trễ có thể gây thảm hoạ.</li>
+          <li>Tiết kiệm chi phí do giảm lao động thu thập, xử lí thông tin thủ công.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <span class="act-badge green">Ví dụ 1 · Mô phỏng</span>
+        <h3>Thu phí không dừng trên đường cao tốc</h3>
+        <p class="small">Xe ô tô dán thẻ định danh giao tiếp qua sóng radio (RFID) ở kính lái. Khi vào/ra cao tốc, thiết bị đọc thẻ thu thông tin rồi truyền về hệ thống kiểm soát. Nếu tài khoản đủ tiền, hệ thống trừ phí và ra lệnh mở thanh chắn.</p>
+        <div class="toll" id="toll"><div class="lane"></div><span class="reader" id="tollReader">RFID</span><div class="gate"></div><div class="bar-arm" id="tollArm"></div><span class="car" id="tollCar">🚗</span></div>
+        <div class="row"><label class="small">Số dư tài khoản:</label><input class="inp" id="tollBal" type="number" value="100000" step="10000" style="width:120px" aria-label="Số dư"><span class="small">đồng · phí ví dụ: 35 000 đồng/lượt</span></div>
+        <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="tollGo">Xe đi vào trạm ▶</button><button class="btn sm light" type="button" id="tollReset">Đặt lại</button></div>
+        <div class="sim-out net-log" id="tollLog" style="margin-top:10px">Nhấn "Xe đi vào trạm".</div>
+      </div>
+      <div class="card">
+        <span class="act-badge green">Ví dụ 2 · Mô phỏng</span>
+        <h3>Nhà thông minh (Smart home)</h3>
+        <p class="small">Thay đổi tình huống bên trái, quan sát các thiết bị thông minh tự phản ứng.</p>
+        <div class="home-grid">
+          <div>
+            <div class="ctrl"><span>Nhiệt độ phòng: <b id="hTempV">30</b>°C</span><input type="range" id="hTemp" min="16" max="38" value="30" style="width:110px" aria-label="Nhiệt độ phòng"></div>
+            <div class="ctrl"><span>Trời tối</span><button class="toggle" type="button" data-h="dark">Không</button></div>
+            <div class="ctrl"><span>Có người trong phòng</span><button class="toggle" type="button" data-h="people">Không</button></div>
+            <div class="ctrl"><span>Chủ nhà đứng trước cửa</span><button class="toggle" type="button" data-h="owner">Không</button></div>
+            <div class="ctrl"><span>Người lạ cố mở cửa</span><button class="toggle" type="button" data-h="intruder">Không</button></div>
+          </div>
+          <div class="dev-list" id="hDevs"></div>
+        </div>
+        <div class="sim-out net-log" id="hLog" style="margin-top:12px"></div>
+      </div>
+    </div>
+    <div class="callout remember"><ul>
+      <li>IoT là hệ thống liên mạng bao gồm các phương tiện và vật dụng, các thiết bị thông minh được cài đặt cảm biến, phần mềm chuyên dụng giúp chúng tự động kết nối, thu thập và trao đổi dữ liệu qua mạng mà không nhất thiết có sự tương tác trực tiếp giữa con người với con người, hay con người với máy tính.</li>
+      <li>Với khả năng thu thập dữ liệu tự động trên diện rộng, phát hiện và xử lí kịp thời các vụ việc phát sinh, IoT mang lại nhiều lợi ích – là nội dung chủ chốt của cuộc cách mạng công nghiệp lần thứ tư.</li>
+    </ul></div>
+    <div class="card">
+      <div class="mcq" data-answer="1" data-explain="Các thiết bị IoT có thể nối với nhau qua bluetooth, wifi nội bộ, mạng LAN, sóng radio (RFID)… Internet chỉ cần khi dữ liệu phải đi xa hoặc cần điều khiển từ xa.">
+        <p class="q">Câu hỏi. Trong một mạng IoT, có nhất thiết là thiết bị thông minh chỉ nối với nhau qua Internet hay không?</p>
+        <div class="choices two"><button class="choice-btn" type="button">Có, bắt buộc qua Internet</button><button class="choice-btn" type="button">Không nhất thiết</button></div>
+        <div class="feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>★</b> Luyện tập · Vận dụng</div><h2>Áp dụng kiến thức</h2></div></div>
+    <div class="grid">
+      <div class="card">
+        <span class="act-badge blue">Luyện tập 1</span>
+        <p>Phân tích ích lợi của giải pháp thu phí không dừng trên đường cao tốc.</p>
+        <details><summary>Gợi ý</summary><div>Xe không phải dừng → giảm ùn tắc ở trạm, tiết kiệm thời gian và nhiên liệu, giảm khí thải; không dùng tiền mặt → minh bạch, chống thất thoát; giảm nhân lực thu phí; dữ liệu lưu lượng xe được thu thập tự động phục vụ quản lí giao thông.</div></details>
+      </div>
+      <div class="card">
+        <span class="act-badge blue">Luyện tập 2</span>
+        <div class="mcq" data-answer="0" data-explain="Đây là dịch vụ phần mềm (SaaS) cung cấp qua Internet: miễn phí với người dùng cá nhân, thu phí theo mức sử dụng khi dùng để bán hàng, quảng cáo – đúng đặc điểm của dịch vụ đám mây.">
+          <p class="q">Facebook, YouTube cho mọi người dùng miễn phí, nhưng dùng để bán hàng hay quảng cáo thì phải trả tiền. Đây có phải là dịch vụ đám mây không?</p>
+          <div class="choices two"><button class="choice-btn" type="button">Có</button><button class="choice-btn" type="button">Không</button></div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="act-badge">Vận dụng 1</span>
+        <p>Tìm qua Internet một ứng dụng điện toán đám mây của một doanh nghiệp Việt Nam.</p>
+        <details><summary>Gợi ý tìm kiếm</summary><div>Gõ từ khoá "dịch vụ cloud Việt Nam", "phần mềm quản lí doanh nghiệp trên đám mây". Một số ví dụ: Viettel Cloud, FPT Cloud, VNPT Cloud (thuê máy chủ, lưu trữ – IaaS); phần mềm kế toán, quản lí bán hàng trực tuyến (SaaS). Hãy ghi lại: tên dịch vụ, loại (SaaS/PaaS/IaaS), cách tính phí.</div></details>
+      </div>
+      <div class="card">
+        <span class="act-badge">Vận dụng 2</span>
+        <p>Bộ giám sát hành trình cứ 30 giây gửi tốc độ, toạ độ và thời điểm về máy chủ. Dưới đây là một đoạn dữ liệu (đường giới hạn 80 km/h). <b>Nhấn vào các dòng vi phạm tốc độ</b>, rồi kiểm tra.</p>
+        <div class="table-wrap"><table class="gps" id="gps"><thead><tr><th>Thời điểm</th><th>Tốc độ (km/h)</th><th>Toạ độ</th></tr></thead><tbody></tbody></table></div>
+        <div class="row"><button class="btn sm" type="button" id="gpsCheck">Kiểm tra</button></div>
+        <div class="feedback" id="gpsOut"></div>
+        <details><summary>Còn biết được vi phạm nào khác?</summary><div>Chạy quá tốc độ; lái xe liên tục quá thời gian quy định (dựa vào thời điểm); đi sai tuyến, vào đường cấm, dừng đỗ sai nơi quy định (dựa vào toạ độ đối chiếu bản đồ); lái xe vào giờ cấm.</div></details>
+      </div>
+    </div>
+  </section>
+  <div class="lesson-foot" data-lesson="bai8"></div>
+</article>
+
+<!-- ============================ BÀI 9 ============================ -->
+<article class="lesson" id="bai9" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Bài 9 · SGK trang 44–49</div>
+      <h2>An toàn trên không gian mạng</h2>
+      <p>Không gian mạng – trong một số hoàn cảnh gọi vắn tắt là "mạng" – chính là Internet, một môi trường rất mở. Mọi người liên lạc, chia sẻ thông tin dễ dàng, nhưng điều đó lại bị kẻ xấu lợi dụng khiến mạng cũng là nơi đầy rẫy cạm bẫy.</p>
+      <div class="warmup"><b>Khởi động:</b> Cần tự bảo vệ mình như thế nào?</div>
+    </div>
+    <div class="goals-box">
+      <b>Sau bài này em sẽ</b>
+      <ul>
+        <li>Nêu được những nguy cơ và tác hại khi tham gia hoạt động trên Internet thiếu hiểu biết, bất cẩn; cách đề phòng.</li>
+        <li>Nêu được vài cách phòng vệ khi bị bắt nạt trên mạng. Biết cách bảo vệ dữ liệu cá nhân.</li>
+        <li>Trình bày sơ lược về phần mềm xấu (mã độc). Biết sử dụng một số công cụ phòng chống phần mềm xấu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>1</b> Một số nguy cơ trên mạng</div><h2>Cạm bẫy trên mạng</h2></div></div>
+    <div class="callout activity"><span class="act-badge">Hoạt động 1</span> <b>Nguy cơ trên mạng.</b> Thảo luận và cho ví dụ về những nguy cơ khi lên Internet để:
+      <div class="chip-row" id="riskAct"><button class="chip" type="button" data-k="0" aria-pressed="false">a) Kết bạn</button><button class="chip" type="button" data-k="1" aria-pressed="false">b) Xem tin tức</button><button class="chip" type="button" data-k="2" aria-pressed="false">c) Tải các phần mềm</button></div>
+      <div id="riskActOut" class="small"></div>
+    </div>
+    <div class="grid three">
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">📰</span>Tin giả và tin phản văn hoá</div><div class="flip-b">Ai cũng có thể đưa tin bài lên mạng kể cả tin xấu. Có nhiều tin giả, tin phản cảm như tình tiết bạo lực, nội dung dẫn đến nhận thức lệch lạc.</div></div></button>
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">🎣</span>Lừa đảo trên mạng</div><div class="flip-b">Kẻ xấu lấy ảnh, tin trên Facebook của một người để lập trang giống hệt, kết bạn với bạn bè nạn nhân rồi mạo danh vay mượn chiếm đoạt tài sản.</div></div></button>
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">🔓</span>Lộ thông tin cá nhân</div><div class="flip-b">Tên tuổi, số điện thoại, email, tài khoản ngân hàng, tài khoản ứng dụng… Lộ tài khoản ứng dụng → bị mạo danh; lộ tài khoản ngân hàng → mất tiền.</div></div></button>
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">😢</span>Bắt nạt trên không gian mạng</div><div class="flip-b">Mức thấp: xỉ vả, lăng nhục. Mức cao: đe doạ tung thông tin cá nhân, bịa đặt, vu khống, tống tiền, ép làm điều xấu. Là một kiểu khủng bố trên không gian mạng.</div></div></button>
+      <button class="flip" type="button"><div class="flip-in"><div class="flip-f"><span class="ico">🎮</span>Nghiện mạng</div><div class="flip-b">Dành quá nhiều thời gian cho mạng, nhất là chơi game, ảnh hưởng nghiêm trọng tới sức khoẻ; từng có thanh niên chơi liên tục nhiều ngày và đột quỵ.</div></div></button>
+      <div class="card warm" style="padding:16px"><b>Vì sao bắt nạt trên mạng nguy hiểm?</b><ul class="clean small"><li>Có thể xảy ra dai dẳng, bất cứ lúc nào.</li><li>Kẻ bắt nạt có thể ẩn danh.</li><li>Số người theo dõi, bình luận rất đông gây áp lực.</li><li>Nạn nhân không dám nói ra → trầm cảm, hành vi tiêu cực.</li></ul></div>
+    </div>
+    <p class="small" style="margin-top:8px">Nhấn vào từng thẻ để lật.</p>
+    <div class="grid" style="margin-top:14px">
+      <div class="card tint">
+        <h3>Bảo vệ thông tin cá nhân</h3>
+        <ul class="clean"><li>Không ghi chép thông tin cá nhân ở những nơi người khác có thể đọc.</li><li>Giữ cho máy tính không bị nhiễm phần mềm gián điệp.</li><li>Cẩn trọng khi truy cập mạng qua wifi công cộng vì hầu hết trạm wifi công cộng không mã hoá thông tin khi truyền.</li></ul>
+      </div>
+      <div class="card tint">
+        <h3>Phòng chống hành vi bắt nạt</h3>
+        <ul class="clean"><li>Không nên kết bạn dễ dãi qua mạng.</li><li>Không trả lời thư từ hay tin nhắn, không tranh luận với kẻ bắt nạt trên diễn đàn.</li><li>Lưu giữ tất cả các bằng chứng.</li><li>Chia sẻ với bố mẹ hoặc thầy cô.</li><li>Khi sự việc nghiêm trọng hãy báo cơ quan công an kèm bằng chứng.</li></ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <span class="act-badge green">Xử lí tình huống</span>
+      <h3>Em sẽ làm gì?</h3>
+      <div class="grid">
+        <div class="mcq" data-answer="1" data-explain="Người lạ xin ảnh riêng tư là dấu hiệu nguy hiểm. Từ chối, chặn, báo cho bố mẹ/thầy cô."><p class="q">1. Một người lạ liên tục khen ngợi, kết bạn rồi xin ảnh riêng tư của em.</p><div class="choices"><button class="choice-btn" type="button">Gửi ảnh vì người đó rất thân thiện</button><button class="choice-btn" type="button">Từ chối, chặn tài khoản và kể với người lớn</button></div><div class="feedback"></div></div>
+        <div class="mcq" data-answer="1" data-explain="Có thể là tài khoản bị mạo danh. Gọi điện trực tiếp hoặc gặp mặt để xác minh."><p class="q">2. Bạn thân nhắn tin qua mạng xã hội nhờ chuyển gấp tiền vào một tài khoản lạ.</p><div class="choices"><button class="choice-btn" type="button">Chuyển ngay vì là bạn thân</button><button class="choice-btn" type="button">Gọi điện trực tiếp cho bạn để xác minh</button></div><div class="feedback"></div></div>
+        <div class="mcq" data-answer="1" data-explain="Trang giả mạo thường đòi đăng nhập để đánh cắp tài khoản. Chỉ xem thông tin trên trang chính thức."><p class="q">3. Nhóm chat chia sẻ đường link "xem điểm thi sớm", yêu cầu đăng nhập tài khoản mạng xã hội.</p><div class="choices"><button class="choice-btn" type="button">Đăng nhập để xem cho nhanh</button><button class="choice-btn" type="button">Không đăng nhập, xem trên trang chính thức của trường</button></div><div class="feedback"></div></div>
+        <div class="mcq" data-answer="0" data-explain="Đúng với khuyến cáo của SGK: không tranh luận, lưu bằng chứng, chia sẻ với người lớn."><p class="q">4. Em bị một nhóm bình luận chế giễu, đăng ảnh xấu về em.</p><div class="choices"><button class="choice-btn" type="button">Không đáp trả, lưu bằng chứng, chia sẻ với bố mẹ, thầy cô</button><button class="choice-btn" type="button">Đăng bài đáp trả gay gắt</button></div><div class="feedback"></div></div>
+        <div class="mcq" data-answer="1" data-explain="Hầu hết wifi công cộng không mã hoá thông tin khi truyền."><p class="q">5. Ở quán cà phê, em muốn đăng nhập ứng dụng ngân hàng của bố mẹ qua wifi miễn phí.</p><div class="choices"><button class="choice-btn" type="button">Vẫn đăng nhập bình thường</button><button class="choice-btn" type="button">Không dùng wifi công cộng cho việc quan trọng</button></div><div class="feedback"></div></div>
+        <div class="mcq" data-answer="1" data-explain="Phần mềm bẻ khoá lấy tự do trên mạng thường bị gắn mã độc một cách cố ý."><p class="q">6. Một trang web cho tải miễn phí bản "crack" của trò chơi có bản quyền.</p><div class="choices"><button class="choice-btn" type="button">Tải về chơi thử</button><button class="choice-btn" type="button">Không tải, chỉ dùng nguồn chính thống</button></div><div class="feedback"></div></div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <span class="act-badge">Phát hiện lừa đảo</span>
+        <h3>Tin nhắn này có gì đáng ngờ?</h3>
+        <p class="small">Tin nhắn mô phỏng (tên tổ chức là giả định). Nhấn vào những chỗ em thấy đáng ngờ – có <b>5 dấu hiệu</b>.</p>
+        <div class="msg-mock" id="phish">
+          <div class="from">Từ: <span class="flag" data-f="Người gửi là số lạ, tự xưng tổ chức nhưng không phải kênh chính thức.">+84 98x xxx 712 (CSKH Ngân hàng XYZ)</span></div>
+          <div class="msg-bubble">Kính gửi quý khách, <span class="flag" data-f="Tạo áp lực thời gian, doạ khoá tài khoản để nạn nhân hoảng sợ, làm theo ngay.">tài khoản của bạn sẽ bị KHOÁ sau 2 giờ</span> do phát hiện đăng nhập bất thường. Để giữ tài khoản và <span class="flag" data-f="Hứa hẹn phần thưởng bất thường để dụ dỗ.">nhận ngay quà tri ân 5.000.000đ</span>, vui lòng truy cập <span class="flag" data-f="Đường link lạ, tên miền không phải trang chính thức.">http://xyz-bank.xacminh-tk.top</span> và <span class="flag" data-f="Ngân hàng không bao giờ yêu cầu cung cấp mật khẩu, mã OTP.">nhập mật khẩu cùng mã OTP gửi về điện thoại</span>. Trân trọng!</div>
+        </div>
+        <p class="small" id="phishScore" style="margin-top:8px">Đã tìm thấy 0/5 dấu hiệu.</p>
+        <div class="feedback" id="phishOut"></div>
+      </div>
+      <div class="card">
+        <span class="act-badge">Bảo vệ tài khoản</span>
+        <h3>Kiểm tra độ mạnh mật khẩu</h3>
+        <p class="small"><b>Không nhập mật khẩu thật của em.</b> Công cụ chỉ chạy trên trình duyệt, không gửi dữ liệu đi đâu – hãy thử với mật khẩu tự nghĩ ra.</p>
+        <div class="row"><input class="inp" id="pw" type="password" placeholder="Thử một mật khẩu…" style="flex:1" autocomplete="off" aria-label="Mật khẩu thử"><button class="btn sm light" type="button" id="pwShow">Hiện</button></div>
+        <div class="pw-meter"><span id="pwBar"></span></div>
+        <b id="pwLabel">—</b>
+        <ul class="crit" id="pwCrit">
+          <li data-c="len">Có ít nhất 12 kí tự</li><li data-c="lower">Có chữ thường</li><li data-c="upper">Có chữ hoa</li><li data-c="num">Có chữ số</li><li data-c="sym">Có kí tự đặc biệt (! @ # …)</li><li data-c="common">Không chứa chuỗi dễ đoán (123456, password, ngày sinh…)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout remember"><ul>
+      <li>Mạng là môi trường giao tiếp nhanh chóng, thuận tiện nhưng ẩn chứa nhiều nguy cơ gây mất an toàn thông tin.</li>
+      <li>Chỉ truy cập các trang web tin cậy, hãy cảnh giác với các thông tin giả, lừa đảo.</li>
+      <li>Hãy giữ bí mật thông tin cá nhân.</li>
+      <li>Chỉ nên kết bạn với những người quen biết trong mạng xã hội. Khi bị bắt nạt, hãy chia sẻ với người thân hoặc thầy cô.</li>
+      <li>Không nên sử dụng Internet quá nhiều.</li>
+    </ul></div>
+    <ol class="qa-list">
+      <li><b>Câu hỏi 1.</b> Đưa ra một số tình huống có thể làm lộ mật khẩu tài khoản.<details><summary>Gợi ý</summary><div>Ghi mật khẩu ra giấy dán cạnh máy; đăng nhập trên máy công cộng rồi quên đăng xuất, chọn "lưu mật khẩu"; nhập mật khẩu vào trang web giả mạo; máy bị cài keylogger; dùng mật khẩu dễ đoán (ngày sinh, 123456); đọc mật khẩu cho bạn bè; dùng chung một mật khẩu cho nhiều tài khoản.</div></details></li>
+      <li><b>Câu hỏi 2.</b> Em có biết một hành vi lừa đảo nào trên mạng không? Kể cách thức lừa đảo.<details><summary>Gợi ý</summary><div>Giả danh công an, ngân hàng gọi điện yêu cầu chuyển tiền "để điều tra"; tin nhắn trúng thưởng yêu cầu nộp phí nhận quà; tuyển cộng tác viên "việc nhẹ lương cao" bắt đặt cọc; bán hàng online nhận tiền rồi không giao hàng; mạo danh người thân vay tiền.</div></details></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>2</b> Phần mềm độc hại</div><h2>Virus, worm và trojan</h2></div></div>
+    <div class="callout activity"><span class="act-badge">Hoạt động 2</span> <b>Có những loại phần mềm độc hại nào?</b> Em hiểu gì về virus máy tính? Có phải tất cả phần mềm độc hại đều là virus? <details><summary>Trả lời</summary><div><b>Không.</b> Phần mềm độc hại (malicious software – <b>malware</b>) là những phần mềm viết ra với ý đồ xấu, gây hại cho người dùng. Virus chỉ là một loại; ngoài ra còn worm (sâu) và trojan (phần mềm nội gián).</div></details></div>
+    <div class="grid three">
+      <div class="card"><h3>🦠 Virus</h3><p class="small">Không phải phần mềm hoàn chỉnh, chỉ là các <b>đoạn mã độc</b>, phải gắn với một phần mềm mới phát tác và lây lan. Khi chạy phần mềm nhiễm virus, đoạn mã độc được đưa vào bộ nhớ, chờ khi thi hành phần mềm khác sẽ chèn vào để hoàn thành một chu kì lây lan.</p></div>
+      <div class="card"><h3>🪱 Worm (sâu máy tính)</h3><p class="small">Là <b>phần mềm hoàn chỉnh</b>. Lây bằng cách lợi dụng lỗ hổng bảo mật của hệ điều hành hoặc dẫn dụ, lừa người dùng chạy. Cách lừa thường gặp: liên kết ngầm trong email, tin nhắn với vỏ bọc lành mạnh như "bấm vào đây để nhận tin".</p></div>
+      <div class="card"><h3>🐴 Trojan (nội gián)</h3><p class="small">Theo truyền thuyết "Con ngựa thành Troa" (Trojan Horse). Ít chú trọng lây nhiễm, chủ yếu nhằm <b>chiếm đoạt thông tin hay chiếm quyền sử dụng máy tính</b>. Tuỳ hành vi có tên: spyware, keylogger, backdoor, rootkit.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <span class="act-badge green">Mô phỏng lây nhiễm</span>
+      <h3>Phòng máy có 12 máy tính</h3>
+      <p class="small">Máy viền xanh lam là máy <b>đã cập nhật bản vá</b> (nhấn vào máy để đổi). Chọn một loại mã độc rồi quan sát cách nó lây.</p>
+      <div class="row">
+        <button class="btn sm" type="button" data-mal="virus">🦠 Virus: chép &amp; chạy tệp nhiễm</button>
+        <button class="btn sm" type="button" data-mal="worm">🪱 Thả worm vào mạng</button>
+        <button class="btn sm" type="button" data-mal="trojan">🐴 Cài trojan</button>
+        <button class="btn sm light" type="button" id="malReset">Đặt lại</button>
+      </div>
+      <div class="pc-grid" id="pcGrid"></div>
+      <div class="sim-out" id="malLog">Chọn một loại mã độc.</div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>Các dạng trojan</h3>
+        <div class="sorter" data-cats="Spyware|Keylogger|Backdoor|Rootkit">
+          <div class="s-item" data-ok="0" data-why="Spyware – phần mềm gián điệp, ăn trộm thông tin để chuyển ra ngoài.">Lén thu thập tài liệu, ảnh trong máy rồi gửi ra ngoài</div>
+          <div class="s-item" data-ok="1" data-why="Keylogger ngầm ghi hoạt động bàn phím, chuột.">Ngầm ghi lại mọi phím em gõ, kể cả mật khẩu</div>
+          <div class="s-item" data-ok="2" data-why="Backdoor tạo tài khoản bí mật như cửa sau.">Tạo tài khoản bí mật để kẻ xấu truy cập ngầm</div>
+          <div class="s-item" data-ok="3" data-why="Rootkit chiếm quyền cao nhất, xoá được dấu vết.">Chiếm quyền cao nhất của máy và xoá mọi dấu vết</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>b) Tác hại của phần mềm độc hại</h3>
+        <p>Hai đặc trưng chính của virus hay worm là <b>lây lan</b> và <b>gây tác động không mong muốn</b>; trojan thì <b>thực hiện hoạt động nội gián</b>. Virus, worm "dữ" có thể làm hỏng phần mềm khác, xoá dữ liệu hay làm tê liệt hệ thống. Worm thường do chính nạn nhân bị lừa cài đặt nên rất khó phát hiện.</p>
+        <div class="table-wrap"><table><tbody>
+          <tr><td><b>Melissa</b> (1999)</td><td>Cơ chế lừa để lây rất hiệu quả, thiệt hại hơn 1 tỉ đô la.</td></tr>
+          <tr><td><b>Code Red</b> (2001)</td><td>Lợi dụng khiếm khuyết bảo mật của Windows, chiếm quyền máy chủ; trong 10 ngày thiệt hại khoảng 2 tỉ đô la.</td></tr>
+          <tr><td><b>WannaCry</b> (2017)</td><td>Tống tiền: mã hoá toàn bộ thông tin trên đĩa cứng, đòi tiền chuộc phần mềm hoá giải.</td></tr>
+          <tr><td><b>DOS</b></td><td>"Đội quân ngầm" đồng loạt truy cập một máy chủ gây quá tải, tê liệt – tấn công từ chối dịch vụ (Denial of Service), rất khó chống.</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>c) Phòng chống phần mềm độc hại</h3>
+      <div class="grid">
+        <ul class="clean">
+          <li>Thận trọng khi chép tệp chương trình hay dữ liệu vào máy từ ổ cứng rời, thẻ nhớ hoặc tải về từ mạng. Phần mềm bẻ khoá lấy tự do trên mạng thường bị gắn mã độc một cách cố ý.</li>
+          <li>Không mở liên kết trong email, tin nhắn khi không biết rõ có an toàn không. Ngay cả thư từ bạn bè, nếu yêu cầu nháy vào liên kết thì nên liên lạc bằng cách khác (gọi điện) để xác minh.</li>
+        </ul>
+        <ul class="clean">
+          <li>Đừng để lộ mật khẩu các tài khoản để tránh bị kẻ xấu chiếm quyền, mạo danh.</li>
+          <li>Sử dụng các phần mềm phòng chống phần mềm độc hại (Windows Defender, Kaspersky, AVG, Avast, McAfee, Norton, Panda, BKAV…).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout remember"><ul>
+      <li>Phần mềm độc hại là phần mềm viết ra với ý đồ xấu gây ra các tác động không mong muốn.</li>
+      <li>Virus và worm là các phần mềm độc hại có khả năng lây nhiễm. Trojan là phần mềm nội gián để ăn cắp thông tin và chiếm đoạt quyền trên máy.</li>
+      <li>Để phòng ngừa: không lấy từ trên mạng hoặc sao chép qua thiết bị nhớ những phần mềm không rõ nguồn gốc; không mở liên kết trong email, tin nhắn không rõ nguồn gốc; sử dụng phần mềm chống phần mềm độc hại.</li>
+    </ul></div>
+    <div class="card">
+      <span class="act-badge blue">Câu hỏi</span>
+      <h3>Tổng kết ba loại phần mềm độc hại</h3>
+      <div class="table-wrap"><table class="sel-table" id="malTable">
+        <thead><tr><th></th><th>Tính hoàn chỉnh</th><th>Cơ chế lây nhiễm</th><th>Tác hại</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <button class="btn sm" type="button" id="malTableBtn">Kiểm tra</button>
+      <div class="feedback" id="malTableOut"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>⚙</b> Thực hành</div><h2>Dùng Windows Defender phòng chống virus</h2></div></div>
+    <p class="intro">Windows Defender (Microsoft Defender) được tích hợp sẵn trong Windows 10, tự động chạy ngầm để bảo vệ máy và tự cập nhật mẫu virus mới qua Windows Update. Các phần mềm này còn kiểm tra tệp tải về, cảnh báo truy cập website có mã độc… nên còn được gọi là <b>Firewall</b> (bức tường lửa).</p>
+    <div class="grid" style="grid-template-columns:1.5fr 1fr">
+      <div class="win" id="win">
+        <div class="win-title"><span>🛡 Windows Security (mô phỏng)</span><span>— ▢ ✕</span></div>
+        <div class="win-body">
+          <div class="win-side">
+            <button type="button" data-p="home" class="act">⌂ Home</button>
+            <button type="button" data-p="virus" id="wVirusNav">🛡 Virus &amp; threat protection</button>
+            <button type="button" data-p="account">👤 Account protection</button>
+            <button type="button" data-p="firewall">📶 Firewall &amp; network protection</button>
+            <button type="button" data-p="app">▢ App &amp; browser control</button>
+          </div>
+          <div class="win-main" id="winMain"></div>
+        </div>
+      </div>
+      <div class="card tint">
+        <h3>Nhiệm vụ: thiết lập lựa chọn và quét virus</h3>
+        <ol class="steps-guide" id="wSteps">
+          <li>Bước 1: Từ Start chọn Settings (hoặc gõ "Defender" vào ô tìm kiếm) → <b>Windows Security</b> → chọn <b>Virus &amp; threat protection</b>.</li>
+          <li>Bước 2: Quan sát <b>Current threats</b> (nguy cơ tìm thấy gần nhất) và nút <b>Quick scan</b>.</li>
+          <li>Bước 3: Vào <b>Scan options</b>, chọn kiểu quét rồi nhấn <b>Scan now</b>.</li>
+        </ol>
+        <div class="table-wrap"><table>
+          <tr><td><b>Quick scan</b></td><td>Quét nhanh các thư mục có nguy cơ cao.</td></tr>
+          <tr><td><b>Full scan</b></td><td>Quét hết tất cả các ổ đĩa.</td></tr>
+          <tr><td><b>Custom scan</b></td><td>Chỉ quét thư mục được chỉ ra.</td></tr>
+          <tr><td><b>Offline scan</b></td><td>Quét ngoại tuyến – trường hợp đòi hỏi hiểu biết sâu.</td></tr>
+        </table></div>
+        <p class="small">Mẹo: nháy nút phải chuột vào tên thư mục → <b>Scan with Microsoft Defender</b> để quét nhanh thư mục đó.</p>
+      </div>
+    </div>
+    <ol class="qa-list" style="margin-top:20px">
+      <li><b>Luyện tập 1.</b> Kể ra các nguy cơ mất an toàn khi tham gia mạng xã hội.<details><summary>Gợi ý</summary><div>Lộ thông tin cá nhân, bị mạo danh, lừa đảo, bắt nạt trên mạng, tiếp xúc tin giả và nội dung phản văn hoá, bị dụ nhấn liên kết chứa mã độc, nghiện mạng xã hội.</div></details></li>
+      <li><b>Luyện tập 2.</b> Kể ra những trường hợp có thể bị nhiễm phần mềm độc hại và biện pháp phòng chống tương ứng.<details><summary>Gợi ý</summary><div>Chép tệp từ USB lạ → quét virus trước khi mở; tải phần mềm crack → chỉ dùng nguồn chính thống; nhấn link lạ trong email/tin nhắn → không nhấn, xác minh với người gửi; hệ điều hành chưa vá lỗi → bật Windows Update; không có phần mềm diệt virus → bật Windows Defender.</div></details></li>
+      <li><b>Vận dụng 1.</b> Tìm hiểu các cách thức tấn công từ chối dịch vụ.<details><summary>Gợi ý</summary><div>Từ khoá: "DoS", "DDoS", "botnet". Tìm hiểu: tấn công làm ngập băng thông, làm cạn tài nguyên máy chủ bằng rất nhiều yêu cầu giả, dùng mạng máy tính ma (botnet) bị nhiễm mã độc để đồng loạt tấn công.</div></details></li>
+      <li><b>Vận dụng 2.</b> Tìm trên mạng thông tin về một worm và tác hại của nó.<details><summary>Gợi ý</summary><div>Ví dụ: ILOVEYOU (2000), Conficker (2008), Stuxnet (2010)… Ghi lại: năm xuất hiện, cách lây, tác hại, cách phòng chống.</div></details></li>
+    </ol>
+  </section>
+  <div class="lesson-foot" data-lesson="bai9"></div>
+</article>
+
+<!-- ============================ BÀI 10 ============================ -->
+<article class="lesson" id="bai10" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Bài 10 · SGK trang 50–54</div>
+      <h2>Thực hành khai thác tài nguyên trên Internet</h2>
+      <p>Trên Internet có rất nhiều tài nguyên và phần mềm hỗ trợ học tập.</p>
+      <div class="warmup"><b>Khởi động:</b> Em có biết phần mềm nào hỗ trợ kĩ năng nghe, nói, đọc, viết khi học ngoại ngữ không? Các bài giảng số Tin học 10 có thể tìm ở đâu?</div>
+    </div>
+    <div class="goals-box">
+      <b>Sau bài này em sẽ</b>
+      <ul><li>Khai thác được một số dịch vụ và tài nguyên trên Internet phục vụ học tập gồm: phần mềm dịch, kho học liệu mở.</li></ul>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>1</b> Nhiệm vụ 1</div><h2>Dùng Google Translate để học ngoại ngữ</h2></div>
+      <a class="btn sm light" href="https://translate.google.com/" target="_blank" rel="noopener">Mở Google Dịch thật ↗</a></div>
+    <div class="grid" style="grid-template-columns:1.5fr 1fr">
+      <div>
+        <div class="gt" id="gt">
+          <div class="gt-top">
+            <button class="gt-tab act" type="button" data-tip="text" id="gtText">文A Văn bản</button>
+            <button class="gt-tab" type="button" data-tip="doc" id="gtDoc">📄 Tài liệu</button>
+            <span class="small" style="margin-left:auto">Giao diện mô phỏng</span>
+          </div>
+          <div class="gt-langs">
+            <select id="gtSrc" data-tip="src" aria-label="Ngôn ngữ nguồn"><option value="vi">Việt</option><option value="en">Anh</option><option value="ru">Nga</option></select>
+            <button class="gt-swap" type="button" id="gtSwap" data-tip="swap" aria-label="Đảo chiều ngôn ngữ">⇄</button>
+            <select id="gtDst" data-tip="dst" aria-label="Ngôn ngữ đích"><option value="en">Anh</option><option value="vi">Việt</option><option value="ru">Nga</option></select>
+          </div>
+          <div class="gt-panes" id="gtPanes">
+            <div class="gt-in" data-tip="in">
+              <textarea id="gtInput" aria-label="Văn bản cần dịch"></textarea>
+              <div class="gt-icons"><button type="button" id="gtMic" data-tip="mic" aria-label="Nhập bằng giọng nói">🎤</button><button type="button" id="gtSpeakIn" aria-label="Nghe văn bản nguồn">🔊</button><span class="small" id="gtCount">0 / 5000</span></div>
+            </div>
+            <div class="gt-out" data-tip="out">
+              <div id="gtOutput" style="min-height:96px"></div>
+              <div class="gt-icons"><button type="button" id="gtSpeak" data-tip="speaker" aria-label="Nghe bản dịch">🔊</button><button type="button" id="gtCopy" aria-label="Sao chép bản dịch">⧉</button></div>
+            </div>
+          </div>
+          <div class="gt-file" id="gtFile">
+            <p><b>Nhập từ một tệp.</b> Nhấn "Tìm tệp trên máy tính của bạn" để chọn tệp Word, Excel, PowerPoint hoặc PDF, sau đó nhấn <b>Dịch</b>.</p>
+            <div class="row"><button class="btn sm light" type="button" id="gtPick">Tìm tệp trên máy tính của bạn</button><span id="gtFileName" class="small"></span><button class="btn sm" type="button" id="gtFileGo" disabled>Dịch</button></div>
+            <div id="gtFileOut" style="margin-top:12px"></div>
+          </div>
+        </div>
+        <p class="small" style="margin-top:8px">Câu mẫu: <button class="chip" type="button" data-s="0">Câu trong Hình 10.3</button> <button class="chip" type="button" data-s="1">Câu trong Hình 10.4</button> <button class="chip" type="button" data-s="2">Câu chào hỏi</button></p>
+      </div>
+      <div class="card tint">
+        <h3>Các bước thực hiện</h3>
+        <p class="small">Nhấn vào từng bước để làm nổi bật vùng tương ứng trên giao diện.</p>
+        <div class="stack-diag" id="gtTour">
+          <button type="button" data-t="text,doc" aria-pressed="false">Bước 1. Truy cập translate.google.com <small>Khung trái: ngôn ngữ nguồn; khung phải: kết quả</small></button>
+          <button type="button" data-t="src,dst" aria-pressed="false">Bước 2. Xác định ngôn ngữ nguồn, đích <small>Nháy ∨ để mở danh sách ngôn ngữ</small></button>
+          <button type="button" data-t="in,mic,doc" aria-pressed="false">Bước 3. Nhập văn bản <small>Gõ trực tiếp · giọng nói · từ tệp</small></button>
+          <button type="button" data-t="out" aria-pressed="false">Bước 4. Sao chép kết quả <small>Chọn bản dịch, Ctrl + C rồi Ctrl + V vào tệp</small></button>
+        </div>
+        <div class="sim-out" id="gtTourOut">Google Dịch không chỉ "nghe" mà còn "nói": nhấn biểu tượng loa lần thứ nhất máy đọc tốc độ bình thường, lần thứ hai đọc chậm hơn.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><div class="kicker"><b>2</b> Nhiệm vụ 2</div><h2>Khai thác kho học liệu mở</h2></div>
+      <a class="btn sm light" href="https://igiaoduc.vn/" target="_blank" rel="noopener">Mở igiaoduc.vn ↗</a></div>
+    <div class="grid">
+      <div class="card">
+        <p>Khái niệm <b>học liệu mở</b> được dùng rộng rãi khi Học viện Công nghệ Massachusetts (MIT) năm 2002 đưa toàn bộ nội dung giảng dạy của mình lên Internet để sử dụng miễn phí. Ở Việt Nam, Bộ Giáo dục và Đào tạo có kho học liệu với hàng vạn học liệu mở tại <b>https://igiaoduc.vn</b>.</p>
+        <ul class="clean">
+          <li><b>Bước 1:</b> Truy cập trang chủ; học liệu được xếp theo chủ đề trên <b>cây thư mục đa cấp</b> bên trái.</li>
+          <li><b>Bước 2:</b> Thư mục cấp một gồm Học liệu số, Sách giáo khoa và Dư địa chí. Nháy &gt; để mở thư mục cấp hai, chọn tiếp để mở cấp ba theo môn học.</li>
+          <li><b>Bước 3:</b> Nháy vào ảnh học liệu để xem mô tả (tên bài, chủ đề, tác giả), rồi nháy <b>Học trực tuyến</b> để xem bài giảng.</li>
+        </ul>
+      </div>
+      <div class="card tint">
+        <span class="act-badge green">Mô phỏng cây thư mục</span>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div class="tree" id="tree"></div>
+          <div id="treeOut" class="small">Mở cây thư mục: <b>Học liệu số › Lớp 10 › …</b> rồi chọn một học liệu.</div>
+        </div>
+        <p class="small" style="margin-top:8px">Nội dung trong cây chỉ là ví dụ minh hoạ cấu trúc; hãy vào trang thật để xem học liệu hiện có.</p>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="card">
+        <h3>Luyện tập · Vận dụng</h3>
+        <div class="checklist" id="b10Check">
+          <label><input type="checkbox"> Chọn ngôn ngữ nguồn là tiếng Việt, ngôn ngữ đích là ngoại ngữ em học; gõ vài câu tiếng Việt để dịch.</label>
+          <label><input type="checkbox"> Nghe phần mềm đọc câu đã dịch; nếu có micro, đọc để nhập văn bản thay vì gõ.</label>
+          <label><input type="checkbox"> Nhấn ⇄ để đảo vai trò ngôn ngữ, gõ câu tiếng nước ngoài để dịch sang tiếng Việt.</label>
+          <label><input type="checkbox"> Mở https://igiaoduc.vn, chọn một bài học trực tuyến để nghe bài giảng.</label>
+          <label><input type="checkbox"> Dịch một tệp văn bản tiếng Việt sang ngoại ngữ em đã học.</label>
+          <label><input type="checkbox"> Tìm thêm một số kho học liệu để xem bài giảng, tài liệu học tập.</label>
+        </div>
+        <p class="small" id="b10CheckOut"></p>
+      </div>
+      <div class="card">
+        <h3>Lưu ý khi dùng tài nguyên trên Internet</h3>
+        <ul class="clean">
+          <li>Bản dịch máy có thể chưa trau chuốt và còn nhầm – dùng để <b>hỗ trợ</b> hoàn thiện bản dịch, không thay thế việc học.</li>
+          <li>Chỉ dùng trang web chính thống, kiểm tra địa chỉ trước khi đăng nhập (nhớ lại Bài 9).</li>
+          <li>Tôn trọng bản quyền: ghi nguồn khi sử dụng học liệu của người khác.</li>
+        </ul>
+        <details><summary>Gợi ý một số kho học liệu khác</summary><div>Hành trang số của NXB Giáo dục Việt Nam, kho bài giảng của Sở GD&amp;ĐT, Khan Academy (có phụ đề tiếng Việt), MIT OpenCourseWare… Hãy hỏi thầy cô trang nào phù hợp với lớp mình.</div></details>
+      </div>
+    </div>
+  </section>
+  <div class="lesson-foot" data-lesson="bai10"></div>
+</article>
+
+<!-- ============================ ÔN TẬP ============================ -->
+<article class="lesson" id="on-tap" hidden>
+  <div class="lesson-head">
+    <div>
+      <div class="eyebrow">Ôn tập Chủ đề 2</div>
+      <h2>Tự kiểm tra: Mạng máy tính và Internet</h2>
+      <p>18 câu trắc nghiệm bao quát Bài 8 – Bài 10. Chọn đáp án rồi nhấn "Chấm điểm". Câu trả lời được lưu trên trình duyệt của em.</p>
+    </div>
+    <div class="goals-box">
+      <b>Sơ đồ kiến thức</b>
+      <ul>
+        <li>LAN ↔ Internet: phạm vi, cách kết nối, sở hữu; Switch/Hub và Router.</li>
+        <li>Điện toán đám mây: SaaS, PaaS, IaaS; lợi ích. IoT: thiết bị thông minh tự kết nối, thu thập, trao đổi dữ liệu.</li>
+        <li>Nguy cơ trên mạng; virus, worm, trojan; phòng chống, Windows Defender.</li>
+        <li>Khai thác phần mềm dịch, kho học liệu mở.</li>
+      </ul>
+    </div>
+  </div>
+  <section>
+    <div id="quizWrap"></div>
+    <div class="actions" id="quizActions"><button class="btn" type="button" id="gradeBtn">Chấm điểm</button><button class="btn light" type="button" id="resetQuizBtn">Làm lại</button></div>
+    <p class="score-pill" id="quizScore"></p>
+  </section>
+  <div class="lesson-foot" data-lesson="on-tap"></div>
+</article>
+
+  <footer>
+    <span>Tin học 10 · Chủ đề 2: Mạng máy tính và Internet · Bài giảng tương tác bám sát SGK.</span>
+    <span><a href="chu-de-1-may-tinh-va-xa-hoi-tri-thuc.html">← Chủ đề 1</a> · <a href="index.html">Thư viện bài giảng</a></span>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400); };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const fmt = n => Number.isFinite(n) ? n.toLocaleString('vi-VN', { maximumFractionDigits: 3 }) : '—';
+
+$('#printBtn').onclick = () => window.print();
+$('#fullBtn').onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); };
+
+/* ---------- Lesson router ---------- */
+const LESSONS = ['bai8', 'bai9', 'bai10', 'on-tap'];
+const NAMES = { bai8: 'Bài 8', bai9: 'Bài 9', bai10: 'Bài 10', 'on-tap': 'Ôn tập' };
+const DONE_KEY = 'th10-cd2-done';
+let done = store.get(DONE_KEY, []);
+function refreshDone() {
+  $$('[data-go]').forEach(a => a.classList.toggle('done', done.includes(a.dataset.go)));
+  $$('.done-btn').forEach(b => { const on = done.includes(b.dataset.l); b.classList.toggle('on', on); b.textContent = on ? '✓ Đã học xong' : 'Đánh dấu đã học xong'; });
+}
+$$('.lesson-foot').forEach(f => {
+  const id = f.dataset.lesson, i = LESSONS.indexOf(id);
+  const prev = LESSONS[i - 1], next = LESSONS[i + 1];
+  f.innerHTML = `${prev ? `<a class="btn light sm" href="#${prev}" data-go="${prev}">← ${NAMES[prev]}</a>` : '<a class="btn light sm" href="chu-de-1-may-tinh-va-xa-hoi-tri-thuc.html#bai7">← Chủ đề 1</a>'}
+    <button class="btn sm light done-btn" type="button" data-l="${id}"></button>
+    ${next ? `<a class="btn sm" href="#${next}" data-go="${next}">${NAMES[next]} →</a>` : '<a class="btn sm" href="index.html">Thư viện bài giảng →</a>'}`;
+});
+$$('.done-btn').forEach(b => b.onclick = () => {
+  const id = b.dataset.l;
+  done = done.includes(id) ? done.filter(x => x !== id) : [...done, id];
+  store.set(DONE_KEY, done); refreshDone();
+  if (done.includes(id)) toast('Tuyệt! Đã ghi nhận em học xong ' + NAMES[id] + '.');
+});
+function showLesson(id, scroll) {
+  if (!LESSONS.includes(id)) return;
+  $$('.lesson').forEach(l => l.hidden = l.id !== id);
+  $$('.nav a').forEach(a => a.classList.toggle('cur', a.dataset.go === id));
+  if (scroll) $('#' + id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-go]');
+  if (!a) return;
+  e.preventDefault();
+  history.replaceState(null, '', '#' + a.dataset.go);
+  showLesson(a.dataset.go, true);
+});
+function routeFromHash() {
+  const h = location.hash.slice(1);
+  if (LESSONS.includes(h)) { showLesson(h, true); return; }
+  showLesson('bai8', false);
+}
+window.addEventListener('hashchange', routeFromHash);
+refreshDone();
+routeFromHash();
+
+/* ---------- Generic: MCQ ---------- */
+$$('.mcq').forEach(m => {
+  const ans = +m.dataset.answer, fb = m.querySelector('.feedback');
+  const btns = $$('.choice-btn', m);
+  btns.forEach((b, i) => b.onclick = () => {
+    btns.forEach(x => x.classList.remove('right', 'wrong'));
+    const ok = i === ans;
+    b.classList.add(ok ? 'right' : 'wrong');
+    fb.className = 'feedback' + (ok ? '' : ' error');
+    fb.innerHTML = ok ? '✓ Chính xác! ' + (m.dataset.explain || '') : '✗ Chưa đúng, em thử lại nhé.';
+  });
+});
+
+/* ---------- Generic: sorter ---------- */
+$$('.sorter').forEach(s => {
+  const cats = s.dataset.cats.split('|');
+  const items = $$('.s-item', s);
+  const score = document.createElement('div'); score.className = 's-score';
+  items.forEach(it => {
+    const ok = it.dataset.ok.split(',').map(Number), why = it.dataset.why || '';
+    it.innerHTML = `<span class="s-label">${it.innerHTML}</span><span class="s-btns"></span><span class="s-why"></span>`;
+    const box = it.querySelector('.s-btns');
+    cats.forEach((c, ci) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+      b.onclick = () => {
+        $$('button', box).forEach(x => x.classList.remove('pick')); b.classList.add('pick');
+        const good = ok.includes(ci);
+        it.classList.toggle('ok', good); it.classList.toggle('no', !good);
+        it.querySelector('.s-why').innerHTML = good ? '✓ ' + why : '✗ Chưa đúng – em thử lựa chọn khác.';
+        update();
+      };
+      box.appendChild(b);
+    });
+  });
+  function update() { const n = items.filter(i => i.classList.contains('ok')).length; score.textContent = `Đúng ${n}/${items.length}` + (n === items.length ? ' — Tuyệt vời!' : ''); }
+  s.appendChild(score); update();
+});
+
+/* ---------- Generic: numeric / binary answer ---------- */
+$$('.numq').forEach(q => {
+  const inp = q.querySelector('input'), fb = q.querySelector('.feedback'), btn = q.querySelector('button');
+  const check = () => {
+    const raw = inp.value.trim();
+    if (!raw) { fb.className = 'feedback error'; fb.textContent = 'Em hãy nhập câu trả lời.'; return; }
+    let ok;
+    if (q.dataset.type === 'bin') {
+      const v = raw.replace(/\s/g, '').replace(/^0+(?=.)/, '');
+      ok = v === q.dataset.ans;
+    } else {
+      let s = raw.replace(/\s/g, '');
+      if ((s.match(/\./g) || []).length > 1 || /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+      s = s.replace(',', '.');
+      const v = parseFloat(s), tol = +(q.dataset.tol || 0);
+      ok = q.dataset.ans.split('|').some(a => Math.abs(v - +a) <= tol);
+    }
+    fb.className = 'feedback' + (ok ? '' : ' error');
+    fb.innerHTML = ok ? '✓ Chính xác! ' + (q.dataset.explain || '') : '✗ Chưa đúng, em kiểm tra lại cách tính nhé.';
+  };
+  btn.onclick = check;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+});
+
+$$('.flip').forEach(f => f.onclick = () => f.classList.toggle('on'));
+const chipGroup = (sel, data, out, first) => {
+  $$(sel + ' .chip').forEach(c => c.onclick = () => { $$(sel + ' .chip').forEach(x => x.setAttribute('aria-pressed', x === c)); $(out).innerHTML = data[+c.dataset.k]; });
+  if (first !== undefined) $(out).innerHTML = data[first];
+};
+
+/* ================= BÀI 8 ================= */
+const DEV = {
+  pc: { x: 60, y: 70, label: 'Máy tính', ico: '🖥', info: '<b>Máy tính – thiết bị đầu cuối.</b> Nơi gửi, nhận dữ liệu.' },
+  laptop: { x: 60, y: 170, label: 'Laptop', ico: '💻', info: '<b>Laptop – thiết bị đầu cuối</b>, có thể nối mạng không dây qua wifi.' },
+  printer: { x: 60, y: 270, label: 'Máy in', ico: '🖨', info: '<b>Máy in – thiết bị đầu cuối</b>, dùng chung cho các máy trong LAN.' },
+  sw: { x: 170, y: 170, label: 'Switch', ico: '⇆', info: '<b>Bộ chuyển mạch (Switch) / bộ chia (Hub) – thiết bị kết nối.</b> Chỉ chuyển tiếp dữ liệu trong nội bộ LAN.' },
+  router: { x: 275, y: 170, label: 'Router', ico: '⇵', info: '<b>Bộ định tuyến (Router) – thiết bị kết nối</b> các LAN với nhau. Nếu địa chỉ nơi nhận không có trong LAN thì gửi theo <b>cổng Internet</b>; ngược lại chuyển vào cổng LAN. Đó là lí do phải phân biệt cổng LAN và cổng INTERNET.' },
+  inet: { x: 390, y: 170, label: 'INTERNET', ico: '☁', info: '<b>Internet</b> – mạng diện rộng toàn cầu, gồm rất nhiều Router của các nhà cung cấp dịch vụ nối với nhau. Không có chủ sở hữu.' },
+  web: { x: 390, y: 295, label: 'Máy chủ web', ico: '🗄', info: '<b>Máy chủ (server) – thiết bị đầu cuối</b>, cung cấp dịch vụ như trang web, thư điện tử.' },
+  router2: { x: 505, y: 170, label: 'Router', ico: '⇵', info: '<b>Router của mạng trường học</b> – nhận gói tin từ Internet và chuyển vào LAN của trường.' },
+  sw2: { x: 610, y: 170, label: 'Switch', ico: '⇆', info: '<b>Switch của trường</b> – chuyển tiếp dữ liệu tới đúng máy trong LAN.' },
+  pc2: { x: 705, y: 95, label: 'Máy tính', ico: '🖥', info: '<b>Máy tính ở phòng máy của trường.</b>' },
+  srv2: { x: 705, y: 250, label: 'Máy chủ', ico: '🗄', info: '<b>Máy chủ của trường</b> trong LAN trường học.' }
+};
+const LINKS = [['pc', 'sw'], ['laptop', 'sw'], ['printer', 'sw'], ['sw', 'router'], ['router', 'inet'], ['inet', 'web'], ['inet', 'router2'], ['router2', 'sw2'], ['sw2', 'pc2'], ['sw2', 'srv2']];
+const ROUTES = {
+  printer: { path: ['pc', 'sw', 'printer'], log: ['Máy tính gửi lệnh in tới máy in cùng LAN.', 'Switch chuyển tiếp dữ liệu trong nội bộ LAN tới máy in.', '✓ Máy in nhận được dữ liệu. Gói tin <b>không cần đi qua Router</b>.'] },
+  web: { path: ['pc', 'sw', 'router', 'inet', 'web'], log: ['Máy tính gửi yêu cầu xem trang web.', 'Switch chuyển gói tin tới Router.', 'Router: địa chỉ nơi nhận <b>không có trong LAN</b> → gửi theo cổng INTERNET.', 'Gói tin đi qua mạng của nhà cung cấp dịch vụ Internet.', '✓ Máy chủ web nhận yêu cầu và gửi trang web trở lại theo đường ngược.'] },
+  school: { path: ['pc', 'sw', 'router', 'inet', 'router2', 'sw2', 'pc2'], log: ['Máy tính gửi tệp bài tập tới máy ở trường.', 'Switch chuyển gói tin tới Router.', 'Router nhà: nơi nhận không có trong LAN → gửi ra cổng INTERNET.', 'Gói tin đi qua Internet.', 'Router trường: nơi nhận có trong LAN trường → chuyển vào cổng LAN.', 'Switch trường chuyển tới đúng máy.', '✓ Máy tính ở trường nhận được tệp. Internet đã nối hai LAN với nhau.'] }
+};
+function drawNet(activePath) {
+  const svg = $('#net');
+  const on = new Set(); if (activePath) for (let i = 1; i < activePath.length; i++) on.add(activePath[i - 1] + '-' + activePath[i]).add(activePath[i] + '-' + activePath[i - 1]);
+  let h = `<rect x="10" y="20" width="320" height="300" rx="18" fill="#edf3ea" stroke="#c9d6c5" stroke-dasharray="6 5"/><text x="22" y="42" font-size="14" font-weight="700" fill="#245d49">LAN – Nhà em</text>
+    <rect x="465" y="40" width="285" height="260" rx="18" fill="#e7eef7" stroke="#b9cbe0" stroke-dasharray="6 5"/><text x="477" y="62" font-size="14" font-weight="700" fill="#2a6592">LAN – Trường học</text>`;
+  LINKS.forEach(([a, b]) => { const A = DEV[a], B = DEV[b], act = on.has(a + '-' + b); h += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${act ? '#c9502d' : '#9aa9a2'}" stroke-width="${act ? 4 : 2.5}"/>`; });
+  Object.entries(DEV).forEach(([k, d]) => {
+    if (k === 'inet') { h += `<g class="dev" data-d="${k}"><ellipse cx="${d.x}" cy="${d.y}" rx="62" ry="38" fill="#fff" stroke="#173e36" stroke-width="2"/><rect x="${d.x - 1}" y="${d.y - 1}" width="2" height="2" fill="none" stroke="none"/><text x="${d.x}" y="${d.y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#173e36">☁ INTERNET</text></g>`; return; }
+    h += `<g class="dev" data-d="${k}"><rect x="${d.x - 34}" y="${d.y - 24}" width="68" height="48" rx="10" fill="#fff" stroke="#173e36" stroke-width="1.5"/><text x="${d.x}" y="${d.y + 2}" text-anchor="middle" font-size="18">${d.ico}</text><text x="${d.x}" y="${d.y + 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#173e36">${d.label}</text></g>`;
+  });
+  h += '<circle id="pkt" r="9" fill="#c9502d" stroke="#fff" stroke-width="3" cx="-20" cy="-20"/>';
+  svg.innerHTML = h;
+  $$('#net .dev').forEach(g => g.addEventListener('click', () => { $$('#net .dev').forEach(x => x.classList.toggle('sel', x === g)); $('#netLog').innerHTML = DEV[g.dataset.d].info; }));
+}
+drawNet();
+let netAnim = 0;
+$$('[data-route]').forEach(b => b.onclick = () => {
+  const r = ROUTES[b.dataset.route], id = ++netAnim; drawNet(r.path);
+  const pts = r.path.map(k => DEV[k]); const log = $('#netLog'); log.innerHTML = '';
+  const seg = 700; let i = 0;
+  const step = () => {
+    if (id !== netAnim) return;
+    if (i < r.log.length) { const d = document.createElement('div'); d.innerHTML = r.log[i]; log.appendChild(d); }
+    if (i >= pts.length - 1) { for (let j = i + 1; j < r.log.length; j++) { const d = document.createElement('div'); d.innerHTML = r.log[j]; log.appendChild(d); } return; }
+    const A = pts[i], B = pts[i + 1], t0 = performance.now();
+    const fr = now => {
+      if (id !== netAnim) return;
+      const t = Math.min(1, (now - t0) / seg), p = $('#pkt');
+      p.setAttribute('cx', A.x + (B.x - A.x) * t); p.setAttribute('cy', A.y + (B.y - A.y) * t);
+      if (t < 1) requestAnimationFrame(fr); else { i++; step(); }
+    };
+    requestAnimationFrame(fr);
+  };
+  step();
+});
+const CLOUD = [
+  '<b>SaaS – phần mềm như là dịch vụ:</b> cho thuê <b>phần mềm ứng dụng</b> dùng trong các hoạt động nghiệp vụ thông thường. Ví dụ: soạn thảo Google Docs, tạo lớp học ảo Zoom.',
+  '<b>PaaS – nền tảng như là dịch vụ:</b> cho thuê <b>phần mềm nền tảng</b> (platform) – công cụ làm ra các sản phẩm khác. Ví dụ: công ti làm website thuê phần mềm quản trị CSDL; công ti đặt xe, giao hàng thuê nền tảng bản đồ số của Google thay vì tự đầu tư tốn kém.',
+  '<b>IaaS – hạ tầng như là dịch vụ:</b> cho thuê <b>phần cứng</b> như máy chủ, thiết bị lưu trữ – những cấu thành quan trọng của hạ tầng CNTT. Lưu trữ trên Dropbox, Google Drive là ví dụ đơn giản nhất.'
+];
+$$('#cloudStack button').forEach(b => b.onclick = () => { $$('#cloudStack button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#cloudOut').innerHTML = CLOUD[+b.dataset.k]; });
+chipGroup('#cloudBen', [
+  '<b>Tính mềm dẻo và độ sẵn sàng cao:</b> người dùng không bị lệ thuộc vào phương tiện cá nhân, thời gian và địa điểm làm việc miễn là có kết nối Internet.',
+  '<b>Chất lượng cao:</b> nhà cung cấp đầu tư chuyên nghiệp; phần mềm được kiểm định nhờ số lượng người dùng lớn; hạ tầng có công suất dự phòng lớn, ổn định và an toàn.',
+  '<b>Kinh tế hơn:</b> chia sẻ cho nhiều người nên không bị lãng phí; người dùng chỉ trả tiền theo mức sử dụng. Nhiều dịch vụ miễn phí với cá nhân, chỉ thu phí tổ chức – như Gmail, Google Maps.'
+], '#cloudBenOut', 0);
+let meter = 19606121;
+$('#meterBtn').onclick = () => {
+  const cards = $$('#meterFlow .step-card'); meter += 3 + Math.floor(Math.random() * 6);
+  cards.forEach((c, i) => setTimeout(() => cards.forEach((x, j) => x.classList.toggle('on', j === i)), i * 700));
+  setTimeout(() => { $('#meterVal').textContent = meter; toast('Trung tâm dữ liệu đã nhận chỉ số mới: ' + meter); }, 2100);
+};
+const FEE = 35000;
+let tollBusy = false;
+$('#tollGo').onclick = () => {
+  if (tollBusy) return; tollBusy = true;
+  const car = $('#tollCar'), arm = $('#tollArm'), log = $('#tollLog'), bal = Math.floor(+$('#tollBal').value || 0);
+  log.innerHTML = ''; const add = h => { const d = document.createElement('div'); d.innerHTML = h; log.appendChild(d); };
+  car.style.left = '38%';
+  setTimeout(() => { $('#tollReader').classList.add('blink'); add('1. Thiết bị đọc thẻ RFID thu thông tin trên thẻ dán ở kính xe.'); }, 1400);
+  setTimeout(() => { $('#tollReader').classList.remove('blink'); add('2. Truyền thông tin về hệ thống kiểm soát.'); }, 2300);
+  setTimeout(() => {
+    if (bal >= FEE) {
+      $('#tollBal').value = bal - FEE;
+      add(`3. Tài khoản đủ tiền → trừ ${fmt(FEE)} đ, còn ${fmt(bal - FEE)} đ.`); add('4. Hệ thống ra lệnh mở thanh chắn. ✓ Xe đi qua không cần dừng lâu.');
+      arm.classList.add('open'); setTimeout(() => { car.style.left = '88%'; }, 600);
+      setTimeout(() => { arm.classList.remove('open'); tollBusy = false; }, 2600);
+    } else {
+      add(`3. <b style="color:var(--red)">Tài khoản không đủ ${fmt(FEE)} đ</b> → thanh chắn không mở. Chủ xe cần nạp thêm tiền.`); tollBusy = false;
+    }
+  }, 3100);
+};
+$('#tollReset').onclick = () => { $('#tollCar').style.left = '8px'; $('#tollArm').classList.remove('open'); $('#tollLog').textContent = 'Nhấn "Xe đi vào trạm".'; $('#tollBal').value = 100000; tollBusy = false; };
+const H = { temp: 30, dark: false, people: false, owner: false, intruder: false };
+function home() {
+  H.temp = +$('#hTemp').value; $('#hTempV').textContent = H.temp;
+  $$('[data-h]').forEach(b => { const v = H[b.dataset.h]; b.classList.toggle('on', v); b.textContent = v ? 'Có' : 'Không'; });
+  const ac = H.people && H.temp > 28, light = H.people && H.dark, door = H.owner, alarm = H.intruder;
+  const devs = [
+    ['❄', 'Điều hoà', ac ? 'Đang bật – làm mát' : 'Tắt (tiết kiệm điện)', ac ? 'on' : ''],
+    ['💡', 'Đèn chiếu sáng', light ? 'Đang bật' : 'Tắt', light ? 'on' : ''],
+    ['🚪', 'Khoá cửa', door ? 'Nhận dạng khuôn mặt chủ nhà → mở' : 'Đang khoá', door ? 'on' : ''],
+    ['📱', 'Điện thoại chủ nhà', alarm ? '⚠ Nhận tin nhắn cảnh báo đột nhập!' : 'Không có cảnh báo', alarm ? 'alert' : '']
+  ];
+  $('#hDevs').innerHTML = devs.map(d => `<div class="dev-tile ${d[3]}"><div class="ico">${d[0]}</div><b>${d[1]}</b><span>${d[2]}</span></div>`).join('');
+  const lg = [];
+  lg.push(`Cảm biến nhiệt độ: ${H.temp}°C ${H.temp > 28 ? '(nóng)' : '(dễ chịu)'}; cảm biến chuyển động: ${H.people ? 'có người' : 'không có người'}.`);
+  if (ac) lg.push('→ Bộ điều khiển: phòng nóng và có người → bật điều hoà.');
+  if (light) lg.push('→ Trời tối và có người → bật đèn.');
+  if (!H.people && (H.temp > 28 || H.dark)) lg.push('→ Không có người → giữ điều hoà, đèn tắt để tiết kiệm năng lượng.');
+  if (door) lg.push('→ Camera cửa nhận dạng đúng khuôn mặt chủ nhà → mở khoá.');
+  if (alarm) lg.push('→ Hệ thống chống đột nhập đánh giá nguy cơ cao → tự động nhắn tin cho chủ nhà qua Internet.');
+  $('#hLog').innerHTML = lg.map(x => `<div>${x}</div>`).join('');
+}
+$('#hTemp').oninput = home;
+$$('[data-h]').forEach(b => b.onclick = () => { H[b.dataset.h] = !H[b.dataset.h]; home(); });
+home();
+const GPS = [['08:00:00', 62, '10.8231, 106.6297'], ['08:00:30', 78, '10.8262, 106.6331'], ['08:01:00', 91, '10.8301, 106.6372'], ['08:01:30', 85, '10.8338, 106.6415'], ['08:02:00', 74, '10.8371, 106.6450'], ['08:02:30', 96, '10.8410, 106.6493'], ['08:03:00', 55, '10.8436, 106.6520']];
+$('#gps tbody').innerHTML = GPS.map((r, i) => `<tr data-i="${i}"><td class="v">${r[0]}</td><td class="v"><b>${r[1]}</b></td><td class="v mono">${r[2]}</td></tr>`).join('');
+$$('#gps tbody tr').forEach(tr => tr.onclick = () => { tr.classList.toggle('pick'); tr.classList.remove('ok', 'bad'); });
+$('#gpsCheck').onclick = () => {
+  let right = 0, wrong = 0;
+  $$('#gps tbody tr').forEach(tr => { const v = GPS[+tr.dataset.i][1] > 80, p = tr.classList.contains('pick'); tr.classList.remove('ok', 'bad'); if (v && p) { right++; tr.classList.add('ok'); } else if (v !== p) { wrong++; tr.classList.add('bad'); } });
+  const out = $('#gpsOut'); out.className = 'feedback' + (wrong ? ' error' : '');
+  out.innerHTML = wrong ? `Còn ${wrong} dòng chưa đúng (tô đỏ). Nhớ: vi phạm khi tốc độ <b>&gt; 80 km/h</b>.` : `✓ Chính xác! Có ${right} thời điểm chạy quá tốc độ (08:01:00 – 91 km/h, 08:01:30 – 85 km/h, 08:02:30 – 96 km/h).`;
+};
+
+/* ================= BÀI 9 ================= */
+chipGroup('#riskAct', [
+  '<b>Kết bạn:</b> người lạ giả danh để làm quen, dụ dỗ gặp mặt, xin ảnh riêng tư, lừa tiền; tài khoản giả mạo người quen.',
+  '<b>Xem tin tức:</b> gặp tin giả, tin giật gân sai sự thật, nội dung bạo lực, phản văn hoá; quảng cáo lừa đảo; trang giả mạo chứa mã độc.',
+  '<b>Tải phần mềm:</b> phần mềm bẻ khoá, không rõ nguồn gốc bị gắn virus, trojan; mất thông tin, máy bị chiếm quyền.'
+], '#riskActOut');
+let found = 0;
+$$('#phish .flag').forEach(f => f.onclick = () => {
+  if (!f.classList.contains('found')) { f.classList.add('found'); found++; }
+  $('#phishScore').textContent = `Đã tìm thấy ${found}/5 dấu hiệu.`;
+  const out = $('#phishOut'); out.className = 'feedback'; out.innerHTML = '🚩 ' + f.dataset.f + (found === 5 ? '<br><b>Xuất sắc! Em đã nhận ra cả 5 dấu hiệu lừa đảo. Không bấm link, không cung cấp OTP – xoá tin và báo người lớn.</b>' : '');
+});
+const pwTest = {
+  len: s => s.length >= 12, lower: s => /[a-zà-ỹ]/.test(s), upper: s => /[A-ZÀ-Ỹ]/.test(s), num: s => /\d/.test(s), sym: s => /[^\p{L}\d\s]/u.test(s),
+  common: s => s.length > 0 && !/(123456|password|matkhau|qwerty|abc123|111111|iloveyou)/i.test(s) && !/(19|20)\d{2}|\d{6,8}/.test(s)
+};
+$('#pw').oninput = () => {
+  const s = $('#pw').value; let n = 0;
+  $$('#pwCrit li').forEach(li => { const ok = pwTest[li.dataset.c](s); li.classList.toggle('ok', ok); if (ok) n++; });
+  const lv = !s ? ['—', 0, '#ccc'] : n <= 2 ? ['Rất yếu', 20, '#a72d35'] : n <= 3 ? ['Yếu', 40, '#c9502d'] : n <= 4 ? ['Trung bình', 60, '#d69d1e'] : n === 5 ? ['Khá mạnh', 80, '#5a9a3a'] : ['Mạnh', 100, '#245d49'];
+  $('#pwLabel').textContent = lv[0]; $('#pwBar').style.width = lv[1] + '%'; $('#pwBar').style.background = lv[2];
+};
+$('#pwShow').onclick = () => { const p = $('#pw'); p.type = p.type === 'password' ? 'text' : 'password'; $('#pwShow').textContent = p.type === 'password' ? 'Hiện' : 'Ẩn'; };
+const PCS = 12, NEI = i => [i - 1, i + 1, i - 6, i + 6].filter(j => j >= 0 && j < PCS && !(i % 6 === 0 && j === i - 1) && !(i % 6 === 5 && j === i + 1));
+let pcState, malTimer, malMode = '';
+function malReset() {
+  clearInterval(malTimer);
+  pcState = Array.from({ length: PCS }, (_, i) => ({ patched: [3, 9].includes(i), inf: false, spy: false }));
+  renderPC(); $('#malLog').textContent = 'Chọn một loại mã độc.';
+}
+function renderPC() {
+  $('#pcGrid').innerHTML = pcState.map((p, i) => `<button type="button" class="pc ${p.patched ? 'patched' : ''} ${p.inf ? 'inf' : ''} ${p.spy ? 'spy' : ''}" data-i="${i}"><i>${p.inf ? '🦠' : p.spy ? '🕵' : '🖥'}</i>Máy ${i + 1}${p.patched ? '<br>đã vá' : ''}</button>`).join('');
+  $$('#pcGrid .pc').forEach(b => b.onclick = () => { const p = pcState[+b.dataset.i]; p.patched = !p.patched; renderPC(); });
+}
+$$('[data-mal]').forEach(b => b.onclick = () => {
+  clearInterval(malTimer); const m = b.dataset.mal, log = $('#malLog');
+  if (m === 'virus' && malMode !== 'virus') malReset();
+  malMode = m;
+  if (m === 'virus') {
+    const clean = pcState.map((p, i) => i).filter(i => !pcState[i].inf);
+    if (!clean.length) { log.innerHTML = 'Tất cả các máy đã nhiễm virus!'; return; }
+    const i = clean[Math.floor(Math.random() * clean.length)]; pcState[i].inf = true; renderPC();
+    const n = pcState.filter(p => p.inf).length;
+    log.innerHTML = `<b>Virus</b>: một bạn chép chương trình nhiễm virus vào USB rồi <b>chạy</b> ở Máy ${i + 1} → đoạn mã độc chèn vào phần mềm khác của máy. Virus <b>chỉ lây khi người dùng chép và chạy</b> phần mềm nhiễm (nhấn nút lần nữa để lặp lại). Số máy nhiễm: ${n}/12.<br><span class="small">Lưu ý: bản vá hệ điều hành không chặn được virus lây theo cách này – cần phần mềm diệt virus và thói quen thận trọng.</span>`;
+  } else if (m === 'worm') {
+    malReset(); let start = pcState.findIndex(p => !p.patched); pcState[start].inf = true; renderPC();
+    log.innerHTML = `<b>Worm</b>: Máy ${start + 1} bị lừa mở liên kết trong email → worm tự lây sang các máy lân cận qua <b>lỗ hổng bảo mật</b>…`;
+    malTimer = setInterval(() => {
+      const nxt = []; pcState.forEach((p, i) => { if (p.inf) NEI(i).forEach(j => { if (!pcState[j].inf && !pcState[j].patched) nxt.push(j); }); });
+      if (!nxt.length) { clearInterval(malTimer); const n = pcState.filter(p => p.inf).length; log.innerHTML += `<br>Dừng lây: ${n}/12 máy nhiễm. Các máy <b>đã cập nhật bản vá</b> chặn được worm và có thể "cắt" đường lây. Hãy đổi vị trí các máy đã vá rồi thử lại!`; return; }
+      nxt.forEach(j => pcState[j].inf = true); renderPC();
+    }, 700);
+  } else {
+    malReset(); const i = 4; pcState[i].spy = true; renderPC();
+    log.innerHTML = `<b>Trojan</b> được cài vào Máy ${i + 1} (ẩn trong một phần mềm "miễn phí"). Nó <b>không lây sang máy khác</b> nhưng âm thầm ghi phím (keylogger), gửi thông tin ra ngoài (spyware), mở cửa sau (backdoor) để kẻ xấu điều khiển máy.`;
+  }
+});
+$('#malReset').onclick = () => { malMode = ''; malReset(); }; malReset();
+const MT_OPTS = [
+  ['Không hoàn chỉnh – là đoạn mã gắn vào phần mềm khác', 'Là phần mềm hoàn chỉnh'],
+  ['Gắn vào phần mềm khác, lây khi phần mềm nhiễm được chạy', 'Tự lây qua lỗ hổng bảo mật hoặc lừa người dùng chạy', 'Ít chú trọng lây nhiễm'],
+  ['Lây lan, gây tác động không mong muốn (hỏng phần mềm, xoá dữ liệu, tê liệt hệ thống)', 'Nội gián: ăn cắp thông tin, chiếm quyền sử dụng máy']
+];
+const MT_ANS = { Virus: [0, 0, 0], Trojan: [1, 2, 1], Worm: [1, 1, 0] };
+$('#malTable tbody').innerHTML = Object.keys(MT_ANS).map(k => `<tr><td><b>${k}</b></td>${MT_OPTS.map((o, c) => `<td><select data-k="${k}" data-c="${c}" aria-label="${k} cột ${c + 1}"><option value="">– chọn –</option>${o.map((t, v) => `<option value="${v}">${t}</option>`).join('')}</select></td>`).join('')}</tr>`).join('');
+$('#malTableBtn').onclick = () => {
+  let n = 0; const all = $$('#malTable select');
+  all.forEach(s => { const ok = s.value !== '' && +s.value === MT_ANS[s.dataset.k][+s.dataset.c]; s.classList.toggle('ok', ok); s.classList.toggle('no', !ok); if (ok) n++; });
+  const out = $('#malTableOut'); out.className = 'feedback' + (n === all.length ? '' : ' error');
+  out.textContent = n === all.length ? '✓ Chính xác cả bảng! Virus và worm lây lan; trojan hoạt động nội gián.' : `Đúng ${n}/${all.length} ô. Xem lại mục a) và b) rồi sửa các ô màu đỏ.`;
+};
+/* Windows Defender mock */
+let wPage = 'home', wDone = [false, false, false], scanTimer;
+function wStep(i) { wDone[i] = true; $$('#wSteps li').forEach((li, j) => li.classList.toggle('done', wDone[j])); }
+function wRender() {
+  $$('.win-side button').forEach(b => b.classList.toggle('act', b.dataset.p === wPage || (wPage.startsWith('scan') && b.dataset.p === 'virus') || (wPage === 'options' && b.dataset.p === 'virus')));
+  const m = $('#winMain');
+  const pages = {
+    home: `<h4>Security at a glance</h4><p>Xem tình trạng bảo vệ của thiết bị.</p><p>🛡 <button class="wlink" type="button" data-go2="virus">Virus &amp; threat protection</button><br><span class="small">No action needed.</span></p><p>👤 Account protection · 📶 Firewall &amp; network protection</p>`,
+    virus: `<h4>Virus &amp; threat protection</h4><p>Protection for your device against threats.</p><p><b>Current threats</b><br>No current threats.<br><span class="small">Last scan: 2 ngày trước · 0 threats found.</span></p><p><button class="wbtn" type="button" id="wQuick">Quick scan</button></p><p><button class="wlink" type="button" data-go2="options" id="wOptLink">Scan options</button> · <button class="wlink" type="button">Protection history</button></p>`,
+    options: `<h4>Scan options</h4><p class="small">Chọn kiểu quét:</p>
+      <label><input type="radio" name="wopt" value="quick" checked> Quick scan<small>Checks folders in your system where threats are commonly found.</small></label>
+      <label><input type="radio" name="wopt" value="full"> Full scan<small>Checks all files and running programs on your hard disk. This scan could take longer than one hour.</small></label>
+      <label><input type="radio" name="wopt" value="custom"> Custom scan<small>Choose which files and locations you want to check.</small></label>
+      <label><input type="radio" name="wopt" value="offline"> Microsoft Defender Offline scan<small>Restarts your device; takes about 15 minutes.</small></label>
+      <p><button class="wbtn" type="button" id="wScanNow">Scan now</button></p>`,
+    other: `<h4>Mục này không thuộc nhiệm vụ</h4><p>Hãy chọn <b>Virus &amp; threat protection</b>.</p>`
+  };
+  if (wPage.startsWith('scan')) return;
+  m.innerHTML = pages[wPage] || pages.other;
+  $$('#winMain [data-go2]').forEach(b => b.onclick = () => { wPage = b.dataset.go2; if (wPage === 'virus') wStep(0); if (wPage === 'options') wStep(1); wRender(); });
+  if (wPage === 'virus') { wStep(0); $('#wQuick').onclick = () => { wStep(1); runScan('quick'); }; }
+  if (wPage === 'options') $('#wScanNow').onclick = () => { const v = ($('input[name=wopt]:checked') || {}).value; runScan(v); };
+}
+function runScan(kind) {
+  clearInterval(scanTimer); wPage = 'scan';
+  const m = $('#winMain');
+  if (kind === 'offline') { m.innerHTML = `<h4>Microsoft Defender Offline scan</h4><p>Máy sẽ khởi động lại và quét khoảng 15 phút. SGK không bàn đến lựa chọn này vì đòi hỏi hiểu biết rất sâu.</p><button class="wlink" type="button" id="wBack">← Quay lại Scan options</button>`; $('#wBack').onclick = () => { wPage = 'options'; wRender(); }; return; }
+  const name = { quick: 'Quick scan', full: 'Full scan', custom: 'Custom scan' }[kind];
+  const total = kind === 'full' ? 2400 : kind === 'custom' ? 300 : 900;
+  m.innerHTML = `<h4>${name} đang chạy…</h4>${kind === 'custom' ? '<p class="small">Thư mục được chọn: C:\\Users\\HocSinh\\Downloads</p>' : ''}<div class="prog"><span id="wProg"></span></div><p id="wFiles">0 files scanned</p>`;
+  let f = 0;
+  scanTimer = setInterval(() => {
+    f = Math.min(total, f + Math.ceil(total / 25)); $('#wProg').style.width = (f / total * 100) + '%'; $('#wFiles').textContent = `${f.toLocaleString('en')} files scanned`;
+    if (f >= total) { clearInterval(scanTimer); wStep(2); m.innerHTML = `<h4>Virus &amp; threat protection</h4><p><b>Current threats</b><br>✅ No current threats.<br><span class="small">${name} hoàn tất · ${total.toLocaleString('en')} files scanned · 0 threats found.</span></p><button class="wlink" type="button" id="wAgain">Scan options</button>`; $('#wAgain').onclick = () => { wPage = 'options'; wRender(); }; toast('Quét xong: không phát hiện mối đe doạ.'); }
+  }, 120);
+}
+$$('.win-side button').forEach(b => b.onclick = () => { clearInterval(scanTimer); wPage = ['home', 'virus'].includes(b.dataset.p) ? b.dataset.p : 'other'; wRender(); });
+wRender();
+
+/* ================= BÀI 10 ================= */
+const PHR = [
+  { vi: 'Máy tính gồm có bộ xử lí, bộ nhớ, các thiết bị nhập, xuất dữ liệu như màn hình, bàn phím, máy in, con chuột.', en: 'A computer consists of a processor, memory, input and output devices such as a monitor, keyboard, printer, and mouse.', ru: 'Компьютер состоит из процессора, памяти, устройств ввода и вывода данных, таких как монитор, клавиатура, принтер, мышь.' },
+  { vi: 'Cái quý giá nhất của con người là cuộc sống', en: 'The most precious thing for a person is life', ru: 'Самое дорогое в жизни человека - это жизнь' },
+  { vi: 'Xin chào, rất vui được làm quen với bạn!', en: 'Hello, nice to meet you!', ru: 'Здравствуйте, приятно познакомиться!' }
+];
+const LANGS = { vi: 'vi-VN', en: 'en-US', ru: 'ru-RU' };
+let cur = 0;
+function gtTranslate() {
+  const src = $('#gtSrc').value, dst = $('#gtDst').value, txt = $('#gtInput').value.trim();
+  $('#gtCount').textContent = `${$('#gtInput').value.length} / 5000`;
+  if (!txt) { $('#gtOutput').innerHTML = '<span style="color:#80868b">Bản dịch</span>'; return; }
+  const norm = s => s.toLowerCase().replace(/[.!?,\s]+/g, ' ').trim();
+  const hit = PHR.find(p => norm(p[src]) === norm(txt));
+  if (src === dst) { $('#gtOutput').textContent = txt; return; }
+  $('#gtOutput').innerHTML = hit ? hit[dst] : `<span class="small" style="color:#80868b">Bản mô phỏng chỉ dịch được các câu mẫu bên dưới. Hãy dùng nút "Mở Google Dịch thật" để dịch câu của em.</span>`;
+}
+$('#gtInput').oninput = gtTranslate;
+['#gtSrc', '#gtDst'].forEach(s => $(s).onchange = gtTranslate);
+$$('[data-s]').forEach(b => b.onclick = () => { const p = PHR[+b.dataset.s]; cur = +b.dataset.s; $('#gtSrc').value = 'vi'; $('#gtDst').value = b.dataset.s === '1' ? 'ru' : 'en'; $('#gtInput').value = p.vi; gtTranslate(); });
+$('#gtSwap').onclick = () => {
+  const s = $('#gtSrc').value, d = $('#gtDst').value, out = $('#gtOutput').textContent;
+  $('#gtSrc').value = d; $('#gtDst').value = s;
+  const hit = PHR.find(p => p[d] === out); $('#gtInput').value = hit ? out : ''; gtTranslate();
+};
+let speakCount = 0;
+function speak(text, lang) {
+  if (!('speechSynthesis' in window) || !text) { toast('Trình duyệt này không hỗ trợ đọc văn bản.'); return; }
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = LANGS[lang] || 'vi-VN';
+  speakCount++; u.rate = speakCount % 2 === 0 ? 0.6 : 1; speechSynthesis.speak(u);
+  toast(speakCount % 2 === 0 ? 'Lần nhấn thứ hai: đọc chậm hơn.' : 'Đang đọc với tốc độ bình thường.');
+}
+$('#gtSpeak').onclick = () => speak($('#gtOutput').textContent, $('#gtDst').value);
+$('#gtSpeakIn').onclick = () => speak($('#gtInput').value, $('#gtSrc').value);
+$('#gtCopy').onclick = () => { const t = $('#gtOutput').textContent; navigator.clipboard?.writeText(t).then(() => toast('Đã sao chép bản dịch (Ctrl + C).'), () => toast('Hãy bôi đen bản dịch rồi nhấn Ctrl + C.')); };
+$('#gtMic').onclick = () => { const m = $('#gtMic'); m.classList.toggle('rec'); toast(m.classList.contains('rec') ? 'Micro đang ở chế độ ghi âm – trên Google Dịch thật, em đọc đoạn văn cần dịch.' : 'Đã tắt micro, quay về chế độ gõ.'); };
+$('#gtDoc').onclick = () => { $('#gtDoc').classList.add('act'); $('#gtText').classList.remove('act'); $('#gtPanes').style.display = 'none'; $('#gtFile').style.display = 'block'; };
+$('#gtText').onclick = () => { $('#gtText').classList.add('act'); $('#gtDoc').classList.remove('act'); $('#gtPanes').style.display = ''; $('#gtFile').style.display = 'none'; };
+$('#gtPick').onclick = () => { $('#gtFileName').innerHTML = '📄 <b>SPARE PARTS RESERVE.xlsx</b> · 9 KB'; $('#gtFileGo').disabled = false; };
+$('#gtFileGo').onclick = () => {
+  const rows = [['Color Monitor', 'Màn hình màu', 2], ['Printer', 'Máy in', 3], ['Mouse', 'Chuột', 4], ['Keyboard', 'Bàn phím', 5], ['Hard disk', 'Ổ đĩa cứng', 6]];
+  $('#gtFileOut').innerHTML = `<div class="grid" style="gap:10px"><div class="table-wrap"><table><tr><th colspan="3">RESERVE SUPPLIES</th></tr><tr><th>No</th><th>SPARE PART</th><th>QUANTITY</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td>${r[0]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>
+    <div class="table-wrap"><table><tr><th colspan="3">DỰ TRỮ CUNG ỨNG</th></tr><tr><th>Không</th><th>PHỤ TÙNG</th><th>SỐ LƯỢNG</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div></div>
+    <p class="small">Nhận xét: "No" (số thứ tự) bị dịch nhầm thành "Không" – bản dịch máy có thể nhầm, cần kiểm tra lại.</p>`;
+};
+$$('#gtTour button').forEach(b => b.onclick = () => {
+  $$('#gtTour button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $$('#gt [data-tip]').forEach(el => el.classList.remove('tip-on'));
+  b.dataset.t.split(',').forEach(t => { const el = $(`#gt [data-tip="${t}"]`); if (el) el.classList.add('tip-on'); });
+  const msg = {
+    'text,doc': 'Trang có hai chế độ: <b>Văn bản</b> (nhập trực tiếp) và <b>Tài liệu</b> (nhập từ tệp). Bên trái là khung ngôn ngữ nguồn, bên phải là khung kết quả dịch.',
+    'src,dst': '<b>Ngôn ngữ nguồn</b> là ngôn ngữ đầu vào cần dịch; <b>ngôn ngữ đích</b> là ngôn ngữ của kết quả. Nút ⇄ đảo vai trò hai ngôn ngữ.',
+    'in,mic,doc': 'Ba cách nhập: 1) gõ trực tiếp vào khung nguồn (mặc định); 2) nhấn 🎤 để nhập bằng giọng nói (cần micro); 3) chọn <b>Tài liệu</b> để dịch tệp Word, Excel, PowerPoint, PDF.',
+    out: 'Chọn văn bản ở khung đích, nhấn <b>Ctrl + C</b> để sao, mở tệp văn bản và nhấn <b>Ctrl + V</b> để dán. Bản dịch có thể chưa trau chuốt nhưng dùng để hỗ trợ hoàn thiện bản dịch.'
+  };
+  $('#gtTourOut').innerHTML = msg[b.dataset.t];
+});
+$$('[data-s]')[0].click();
+const TREE = [
+  ['Học liệu số', [
+    ['Lớp 10', [
+      ['Tin học', ['Bài giảng: Thông tin và xử lí thông tin', 'Bài giảng: Hệ nhị phân', 'Bài giảng: Mạng máy tính']],
+      ['Đại số', ['Luyện tập: dấu của tam thức bậc 2 (tiết 4)', 'Bài 1: Hàm số']],
+      ['Ngữ văn', ['Bài giảng: Đọc hiểu văn bản']]
+    ]],
+    ['Lớp 11', [['Tin học', ['Bài giảng: Lưu trữ trực tuyến']]]],
+    ['Lớp 12', [['Tin học', ['Bài giảng: Mạng xã hội']]]]
+  ]],
+  ['Sách giáo khoa', [['Lớp 10', [['Tin học', ['Sách giáo khoa Tin học 10']]]]]],
+  ['Dư địa chí', [['Hà Nội', ['Tư liệu: Văn hoá Thăng Long']]]]
+];
+function buildTree(nodes) {
+  return '<ul>' + nodes.map(n => typeof n === 'string' ? `<li><button type="button" class="leaf" data-leaf="${n}">📘 ${n}</button></li>` : `<li><button type="button" data-open>▸ ${n[0]}</button><div hidden>${buildTree(n[1])}</div></li>`).join('') + '</ul>';
+}
+$('#tree').innerHTML = buildTree(TREE);
+$('#tree').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-open')) { const d = b.nextElementSibling; d.hidden = !d.hidden; b.textContent = (d.hidden ? '▸ ' : '▾ ') + b.textContent.slice(2); return; }
+  $$('#tree .leaf').forEach(x => x.classList.toggle('cur', x === b));
+  const path = []; let li = b.closest('li').parentElement.closest('li'); while (li) { path.unshift(li.querySelector(':scope>button').textContent.slice(2)); li = li.parentElement.closest('li'); }
+  $('#treeOut').innerHTML = `<div class="res-card"><div class="res-cover">${path[path.length - 1] || ''}</div><div><b style="color:var(--ink)">${b.dataset.leaf}</b><br><span class="small">Thư mục: ${path.join(' › ')}<br>Lượt xem: ${100 + b.dataset.leaf.length * 13}</span><br><button class="btn sm" type="button" style="margin-top:8px" onclick="toast('Trên trang thật, nút Học trực tuyến mở video hoặc bản trình chiếu bài giảng.')">Học trực tuyến</button></div></div>`;
+});
+const CK10 = 'th10-cd2-b10check', ck10 = store.get(CK10, []);
+$$('#b10Check input').forEach((c, i) => { c.checked = !!ck10[i]; c.onchange = () => { store.set(CK10, $$('#b10Check input').map(x => x.checked)); ck10Out(); }; });
+function ck10Out() { const n = $$('#b10Check input').filter(x => x.checked).length, t = $$('#b10Check input').length; $('#b10CheckOut').textContent = `Đã hoàn thành ${n}/${t} nhiệm vụ.` + (n === t ? ' Xuất sắc!' : ''); }
+ck10Out();
+
+/* ================= ÔN TẬP ================= */
+const QUIZ = [
+  ['Mạng LAN là', ['Mạng diện rộng toàn cầu', 'Mạng cục bộ có phạm vi nhỏ như gia đình, trường học', 'Mạng không có chủ sở hữu', 'Mạng chỉ dùng sóng 4G'], 1, 'LAN – Local Area Network: phạm vi nhỏ.'],
+  ['Thiết bị dùng để kết nối các mạng LAN với nhau là', ['Hub', 'Switch', 'Router', 'Máy in'], 2, 'Bộ định tuyến (Router) kết nối các LAN; Hub/Switch chỉ chuyển tiếp trong nội bộ LAN.'],
+  ['Phát biểu nào đúng về Internet?', ['Có một cơ quan quản lí tập trung', 'Thuộc sở hữu của nhà cung cấp dịch vụ', 'Không có chủ sở hữu, có các tổ chức phi lợi nhuận điều phối tài nguyên', 'Chỉ dùng trong một quốc gia'], 2, 'Internet không của riêng ai.'],
+  ['Khi địa chỉ nơi nhận không có trong LAN, bộ định tuyến sẽ', ['Huỷ gói tin', 'Gửi theo cổng Internet', 'Gửi lại cho máy gửi', 'Gửi tới máy in'], 1, 'Đó là lí do router phân biệt cổng LAN và cổng INTERNET.'],
+  ['Lưu trữ ảnh trên Google Drive là ví dụ đơn giản nhất của', ['SaaS', 'PaaS', 'IaaS', 'IoT'], 2, 'Thuê phần cứng (thiết bị lưu trữ) – hạ tầng như là dịch vụ.'],
+  ['Soạn thảo văn bản bằng Google Docs thuộc loại dịch vụ', ['SaaS', 'PaaS', 'IaaS', 'LAN'], 0, 'Phần mềm ứng dụng như là dịch vụ.'],
+  ['Công ti đặt xe thuê nền tảng bản đồ số của Google là ví dụ của', ['SaaS', 'PaaS', 'IaaS', 'Mạng LAN'], 1, 'Thuê phần mềm nền tảng để làm ra sản phẩm của mình.'],
+  ['Điều nào KHÔNG phải lợi ích của dịch vụ đám mây?', ['Làm việc ở mọi nơi có Internet', 'Trả tiền theo mức sử dụng', 'Không cần kết nối Internet', 'Hạ tầng ổn định, an toàn'], 2, 'Dịch vụ đám mây cần kết nối Internet.'],
+  ['IoT là viết tắt của', ['Internet of Things', 'Input of Technology', 'Internet of Tools', 'Information on Time'], 0, 'Internet of Things – kết nối vạn vật.'],
+  ['Thu phí không dừng trên cao tốc sử dụng công nghệ', ['Bluetooth', 'RFID', 'Hồng ngoại', 'Cáp quang'], 1, 'Thẻ RFID dán trên kính lái.'],
+  ['Biện pháp nào giúp bảo vệ thông tin cá nhân?', ['Ghi mật khẩu lên giấy dán cạnh máy', 'Đăng nhập ngân hàng qua wifi công cộng', 'Giữ máy tính không nhiễm phần mềm gián điệp', 'Chia sẻ mã OTP cho người quen'], 2, 'Theo SGK: không ghi thông tin ở nơi người khác đọc được, tránh phần mềm gián điệp, cẩn trọng với wifi công cộng.'],
+  ['Khi bị bắt nạt trên mạng, em KHÔNG nên', ['Lưu giữ bằng chứng', 'Chia sẻ với bố mẹ, thầy cô', 'Tranh luận, đáp trả kẻ bắt nạt trên diễn đàn', 'Báo công an nếu nghiêm trọng'], 2, 'Không trả lời, không tranh luận với kẻ bắt nạt.'],
+  ['Phần mềm độc hại nào là đoạn mã phải gắn vào phần mềm khác mới phát tác được?', ['Worm', 'Virus', 'Trojan', 'Rootkit'], 1, 'Virus không phải phần mềm hoàn chỉnh.'],
+  ['Worm (sâu máy tính) khác virus ở điểm', ['Worm là phần mềm hoàn chỉnh, tự lây qua lỗ hổng bảo mật', 'Worm không gây hại', 'Worm chỉ lây qua USB', 'Worm không bao giờ lây lan'], 0, 'Worm hoàn chỉnh, lợi dụng lỗ hổng hoặc lừa người dùng chạy.'],
+  ['Keylogger là loại trojan', ['Mã hoá dữ liệu đòi tiền chuộc', 'Ngầm ghi hoạt động bàn phím và chuột', 'Làm quá tải máy chủ', 'Tạo tài khoản bí mật'], 1, 'Keylogger là một loại spyware ghi lại phím gõ.'],
+  ['Sâu WannaCry (2017) gây hại bằng cách', ['Mã hoá toàn bộ dữ liệu trên đĩa cứng và đòi tiền chuộc', 'Làm nóng CPU', 'Gửi thư rác', 'Xoá hệ điều hành'], 0, 'WannaCry tống tiền bằng mã hoá dữ liệu.'],
+  ['Trong Windows Defender, kiểu quét chỉ quét các thư mục có nguy cơ cao là', ['Full scan', 'Custom scan', 'Quick scan', 'Offline scan'], 2, 'Quick scan quét nhanh các thư mục virus thường lây nhiễm.'],
+  ['Khi dùng Google Translate, nút ⇄ dùng để', ['Đọc to bản dịch', 'Đảo vai trò ngôn ngữ nguồn và ngôn ngữ đích', 'Tải tệp lên', 'Bật micro'], 1, 'Đảo vai trò ngôn ngữ nguồn và đích.']
+];
+const QKEY = 'th10-cd2-quiz';
+let savedAns = store.get(QKEY, []);
+const qWrap = $('#quizWrap');
+QUIZ.forEach((q, i) => {
+  const fs = document.createElement('fieldset'); fs.className = 'quiz-item';
+  fs.innerHTML = `<legend>Câu ${i + 1}. ${q[0]}</legend>`;
+  q[1].forEach((opt, j) => {
+    const lbl = document.createElement('label'); lbl.className = 'q-opt';
+    const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'q' + i; inp.value = j;
+    if (savedAns[i] === j) inp.checked = true;
+    inp.onchange = () => { savedAns[i] = j; store.set(QKEY, savedAns); };
+    lbl.append(inp, document.createTextNode(`${'ABCD'[j]}. ${opt}`)); fs.appendChild(lbl);
+  });
+  const fb = document.createElement('div'); fb.className = 'feedback'; fb.id = 'qfb-' + i; fs.appendChild(fb);
+  qWrap.appendChild(fs);
+});
+$('#gradeBtn').onclick = () => {
+  let ok = 0;
+  QUIZ.forEach((q, i) => {
+    const pick = savedAns[i], good = pick === q[2]; if (good) ok++;
+    const fb = $('#qfb-' + i);
+    fb.textContent = `${good ? '✓ Chính xác!' : pick === undefined || pick === null ? '✗ Chưa chọn đáp án.' : '✗ Chưa đúng.'} Đáp án: ${'ABCD'[q[2]]}. ${q[3]}`;
+    fb.classList.toggle('error', !good);
+  });
+  $('#quizScore').textContent = `Kết quả: ${ok}/${QUIZ.length} câu đúng — ${Math.round(ok / QUIZ.length * 100) / 10} điểm`;
+  if (ok === QUIZ.length && !done.includes('on-tap')) { done.push('on-tap'); store.set(DONE_KEY, done); refreshDone(); }
+};
+$('#resetQuizBtn').onclick = () => {
+  savedAns = []; store.set(QKEY, []);
+  $$('#quizWrap input[type=radio]').forEach(i => i.checked = false);
+  QUIZ.forEach((_, i) => { const f = $('#qfb-' + i); f.textContent = ''; f.classList.remove('error'); });
+  $('#quizScore').textContent = '';
+};
+</script>
+</body>
+</html>
