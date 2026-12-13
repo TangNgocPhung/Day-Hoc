@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16303c">
+<meta name="description" content="Bài 1: Hệ điều hành – Chủ đề 1: Máy tính và xã hội tri thức (Tin học 11 Kết nối tri thức).">
+<title>Bài 1: Hệ điều hành | Tin học 11</title>
+<style>
+
+
+:root{
+  --bg:#f5f3ec;
+  --paper:#fffefb;
+  --ink:#17323b;
+  --muted:#51666d;
+  --line:#d9dfd6;
+  --teal:#0e6f69;
+  --teal-dark:#0a534f;
+  --soft:#e5f1ee;
+  --navy:#16303c;
+  --coral:#cc4f32;
+  --amber:#f4c85d;
+  --studio:#1c242b;
+  --studio-2:#252f38;
+  --studio-line:#374652;
+  --studio-ink:#e7eff2;
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn{
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 15px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font-weight:650;text-decoration:none;line-height:1.35;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+button:hover:not(:disabled),.btn:hover{border-color:var(--teal);background:var(--soft)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.primary:hover:not(:disabled){background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.accent-btn{background:var(--coral);color:#fff;border-color:var(--coral)}
+.accent-btn:hover:not(:disabled){background:#a93d24;color:#fff;border-color:#a93d24}
+.small-btn{padding:6px 11px;font-size:.82rem;border-radius:8px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #e07a32;outline-offset:3px}
+.skip{position:fixed;top:-90px;left:12px;z-index:90;background:#fff;padding:10px 14px;border-radius:8px;border:2px solid var(--teal)}
+.skip:focus{top:10px}
+
+.topbar{
+  position:sticky;top:0;z-index:30;
+  border-bottom:1px solid var(--line);
+  background:#fffefbf2;backdrop-filter:blur(10px);
+}
+.topinner{
+  max-width:1420px;margin:auto;padding:11px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.86rem;letter-spacing:.03em;white-space:nowrap}
+.brandmark{
+  width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--amber);
+  display:grid;place-items:center;font-size:1rem;flex-shrink:0;
+}
+.toplinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toplinks a{
+  font-size:.79rem;font-weight:650;text-decoration:none;color:var(--muted);
+  padding:5px 9px;border-radius:7px;border:1px solid transparent;
+}
+.toplinks a:hover{background:var(--soft);color:var(--teal)}
+.toplinks a[aria-current="page"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.top-tools{display:flex;gap:6px;align-items:center}
+.top-tools button{padding:6px 10px;font-size:.78rem}
+
+.layout{
+  max-width:1420px;margin:auto;padding:28px 26px 64px;
+  display:grid;grid-template-columns:232px minmax(0,1fr);gap:34px;
+}
+.sidebar{position:sticky;top:82px;align-self:start}
+.eyebrow{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.course-name{font-size:1.08rem;font-weight:800;margin:8px 0 16px;line-height:1.3}
+.sidenav{display:grid;gap:4px}
+.sidenav a{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;
+  text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:500;
+}
+.sidenav a:hover,.sidenav a.active{background:#dfeee9;color:var(--teal);font-weight:650}
+.navnum{
+  font:700 .73rem Consolas,monospace;color:var(--teal);
+  min-width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+}
+.sidenav a.done .navnum{background:var(--teal);color:#fff}
+.progressbox{
+  padding:16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;margin:20px 0 10px;
+}
+.xp{font-size:1.55rem;letter-spacing:-.03em}
+.xp small{font-size:.82rem;color:var(--muted);font-weight:600}
+.progress{height:8px;background:#e4eae4;overflow:hidden;border-radius:10px;margin:10px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#21a69a);transition:width .3s}
+.hint,.small{font-size:.84rem}
+.muted,.hint{color:var(--muted)}
+.reset{border:0;background:none;padding:8px 0;font-size:.8rem;color:var(--muted);justify-content:flex-start}
+.reset:hover{background:none;color:var(--coral)}
+
+main{min-width:0}
+.hero{
+  border-radius:22px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) 235px;align-items:center;gap:24px;
+  background:linear-gradient(135deg,#152e3a 0%,#1d4b52 60%,#126963 100%);
+  color:#fff;padding:34px 36px;box-shadow:0 16px 40px -22px rgba(21,46,58,.45);
+}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(1.85rem,3.1vw,2.75rem);line-height:1.15;letter-spacing:-.03em;margin:12px 0 14px}
+.hero p{font-size:.98rem;color:#d6e9e7;margin:0;max-width:58ch}
+.hero .actions{margin-top:22px}
+.hero .btn-hero{background:var(--amber);border-color:var(--amber);color:#17323b;font-weight:750}
+.hero .btn-hero:hover{background:#ffd878;border-color:#ffd878}
+.hero .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;color:#b5d9d6;font-size:.76rem;margin-top:16px}
+.hero-art svg{width:100%;height:auto;display:block}
+
+.intro-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 28px}
+.intro-item{
+  display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:13px;background:var(--paper);font-size:.85rem;align-items:flex-start;
+}
+.intro-item b{font:800 1.15rem Consolas,monospace;color:var(--coral);line-height:1.2}
+
+.section{margin:34px 0;scroll-margin-top:84px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-size:1.52rem;line-height:1.28;letter-spacing:-.02em;margin:4px 0 0}
+.section-head p{font-size:.91rem;color:var(--muted);margin:6px 0 0;max-width:72ch}
+.points{
+  margin-top:6px;white-space:nowrap;font-size:.74rem;font-weight:750;
+  padding:4px 10px;border:1px solid #b9dacd;border-radius:20px;color:var(--teal);background:var(--soft);
+}
+
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin:13px 0;box-shadow:0 4px 18px -12px rgba(23,50,59,.14);
+}
+.card.tint{background:#eef5f2;border-color:#cde0d8}
+.card.warm{background:#fff8e8;border-color:#ecd7a7}
+.card h3{font-size:1.08rem;margin:0 0 10px;line-height:1.35}
+.card h4{font-size:.96rem;margin:14px 0 6px}
+.card p{margin:7px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2>.card,.grid3>.card{margin:0}
+
+.note{
+  padding:13px 16px;border:1px solid #e7d4a3;background:#fff8e1;
+  color:#5f4b18;border-radius:11px;margin:14px 0;font-size:.89rem;
+}
+.callout{
+  padding:15px 18px;background:var(--soft);border-left:4px solid var(--teal);
+  border-radius:0 11px 11px 0;margin:14px 0;font-size:.9rem;
+}
+.tag{
+  font-size:.71rem;padding:3px 9px;background:var(--soft);color:var(--teal);
+  border-radius:6px;display:inline-block;font-weight:750;letter-spacing:.03em;
+}
+.tag.coral{background:#fceae5;color:var(--coral)}
+kbd{
+  font:700 .8rem Consolas,monospace;border:1px solid #c3cfc8;border-bottom-width:3px;
+  border-radius:5px;padding:1px 6px;background:#f7f9f6;color:var(--ink);white-space:nowrap;
+}
+code{
+  font-family:Consolas,"Courier New",monospace;font-size:.92em;
+  background:#eaf2ee;color:var(--teal-dark);padding:1px 5px;border-radius:5px;
+}
+
+.row,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.actions{margin-top:14px}
+label{display:block;font-weight:650;font-size:.88rem;margin-bottom:5px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;min-width:0;padding:9px 11px;border:1px solid #b9c9c1;border-radius:8px;
+  min-height:42px;color:var(--ink);background:#fff;
+}
+textarea{min-height:110px;resize:vertical}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+input[type=color]{width:46px;height:36px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}
+
+.pair-row{
+  display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center;
+  padding:13px 0;border-bottom:1px solid var(--line);
+}
+.pair-row:last-of-type{border-bottom:0}
+.pair-row label{margin:0;font-weight:500;font-size:.92rem}
+.good{border-color:#2e8562!important;background:#ebf8f0!important}
+.bad{border-color:#c65646!important;background:#fff0ec!important}
+.feedback{
+  padding:12px 14px;border-radius:10px;background:#e9f2fa;color:#235271;
+  font-size:.89rem;margin-top:12px;overflow-wrap:anywhere;
+}
+.feedback:empty{display:none}
+.feedback.good{background:#e6f6ec;color:#145f42}
+.feedback.bad{background:#ffefeb;color:#933229}
+
+fieldset{min-width:0}
+fieldset.question{
+  padding:19px 21px;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);margin:13px 0;
+}
+legend{padding:0 6px;font-size:.98rem;font-weight:700;color:var(--ink)}
+.options{display:grid;gap:8px;margin-top:8px}
+.options button{width:100%;text-align:left;justify-content:flex-start;font-weight:500;font-size:.91rem;padding:10px 13px}
+.letter{
+  display:grid;place-items:center;width:27px;height:27px;flex-shrink:0;
+  font:700 .78rem Consolas,monospace;border:1px solid var(--line);border-radius:6px;background:#f7faf8;
+}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf4f0;font-size:.8rem;color:var(--muted);font-weight:700}
+
+/* Interactive Studio Shell (GIMP / VideoPad mockups) */
+.studio{
+  background:var(--studio);color:var(--studio-ink);border-radius:16px;
+  border:1px solid var(--studio-line);overflow:hidden;margin:14px 0;
+  box-shadow:0 12px 30px -16px rgba(10,20,28,.55);
+}
+.studio-bar{
+  background:#151b21;border-bottom:1px solid var(--studio-line);
+  padding:9px 14px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:.78rem;color:#b2c4ce;
+}
+.studio-dots{display:inline-flex;gap:6px;align-items:center}
+.studio-dots i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#506473}
+.studio-dots i:first-child{background:#e06b58}
+.studio-dots i:nth-child(2){background:#eab852}
+.studio-dots i:nth-child(3){background:#57b57c}
+.studio-body{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:16px;align-items:start}
+.studio-canvas-wrap{
+  background:repeating-conic-gradient(#2d3740 0% 25%,#232b33 0% 50%) 50%/18px 18px;
+  border:1px solid var(--studio-line);border-radius:11px;padding:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:280px;
+}
+.studio-canvas-wrap canvas{
+  max-width:100%;height:auto;border-radius:6px;display:block;
+  box-shadow:0 6px 20px rgba(0,0,0,.38);touch-action:none;
+}
+.studio-panel{
+  background:var(--studio-2);border:1px solid var(--studio-line);
+  border-radius:11px;padding:14px;font-size:.84rem;
+}
+.studio-panel h4{margin:0 0 10px;font-size:.88rem;color:#fff;letter-spacing:.02em}
+.studio-panel label{color:#c9d8e0;font-size:.8rem;margin:8px 0 3px}
+.studio-panel select,.studio-panel input[type=text],.studio-panel input[type=number]{
+  background:#182027;color:#eef5f7;border-color:#445564;min-height:36px;padding:6px 9px;font-size:.83rem;
+}
+.studio-panel button{
+  background:#2d3a45;color:#eef5f7;border-color:#495b6b;font-size:.8rem;padding:7px 11px;
+}
+.studio-panel button:hover:not(:disabled){background:#384957;border-color:#74c7bf}
+.studio-panel button.active,.studio-panel button.primary{
+  background:var(--teal);border-color:var(--teal);color:#fff;
+}
+.studio-panel .sval{float:right;font-family:Consolas,monospace;color:var(--amber);font-weight:700}
+.studio-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.studio-tabs button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.steps-list{list-style:none;padding:0;margin:10px 0;counter-reset:st}
+.steps-list li{
+  counter-increment:st;position:relative;padding:0 0 12px 36px;font-size:.91rem;
+}
+.steps-list li::before{
+  content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font:700 .75rem Consolas,monospace;padding:2px 6px;border-radius:6px;
+  background:var(--soft);color:var(--teal);
+}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:.89rem;font-weight:500;margin:8px 0;cursor:pointer}
+.checkline input{margin-top:3px}
+
+details.guide{
+  border:1px solid var(--line);border-radius:11px;padding:12px 15px;
+  background:#fbfcfa;margin:12px 0;
+}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:.9rem}
+details.guide .guide-body{margin-top:10px;font-size:.89rem;color:var(--ink)}
+
+.cert{
+  padding:26px;background:linear-gradient(135deg,#e4f4ee,#f7f5e6);
+  border:1px solid #a6d1c0;border-radius:18px;text-align:center;margin:26px 0;
+}
+.cert h2{margin:6px 0 8px}
+[hidden]{display:none!important}
+.toast{
+  position:fixed;z-index:60;bottom:22px;left:50%;transform:translateX(-50%);
+  padding:12px 20px;border-radius:12px;background:#143640;color:#fff;
+  box-shadow:0 10px 28px rgba(10,30,38,.38);font-size:.89rem;max-width:92vw;
+}
+.footer{
+  border-top:1px solid var(--line);padding:20px 0;margin-top:26px;
+  font-size:.8rem;color:var(--muted);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+dialog{
+  max-width:440px;width:calc(100% - 32px);border:1px solid var(--line);
+  padding:24px;border-radius:16px;color:var(--ink);background:var(--paper);
+}
+dialog::backdrop{background:rgba(15,34,42,.45)}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:198px minmax(0,1fr);gap:24px;padding:22px}
+  .hero{grid-template-columns:1fr 165px;padding:26px}
+  .studio-body{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .layout{display:block;padding:16px}
+  .sidebar{position:static}
+  .sidebar>.eyebrow,.course-name,.sidebar>.side-note{display:none}
+  .sidenav{display:flex;overflow-x:auto;gap:4px;padding-bottom:8px}
+  .sidenav a{white-space:nowrap;font-size:.8rem;padding:7px 10px}
+  .progressbox{display:flex;align-items:center;gap:14px;padding:10px 14px;margin:6px 0 10px}
+  .xp{font-size:1.15rem;white-space:nowrap}
+  .progressbox .progress{flex:1;min-width:45px;margin:0}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .topinner{padding:10px 16px}
+}
+@media(max-width:560px){
+  .hero{grid-template-columns:1fr;padding:22px}
+  .hero-art{display:none}
+  .intro-strip{grid-template-columns:1fr;gap:8px}
+  .card{padding:16px}
+  .pair-row{grid-template-columns:1fr;gap:7px}
+  .navnum{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.sidebar,.hero-art,button,.btn,.toast,dialog,.no-print{display:none!important}
+  .layout{display:block;padding:0}
+  .hero{background:#fff;color:#000;border:1px solid #bbb;display:block;padding:16px}
+  .hero p,.hero .eyebrow,.hero-meta{color:#444}
+  .card,.studio{break-inside:avoid;box-shadow:none}
+  .studio{background:#fff;color:#000;border-color:#bbb}
+  .grid2,.grid3{display:block}
+  .card{margin:10px 0}
+  details.guide:not([open])>*:not(summary){display:block}
+}
+
+
+
+/* ===== Widget dùng chung Chủ đề 1 ===== */
+.studio-body>*,.grid2>*,.grid3>*{min-width:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.grid4>.card,.grid5>.card{margin:0}
+.mini{padding:14px 15px}
+.mini h3{font-size:.95rem;margin:6px 0 4px}
+.mini p{font-size:.85rem;margin:0}
+.big-num{font:800 1.6rem Consolas,monospace;color:var(--coral);line-height:1}
+.sgk-box{border:1.5px dashed #e3b45b;background:#fff8e8;border-radius:12px;padding:13px 16px;margin:14px 0;font-size:.9rem;color:#5b4512}
+.sgk-box b{color:#8a5a00}
+.qa-list{margin:6px 0 0;padding-left:20px;font-size:.9rem}
+.qa-list li{margin:3px 0}
+
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .35s}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* Xếp thứ tự */
+.order-pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.order-pool button{font-weight:550;font-size:.86rem;text-align:left;max-width:100%}
+.order-pool button.used{visibility:hidden}
+.order-track{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px;counter-reset:od}
+.order-track li{
+  counter-increment:od;display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;
+  background:#e6f6ec;border:1px solid #9fd3b6;font-size:.88rem;animation:pop .25s;
+}
+.order-track li::before{content:counter(od);font:700 .75rem Consolas,monospace;background:#2e8562;color:#fff;border-radius:6px;padding:2px 7px}
+.order-track li b{font-family:Consolas,monospace;color:#145f42}
+
+/* Phân loại vào nhóm */
+.bk-pool{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:10px;border:1.5px dashed #b9c9c1;border-radius:12px;background:#fbfcfa}
+.bk-chip{font-size:.84rem;font-weight:600;padding:7px 11px;border-radius:9px}
+.bk-chip[aria-pressed="true"]{background:var(--amber);border-color:#d9a42a;color:#3a2a00}
+.bk-buckets{display:grid;gap:10px;margin-top:12px}
+.bk-bucket{
+  border:2px solid var(--line);border-radius:13px;background:var(--paper);padding:10px;min-height:96px;
+  display:flex;flex-direction:column;gap:7px;cursor:pointer;text-align:left;align-items:stretch;justify-content:flex-start;
+}
+.bk-bucket:hover{border-color:var(--teal);background:var(--soft)}
+.bk-bucket.ready{border-color:#d9a42a;box-shadow:0 0 0 3px #f4c85d55}
+.bk-bucket h4{margin:0;font-size:.86rem;color:var(--teal)}
+.bk-bucket .bk-items{display:flex;flex-wrap:wrap;gap:6px}
+.bk-bucket .bk-chip{font-size:.8rem;padding:5px 9px}
+.bk-chip.good{border-color:#2e8562!important;background:#ebf8f0!important}
+.bk-chip.bad{border-color:#c65646!important;background:#fff0ec!important}
+
+/* Thẻ điểm nóng (hotspot) */
+.hot{cursor:pointer}
+.hot rect,.hot circle,.hot path{transition:stroke .15s,fill-opacity .15s}
+.hot:hover rect.hl,.hot:focus rect.hl,.hot.seen rect.hl{stroke:#f4c85d;stroke-width:3}
+.hot:focus{outline:none}
+.seen-badge{font:700 .72rem Consolas,monospace;padding:2px 8px;border-radius:12px;background:#2d3a45;color:#f4c85d}
+.info-panel{min-height:120px}
+.info-panel h4{margin:0 0 6px}
+
+/* Điện thoại mô phỏng */
+.phone{
+  width:250px;max-width:100%;margin:auto;border-radius:34px;background:#121a20;padding:12px;
+  box-shadow:0 14px 36px -14px rgba(0,0,0,.6);border:2px solid #34434f;
+}
+.phone-screen{
+  background:linear-gradient(180deg,#24324a,#2d2350);border-radius:24px;height:440px;overflow:hidden;
+  display:flex;flex-direction:column;color:#fff;font-size:.82rem;position:relative;
+}
+.phone-status{display:flex;justify-content:space-between;padding:8px 16px 4px;font:600 .72rem Consolas,monospace;color:#cfe0ea}
+.phone-body{flex:1;overflow:auto;padding:8px 12px}
+.phone-nav{display:flex;justify-content:space-around;padding:8px;border-top:1px solid #ffffff22}
+.phone-nav button{background:none;border:0;color:#cfe0ea;padding:4px 10px;font-size:.9rem}
+.phone-nav button:hover{background:#ffffff18}
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.app-ico{
+  background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;font-size:.72rem;font-weight:600;
+}
+.app-ico span.ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.35rem;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.app-ico:hover{background:#ffffff14}
+.ph-list{display:grid;gap:6px}
+.ph-item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;border-radius:11px;background:#ffffff14}
+.ph-item small{color:#b9cad6;display:block}
+.ph-btn{background:#ffffff22;border:1px solid #ffffff33;color:#fff;font-size:.72rem;padding:4px 8px;border-radius:8px}
+.ph-btn:hover:not(:disabled){background:#ffffff38;border-color:#fff}
+.ph-btn.prim{background:#0e9f8f;border-color:#0e9f8f}
+.ph-input{width:100%;padding:7px 9px;border-radius:8px;border:1px solid #ffffff44;background:#0e1620;color:#fff;margin:3px 0 7px;font-size:.8rem;min-height:0}
+.ph-title{font-size:1rem;font-weight:700;margin:2px 0 8px}
+
+.tasklist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.tasklist li{position:relative;display:block;font-size:.86rem;padding:7px 10px 7px 30px;border-radius:9px;background:#f3f6f3;border:1px solid var(--line)}
+.tasklist li::before{content:"○";position:absolute;left:11px;top:7px;font-weight:800;color:var(--muted)}
+.tasklist li.ok{background:#e6f6ec;border-color:#9fd3b6}
+.tasklist li.ok::before{content:"✓";color:#2e8562}
+.studio .tasklist li{background:#182027;border-color:#374652;color:#d5e2e8}
+.studio .tasklist li.ok{background:#173a2c;border-color:#2e8562;color:#e6f6ec}
+
+@media(max-width:980px){.grid4,.grid5{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid4,.grid5{grid-template-columns:1fr}}
+@media print{.bk-pool,.order-pool{display:none}}
+
+/* ===== Bài 1 ===== */
+#dos .studio-body{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media(max-width:1120px){#dos .studio-body{grid-template-columns:1fr}}
+.terminal{background:#0c0c0c;color:#d9d9d9;font:500 .86rem/1.5 Consolas,"Courier New",monospace;border-radius:10px;padding:12px;height:300px;overflow:auto;border:1px solid #333}
+.terminal .ln{white-space:pre-wrap;word-break:break-all}
+.terminal .err{color:#ff8a7a}
+.terminal .ok{color:#8fe3a8}
+.term-input{display:flex;gap:6px;align-items:center;margin-top:8px}
+.term-input span{font:600 .85rem Consolas,monospace;color:#f4c85d;white-space:nowrap}
+.term-input input{background:#0c0c0c!important;color:#fff!important;font-family:Consolas,monospace!important;border-color:#445564!important}
+.gui-win{background:#f3f6f8;color:#17323b;border-radius:10px;overflow:hidden;border:1px solid #4a5b68;height:100%;display:flex;flex-direction:column}
+.gui-bar{background:#dfe8ee;padding:6px 10px;font-size:.78rem;font-weight:700;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.gui-path{font:600 .78rem Consolas,monospace;background:#fff;border:1px solid #c5d2da;border-radius:6px;padding:3px 8px;margin:6px 8px}
+.gui-icons{display:flex;flex-wrap:wrap;gap:8px;padding:8px;align-content:flex-start;min-height:170px;flex:1}
+.gui-icon{width:86px;background:none;border:1px solid transparent;flex-direction:column;gap:3px;padding:6px 4px;font-size:.72rem;font-weight:600;color:#17323b;word-break:break-all}
+.gui-icon .ic{font-size:1.7rem;line-height:1}
+.gui-icon[aria-pressed="true"]{background:#cfe6f7;border-color:#5aa0d6}
+.gui-actions{display:flex;gap:5px;flex-wrap:wrap;padding:6px 8px;border-top:1px solid #c5d2da;background:#e9eff3}
+.gui-actions button{font-size:.74rem;padding:4px 8px;background:#fff;color:#17323b;border-color:#b5c4ce}
+.tl{position:relative;margin:16px 0 6px;padding:8px 0}
+.tl-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
+.tl-row h4{margin:0;font-size:.85rem;color:var(--teal)}
+.tl-line{position:relative;height:54px;border-bottom:3px solid #cbd8d2}
+.tl-dot{position:absolute;bottom:-9px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;border:3px solid #fff;padding:0;min-height:0;box-shadow:0 0 0 2px currentColor}
+.tl-dot.win{background:#2a77c9;color:#2a77c9}
+.tl-dot.lin{background:#cc4f32;color:#cc4f32}
+.tl-dot[aria-pressed="true"]{transform:translateX(-50%) scale(1.35)}
+.tl-yr{position:absolute;top:2px;transform:translateX(-50%);font:700 .68rem Consolas,monospace;color:var(--muted);white-space:nowrap}
+.tl-axis{display:flex;justify-content:space-between;font:600 .7rem Consolas,monospace;color:var(--muted);margin-left:120px}
+.layers{display:grid;gap:8px;max-width:420px;margin:auto}
+.layer{border-radius:12px;padding:12px 14px;text-align:center;font-weight:700;border:2px solid transparent;transition:all .2s;cursor:pointer;width:100%;justify-content:center}
+.layer.l0{background:#1d6fb8;color:#fff;border-radius:40px}
+.layer.l1{background:#8fd18b;color:#123d18}
+.layer.l2{background:#f6a34a;color:#4a2600}
+.layer.l3{background:#9fd8a0;color:#123d18}
+.layer.active{border-color:#17323b;box-shadow:0 0 0 4px #f4c85d;transform:scale(1.03)}
+.arrow-col{text-align:center;color:var(--muted);font-size:1.1rem;line-height:1}
+.flow-log{font-size:.88rem;min-height:120px}
+.flow-log li{margin:4px 0}
+.sensor-phone{width:120px;height:210px;border-radius:20px;background:#17323b;border:4px solid #2c4652;margin:8px auto;display:grid;place-items:center;color:#f4c85d;font-size:2rem;transition:transform .5s}
+@media(max-width:820px){.tl-row{grid-template-columns:1fr}.tl-axis{margin-left:0}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+<header class="topbar">
+  <div class="topinner">
+    <div class="brand"><span class="brandmark" aria-hidden="true">◈</span>TIN HỌC 11 · CHỦ ĐỀ 1</div>
+    <nav class="toplinks" aria-label="Chuyển bài trong Chủ đề 1"><a href="tin-hoc-11.html">Thư viện ↗</a><a href="Bai1_K11.html" aria-current="page">Bài 1</a><a href="Bai2_K11.html">Bài 2</a><a href="Bai3_K11.html">Bài 3</a><a href="Bai4_K11.html">Bài 4</a><a href="Bai5_K11.html">Bài 5</a></nav>
+    <div class="top-tools no-print">
+      <button type="button" data-print>In bài</button>
+      <button type="button" id="full-btn" aria-label="Toàn màn hình">⛶</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">Chủ đề 1 · Máy tính và xã hội tri thức</div>
+    <div class="course-name">Hệ điều hành</div>
+    <nav class="sidenav" aria-label="Các phần trong bài"><a href="#batdau"><span class="navnum">00</span>Tổng quan</a><a href="#khoidong"><span class="navnum">01</span>Khởi động</a><a href="#tram1" data-station="chucnang"><span class="navnum">02</span>Chức năng của HĐH</a><a href="#tram2" data-station="lichsu"><span class="navnum">03</span>Lịch sử Windows & LINUX</a><a href="#tram3" data-station="didong"><span class="navnum">04</span>HĐH thiết bị di động</a><a href="#tram4"><span class="navnum">05</span>Phần cứng – HĐH – Ứng dụng</a><a href="#kiemtra" data-station="quiz1"><span class="navnum">06</span>Luyện tập & Tự kiểm tra</a><a href="#vandung"><span class="navnum">07</span>Vận dụng</a></nav>
+    <div class="progressbox">
+      <strong class="xp"><span id="xp-count">0</span><small> / 100 XP</small></strong>
+      <div class="progress" id="progressbar" role="progressbar" aria-label="Tiến độ hoàn thành" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-fill" style="width:0%"></span>
+      </div>
+      <div class="hint" id="progress-caption">0/4 trạm hoàn thành</div>
+    </div>
+    <div class="hint side-note" id="storage-status">Tự lưu trên trình duyệt này.</div>
+    <button type="button" class="reset" id="reset-open">↺ Bắt đầu lại bài này</button>
+    <div class="hint side-note">Mỗi trạm cộng điểm một lần.<br>Em có thể thử lại thoải mái.</div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="batdau">
+      <div>
+        <div class="eyebrow">Chủ đề 1 · Bài 1 · Trang 5–9</div>
+        <h1>Người “quản gia”<br>của mọi chiếc máy tính.</h1>
+        <p>Tìm hiểu năm nhóm chức năng của hệ điều hành, lịch sử Windows và LINUX, đặc điểm hệ điều hành cho thiết bị di động và mối quan hệ giữa phần cứng – hệ điều hành – phần mềm ứng dụng.</p>
+        <div class="actions">
+          <a class="btn btn-hero" href="#tram1">Bắt đầu khám phá ↗</a>
+          <a class="btn btn-ghost" href="#dos">Thử gõ lệnh DOS</a>
+        </div>
+        <div class="hero-meta">
+          <span>4 trạm tích điểm</span>
+          <span>Mô phỏng trực tiếp trên trình duyệt</span>
+          <span>Dùng được ngoại tuyến</span>
+        </div>
+      </div>
+      <div class="hero-art"><svg viewBox="0 0 260 235" role="img" aria-label="Minh hoạ các lớp: người dùng, phần mềm ứng dụng, hệ điều hành, phần cứng">
+  <rect x="14" y="16" width="232" height="203" rx="18" fill="#1b3b45" stroke="#3c6e78" stroke-width="1.5"/>
+  <circle cx="130" cy="48" r="20" fill="#2a77c9"/><circle cx="130" cy="42" r="7" fill="#fff"/><path d="M117 58 q13 -14 26 0" fill="#fff"/>
+  <rect x="52" y="80" width="156" height="30" rx="8" fill="#8fd18b"/><text x="130" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#123d18" font-family="Segoe UI,Arial">Phần mềm ứng dụng</text>
+  <rect x="52" y="124" width="156" height="30" rx="8" fill="#f6a34a"/><text x="130" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="#4a2600" font-family="Segoe UI,Arial">HỆ ĐIỀU HÀNH</text>
+  <rect x="52" y="168" width="156" height="30" rx="8" fill="#9fd8a0"/><text x="130" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="#123d18" font-family="Segoe UI,Arial">Phần cứng</text>
+  <g stroke="#f4c85d" stroke-width="3" marker-end="url(#ah)"><line x1="118" y1="112" x2="118" y2="122"/><line x1="118" y1="156" x2="118" y2="166"/><line x1="118" y1="68" x2="118" y2="78"/></g>
+  <g stroke="#cfe0ea" stroke-width="3"><line x1="142" y1="122" x2="142" y2="112"/><line x1="142" y1="166" x2="142" y2="156"/><line x1="142" y1="78" x2="142" y2="68"/></g>
+  <defs><marker id="ah" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f4c85d"/></marker></defs>
+</svg></div>
+    </section>
+
+    <div class="intro-strip"><div class="intro-item"><b>01</b><span>Trình bày sơ lược lịch sử phát triển của các hệ điều hành thông dụng cho máy tính cá nhân.</span></div><div class="intro-item"><b>02</b><span>Chỉ ra một số đặc điểm của hệ điều hành cho thiết bị di động.</span></div><div class="intro-item"><b>03</b><span>Trình bày mối quan hệ giữa phần cứng, hệ điều hành và phần mềm ứng dụng.</span></div></div>
+    <noscript><div class="note">Hãy bật JavaScript để sử dụng các phòng thí nghiệm mô phỏng và câu hỏi tương tác.</div></noscript>
+
+<section class="section" id="khoidong">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Khởi động (SGK tr. 5)</div>
+      <h2>Nếu không có hệ điều hành thì sao?</h2>
+      <p>Thời chưa có hệ điều hành, con người phải can thiệp vào hầu hết quá trình hoạt động của máy tính nên hiệu quả khai thác rất thấp.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card warm">
+      <span class="tag coral">CÂU HỎI KHỞI ĐỘNG</span>
+      <h3 style="margin-top:8px">Em hãy chỉ ra một số công việc mà hệ điều hành thực hiện.</h3>
+      <p>Nghĩ về những gì xảy ra từ lúc em bấm nút nguồn đến khi mở được một bài hát: ai nhận biết bàn phím, chuột? Ai tìm tệp nhạc trên ổ đĩa? Ai cho phép em vừa nghe nhạc vừa lướt web?</p>
+      <label for="kd1-note">Ghi nhanh ý kiến của em</label>
+      <textarea id="kd1-note" data-draft placeholder="VD: Khởi động máy, quản lí tệp, nhận biết USB…"></textarea>
+    </div>
+    <div class="card">
+      <span class="tag">GỢI Ý</span>
+      <h3 style="margin-top:8px">Hệ điều hành làm “phiên dịch” và “điều phối”</h3>
+      <p>Việc sử dụng máy tính về cơ bản được thực hiện <strong>thông qua hệ điều hành</strong>: em không cần biết đĩa cứng ghi dữ liệu vào cung nào, CPU chia thời gian ra sao – hệ điều hành lo hết.</p>
+      <details class="guide"><summary>Xem một số công việc tiêu biểu</summary>
+        <div class="guide-body">Khởi động và tắt máy an toàn · Hiển thị màn hình nền, cửa sổ, biểu tượng · Quản lí tệp và thư mục · Nhận biết thiết bị cắm vào (USB, máy in…) · Chạy và đóng các phần mềm · Kết nối mạng · Cung cấp tiện ích như kiểm tra đĩa, nén tệp.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram1">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 1 · Hoạt động 1 · Trạm 01</div>
+      <h2>Năm nhóm chức năng của hệ điều hành</h2>
+      <p>Đọc năm nhóm chức năng rồi xếp mỗi tình huống vào đúng nhóm. Sau đó thử “cuộc sống không có chuột” với giao diện dòng lệnh DOS.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+  <div class="grid5">
+    <div class="card mini"><span class="big-num">1</span><h3>Quản lí thiết bị</h3><p>CPU, bộ nhớ, thiết bị ngoại vi.</p></div>
+    <div class="card mini"><span class="big-num">2</span><h3>Quản lí lưu trữ</h3><p>Quản lí tệp và thư mục.</p></div>
+    <div class="card mini"><span class="big-num">3</span><h3>Tổ chức thực hiện chương trình</h3><p>Điều phối tài nguyên cho các tiến trình – môi trường để chạy ứng dụng.</p></div>
+    <div class="card mini"><span class="big-num">4</span><h3>Môi trường giao tiếp</h3><p>Giao tiếp giữa người dùng và máy tính.</p></div>
+    <div class="card mini"><span class="big-num">5</span><h3>Tiện ích</h3><p>Định dạng đĩa, nén tệp, kiểm tra lỗi đĩa, cấu hình mạng…</p></div>
+  </div>
+  <div class="card tint">
+    <h3>Ghép tình huống với nhóm chức năng</h3>
+    <div id="chucnang-match"></div>
+  </div>
+  <div class="callout"><strong>Theo em, nhóm chức năng nào thể hiện rõ nhất đặc thù của hệ điều hành máy tính cá nhân?</strong> Đó là <strong>cung cấp môi trường giao tiếp</strong>: máy tính cá nhân dành cho người dùng phổ thông nên <em>sự thân thiện, dễ sử dụng</em> là tiêu chí quan trọng nhất – thể hiện qua <strong>giao diện đồ hoạ</strong> và cơ chế <strong>plug &amp; play</strong> (“cắm vào là chạy”).</div>
+
+  <div class="studio" id="dos">
+    <div class="studio-bar">
+      <span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Giao diện dòng lệnh DOS ↔ Giao diện đồ hoạ · Mô phỏng Hình 1.1</strong></span>
+      <span>Cùng một ổ đĩa C:, hai cách làm việc</span>
+    </div>
+    <div class="studio-body">
+      <div>
+        <div class="terminal" id="term" aria-live="polite"></div>
+        <form class="term-input" id="term-form" autocomplete="off">
+          <span id="term-prompt">C:\&gt;</span>
+          <input type="text" id="term-in" aria-label="Gõ lệnh DOS" placeholder="Gõ help rồi nhấn Enter" spellcheck="false">
+          <button type="submit" class="small-btn">Enter</button>
+        </form>
+        <div class="studio-panel" style="margin-top:10px">
+          <h4>Nhiệm vụ thử nghiệm</h4>
+          <ul class="tasklist" id="dos-tasks">
+            <li data-t="dir">Gõ <code>dir</code> để xem danh sách tệp, thư mục</li>
+            <li data-t="cd">Gõ <code>cd dulieu</code> để vào thư mục dulieu</li>
+            <li data-t="mkdir">Tạo thư mục mới, VD: <code>mkdir baitap</code></li>
+            <li data-t="erase">Xoá tệp như SGK: <code>erase C:\dulieu\danhsach.txt</code></li>
+            <li data-t="gui">Làm một thao tác bằng chuột ở cửa sổ bên phải</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gui-win" id="gui">
+        <div class="gui-bar"><span>📁 File Explorer (đồ hoạ)</span><span>— ☐ ✕</span></div>
+        <div class="gui-path" id="gui-path">C:\</div>
+        <div class="hint" style="padding:0 10px;font-size:.74rem">Nháy chọn · nháy đúp để mở thư mục</div>
+        <div class="gui-icons" id="gui-icons"></div>
+        <div class="gui-actions">
+          <button type="button" id="gui-up">⬆ Lên trên</button>
+          <button type="button" id="gui-new">＋ Thư mục mới</button>
+          <button type="button" id="gui-del">🗑 Xoá mục chọn</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note">DOS thiếu tính trực quan, đòi hỏi người dùng phải nhớ cú pháp của từng câu lệnh. Giao diện đồ hoạ dùng <strong>cửa sổ</strong>, <strong>biểu tượng</strong> và <strong>chuột</strong> nên dễ dùng hơn nhiều – em hãy so sánh khi làm cùng một việc ở hai bên.</div>
+</section>
+
+<section class="section" id="tram2">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 1a, 1b · Trạm 02</div>
+      <h2>Lịch sử phát triển: Windows và LINUX</h2>
+      <p>Nháy vào từng mốc trên dòng thời gian để đọc thông tin, sau đó sắp xếp các sự kiện theo đúng trình tự thời gian.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+  <div class="card">
+    <div class="tl" id="timeline"></div>
+    <div class="tl-axis"><span>1969</span><span>1980</span><span>1990</span><span>2000</span><span>2010</span><span>2021</span></div>
+    <div class="feedback" id="tl-info" role="status">Nháy vào một chấm tròn trên dòng thời gian.</div>
+  </div>
+  <div class="grid2">
+    <div class="card tint">
+      <h3>Thử thách: Xếp mốc theo thời gian (sớm → muộn)</h3>
+      <div id="order-history"></div>
+      <div class="feedback" id="order-fb" role="status"></div>
+    </div>
+    <div class="card warm">
+      <span class="tag coral">GHI NHỚ</span>
+      <p>Các hệ điều hành máy tính cá nhân phát triển theo hướng <strong>ngày càng dễ sử dụng</strong>:</p>
+      <ul class="qa-list">
+        <li>Giao diện thân thiện: từ <strong>dòng lệnh</strong> chuyển sang <strong>đồ hoạ</strong> và tích hợp nhận dạng tiếng nói.</li>
+        <li>Nhận biết thiết bị ngoại vi với cơ chế <strong>plug &amp; play</strong>, người dùng không cần quan tâm tới trình điều khiển.</li>
+      </ul>
+      <p>Thông dụng nhất: <strong>macOS</strong> trên dòng máy Mac và <strong>Windows</strong> trên dòng PC. <strong>LINUX</strong> và các biến thể (Red Hat, Suse, Ubuntu) là hệ điều hành <strong>nguồn mở</strong> – mạnh mẽ, tin cậy, chi phí thấp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram3">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 2 · Hoạt động 2 · Trạm 03</div>
+      <h2>Hệ điều hành cho thiết bị di động</h2>
+      <p>Điện thoại thông minh, máy tính bảng thực chất cũng là máy tính cá nhân, nhưng khác biệt về tính năng nên hệ điều hành cũng khác.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <span class="tag">CẢM BIẾN &amp; CẢM ỨNG</span>
+      <h3 style="margin-top:8px">Giao tiếp bằng vuốt, chạm, lắc</h3>
+      <div class="sensor-phone" id="sensor-phone" aria-hidden="true">☺</div>
+      <div class="row" style="justify-content:center">
+        <button type="button" class="small-btn" data-sensor="rotate">↻ Xoay máy</button>
+        <button type="button" class="small-btn" data-sensor="shake">〰 Lắc</button>
+        <button type="button" class="small-btn" data-sensor="tap">☝ Chạm</button>
+      </div>
+      <p class="small muted" id="sensor-txt">Bấm thử để xem hệ điều hành nhận dạng hành vi qua cảm biến.</p>
+    </div>
+    <div class="card">
+      <span class="tag">KẾT NỐI KHÔNG DÂY</span>
+      <h3 style="margin-top:8px">Luôn sẵn sàng kết nối</h3>
+      <p>Do tính di động, HĐH chú trọng kết nối mạng không dây: <strong>wifi</strong>, Internet di động (<strong>3G, 4G, 5G</strong>…), <strong>bluetooth</strong>, giao tiếp gần <strong>NFC</strong>.</p>
+      <p class="small muted">Màn hình cảm ứng, bàn phím ảo và nhiều cảm biến tạo ra các giao tiếp, ứng dụng độc đáo.</p>
+    </div>
+    <div class="card">
+      <span class="tag">HAI HỆ ĐIỀU HÀNH PHỔ BIẾN</span>
+      <h3 style="margin-top:8px">iOS &amp; Android</h3>
+      <p><strong>iOS</strong> của Apple dùng cho iPhone, iPad.<br><strong>Android</strong> của Google dùng cho hầu hết các dòng điện thoại khác – được xây dựng trên <strong>lõi LINUX</strong>.</p>
+      <p class="small muted">Nhiều tiện ích: chụp ảnh, quay phim, định vị, ghi nhận tình trạng sức khoẻ…</p>
+    </div>
+  </div>
+  <div class="card tint">
+    <h3>Phân loại: đặc điểm này nổi bật ở đâu?</h3>
+    <div id="bk-mobile"></div>
+  </div>
+</section>
+
+<section class="section" id="tram4">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 3 · Hoạt động 3 · Hình 1.4</div>
+      <h2>Quan hệ giữa phần cứng, hệ điều hành và phần mềm ứng dụng</h2>
+      <p>Có trường hợp phần mềm chạy trên thiết bị không có hệ điều hành không? Khi nào cần phải có hệ điều hành?</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Mô phỏng: Em bấm “Lưu” trong phần mềm soạn thảo</h3>
+      <div class="layers" id="layers">
+        <button type="button" class="layer l0" data-layer="0">👤 Người dùng</button>
+        <div class="arrow-col">⇅</div>
+        <button type="button" class="layer l1" data-layer="1">Phần mềm ứng dụng</button>
+        <div class="arrow-col">⇅</div>
+        <button type="button" class="layer l2" data-layer="2">Hệ điều hành</button>
+        <div class="arrow-col">⇅</div>
+        <button type="button" class="layer l3" data-layer="3">Phần cứng (CPU, bộ nhớ, thiết bị vào/ra)</button>
+      </div>
+      <div class="actions" style="justify-content:center"><button type="button" class="primary" id="flow-run">▶ Chạy mô phỏng</button></div>
+    </div>
+    <div class="card">
+      <h3>Diễn biến</h3>
+      <ol class="flow-log" id="flow-log"><li class="muted">Bấm “Chạy mô phỏng” hoặc nháy vào từng tầng để xem vai trò.</li></ol>
+      <div class="sgk-box"><b>Kết luận:</b> Phần cứng là thiết bị xử lí thông tin, hệ điều hành là <strong>môi trường trung gian</strong> giúp phần mềm ứng dụng khai thác phần cứng. Ứng dụng không tự điều khiển máy mà <strong>gọi các dịch vụ</strong> do hệ điều hành cung cấp.</div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card warm">
+      <span class="tag coral">THIẾT BỊ CHUYÊN DỤNG</span>
+      <h3 style="margin-top:8px">Lò vi sóng – không cần hệ điều hành</h3>
+      <p>Bộ vi xử lí với chương trình cài sẵn trong <strong>ROM</strong>, bật lên là chạy. Chỉ làm một việc (chọn chế độ nấu ăn) nên không cần HĐH.</p>
+    </div>
+    <div class="card">
+      <span class="tag">THIẾT BỊ ĐA NĂNG</span>
+      <h3 style="margin-top:8px">Máy tính – bắt buộc cần hệ điều hành</h3>
+      <p>Cần nạp nhiều phần mềm và dữ liệu (tổ chức dữ liệu), chọn phần mềm để chạy (giao diện), điều phối bộ nhớ, CPU, thiết bị ngoại vi cho các ứng dụng → cần HĐH.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kiemtra">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Củng cố · Trạm 04</div>
+      <h2>Luyện tập SGK (tr. 9) &amp; Tự kiểm tra</h2>
+      <p>Trả lời đúng toàn bộ câu hỏi trắc nghiệm để nhận điểm trạm cuối.</p>
+    </div>
+    <span class="points">+25 XP</span>
+  </div>
+  <div class="grid2">
+    <div class="card tint">
+      <label for="lt1-1">Luyện tập 1. Em hiểu thế nào về tính thân thiện của hệ điều hành?</label>
+      <textarea id="lt1-1" data-draft></textarea>
+      <details class="guide"><summary>Gợi ý</summary><div class="guide-body">Thân thiện = dễ học, dễ dùng với người dùng phổ thông: giao diện đồ hoạ trực quan, nhận dạng giọng nói, tự nhận biết thiết bị (plug &amp; play), không cần nhớ cú pháp lệnh.</div></details>
+    </div>
+    <div class="card tint">
+      <label for="lt1-2">Luyện tập 2. HĐH cung cấp môi trường giao tiếp như thế nào? Thể hiện ra sao trên Windows?</label>
+      <textarea id="lt1-2" data-draft></textarea>
+      <details class="guide"><summary>Gợi ý</summary><div class="guide-body">Qua giao diện đồ hoạ: cửa sổ, biểu tượng, con trỏ chuột, bảng chọn Start, thanh công việc (Taskbar), thanh trạng thái; ngoài ra còn hộp thoại, trợ lí giọng nói; vẫn có giao diện dòng lệnh (Command Prompt) cho người dùng chuyên sâu.</div></details>
+    </div>
+  </div>
+  <div id="quiz1-box"></div>
+</section>
+
+<section class="section" id="vandung">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Vận dụng (SGK tr. 9)</div>
+      <h2>Hệ điều hành quanh em</h2>
+      <p>1. Ngoài máy tính, thiết bị điện gia dụng nào sử dụng hệ điều hành? 2. Tìm hiểu lịch sử LINUX để biết thêm về UNIX.</p>
+    </div>
+  </div>
+  <div class="card">
+    <label for="vd1-note">Ghi chép bài Vận dụng của em</label>
+    <textarea id="vd1-note" data-draft placeholder="1. Thiết bị gia dụng có hệ điều hành (VD: smart TV chạy Android TV/Tizen/webOS…):&#10;2. Những điều em tìm hiểu được về UNIX và LINUX:"></textarea>
+    <details class="guide"><summary>Gợi ý tìm hiểu</summary>
+      <div class="guide-body">Smart TV, tủ lạnh thông minh, đồng hồ thông minh, loa thông minh, robot hút bụi, hộp giải mã truyền hình… UNIX ra đời năm 1969 tại Bell Labs (AT&amp;T), đa nhiệm và đa người dùng; LINUX do Linus Torvalds viết năm 1991 theo ý tưởng hệ điều hành “kiểu UNIX” cho máy tính cá nhân.</div>
+    </details>
+    <div class="actions">
+      <button type="button" class="primary" data-report>↓ Tải kết quả &amp; ghi chú</button>
+      <button type="button" data-print>In bài học</button>
+    </div>
+  </div>
+</section>
+
+    <div class="cert" id="certificate" hidden>
+      <div class="eyebrow">Hoàn thành bài học</div>
+      <h2>Chúc mừng! Em đã chinh phục đủ 4 trạm · 100 XP</h2>
+      <p>Em có thể tải tệp kết quả để lưu lại quá trình học hoặc chuyển sang bài tiếp theo trong Chủ đề 1.</p>
+      <div class="actions" style="justify-content:center">
+        <button type="button" class="primary" data-report>↓ Tải kết quả học tập</button>
+        <a class="btn primary" href="Bai2_K11.html">Sang Bài 2 →</a>
+      </div>
+    </div>
+
+    <div class="actions no-print" style="justify-content:space-between;margin-top:24px">
+      <span></span>
+      <a class="btn primary" href="Bai2_K11.html">Sang Bài 2 →</a>
+    </div>
+
+    <footer class="footer">
+      <span>GV Tăng Ngọc Phụng · Trường THPT Nguyễn Khuyến</span>
+      <span>Tin học 11 (Kết nối tri thức) · Chủ đề 1 · Bài 1 (tr. 5–9)</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title" style="margin-top:0">Bắt đầu lại bài học?</h2>
+  <p>Điểm, câu trả lời và ghi chú của bài này trên trình duyệt sẽ được xoá để em làm lại từ đầu.</p>
+  <button type="button" data-report>↓ Tải kết quả trước khi xoá</button>
+  <div class="actions">
+    <button type="button" id="reset-cancel">Giữ lại</button>
+    <button type="button" class="primary" id="reset-confirm">Bắt đầu lại</button>
+  </div>
+</dialog>
+
+<script>
+const CONFIG = {"key": "bai01-k11", "title": "Bài 1: Hệ điều hành", "short": "Hệ điều hành", "label": "Chủ đề 1 · Bài 1 · Trang 5–9", "pages": "Bài 1 (tr. 5–9)", "stations": ["chucnang", "lichsu", "didong", "quiz1"], "activities": [
+ {"type":"matching","target":"chucnang-match","station":"chucnang","label":"Trạm 01 · Chức năng của HĐH",
+  "options":["Quản lí thiết bị","Quản lí lưu trữ dữ liệu (tệp, thư mục)","Tổ chức thực hiện chương trình, điều phối tài nguyên","Cung cấp môi trường giao tiếp","Cung cấp tiện ích"],
+  "rows":[
+   {"id":"c1","t":"Cắm chuột không dây, HĐH tự nhận biết và cài trình điều khiển.","a":0,"h":"Chuột là thiết bị ngoại vi → quản lí thiết bị."},
+   {"id":"c2","t":"Tạo thư mục Tin11 và sao chép bài tập vào đó.","a":1,"h":"Tệp, thư mục → quản lí lưu trữ dữ liệu."},
+   {"id":"c3","t":"Vừa nghe nhạc vừa soạn văn bản: HĐH chia CPU, bộ nhớ cho cả hai.","a":2,"h":"Chia tài nguyên cho các tiến trình → tổ chức thực hiện chương trình."},
+   {"id":"c4","t":"Hiển thị cửa sổ, biểu tượng, con trỏ chuột để em nháy chọn.","a":3,"h":"Cửa sổ, biểu tượng → môi trường giao tiếp."},
+   {"id":"c5","t":"Nén thư mục ảnh thành tệp .zip để gửi qua email.","a":4,"h":"Nén tệp là một tiện ích."},
+   {"id":"c6","t":"Ra lệnh bằng giọng nói “Mở trình duyệt”.","a":3,"h":"Giọng nói là một hình thức giao tiếp người – máy."},
+   {"id":"c7","t":"Kiểm tra và sửa lỗi đĩa cứng (Check disk).","a":4,"h":"Kiểm tra lỗi đĩa cứng được SGK xếp vào nhóm tiện ích."}
+  ]},
+ {"type":"quiz","target":"quiz1-box","station":"quiz1","label":"Trạm 04 · Tự kiểm tra Bài 1","rows":[
+  {"id":"q1_1","q":"Cơ chế plug & play giúp hệ điều hành làm gì?","o":["Tự động nhận biết thiết bị ngoại vi khi kết nối/khởi động và hỗ trợ cài trình điều khiển","Tăng tốc độ CPU khi chạy nhiều chương trình","Tự động sao lưu dữ liệu lên Internet"],"a":0,"why":"Plug & play (“cắm vào là chạy”) giúp HĐH nhận biết thiết bị ngoại vi ngay khi khởi động máy và có thể tự động cài chương trình điều khiển."},
+  {"id":"q1_2","q":"Phiên bản Windows nào lần đầu sử dụng cơ chế plug & play, có bảng chọn Start và thanh công việc (Taskbar)?","o":["Windows 3.1 (1992)","Windows 95 (1995)","Windows XP (2001)"],"a":1,"why":"Từ Windows 95 nhiều tính năng cơ bản của HĐH được tích hợp trực tiếp; Start, Taskbar, Status bar, shortcut xuất hiện và plug & play lần đầu được dùng."},
+  {"id":"q1_3","q":"Phát biểu nào về LINUX là ĐÚNG?","o":["Là hệ điều hành thương mại của Microsoft","Do Linus Torvalds viết năm 1991, công bố bản 1.0 năm 1994 dưới dạng mã nguồn mở","Chỉ dùng được trên điện thoại di động"],"a":1,"why":"LINUX có nguồn gốc từ UNIX, do Linus Torvalds viết năm 1991; LINUX 1.0 công bố năm 1994 dưới dạng mã nguồn mở. LINUX dùng cho PC, máy chủ, thiết bị nhúng; Android cũng dựa trên lõi LINUX."},
+  {"id":"q1_4","q":"Vì sao hệ điều hành di động ưu tiên giao tiếp thân thiện và kết nối mạng?","o":["Vì thiết bị nhỏ gọn, mang theo người, giao tiếp chủ yếu bằng cảm ứng/cảm biến và cần kết nối mọi lúc mọi nơi","Vì điện thoại không có CPU","Vì điện thoại không thể lưu trữ tệp"],"a":0,"why":"Thiết bị di động nhỏ, gọn, dùng khi di chuyển: cần giao tiếp nhanh bằng vuốt, chạm, lắc và luôn kết nối wifi, 3G/4G/5G, bluetooth, NFC."},
+  {"id":"q1_5","q":"Theo Hình 1.4, phần mềm ứng dụng muốn ghi dữ liệu vào tệp sẽ:","o":["Trực tiếp điều khiển đầu từ của đĩa cứng","Gọi dịch vụ do hệ điều hành cung cấp để hệ điều hành điều khiển phần cứng","Yêu cầu người dùng nhập mã máy"],"a":1,"why":"Các ứng dụng không tự điều khiển máy tính mà chỉ gọi dịch vụ do HĐH cung cấp. HĐH là môi trường để phần mềm ứng dụng khai thác hiệu quả phần cứng."},
+  {"id":"q1_6","q":"Thiết bị nào sau đây có thể hoạt động KHÔNG cần hệ điều hành?","o":["Máy tính xách tay chạy nhiều phần mềm","Lò vi sóng có chương trình điều khiển ghi sẵn trong ROM","Điện thoại thông minh"],"a":1,"why":"Thiết bị chuyên dụng, chỉ làm một việc (như lò vi sóng) có thể chạy chương trình ghi sẵn trong ROM. Thiết bị đa năng như máy tính, điện thoại cần HĐH."}
+ ]}
+]};
+
+'use strict';
+const $ = id => document.getElementById(id);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORAGE = 'tin11-' + CONFIG.key + '-v1';
+let data = {awards:[], answers:{}, drafts:{}, checks:{}}, storageOK = true;
+try {
+  const s = JSON.parse(localStorage.getItem(STORAGE) || 'null');
+  if (s && typeof s === 'object' && !Array.isArray(s)) {
+    for (const k of ['answers','drafts','checks']) {
+      if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k])) data[k] = s[k];
+    }
+    if (Array.isArray(s.awards)) {
+      data.awards = [...new Set(s.awards.filter(x => CONFIG.stations.includes(x)))];
+    }
+  }
+} catch(e) { storageOK = false; }
+
+function save() {
+  try { localStorage.setItem(STORAGE, JSON.stringify(data)); storageOK = true; }
+  catch(e) { storageOK = false; }
+  const st = $('storage-status');
+  if (st) st.textContent = storageOK ? 'Tự lưu trên trình duyệt này.' : 'Không lưu được: hãy tải kết quả trước khi đóng.';
+}
+let toastTimer;
+function toast(t) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = t; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
+}
+function feedback(id, text, ok = null) {
+  const el = $(id); if (!el) return;
+  el.textContent = text;
+  el.className = 'feedback' + (ok === true ? ' good' : ok === false ? ' bad' : '');
+}
+function updateProgress() {
+  const total = CONFIG.stations.length;
+  const n = data.awards.length;
+  const xp = Math.round((n / total) * 100);
+  if ($('xp-count')) $('xp-count').textContent = xp;
+  if ($('progress-fill')) $('progress-fill').style.width = xp + '%';
+  if ($('progressbar')) $('progressbar').setAttribute('aria-valuenow', xp);
+  if ($('progress-caption')) $('progress-caption').textContent = n + '/' + total + ' trạm hoàn thành';
+  $$('[data-station]').forEach(e => e.classList.toggle('done', data.awards.includes(e.dataset.station)));
+  if ($('certificate')) $('certificate').hidden = n !== total;
+}
+function award(station, label) {
+  if (!CONFIG.stations.includes(station) || data.awards.includes(station)) return;
+  data.awards.push(station);
+  save();
+  updateProgress();
+  toast('+' + Math.round(100 / CONFIG.stations.length) + ' XP · Hoàn thành ' + (label || 'một trạm') + '!');
+}
+function downloadFile(name, content, type = 'text/plain;charset=utf-8') {
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', content], {type}));
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function exportReport() {
+  const lines = [
+    CONFIG.title,
+    'Thời gian xuất: ' + new Date().toLocaleString('vi-VN'),
+    'Điểm tích luỹ: ' + Math.round((data.awards.length / CONFIG.stations.length) * 100) + '/100 XP',
+    'Các trạm hoàn thành: ' + (data.awards.join(', ') || '(chưa có)'),
+    ''
+  ];
+  $$('textarea[data-draft], input[data-draft]').forEach(el => {
+    const lbl = document.querySelector('label[for="' + el.id + '"]')?.textContent || el.id;
+    lines.push('--- ' + lbl + ' ---', el.value || '(chưa nhập)', '');
+  });
+  if (typeof window.EXTRA_REPORT === 'function') {
+    lines.push(window.EXTRA_REPORT());
+  }
+  lines.push('--- CHI TIẾT BÀI LÀM (JSON) ---', JSON.stringify(data, null, 2));
+  downloadFile(CONFIG.key + '-ket-qua.txt', lines.join('\n'));
+}
+
+function mountQuestions(target, list, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = list.map((q, i) =>
+    '<fieldset class="question"><legend>' + esc((i + 1) + '. ' + q.q) + '</legend>' +
+    '<div class="options">' +
+    q.o.map((o, j) =>
+      '<button type="button" aria-pressed="false" data-q="' + q.id + '" data-choice="' + j + '">' +
+      '<span class="letter">' + String.fromCharCode(65 + j) + '</span><span>' + esc(o) + '</span></button>'
+    ).join('') +
+    '</div><div id="f-' + q.id + '" class="feedback" role="status"></div></fieldset>'
+  ).join('');
+
+  function paint(q) {
+    const a = data.answers[q.id];
+    if (!Number.isInteger(a) || a < 0 || a >= q.o.length) return;
+    root.querySelectorAll('[data-q="' + q.id + '"]').forEach(b => {
+      const chosen = Number(b.dataset.choice) === a;
+      b.classList.toggle('good', chosen && a === q.a);
+      b.classList.toggle('bad', chosen && a !== q.a);
+      b.setAttribute('aria-pressed', String(chosen));
+    });
+    feedback('f-' + q.id, (a === q.a ? 'Chính xác! ' : 'Chưa đúng, em thử chọn lại nhé. ') + q.why, a === q.a);
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const q = list.find(x => x.id === b.dataset.q); if (!q) return;
+    data.answers[q.id] = Number(b.dataset.choice);
+    paint(q); save();
+    if (station && list.every(x => data.answers[x.id] === x.a)) award(station, label);
+  });
+  list.forEach(paint);
+}
+
+function mountMatching(target, rows, opts, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = rows.map((r, i) =>
+    '<div class="pair-row"><label for="m-' + r.id + '">' + esc((i + 1) + '. ' + r.t) + '</label>' +
+    '<select id="m-' + r.id + '"><option value="">Chọn đáp án…</option>' +
+    opts.map((o, j) => '<option value="' + j + '">' + esc(o) + '</option>').join('') +
+    '</select></div>'
+  ).join('') +
+  '<div class="actions"><button type="button" class="primary" id="check-' + target + '">Kiểm tra ghép nối</button></div>' +
+  '<div class="feedback" id="fb-' + target + '" role="status"></div>';
+
+  rows.forEach(r => {
+    const el = $('m-' + r.id);
+    el.value = String(data.drafts[el.id] ?? '');
+    el.addEventListener('change', () => {
+      data.drafts[el.id] = el.value;
+      el.classList.remove('good', 'bad');
+      feedback('fb-' + target, '');
+      save();
+    });
+  });
+  $('check-' + target).addEventListener('click', () => {
+    let n = 0; const hints = [];
+    rows.forEach(r => {
+      const el = $('m-' + r.id);
+      const ok = el.value === String(r.a);
+      el.classList.toggle('good', ok);
+      el.classList.toggle('bad', !ok);
+      if (ok) n++; else hints.push(r.h);
+    });
+    const ok = n === rows.length;
+    feedback('fb-' + target, n + '/' + rows.length + ' câu đúng. ' + (ok ? 'Em đã ghép chính xác toàn bộ!' : hints.slice(0, 3).join(' ')), ok);
+    if (ok && station) award(station, label);
+  });
+}
+
+(CONFIG.activities || []).forEach(a => {
+  if (a.type === 'matching') mountMatching(a.target, a.rows, a.options, a.station, a.label);
+  else mountQuestions(a.target, a.rows, a.station, a.label);
+});
+
+$$('[data-draft]').forEach(el => {
+  el.value = typeof data.drafts[el.id] === 'string' ? data.drafts[el.id] : '';
+  el.addEventListener('input', () => { data.drafts[el.id] = el.value; save(); });
+});
+$$('[data-check]').forEach(el => {
+  const k = el.dataset.check;
+  el.checked = data.checks[k] === true;
+  el.addEventListener('change', () => { data.checks[k] = el.checked; save(); });
+});
+$$('[data-report]').forEach(el => el.addEventListener('click', exportReport));
+$$('[data-print]').forEach(el => el.addEventListener('click', () => window.print()));
+
+if ($('full-btn')) {
+  $('full-btn').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+}
+if ($('reset-open')) {
+  $('reset-open').addEventListener('click', () => $('reset-dialog').showModal());
+  $('reset-cancel').addEventListener('click', () => $('reset-dialog').close());
+  $('reset-confirm').addEventListener('click', () => {
+    try { localStorage.removeItem(STORAGE); } catch(e) {}
+    location.reload();
+  });
+}
+if ('IntersectionObserver' in window) {
+  const ob = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        $$('.sidenav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    }
+  }, {rootMargin: '-12% 0px -65% 0px'});
+  $$('main > section[id]').forEach(s => ob.observe(s));
+}
+updateProgress();
+save();
+
+// ===== Widget dùng chung Chủ đề 1 =====
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function shakeEl(el) { if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+// Xếp thứ tự: items đưa vào theo đúng thứ tự; hiển thị xáo trộn, HS bấm lần lượt.
+function mountOrder(target, items, station, label, fbId) {
+  const root = $(target); if (!root) return;
+  let step = 0;
+  const pool = shuffle(items.map((it, i) => ({...it, i})));
+  root.innerHTML =
+    '<div class="order-pool">' + pool.map(it => '<button type="button" data-oi="' + it.i + '">' + esc(it.t) + '</button>').join('') + '</div>' +
+    '<ol class="order-track" aria-live="polite"></ol>' +
+    '<div class="actions"><button type="button" class="small-btn" data-oreset>↺ Xếp lại</button></div>';
+  const track = root.querySelector('.order-track');
+  function done() {
+    feedback(fbId, 'Tuyệt vời! Em đã sắp xếp đúng toàn bộ trình tự.', true);
+    if (station) award(station, label);
+  }
+  root.addEventListener('click', e => {
+    if (e.target.closest('[data-oreset]')) { mountOrder(target, items, station, label, fbId); feedback(fbId, ''); return; }
+    const b = e.target.closest('[data-oi]'); if (!b || b.classList.contains('used')) return;
+    const i = Number(b.dataset.oi);
+    if (i === step) {
+      b.classList.add('used');
+      const it = items[i];
+      track.insertAdjacentHTML('beforeend', '<li>' + (it.k ? '<b>' + esc(it.k) + '</b>' : '') + '<span>' + esc(it.full || it.t) + '</span></li>');
+      step++;
+      if (step === items.length) done();
+      else feedback(fbId, 'Đúng rồi! Chọn mốc tiếp theo.', true);
+    } else {
+      shakeEl(b);
+      feedback(fbId, 'Chưa đúng thứ tự. ' + (items[i].hint || 'Hãy nghĩ xem sự kiện nào xảy ra sớm hơn.'), false);
+    }
+  });
+}
+
+// Phân loại vào nhóm: chạm thẻ rồi chạm nhóm.
+function mountBuckets(target, cfg) {
+  const root = $(target); if (!root) return;
+  const key = 'bk-' + target;
+  const place = (data.drafts[key] && typeof data.drafts[key] === 'object') ? data.drafts[key] : {};
+  let picked = null;
+  const cols = cfg.cols || cfg.buckets.length;
+  function render() {
+    const free = cfg.items.filter(it => !(it.id in place));
+    root.innerHTML =
+      '<p class="hint" style="margin:0 0 6px">Chạm vào một thẻ, sau đó chạm vào nhóm phù hợp. Chạm thẻ đã xếp để đưa về lại.</p>' +
+      '<div class="bk-pool">' + (free.length ? free.map(it =>
+        '<button type="button" class="bk-chip" data-bk="' + it.id + '" aria-pressed="' + (picked === it.id) + '">' + esc(it.t) + '</button>').join('')
+        : '<span class="hint">Đã xếp hết thẻ – bấm “Kiểm tra”.</span>') + '</div>' +
+      '<div class="bk-buckets" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' +
+      cfg.buckets.map((b, bi) =>
+        '<div class="bk-bucket' + (picked ? ' ready' : '') + '" role="button" tabindex="0" data-bucket="' + bi + '"><h4>' + esc(b) + '</h4><div class="bk-items">' +
+        cfg.items.filter(it => place[it.id] === bi).map(it => '<button type="button" class="bk-chip" data-back="' + it.id + '">' + esc(it.t) + '</button>').join('') +
+        '</div></div>').join('') + '</div>' +
+      '<div class="actions"><button type="button" class="primary" data-bkcheck>Kiểm tra</button><button type="button" data-bkreset>Làm lại</button></div>' +
+      '<div class="feedback" id="fb-' + target + '" role="status"></div>';
+  }
+  function persist() { data.drafts[key] = place; save(); }
+  root.addEventListener('click', e => {
+    const chip = e.target.closest('[data-bk]');
+    if (chip) { picked = picked === chip.dataset.bk ? null : chip.dataset.bk; render(); return; }
+    const back = e.target.closest('[data-back]');
+    if (back) { delete place[back.dataset.back]; persist(); render(); return; }
+    if (e.target.closest('[data-bkreset]')) { for (const k in place) delete place[k]; picked = null; persist(); render(); return; }
+    if (e.target.closest('[data-bkcheck]')) {
+      let n = 0; const hints = [];
+      cfg.items.forEach(it => {
+        const el = root.querySelector('[data-back="' + it.id + '"]');
+        const ok = place[it.id] === it.a;
+        if (el) el.classList.add(ok ? 'good' : 'bad');
+        if (ok) n++; else if (it.id in place && it.h) hints.push(it.h);
+      });
+      const missing = cfg.items.length - Object.keys(place).length;
+      const ok = n === cfg.items.length;
+      feedback('fb-' + target, n + '/' + cfg.items.length + ' thẻ đúng nhóm. ' +
+        (ok ? (cfg.win || 'Xuất sắc!') : (missing ? 'Còn ' + missing + ' thẻ chưa xếp. ' : '') + hints.slice(0, 2).join(' ')), ok);
+      if (ok && cfg.station) award(cfg.station, cfg.label);
+      return;
+    }
+    const bk = e.target.closest('[data-bucket]');
+    if (bk && picked) { place[picked] = Number(bk.dataset.bucket); picked = null; persist(); render(); }
+  });
+  root.addEventListener('keydown', e => {
+    const bk = e.target.closest('[data-bucket]');
+    if (bk && (e.key === 'Enter' || e.key === ' ') && picked) { e.preventDefault(); bk.click(); }
+  });
+  render();
+}
+
+// Điểm nóng: các phần tử [data-hot] trong root; khám phá đủ thì cộng điểm.
+function mountHotspots(rootId, info, panelId, station, label, need, onAll) {
+  const root = $(rootId); if (!root) return;
+  const key = 'hot-' + rootId;
+  const seen = new Set(Array.isArray(data.drafts[key]) ? data.drafts[key] : []);
+  const total = need || Object.keys(info).length;
+  function show(k) {
+    const it = info[k]; if (!it) return;
+    seen.add(k); data.drafts[key] = [...seen]; save();
+    root.querySelectorAll('[data-hot]').forEach(h => {
+      h.classList.toggle('seen', seen.has(h.dataset.hot));
+      h.setAttribute('aria-pressed', String(h.dataset.hot === k));
+    });
+    $(panelId).innerHTML = '<span class="seen-badge">Đã khám phá ' + Math.min(seen.size, total) + '/' + total + '</span>' +
+      '<h4 style="margin-top:10px">' + esc(it.t) + '</h4><p style="margin:0">' + it.d + '</p>';
+    if (seen.size >= total) { if (onAll) onAll(); else if (station) award(station, label); }
+  }
+  root.querySelectorAll('[data-hot]').forEach(h => {
+    h.classList.toggle('seen', seen.has(h.dataset.hot));
+    if (!h.hasAttribute('tabindex') && h.tagName !== 'BUTTON') h.setAttribute('tabindex', '0');
+    h.setAttribute('role', 'button');
+  });
+  root.addEventListener('click', e => { const h = e.target.closest('[data-hot]'); if (h) show(h.dataset.hot); });
+  root.addEventListener('keydown', e => {
+    const h = e.target.closest('[data-hot]');
+    if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(h.dataset.hot); }
+  });
+  return () => seen.size >= total;
+}
+
+// ===== Tương tác riêng của Bài 1 =====
+// ---- Giả lập DOS + File Explorer dùng chung một cây thư mục ----
+const fsRoot = {name:'C:', dir:true, kids:[
+  {name:'dulieu', dir:true, kids:[{name:'danhsach.txt', dir:false, size:1240},{name:'diem.xlsx', dir:false, size:8800}]},
+  {name:'Windows', dir:true, kids:[]},
+  {name:'ghichu.txt', dir:false, size:310}
+]};
+let cwd = [];           // đường dẫn dạng mảng tên
+let guiSel = null;
+const dosDone = new Set(Array.isArray(data.drafts.dosDone) ? data.drafts.dosDone : []);
+function nodeAt(path) { let n = fsRoot; for (const p of path) { n = (n.kids || []).find(k => k.name.toLowerCase() === p.toLowerCase()); if (!n) return null; } return n; }
+function pathStr(path) { return 'C:\\' + path.join('\\'); }
+function resolve(arg) {
+  let base = arg.match(/^c:\\?/i) ? [] : cwd.slice();
+  const rest = arg.replace(/^c:\\?/i, '').replace(/^\\/, () => { base = []; return ''; });
+  for (const seg of rest.split('\\').filter(Boolean)) {
+    if (seg === '..') base.pop(); else if (seg !== '.') base.push(seg);
+  }
+  return base;
+}
+function markDos(t) {
+  if (dosDone.has(t)) return;
+  dosDone.add(t); data.drafts.dosDone = [...dosDone]; save();
+  paintDosTasks();
+}
+function paintDosTasks() { $$('#dos-tasks li').forEach(li => li.classList.toggle('ok', dosDone.has(li.dataset.t))); }
+const term = $('term');
+function out(text, cls) { term.insertAdjacentHTML('beforeend', '<div class="ln' + (cls ? ' ' + cls : '') + '">' + esc(text) + '</div>'); term.scrollTop = term.scrollHeight; }
+function prompt() { $('term-prompt').textContent = pathStr(cwd).replace(/\\$/, '') + (cwd.length ? '' : '\\') + '>'; }
+function runCmd(line) {
+  out(pathStr(cwd).replace(/\\$/, (cwd.length ? '' : '\\')) + '>' + line);
+  const [cmdRaw, ...args] = line.trim().split(/\s+/); const arg = args.join(' ');
+  const cmd = (cmdRaw || '').toLowerCase();
+  if (!cmd) return;
+  if (cmd === 'help') { out('Các lệnh hỗ trợ: dir, cd <thư mục>, cd .., mkdir (md) <tên>, erase (del) <tệp>, rmdir (rd) <thư mục rỗng>, cls, ver', 'ok'); return; }
+  if (cmd === 'ver') { out('Mô phỏng MS-DOS – Tin học 11 (chỉ để học tập)'); return; }
+  if (cmd === 'cls') { term.innerHTML = ''; return; }
+  if (cmd === 'dir') {
+    const n = nodeAt(cwd);
+    out(' Directory of ' + pathStr(cwd)); out('');
+    if (cwd.length) { out('  <DIR>          .'); out('  <DIR>          ..'); }
+    n.kids.forEach(k => out((k.dir ? '  <DIR>          ' : '  ' + String(k.size).padStart(9) + ' bytes  ') + k.name));
+    out('  ' + n.kids.filter(k => !k.dir).length + ' File(s)   ' + n.kids.filter(k => k.dir).length + ' Dir(s)');
+    markDos('dir'); return;
+  }
+  if (cmd === 'cd' || cmd === 'chdir') {
+    if (!arg) { out(pathStr(cwd)); return; }
+    const p = resolve(arg); const n = nodeAt(p);
+    if (!n || !n.dir) { out('The system cannot find the path specified.', 'err'); return; }
+    cwd = p.map((s, i) => nodeAt(p.slice(0, i + 1)).name); prompt(); renderGui();
+    if (cwd.length) markDos('cd'); return;
+  }
+  if (cmd === 'mkdir' || cmd === 'md') {
+    if (!arg) { out('The syntax of the command is incorrect.', 'err'); return; }
+    const p = resolve(arg); const parent = nodeAt(p.slice(0, -1)); const name = p[p.length - 1];
+    if (!parent || !parent.dir) { out('The system cannot find the path specified.', 'err'); return; }
+    if (parent.kids.some(k => k.name.toLowerCase() === name.toLowerCase())) { out('A subdirectory or file ' + name + ' already exists.', 'err'); return; }
+    if (/[\/:*?"<>|]/.test(name)) { out('The filename, directory name, or volume label syntax is incorrect.', 'err'); return; }
+    parent.kids.push({name, dir:true, kids:[]}); renderGui(); markDos('mkdir'); return;
+  }
+  if (cmd === 'erase' || cmd === 'del') {
+    if (!arg) { out('The syntax of the command is incorrect.', 'err'); return; }
+    const p = resolve(arg); const parent = nodeAt(p.slice(0, -1)); const n = nodeAt(p);
+    if (!n || n.dir) { out('Could Not Find ' + pathStr(p), 'err'); return; }
+    parent.kids = parent.kids.filter(k => k !== n); renderGui(); out('Đã xoá ' + pathStr(p), 'ok'); markDos('erase'); return;
+  }
+  if (cmd === 'rmdir' || cmd === 'rd') {
+    const p = resolve(arg); const parent = nodeAt(p.slice(0, -1)); const n = nodeAt(p);
+    if (!n || !n.dir || !p.length) { out('The system cannot find the file specified.', 'err'); return; }
+    if (n.kids.length) { out('The directory is not empty.', 'err'); return; }
+    if (cwd.join('\\').toLowerCase().startsWith(p.join('\\').toLowerCase())) { out('The process cannot access the file because it is being used.', 'err'); return; }
+    parent.kids = parent.kids.filter(k => k !== n); renderGui(); return;
+  }
+  out('\'' + cmdRaw + '\' is not recognized as an internal or external command.', 'err');
+  out('→ Đây chính là nhược điểm của giao diện dòng lệnh: phải nhớ đúng cú pháp! Gõ help để xem lệnh.', 'err');
+}
+function renderGui() {
+  const n = nodeAt(cwd);
+  $('gui-path').textContent = pathStr(cwd);
+  $('gui-icons').innerHTML = n.kids.map(k => '<button type="button" class="gui-icon" aria-pressed="' + (guiSel === k.name) + '" data-gi="' + esc(k.name) + '"><span class="ic">' + (k.dir ? '📁' : (k.name.endsWith('.xlsx') ? '📊' : '📄')) + '</span>' + esc(k.name) + '</button>').join('') || '<span class="hint">(Thư mục trống)</span>';
+}
+$('gui-icons').addEventListener('click', e => { const b = e.target.closest('[data-gi]'); if (!b) return; guiSel = b.dataset.gi; renderGui(); });
+$('gui-icons').addEventListener('dblclick', e => {
+  const b = e.target.closest('[data-gi]'); if (!b) return;
+  const k = nodeAt(cwd).kids.find(x => x.name === b.dataset.gi);
+  if (k && k.dir) { cwd.push(k.name); guiSel = null; prompt(); renderGui(); out('(Bằng chuột: nháy đúp vào thư mục ' + k.name + ' ≈ lệnh cd ' + k.name + ')', 'ok'); markDos('gui'); }
+});
+$('gui-up').addEventListener('click', () => { if (cwd.length) { cwd.pop(); guiSel = null; prompt(); renderGui(); markDos('gui'); } });
+$('gui-new').addEventListener('click', () => {
+  const n = nodeAt(cwd); let i = 1, name = 'New folder';
+  while (n.kids.some(k => k.name.toLowerCase() === name.toLowerCase())) name = 'New folder (' + (++i) + ')';
+  n.kids.push({name, dir:true, kids:[]}); renderGui(); out('(Bằng chuột: New folder ≈ lệnh mkdir "' + name + '")', 'ok'); markDos('gui');
+});
+$('gui-del').addEventListener('click', () => {
+  if (!guiSel) { toast('Hãy nháy chọn một biểu tượng trước.'); return; }
+  const n = nodeAt(cwd); const k = n.kids.find(x => x.name === guiSel);
+  if (k && k.dir && k.kids.length) { toast('Mô phỏng chỉ cho xoá thư mục rỗng.'); return; }
+  n.kids = n.kids.filter(x => x !== k); out('(Bằng chuột: Delete ' + guiSel + ' ≈ lệnh ' + (k.dir ? 'rmdir ' : 'erase ') + guiSel + ')', 'ok'); guiSel = null; renderGui(); markDos('gui');
+});
+$('term-form').addEventListener('submit', e => { e.preventDefault(); const v = $('term-in').value; $('term-in').value = ''; runCmd(v); });
+out('Microsoft(R) MS-DOS mô phỏng. Gõ help để xem các lệnh.', 'ok');
+prompt(); renderGui(); paintDosTasks();
+
+// ---- Dòng thời gian ----
+const TL = [
+  {y:1969, os:'lin', t:'UNIX ra đời', d:'Hệ điều hành đa nhiệm (chạy đồng thời nhiều chương trình) và đa người dùng; hiệu quả, ổn định, an toàn cao nhưng giá thành khá cao.'},
+  {y:1985, os:'win', t:'Windows 1', d:'Phiên bản 1 của Windows với giao diện đồ hoạ (thực chất là “vỏ bọc” đồ hoạ gọi các dịch vụ của DOS).'},
+  {y:1990, os:'win', t:'Windows 3 / 3.1 / 3.11', d:'Bắt đầu có khả năng đa nhiệm. Kéo thả có từ bản 3.1, làm việc với mạng có từ bản 3.11.'},
+  {y:1991, os:'lin', t:'LINUX', d:'Linus Torvalds viết hệ điều hành kiểu UNIX cho máy tính cá nhân.'},
+  {y:1994, os:'lin', t:'LINUX 1.0 · Red Hat', d:'LINUX 1.0 công bố dưới dạng mã nguồn mở, ai cũng có thể sử dụng và phát triển thêm – khởi đầu trào lưu phần mềm nguồn mở. Red Hat được viết năm 1994 (phát hành rộng rãi năm 1999).'},
+  {y:1995, os:'win', t:'Windows 95', d:'Nhiều tính năng cơ bản tích hợp trực tiếp; giao diện đẹp: Start, Status bar, Taskbar, shortcut. Plug & play lần đầu được sử dụng.'},
+  {y:1996, os:'lin', t:'Suse', d:'Một biến thể LINUX cho máy tính cá nhân.'},
+  {y:2001, os:'win', t:'Windows XP', d:'Cải tiến giao diện và hiệu suất, nâng cấp để chạy trên bộ xử lí 64 bit; một trong những phiên bản thành công nhất.'},
+  {y:2004, os:'lin', t:'Ubuntu', d:'Biến thể LINUX phổ biến cho máy tính cá nhân (Hình 1.3).'},
+  {y:2009, os:'win', t:'Windows 7', d:'Thế hệ mới: an toàn, ổn định, hiệu quả sử dụng tài nguyên hơn so với XP.'},
+  {y:2012, os:'win', t:'Windows 8', d:'Tiếp nối thế hệ mới của Windows.'},
+  {y:2015, os:'win', t:'Windows 10', d:'Dễ dùng hơn, hầu như không còn lỗi bất thường như các bản trước.'},
+  {y:2021, os:'win', t:'Windows 11', d:'Phiên bản mới nhất được nhắc tới trong SGK. Năm 2018, hơn 86% người dùng máy tính sử dụng Windows.'}
+];
+(function buildTimeline() {
+  const x = y => ((y - 1969) / (2021 - 1969) * 100).toFixed(2) + '%';
+  const row = (os, title) => '<div class="tl-row"><h4>' + title + '</h4><div class="tl-line">' +
+    TL.map((e, i) => e.os !== os ? '' : '<span class="tl-yr" style="left:' + x(e.y) + ';top:' + (i % 2 ? 20 : 2) + 'px">' + e.y + '</span><button type="button" class="tl-dot ' + os + '" style="left:' + x(e.y) + '" data-tl="' + i + '" aria-label="' + e.y + ' ' + esc(e.t) + '" aria-pressed="false"></button>').join('') +
+    '</div></div>';
+  $('timeline').innerHTML = row('win', 'Windows') + row('lin', 'UNIX / LINUX');
+  $('timeline').addEventListener('click', e => {
+    const b = e.target.closest('[data-tl]'); if (!b) return;
+    const ev = TL[Number(b.dataset.tl)];
+    $$('#timeline [data-tl]').forEach(d => d.setAttribute('aria-pressed', String(d === b)));
+    feedback('tl-info', ev.y + ' · ' + ev.t + ': ' + ev.d);
+  });
+})();
+mountOrder('order-history', [
+  {k:'1969', t:'UNIX ra đời', full:'UNIX – đa nhiệm, đa người dùng'},
+  {k:'1985', t:'Windows 1 với giao diện đồ hoạ', full:'Windows 1 – giao diện đồ hoạ'},
+  {k:'1990', t:'Windows 3 có khả năng đa nhiệm', full:'Windows 3 – đa nhiệm'},
+  {k:'1991', t:'Linus Torvalds viết LINUX', full:'Linus Torvalds viết LINUX'},
+  {k:'1995', t:'Windows 95 – lần đầu có plug & play', full:'Windows 95 – Start, Taskbar, plug & play'},
+  {k:'2001', t:'Windows XP chạy trên CPU 64 bit', full:'Windows XP – hỗ trợ bộ xử lí 64 bit'},
+  {k:'2004', t:'Ubuntu ra đời', full:'Ubuntu – biến thể LINUX'},
+  {k:'2021', t:'Windows 11 phát hành', full:'Windows 11'}
+], 'lichsu', 'Trạm 02 · Lịch sử HĐH', 'order-fb');
+
+// ---- Cảm biến điện thoại ----
+const sensorTxt = {
+  rotate:['↻', 'Cảm biến gia tốc/con quay nhận biết máy xoay ngang → HĐH tự xoay màn hình.', 'rotate(90deg)'],
+  shake:['〰', 'Lắc máy: nhiều ứng dụng dùng thao tác lắc để hoàn tác, đổi bài hát hoặc báo cáo lỗi.', 'rotate(0deg)'],
+  tap:['☝', 'Màn hình cảm ứng nhận biết chạm, vuốt, chụm hai ngón để phóng to – thay cho chuột.', 'rotate(0deg)']
+};
+let rotated = false;
+$$('[data-sensor]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.sensor, s = sensorTxt[k], ph = $('sensor-phone');
+  ph.textContent = s[0];
+  if (k === 'rotate') { rotated = !rotated; ph.style.transform = rotated ? 'rotate(90deg)' : 'rotate(0deg)'; }
+  else { ph.style.transform = rotated ? 'rotate(90deg)' : 'none'; if (k === 'shake') shakeEl(ph); }
+  $('sensor-txt').textContent = s[1];
+}));
+mountBuckets('bk-mobile', {
+  buckets:['Nổi bật ở HĐH thiết bị di động', 'Nổi bật ở HĐH máy tính cá nhân (PC)', 'Cả hai đều có'],
+  station:'didong', label:'Trạm 03 · HĐH di động', win:'Em đã nắm rõ điểm khác biệt của HĐH di động!',
+  items:[
+    {id:'m1', t:'Nhận dạng vuốt, chạm, lắc qua cảm biến', a:0, h:'Cảm biến và màn hình cảm ứng là đặc trưng của thiết bị di động.'},
+    {id:'m2', t:'Kết nối Internet di động 3G/4G/5G, NFC', a:0, h:'Internet di động, NFC gắn với tính di động.'},
+    {id:'m3', t:'Bàn phím ảo trên màn hình cảm ứng', a:0, h:'Bàn phím ảo dùng trên màn hình cảm ứng của thiết bị di động.'},
+    {id:'m4', t:'Định vị, ghi nhận tình trạng sức khoẻ', a:0, h:'Đây là tiện ích hỗ trợ cá nhân của thiết bị di động.'},
+    {id:'m5', t:'Nhiều cửa sổ trên màn hình lớn, dùng chuột và bàn phím rời', a:1, h:'Cửa sổ, chuột, bàn phím rời là đặc trưng của PC.'},
+    {id:'m6', t:'Quản lí tệp và thư mục', a:2, h:'Mọi HĐH đều quản lí lưu trữ dữ liệu.'},
+    {id:'m7', t:'Điều phối CPU, bộ nhớ cho các ứng dụng', a:2, h:'Điều phối tài nguyên là chức năng chung của mọi HĐH.'}
+  ]
+});
+
+// ---- Mô phỏng Hình 1.4 ----
+const LAYER_INFO = [
+  'Người dùng: ra lệnh qua giao diện (nháy chuột, chạm, gõ phím) và nhận kết quả.',
+  'Phần mềm ứng dụng: phục vụ nhu cầu cụ thể (soạn thảo, nghe nhạc…), gọi dịch vụ của HĐH khi cần dùng phần cứng.',
+  'Hệ điều hành: môi trường trung gian – cung cấp dịch vụ (tìm, mở, ghi, đóng tệp…), điều phối tài nguyên, điều khiển phần cứng.',
+  'Phần cứng: CPU, bộ nhớ, thiết bị vào/ra – thực sự xử lí và lưu trữ thông tin.'
+];
+const FLOW = [
+  [0, 'Em nháy nút “Lưu” (Ctrl+S) trong phần mềm soạn thảo.'],
+  [1, 'Phần mềm soạn thảo không tự ghi đĩa mà gọi dịch vụ “ghi tệp” của hệ điều hành.'],
+  [2, 'Hệ điều hành tìm vùng trống trên ổ đĩa, cấp bộ nhớ, điều phối CPU cho việc ghi.'],
+  [3, 'Phần cứng (bộ điều khiển đĩa, đầu từ/chip nhớ) thực hiện ghi dữ liệu.'],
+  [2, 'Hệ điều hành nhận kết quả, cập nhật thông tin tệp trong thư mục.'],
+  [1, 'Phần mềm ứng dụng nhận thông báo “ghi thành công”.'],
+  [0, 'Em thấy tiêu đề tài liệu không còn dấu * – tệp đã được lưu!']
+];
+function lightLayer(i) { $$('#layers .layer').forEach(l => l.classList.toggle('active', Number(l.dataset.layer) === i)); }
+let flowTimer = null;
+$('layers').addEventListener('click', e => {
+  const b = e.target.closest('[data-layer]'); if (!b) return;
+  clearInterval(flowTimer); lightLayer(Number(b.dataset.layer));
+  $('flow-log').innerHTML = '<li>' + esc(LAYER_INFO[Number(b.dataset.layer)]) + '</li>';
+});
+$('flow-run').addEventListener('click', () => {
+  clearInterval(flowTimer); let i = 0; $('flow-log').innerHTML = '';
+  const stepFn = () => {
+    if (i >= FLOW.length) { clearInterval(flowTimer); lightLayer(-1); return; }
+    lightLayer(FLOW[i][0]); $('flow-log').insertAdjacentHTML('beforeend', '<li>' + esc(FLOW[i][1]) + '</li>'); i++;
+  };
+  stepFn(); flowTimer = setInterval(stepFn, 1300);
+});
+
+</script>
+</body>
+</html>

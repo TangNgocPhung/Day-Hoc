@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16303c">
+<meta name="description" content="Bài 5: Kết nối máy tính với các thiết bị số – Chủ đề 1: Máy tính và xã hội tri thức (Tin học 11 Kết nối tri thức).">
+<title>Bài 5: Kết nối máy tính với các thiết bị số | Tin học 11</title>
+<style>
+
+
+:root{
+  --bg:#f5f3ec;
+  --paper:#fffefb;
+  --ink:#17323b;
+  --muted:#51666d;
+  --line:#d9dfd6;
+  --teal:#0e6f69;
+  --teal-dark:#0a534f;
+  --soft:#e5f1ee;
+  --navy:#16303c;
+  --coral:#cc4f32;
+  --amber:#f4c85d;
+  --studio:#1c242b;
+  --studio-2:#252f38;
+  --studio-line:#374652;
+  --studio-ink:#e7eff2;
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn{
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 15px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font-weight:650;text-decoration:none;line-height:1.35;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+button:hover:not(:disabled),.btn:hover{border-color:var(--teal);background:var(--soft)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.primary:hover:not(:disabled){background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.accent-btn{background:var(--coral);color:#fff;border-color:var(--coral)}
+.accent-btn:hover:not(:disabled){background:#a93d24;color:#fff;border-color:#a93d24}
+.small-btn{padding:6px 11px;font-size:.82rem;border-radius:8px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #e07a32;outline-offset:3px}
+.skip{position:fixed;top:-90px;left:12px;z-index:90;background:#fff;padding:10px 14px;border-radius:8px;border:2px solid var(--teal)}
+.skip:focus{top:10px}
+
+.topbar{
+  position:sticky;top:0;z-index:30;
+  border-bottom:1px solid var(--line);
+  background:#fffefbf2;backdrop-filter:blur(10px);
+}
+.topinner{
+  max-width:1420px;margin:auto;padding:11px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.86rem;letter-spacing:.03em;white-space:nowrap}
+.brandmark{
+  width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--amber);
+  display:grid;place-items:center;font-size:1rem;flex-shrink:0;
+}
+.toplinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toplinks a{
+  font-size:.79rem;font-weight:650;text-decoration:none;color:var(--muted);
+  padding:5px 9px;border-radius:7px;border:1px solid transparent;
+}
+.toplinks a:hover{background:var(--soft);color:var(--teal)}
+.toplinks a[aria-current="page"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.top-tools{display:flex;gap:6px;align-items:center}
+.top-tools button{padding:6px 10px;font-size:.78rem}
+
+.layout{
+  max-width:1420px;margin:auto;padding:28px 26px 64px;
+  display:grid;grid-template-columns:232px minmax(0,1fr);gap:34px;
+}
+.sidebar{position:sticky;top:82px;align-self:start}
+.eyebrow{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.course-name{font-size:1.08rem;font-weight:800;margin:8px 0 16px;line-height:1.3}
+.sidenav{display:grid;gap:4px}
+.sidenav a{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;
+  text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:500;
+}
+.sidenav a:hover,.sidenav a.active{background:#dfeee9;color:var(--teal);font-weight:650}
+.navnum{
+  font:700 .73rem Consolas,monospace;color:var(--teal);
+  min-width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+}
+.sidenav a.done .navnum{background:var(--teal);color:#fff}
+.progressbox{
+  padding:16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;margin:20px 0 10px;
+}
+.xp{font-size:1.55rem;letter-spacing:-.03em}
+.xp small{font-size:.82rem;color:var(--muted);font-weight:600}
+.progress{height:8px;background:#e4eae4;overflow:hidden;border-radius:10px;margin:10px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#21a69a);transition:width .3s}
+.hint,.small{font-size:.84rem}
+.muted,.hint{color:var(--muted)}
+.reset{border:0;background:none;padding:8px 0;font-size:.8rem;color:var(--muted);justify-content:flex-start}
+.reset:hover{background:none;color:var(--coral)}
+
+main{min-width:0}
+.hero{
+  border-radius:22px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) 235px;align-items:center;gap:24px;
+  background:linear-gradient(135deg,#152e3a 0%,#1d4b52 60%,#126963 100%);
+  color:#fff;padding:34px 36px;box-shadow:0 16px 40px -22px rgba(21,46,58,.45);
+}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(1.85rem,3.1vw,2.75rem);line-height:1.15;letter-spacing:-.03em;margin:12px 0 14px}
+.hero p{font-size:.98rem;color:#d6e9e7;margin:0;max-width:58ch}
+.hero .actions{margin-top:22px}
+.hero .btn-hero{background:var(--amber);border-color:var(--amber);color:#17323b;font-weight:750}
+.hero .btn-hero:hover{background:#ffd878;border-color:#ffd878}
+.hero .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;color:#b5d9d6;font-size:.76rem;margin-top:16px}
+.hero-art svg{width:100%;height:auto;display:block}
+
+.intro-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 28px}
+.intro-item{
+  display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:13px;background:var(--paper);font-size:.85rem;align-items:flex-start;
+}
+.intro-item b{font:800 1.15rem Consolas,monospace;color:var(--coral);line-height:1.2}
+
+.section{margin:34px 0;scroll-margin-top:84px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-size:1.52rem;line-height:1.28;letter-spacing:-.02em;margin:4px 0 0}
+.section-head p{font-size:.91rem;color:var(--muted);margin:6px 0 0;max-width:72ch}
+.points{
+  margin-top:6px;white-space:nowrap;font-size:.74rem;font-weight:750;
+  padding:4px 10px;border:1px solid #b9dacd;border-radius:20px;color:var(--teal);background:var(--soft);
+}
+
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin:13px 0;box-shadow:0 4px 18px -12px rgba(23,50,59,.14);
+}
+.card.tint{background:#eef5f2;border-color:#cde0d8}
+.card.warm{background:#fff8e8;border-color:#ecd7a7}
+.card h3{font-size:1.08rem;margin:0 0 10px;line-height:1.35}
+.card h4{font-size:.96rem;margin:14px 0 6px}
+.card p{margin:7px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2>.card,.grid3>.card{margin:0}
+
+.note{
+  padding:13px 16px;border:1px solid #e7d4a3;background:#fff8e1;
+  color:#5f4b18;border-radius:11px;margin:14px 0;font-size:.89rem;
+}
+.callout{
+  padding:15px 18px;background:var(--soft);border-left:4px solid var(--teal);
+  border-radius:0 11px 11px 0;margin:14px 0;font-size:.9rem;
+}
+.tag{
+  font-size:.71rem;padding:3px 9px;background:var(--soft);color:var(--teal);
+  border-radius:6px;display:inline-block;font-weight:750;letter-spacing:.03em;
+}
+.tag.coral{background:#fceae5;color:var(--coral)}
+kbd{
+  font:700 .8rem Consolas,monospace;border:1px solid #c3cfc8;border-bottom-width:3px;
+  border-radius:5px;padding:1px 6px;background:#f7f9f6;color:var(--ink);white-space:nowrap;
+}
+code{
+  font-family:Consolas,"Courier New",monospace;font-size:.92em;
+  background:#eaf2ee;color:var(--teal-dark);padding:1px 5px;border-radius:5px;
+}
+
+.row,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.actions{margin-top:14px}
+label{display:block;font-weight:650;font-size:.88rem;margin-bottom:5px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;min-width:0;padding:9px 11px;border:1px solid #b9c9c1;border-radius:8px;
+  min-height:42px;color:var(--ink);background:#fff;
+}
+textarea{min-height:110px;resize:vertical}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+input[type=color]{width:46px;height:36px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}
+
+.pair-row{
+  display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center;
+  padding:13px 0;border-bottom:1px solid var(--line);
+}
+.pair-row:last-of-type{border-bottom:0}
+.pair-row label{margin:0;font-weight:500;font-size:.92rem}
+.good{border-color:#2e8562!important;background:#ebf8f0!important}
+.bad{border-color:#c65646!important;background:#fff0ec!important}
+.feedback{
+  padding:12px 14px;border-radius:10px;background:#e9f2fa;color:#235271;
+  font-size:.89rem;margin-top:12px;overflow-wrap:anywhere;
+}
+.feedback:empty{display:none}
+.feedback.good{background:#e6f6ec;color:#145f42}
+.feedback.bad{background:#ffefeb;color:#933229}
+
+fieldset{min-width:0}
+fieldset.question{
+  padding:19px 21px;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);margin:13px 0;
+}
+legend{padding:0 6px;font-size:.98rem;font-weight:700;color:var(--ink)}
+.options{display:grid;gap:8px;margin-top:8px}
+.options button{width:100%;text-align:left;justify-content:flex-start;font-weight:500;font-size:.91rem;padding:10px 13px}
+.letter{
+  display:grid;place-items:center;width:27px;height:27px;flex-shrink:0;
+  font:700 .78rem Consolas,monospace;border:1px solid var(--line);border-radius:6px;background:#f7faf8;
+}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf4f0;font-size:.8rem;color:var(--muted);font-weight:700}
+
+/* Interactive Studio Shell (GIMP / VideoPad mockups) */
+.studio{
+  background:var(--studio);color:var(--studio-ink);border-radius:16px;
+  border:1px solid var(--studio-line);overflow:hidden;margin:14px 0;
+  box-shadow:0 12px 30px -16px rgba(10,20,28,.55);
+}
+.studio-bar{
+  background:#151b21;border-bottom:1px solid var(--studio-line);
+  padding:9px 14px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:.78rem;color:#b2c4ce;
+}
+.studio-dots{display:inline-flex;gap:6px;align-items:center}
+.studio-dots i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#506473}
+.studio-dots i:first-child{background:#e06b58}
+.studio-dots i:nth-child(2){background:#eab852}
+.studio-dots i:nth-child(3){background:#57b57c}
+.studio-body{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:16px;align-items:start}
+.studio-canvas-wrap{
+  background:repeating-conic-gradient(#2d3740 0% 25%,#232b33 0% 50%) 50%/18px 18px;
+  border:1px solid var(--studio-line);border-radius:11px;padding:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:280px;
+}
+.studio-canvas-wrap canvas{
+  max-width:100%;height:auto;border-radius:6px;display:block;
+  box-shadow:0 6px 20px rgba(0,0,0,.38);touch-action:none;
+}
+.studio-panel{
+  background:var(--studio-2);border:1px solid var(--studio-line);
+  border-radius:11px;padding:14px;font-size:.84rem;
+}
+.studio-panel h4{margin:0 0 10px;font-size:.88rem;color:#fff;letter-spacing:.02em}
+.studio-panel label{color:#c9d8e0;font-size:.8rem;margin:8px 0 3px}
+.studio-panel select,.studio-panel input[type=text],.studio-panel input[type=number]{
+  background:#182027;color:#eef5f7;border-color:#445564;min-height:36px;padding:6px 9px;font-size:.83rem;
+}
+.studio-panel button{
+  background:#2d3a45;color:#eef5f7;border-color:#495b6b;font-size:.8rem;padding:7px 11px;
+}
+.studio-panel button:hover:not(:disabled){background:#384957;border-color:#74c7bf}
+.studio-panel button.active,.studio-panel button.primary{
+  background:var(--teal);border-color:var(--teal);color:#fff;
+}
+.studio-panel .sval{float:right;font-family:Consolas,monospace;color:var(--amber);font-weight:700}
+.studio-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.studio-tabs button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.steps-list{list-style:none;padding:0;margin:10px 0;counter-reset:st}
+.steps-list li{
+  counter-increment:st;position:relative;padding:0 0 12px 36px;font-size:.91rem;
+}
+.steps-list li::before{
+  content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font:700 .75rem Consolas,monospace;padding:2px 6px;border-radius:6px;
+  background:var(--soft);color:var(--teal);
+}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:.89rem;font-weight:500;margin:8px 0;cursor:pointer}
+.checkline input{margin-top:3px}
+
+details.guide{
+  border:1px solid var(--line);border-radius:11px;padding:12px 15px;
+  background:#fbfcfa;margin:12px 0;
+}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:.9rem}
+details.guide .guide-body{margin-top:10px;font-size:.89rem;color:var(--ink)}
+
+.cert{
+  padding:26px;background:linear-gradient(135deg,#e4f4ee,#f7f5e6);
+  border:1px solid #a6d1c0;border-radius:18px;text-align:center;margin:26px 0;
+}
+.cert h2{margin:6px 0 8px}
+[hidden]{display:none!important}
+.toast{
+  position:fixed;z-index:60;bottom:22px;left:50%;transform:translateX(-50%);
+  padding:12px 20px;border-radius:12px;background:#143640;color:#fff;
+  box-shadow:0 10px 28px rgba(10,30,38,.38);font-size:.89rem;max-width:92vw;
+}
+.footer{
+  border-top:1px solid var(--line);padding:20px 0;margin-top:26px;
+  font-size:.8rem;color:var(--muted);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+dialog{
+  max-width:440px;width:calc(100% - 32px);border:1px solid var(--line);
+  padding:24px;border-radius:16px;color:var(--ink);background:var(--paper);
+}
+dialog::backdrop{background:rgba(15,34,42,.45)}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:198px minmax(0,1fr);gap:24px;padding:22px}
+  .hero{grid-template-columns:1fr 165px;padding:26px}
+  .studio-body{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .layout{display:block;padding:16px}
+  .sidebar{position:static}
+  .sidebar>.eyebrow,.course-name,.sidebar>.side-note{display:none}
+  .sidenav{display:flex;overflow-x:auto;gap:4px;padding-bottom:8px}
+  .sidenav a{white-space:nowrap;font-size:.8rem;padding:7px 10px}
+  .progressbox{display:flex;align-items:center;gap:14px;padding:10px 14px;margin:6px 0 10px}
+  .xp{font-size:1.15rem;white-space:nowrap}
+  .progressbox .progress{flex:1;min-width:45px;margin:0}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .topinner{padding:10px 16px}
+}
+@media(max-width:560px){
+  .hero{grid-template-columns:1fr;padding:22px}
+  .hero-art{display:none}
+  .intro-strip{grid-template-columns:1fr;gap:8px}
+  .card{padding:16px}
+  .pair-row{grid-template-columns:1fr;gap:7px}
+  .navnum{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.sidebar,.hero-art,button,.btn,.toast,dialog,.no-print{display:none!important}
+  .layout{display:block;padding:0}
+  .hero{background:#fff;color:#000;border:1px solid #bbb;display:block;padding:16px}
+  .hero p,.hero .eyebrow,.hero-meta{color:#444}
+  .card,.studio{break-inside:avoid;box-shadow:none}
+  .studio{background:#fff;color:#000;border-color:#bbb}
+  .grid2,.grid3{display:block}
+  .card{margin:10px 0}
+  details.guide:not([open])>*:not(summary){display:block}
+}
+
+
+
+/* ===== Widget dùng chung Chủ đề 1 ===== */
+.studio-body>*,.grid2>*,.grid3>*{min-width:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.grid4>.card,.grid5>.card{margin:0}
+.mini{padding:14px 15px}
+.mini h3{font-size:.95rem;margin:6px 0 4px}
+.mini p{font-size:.85rem;margin:0}
+.big-num{font:800 1.6rem Consolas,monospace;color:var(--coral);line-height:1}
+.sgk-box{border:1.5px dashed #e3b45b;background:#fff8e8;border-radius:12px;padding:13px 16px;margin:14px 0;font-size:.9rem;color:#5b4512}
+.sgk-box b{color:#8a5a00}
+.qa-list{margin:6px 0 0;padding-left:20px;font-size:.9rem}
+.qa-list li{margin:3px 0}
+
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .35s}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* Xếp thứ tự */
+.order-pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.order-pool button{font-weight:550;font-size:.86rem;text-align:left;max-width:100%}
+.order-pool button.used{visibility:hidden}
+.order-track{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px;counter-reset:od}
+.order-track li{
+  counter-increment:od;display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;
+  background:#e6f6ec;border:1px solid #9fd3b6;font-size:.88rem;animation:pop .25s;
+}
+.order-track li::before{content:counter(od);font:700 .75rem Consolas,monospace;background:#2e8562;color:#fff;border-radius:6px;padding:2px 7px}
+.order-track li b{font-family:Consolas,monospace;color:#145f42}
+
+/* Phân loại vào nhóm */
+.bk-pool{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:10px;border:1.5px dashed #b9c9c1;border-radius:12px;background:#fbfcfa}
+.bk-chip{font-size:.84rem;font-weight:600;padding:7px 11px;border-radius:9px}
+.bk-chip[aria-pressed="true"]{background:var(--amber);border-color:#d9a42a;color:#3a2a00}
+.bk-buckets{display:grid;gap:10px;margin-top:12px}
+.bk-bucket{
+  border:2px solid var(--line);border-radius:13px;background:var(--paper);padding:10px;min-height:96px;
+  display:flex;flex-direction:column;gap:7px;cursor:pointer;text-align:left;align-items:stretch;justify-content:flex-start;
+}
+.bk-bucket:hover{border-color:var(--teal);background:var(--soft)}
+.bk-bucket.ready{border-color:#d9a42a;box-shadow:0 0 0 3px #f4c85d55}
+.bk-bucket h4{margin:0;font-size:.86rem;color:var(--teal)}
+.bk-bucket .bk-items{display:flex;flex-wrap:wrap;gap:6px}
+.bk-bucket .bk-chip{font-size:.8rem;padding:5px 9px}
+.bk-chip.good{border-color:#2e8562!important;background:#ebf8f0!important}
+.bk-chip.bad{border-color:#c65646!important;background:#fff0ec!important}
+
+/* Thẻ điểm nóng (hotspot) */
+.hot{cursor:pointer}
+.hot rect,.hot circle,.hot path{transition:stroke .15s,fill-opacity .15s}
+.hot:hover rect.hl,.hot:focus rect.hl,.hot.seen rect.hl{stroke:#f4c85d;stroke-width:3}
+.hot:focus{outline:none}
+.seen-badge{font:700 .72rem Consolas,monospace;padding:2px 8px;border-radius:12px;background:#2d3a45;color:#f4c85d}
+.info-panel{min-height:120px}
+.info-panel h4{margin:0 0 6px}
+
+/* Điện thoại mô phỏng */
+.phone{
+  width:250px;max-width:100%;margin:auto;border-radius:34px;background:#121a20;padding:12px;
+  box-shadow:0 14px 36px -14px rgba(0,0,0,.6);border:2px solid #34434f;
+}
+.phone-screen{
+  background:linear-gradient(180deg,#24324a,#2d2350);border-radius:24px;height:440px;overflow:hidden;
+  display:flex;flex-direction:column;color:#fff;font-size:.82rem;position:relative;
+}
+.phone-status{display:flex;justify-content:space-between;padding:8px 16px 4px;font:600 .72rem Consolas,monospace;color:#cfe0ea}
+.phone-body{flex:1;overflow:auto;padding:8px 12px}
+.phone-nav{display:flex;justify-content:space-around;padding:8px;border-top:1px solid #ffffff22}
+.phone-nav button{background:none;border:0;color:#cfe0ea;padding:4px 10px;font-size:.9rem}
+.phone-nav button:hover{background:#ffffff18}
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.app-ico{
+  background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;font-size:.72rem;font-weight:600;
+}
+.app-ico span.ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.35rem;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.app-ico:hover{background:#ffffff14}
+.ph-list{display:grid;gap:6px}
+.ph-item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;border-radius:11px;background:#ffffff14}
+.ph-item small{color:#b9cad6;display:block}
+.ph-btn{background:#ffffff22;border:1px solid #ffffff33;color:#fff;font-size:.72rem;padding:4px 8px;border-radius:8px}
+.ph-btn:hover:not(:disabled){background:#ffffff38;border-color:#fff}
+.ph-btn.prim{background:#0e9f8f;border-color:#0e9f8f}
+.ph-input{width:100%;padding:7px 9px;border-radius:8px;border:1px solid #ffffff44;background:#0e1620;color:#fff;margin:3px 0 7px;font-size:.8rem;min-height:0}
+.ph-title{font-size:1rem;font-weight:700;margin:2px 0 8px}
+
+.tasklist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.tasklist li{position:relative;display:block;font-size:.86rem;padding:7px 10px 7px 30px;border-radius:9px;background:#f3f6f3;border:1px solid var(--line)}
+.tasklist li::before{content:"○";position:absolute;left:11px;top:7px;font-weight:800;color:var(--muted)}
+.tasklist li.ok{background:#e6f6ec;border-color:#9fd3b6}
+.tasklist li.ok::before{content:"✓";color:#2e8562}
+.studio .tasklist li{background:#182027;border-color:#374652;color:#d5e2e8}
+.studio .tasklist li.ok{background:#173a2c;border-color:#2e8562;color:#e6f6ec}
+
+@media(max-width:980px){.grid4,.grid5{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid4,.grid5{grid-template-columns:1fr}}
+@media print{.bk-pool,.order-pool{display:none}}
+
+/* ===== Bài 5 ===== */
+.mouse-area{position:relative;height:230px;border-radius:12px;background:#182027;border:1px solid #374652;overflow:hidden;cursor:none;touch-action:none}
+.mouse-area .vc{position:absolute;width:0;height:0;pointer-events:none;z-index:2}
+.mouse-area .vc::before{content:"";position:absolute;left:0;top:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:18px solid #fff;transform:rotate(-30deg);transform-origin:0 0;filter:drop-shadow(0 1px 2px #000)}
+.mouse-area .tg{position:absolute;width:26px;height:26px;border-radius:50%;background:#cc4f32;border:3px solid #fff;transform:translate(-50%,-50%)}
+.mouse-area .msg{position:absolute;left:10px;top:8px;font-size:.75rem;color:#b7cbd4}
+.mset{background:#fff;color:#17323b;border-radius:8px;padding:10px 12px;font-size:.8rem;border:1px solid #9aa9b4}
+.mset h5{margin:0 0 6px;font-size:1rem;font-weight:500}
+.mset label{color:#17323b!important;font-weight:500;font-size:.76rem}
+.mset select{background:#fff!important;color:#17323b!important;border-color:#9aa9b4!important;max-width:160px}
+.scr-canvas{width:100%;max-width:440px;display:block;margin:auto;border-radius:8px;image-rendering:pixelated;background:#000}
+.refresh-track{position:relative;height:60px;border-radius:8px;background:#0c1116;border:1px solid #374652;overflow:hidden;margin-top:8px}
+.refresh-track div{position:absolute;top:10px;width:40px;height:40px;border-radius:8px;background:#f4c85d}
+.port-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}
+.port{border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px;text-align:center;font:800 .95rem Consolas,monospace;color:var(--muted)}
+.port svg{width:100%;height:90px;display:block}
+.cam-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start}
+.camera{background:#20262b;border-radius:14px;padding:12px;border:2px solid #3b464f;text-align:center;color:#cfe0ea;font-size:.75rem}
+.camera .lcd{background:#0b0f12;border-radius:6px;height:96px;display:grid;place-items:center;margin:8px 0;font:600 .78rem Consolas,monospace;color:#8fe3a8}
+.cable{height:6px;border-radius:3px;background:#555;margin:8px 0;transition:background .3s}
+.cable.on{background:#2a77c9}
+.bt-panel{background:#fff;color:#17323b;border-radius:10px;padding:12px;font-size:.8rem;border:1px solid #9aa9b4;min-height:300px}
+.bt-panel h5{font-size:1rem;margin:0 0 8px;font-weight:600}
+.bt-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 8px;border-radius:7px}
+.bt-row:hover{background:#eef3f6}
+.bt-row small{display:block;color:#51666d}
+.bt-panel button{font-size:.74rem;padding:4px 10px;background:#f2f5f8;color:#17323b;border-color:#9aa9b4}
+.bt-panel button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.switch{width:44px;height:24px;border-radius:12px;background:#9aa9b4;position:relative;padding:0;border:0;min-height:0}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.switch[aria-checked="true"]{background:#1a73e8}
+.switch[aria-checked="true"]::after{left:23px}
+.eq{display:flex;gap:3px;align-items:flex-end;height:28px}
+.eq i{width:5px;background:#3fbf7f;animation:eq .6s infinite alternate}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{from{height:4px}to{height:26px}}
+@media(max-width:980px){.port-grid{grid-template-columns:repeat(3,1fr)}.cam-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+<header class="topbar">
+  <div class="topinner">
+    <div class="brand"><span class="brandmark" aria-hidden="true">◈</span>TIN HỌC 11 · CHỦ ĐỀ 1</div>
+    <nav class="toplinks" aria-label="Chuyển bài trong Chủ đề 1"><a href="tin-hoc-11.html">Thư viện ↗</a><a href="Bai1_K11.html">Bài 1</a><a href="Bai2_K11.html">Bài 2</a><a href="Bai3_K11.html">Bài 3</a><a href="Bai4_K11.html">Bài 4</a><a href="Bai5_K11.html" aria-current="page">Bài 5</a></nav>
+    <div class="top-tools no-print">
+      <button type="button" data-print>In bài</button>
+      <button type="button" id="full-btn" aria-label="Toàn màn hình">⛶</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">Chủ đề 1 · Máy tính và xã hội tri thức</div>
+    <div class="course-name">Kết nối thiết bị số</div>
+    <nav class="sidenav" aria-label="Các phần trong bài"><a href="#batdau"><span class="navnum">00</span>Tổng quan</a><a href="#khoidong"><span class="navnum">01</span>Khởi động</a><a href="#tram1" data-station="vaora"><span class="navnum">02</span>Thiết bị vào – ra & chuột</a><a href="#tram2" data-station="thongso"><span class="navnum">03</span>Màn hình & máy in</a><a href="#tram3" data-station="cong"><span class="navnum">04</span>Cổng kết nối</a><a href="#tram4" data-station="ketnoi"><span class="navnum">05</span>Kết nối USB & bluetooth</a><a href="#kiemtra" data-station="quiz5"><span class="navnum">06</span>Luyện tập & Tự kiểm tra</a><a href="#vandung"><span class="navnum">07</span>Vận dụng</a></nav>
+    <div class="progressbox">
+      <strong class="xp"><span id="xp-count">0</span><small> / 100 XP</small></strong>
+      <div class="progress" id="progressbar" role="progressbar" aria-label="Tiến độ hoàn thành" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-fill" style="width:0%"></span>
+      </div>
+      <div class="hint" id="progress-caption">0/5 trạm hoàn thành</div>
+    </div>
+    <div class="hint side-note" id="storage-status">Tự lưu trên trình duyệt này.</div>
+    <button type="button" class="reset" id="reset-open">↺ Bắt đầu lại bài này</button>
+    <div class="hint side-note">Mỗi trạm cộng điểm một lần.<br>Em có thể thử lại thoải mái.</div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="batdau">
+      <div>
+        <div class="eyebrow">Chủ đề 1 · Bài 5 · Trang 27–31</div>
+        <h1>Cắm đúng cổng.<br>Hiểu đúng thông số.</h1>
+        <p>Tìm hiểu thiết bị vào – ra thông dụng, tuỳ chỉnh chuột, đọc thông số màn hình và máy in, nhận biết các cổng kết nối và thực hành kết nối máy ảnh qua USB, thiết bị bluetooth.</p>
+        <div class="actions">
+          <a class="btn btn-hero" href="#tram1">Bắt đầu khám phá ↗</a>
+          <a class="btn btn-ghost" href="#tram4">Thử ghép đôi bluetooth</a>
+        </div>
+        <div class="hero-meta">
+          <span>5 trạm tích điểm</span>
+          <span>Mô phỏng trực tiếp trên trình duyệt</span>
+          <span>Dùng được ngoại tuyến</span>
+        </div>
+      </div>
+      <div class="hero-art"><svg viewBox="0 0 260 235" role="img" aria-label="Minh hoạ máy tính kết nối với thiết bị số">
+  <rect x="14" y="16" width="232" height="203" rx="18" fill="#1b3b45" stroke="#3c6e78" stroke-width="1.5"/>
+  <rect x="80" y="70" width="100" height="70" rx="6" fill="#2c4652" stroke="#9ad7cf" stroke-width="2"/><rect x="88" y="78" width="84" height="54" rx="3" fill="#1f6f8b"/>
+  <rect x="120" y="140" width="20" height="14" fill="#2c4652"/><rect x="104" y="154" width="52" height="6" rx="3" fill="#2c4652"/>
+  <g stroke="#f4c85d" stroke-width="2.5" fill="none" stroke-dasharray="5 4"><path d="M80 100 H48"/><path d="M180 100 H212"/><path d="M130 70 V44"/><path d="M110 160 Q80 190 56 186"/><path d="M150 160 Q180 190 204 186"/></g>
+  <rect x="24" y="86" width="26" height="30" rx="5" fill="#f4c85d"/><text x="37" y="106" text-anchor="middle" font-size="14">🖨</text>
+  <rect x="210" y="86" width="26" height="30" rx="5" fill="#f4c85d"/><text x="223" y="106" text-anchor="middle" font-size="14">📷</text>
+  <circle cx="130" cy="32" r="13" fill="#f4c85d"/><text x="130" y="37" text-anchor="middle" font-size="13" font-weight="800" fill="#17323b" font-family="Arial">ᛒ</text>
+  <rect x="34" y="176" width="26" height="22" rx="5" fill="#f4c85d"/><text x="47" y="192" text-anchor="middle" font-size="12">🖱</text>
+  <rect x="200" y="176" width="26" height="22" rx="5" fill="#f4c85d"/><text x="213" y="192" text-anchor="middle" font-size="12">🎧</text>
+</svg></div>
+    </section>
+
+    <div class="intro-strip"><div class="intro-item"><b>01</b><span>Biết một số thông số cơ bản của thiết bị vào – ra thông dụng và cách kết nối với máy tính.</span></div><div class="intro-item"><b>02</b><span>Tuỳ chỉnh được một vài chức năng cơ bản để nâng cao hiệu quả và đáp ứng nhu cầu sử dụng.</span></div><div class="intro-item"><b>03</b><span>Đọc hiểu và giải thích được một số thông số cơ bản trong tài liệu để kết nối thiết bị số với máy tính.</span></div></div>
+    <noscript><div class="note">Hãy bật JavaScript để sử dụng các phòng thí nghiệm mô phỏng và câu hỏi tương tác.</div></noscript>
+
+<section class="section" id="khoidong">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Khởi động (SGK tr. 27)</div>
+      <h2>Thiết bị số làm việc cùng máy tính</h2>
+      <p>Một số thiết bị không có khả năng xử lí thông tin độc lập, chúng chỉ làm việc khi được kết nối với máy tính.</p>
+    </div>
+  </div>
+  <div class="card warm">
+    <label for="kd5-note">Việc kết nối máy tính với các thiết bị số được thực hiện như thế nào, cần phải tuỳ chỉnh gì khi kết nối chúng với nhau?</label>
+    <textarea id="kd5-note" data-draft placeholder="VD: cắm cáp vào đúng cổng, cài trình điều khiển, ghép đôi bluetooth…"></textarea>
+  </div>
+</section>
+
+<section class="section" id="tram1">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 1a · Hoạt động 1 · Trạm 01</div>
+      <h2>Thiết bị vào – ra và tuỳ chỉnh chuột</h2>
+      <p><strong>Thiết bị vào</strong> nhập dữ liệu vào máy tính; <strong>thiết bị ra</strong> chuyển thông tin từ máy tính ra ngoài; một số thiết bị trao đổi thông tin hai chiều nên vừa là thiết bị vào, vừa là thiết bị ra.</p>
+    </div>
+    <span class="points">+20 XP</span>
+  </div>
+  <div class="card tint">
+    <h3>Hoạt động 1: Kể tên thiết bị và phân loại</h3>
+    <div id="bk-io"></div>
+  </div>
+  <div class="studio">
+    <div class="studio-bar"><span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Tuỳ chỉnh chuột · Mô phỏng Hình 5.1</strong></span><span>Settings → Devices → Mouse</span></div>
+    <div class="studio-body">
+      <div>
+        <div class="mouse-area" id="marea"><span class="msg" id="mmsg">Rê chuột vào vùng này và nháy vào chấm đỏ.</span><span class="vc" id="vc"></span><span class="tg" id="tg" style="left:70%;top:60%"></span></div>
+        <p class="small" style="color:#b7cbd4;margin-top:8px">Tốc độ chuột = tỉ lệ giữa khoảng cách con trỏ di chuyển trên màn hình và khoảng cách di chuyển chuột trên mặt bàn. Tốc độ quá cao sẽ khó thực hiện các di chuyển rất nhỏ (như khi chỉnh sửa ảnh).</p>
+      </div>
+      <div>
+        <div class="mset">
+          <h5>Mouse</h5>
+          <label for="m-primary">Select your primary button</label>
+          <select id="m-primary"><option value="left">Left</option><option value="right">Right</option></select>
+          <label for="m-speed" style="margin-top:8px">Cursor speed <span id="m-speed-v" style="float:right;font-family:Consolas,monospace">1,0×</span></label>
+          <input type="range" id="m-speed" min="0.4" max="3" step="0.2" value="1">
+          <label for="m-scroll" style="margin-top:8px">Roll the mouse wheel to scroll</label>
+          <select id="m-scroll"><option>Multiple lines at a time</option><option>One screen at a time</option></select>
+        </div>
+        <div class="studio-panel" style="margin-top:10px">
+          <h4>Kết quả</h4>
+          <p style="margin:0">Trúng đích: <b id="m-hits" style="color:#f4c85d">0</b> · Nháy trượt: <b id="m-miss" style="color:#f4c85d">0</b></p>
+          <p class="small" style="color:#b7cbd4" id="m-tip">Thông số quan trọng của chuột: phương thức kết nối (có dây/không dây) và độ phân giải (dpi – số điểm riêng rẽ chuột xác định được khi dịch chuyển 1 inch = 2,54 cm).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram2">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 1b · Thiết bị ra · Trạm 02</div>
+      <h2>Thông số của màn hình và máy in</h2>
+      <p>Thay đổi từng thông số để “nhìn thấy” ý nghĩa của nó, rồi ghép mỗi thông số với giải thích đúng.</p>
+    </div>
+    <span class="points">+20 XP</span>
+  </div>
+  <div class="studio">
+    <div class="studio-bar"><span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Phòng thí nghiệm màn hình</strong></span>
+      <span class="studio-tabs" style="margin:0" id="scr-tabs"><button type="button" class="small-btn" data-st="res" aria-pressed="true">Độ phân giải</button><button type="button" class="small-btn" data-st="color" aria-pressed="false">Màu</button><button type="button" class="small-btn" data-st="hz" aria-pressed="false">Tần số quét</button></span></div>
+    <div class="studio-body">
+      <div>
+        <canvas class="scr-canvas" id="scr" width="440" height="248" aria-label="Hình minh hoạ màn hình"></canvas>
+        <div class="refresh-track" id="rtrack" hidden><div id="rbox"></div></div>
+      </div>
+      <div class="studio-panel">
+        <h4 id="scr-h">Độ phân giải</h4>
+        <label for="scr-sel" id="scr-lbl">Chọn độ phân giải</label>
+        <select id="scr-sel"></select>
+        <p class="small" id="scr-txt" style="color:#b7cbd4"></p>
+      </div>
+    </div>
+  </div>
+  <div class="card tint">
+    <h3>Ghép thông số màn hình với ý nghĩa</h3>
+    <div id="scr-match"></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Máy in: loại nào dùng công nghệ nào? (Hình 5.3)</h3>
+      <div id="printer-match"></div>
+    </div>
+    <div class="card warm">
+      <span class="tag coral">THÔNG SỐ CHUNG CỦA MÁY IN</span>
+      <ul class="qa-list">
+        <li><strong>Độ phân giải</strong> (dpi): laser, phun đạt 300 – 600 dpi hoặc hơn; máy in kim, máy in nhiệt thấp hơn nhiều.</li>
+        <li><strong>Kích thước giấy</strong>: phổ biến A4; máy in phông, bạt có khổ lớn đến vài mét.</li>
+        <li><strong>Tốc độ in</strong>: số trang/phút – laser vài chục trang một phút; in phun có thể vài phút một trang.</li>
+        <li><strong>Khả năng in màu</strong>, <strong>cách kết nối</strong> với máy tính…</li>
+      </ul>
+      <p class="small">Trước lần dùng đầu tiên, một số máy in đòi hỏi cài <strong>trình điều khiển (driver)</strong>; nối qua mạng thì có thể phải tuỳ chỉnh tham số kết nối mạng.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram3">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 2a · Hoạt động 2 · Trạm 03</div>
+      <h2>Các cổng kết nối của máy tính</h2>
+      <p>Quan sát Hình 5.4 và cho biết tên các cổng A – F.</p>
+    </div>
+    <span class="points">+20 XP</span>
+  </div>
+  <div class="card">
+    <div class="port-grid">
+      <div class="port"><svg viewBox="0 0 100 80"><path d="M14 24 H86 L78 58 H22 Z" fill="#2a5db0" stroke="#173a7a" stroke-width="3"/><g fill="#0c1d3d"><circle cx="30" cy="34" r="2.5"/><circle cx="40" cy="34" r="2.5"/><circle cx="50" cy="34" r="2.5"/><circle cx="60" cy="34" r="2.5"/><circle cx="70" cy="34" r="2.5"/><circle cx="34" cy="42" r="2.5"/><circle cx="44" cy="42" r="2.5"/><circle cx="54" cy="42" r="2.5"/><circle cx="64" cy="42" r="2.5"/><circle cx="38" cy="50" r="2.5"/><circle cx="48" cy="50" r="2.5"/><circle cx="58" cy="50" r="2.5"/><circle cx="68" cy="50" r="2.5"/></g></svg>A</div>
+      <div class="port"><svg viewBox="0 0 100 80"><path d="M14 28 H86 V44 L78 54 H22 L14 44 Z" fill="#222" stroke="#999" stroke-width="3"/><rect x="24" y="34" width="52" height="6" fill="#d4af37"/></svg>B</div>
+      <div class="port"><svg viewBox="0 0 100 80"><rect x="18" y="26" width="64" height="28" rx="2" fill="#222" stroke="#999" stroke-width="3"/><rect x="24" y="31" width="52" height="9" fill="#2a77c9"/></svg>C</div>
+      <div class="port"><svg viewBox="0 0 100 80"><path d="M30 18 H70 V52 L62 62 H38 L30 52 Z" fill="#222" stroke="#999" stroke-width="3"/><rect x="38" y="26" width="24" height="18" fill="#2a77c9"/></svg>D</div>
+      <div class="port"><svg viewBox="0 0 100 80"><rect x="16" y="30" width="68" height="20" rx="10" fill="#222" stroke="#999" stroke-width="3"/><rect x="28" y="37" width="44" height="6" rx="3" fill="#bbb"/></svg>E</div>
+      <div class="port"><svg viewBox="0 0 100 80"><path d="M26 16 H74 V58 H62 V66 H38 V58 H26 Z" fill="#222" stroke="#999" stroke-width="3"/><g stroke="#d4af37" stroke-width="2.5"><path d="M34 22 v10 M40 22 v10 M46 22 v10 M52 22 v10 M58 22 v10 M64 22 v10"/></g></svg>F</div>
+    </div>
+    <div id="port-match"></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">VGA ↔ HDMI</span>
+      <p><strong>VGA</strong> dùng tín hiệu <em>tương tự</em> để truyền hình ảnh tới màn hình hoặc máy chiếu, <strong>không truyền âm thanh</strong>.</p>
+      <p><strong>HDMI</strong> truyền tín hiệu <em>số</em>, đồng thời cả âm thanh và hình ảnh với băng thông lớn nên truyền được video độ phân giải cao.</p>
+    </div>
+    <div class="card">
+      <span class="tag">USB – UNIVERSAL SERIAL BUS</span>
+      <p>Các cổng C, D, E thuộc họ USB: truyền <strong>tuần tự, đa năng</strong>. Với tốc độ cải thiện nhanh, USB đã thay thế nhiều cổng trước đây như cổng COM, cổng Parallel (máy in), cổng PS/2 (bàn phím, chuột). Cổng F là <strong>cổng mạng</strong>.</p>
+    </div>
+  </div>
+  <div class="card tint">
+    <h3>Thử thách: cắm thiết bị vào cổng phù hợp</h3>
+    <div id="bk-plug"></div>
+  </div>
+</section>
+
+<section class="section" id="tram4">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 2b · Ví dụ 1 &amp; 2 · Trạm 04</div>
+      <h2>Kết nối máy tính với máy ảnh và thiết bị bluetooth</h2>
+      <p>Nhờ cơ chế plug &amp; play, nhiều thiết bị chỉ cần cắm cáp là dùng được ngay; một số trường hợp khác cần thiết lập tham số kết nối.</p>
+    </div>
+    <span class="points">+20 XP</span>
+  </div>
+  <div class="studio">
+    <div class="studio-bar"><span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Ví dụ 1 · Máy ảnh qua cáp USB (Hình 5.5)</strong></span><span>USB Mode, Mass Storage</span></div>
+    <div class="studio-body" style="grid-template-columns:1fr">
+      <div class="cam-grid">
+        <div class="camera">📷 Máy ảnh số<div class="lcd" id="cam-lcd">Sẵn sàng chụp</div><div class="cable" id="cam-cable"></div><button type="button" class="small-btn" id="cam-plug">🔌 Cắm cáp USB vào máy tính</button></div>
+        <div class="gui-like" style="background:#fff;color:#17323b;border-radius:10px;overflow:hidden;border:1px solid #4a5b68">
+          <div style="background:#f2f5f8;padding:6px 10px;font:600 .76rem Consolas,monospace;border-bottom:1px solid #d5dee5" id="cam-path">This PC</div>
+          <div style="display:grid;grid-template-columns:150px 1fr;min-height:190px">
+            <div style="border-right:1px solid #e1e6ea;padding:8px;font-size:.78rem;display:grid;align-content:start;gap:4px" id="cam-tree"></div>
+            <div style="padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start" id="cam-pane"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="studio">
+    <div class="studio-bar"><span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Ví dụ 2 · Ghép đôi bluetooth trên PC (Hình 5.6)</strong></span><span>Khoảng cách gần, dưới 10 m</span></div>
+    <div class="studio-body">
+      <div class="bt-panel" id="bt"></div>
+      <div class="studio-panel">
+        <h4>Nhiệm vụ kết nối</h4>
+        <ul class="tasklist" id="conn-tasks">
+          <li data-t="plug">Cắm cáp USB nối máy ảnh với máy tính</li>
+          <li data-t="dcim">Mở thư mục DCIM trên bộ nhớ máy ảnh</li>
+          <li data-t="copy">Sao chép ảnh về thư mục Pictures của máy tính</li>
+          <li data-t="bton">Bật bluetooth trên máy tính</li>
+          <li data-t="pair">Ghép đôi một thiết bị mới (nhập mã xác thực nếu được yêu cầu)</li>
+          <li data-t="music">Phát nhạc ra thiết bị bluetooth</li>
+          <li data-t="switch">Kết nối thiết bị đã ghép đôi sẵn khác – quan sát thiết bị cũ</li>
+        </ul>
+        <div class="feedback" id="conn-fb" role="status"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sgk-box"><b>Ghi nhớ:</b> Để kết nối một thiết bị số với máy tính, cần tìm hiểu <strong>tài liệu kĩ thuật</strong> để nắm được các thông số và cách kết nối.</div>
+</section>
+
+<section class="section" id="kiemtra">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Củng cố · Trạm 05</div>
+      <h2>Luyện tập SGK (tr. 31) &amp; Tự kiểm tra</h2>
+      <p>Luyện tập 1, 2 hãy thực hiện trên thiết bị thật (đánh dấu khi làm xong), sau đó trả lời đúng toàn bộ câu hỏi.</p>
+    </div>
+    <span class="points">+20 XP</span>
+  </div>
+  <div class="card tint">
+    <label class="checkline"><input type="checkbox" data-check="lt5-1"><span>Luyện tập 1: Kết nối máy tính với điện thoại thông minh qua cổng USB để lấy ảnh từ điện thoại về máy tính (tương tự Ví dụ 1).</span></label>
+    <label class="checkline"><input type="checkbox" data-check="lt5-2"><span>Luyện tập 2: Kết nối máy tính hay điện thoại với tai nghe hoặc loa bluetooth (Ví dụ 2) rồi bật nhạc để trải nghiệm.</span></label>
+    <details class="guide"><summary>Lưu ý khi cắm điện thoại Android vào máy tính</summary><div class="guide-body">Sau khi cắm cáp, kéo thanh thông báo trên điện thoại và chọn chế độ <strong>Truyền tệp (File transfer / MTP)</strong> thay vì “Chỉ sạc”. iPhone cần chọn “Tin cậy máy tính này”. Ảnh thường nằm trong thư mục <code>DCIM</code>.</div></details>
+  </div>
+  <div id="quiz5-box"></div>
+</section>
+
+<section class="section" id="vandung">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Vận dụng (SGK tr. 31)</div>
+      <h2>Máy quét ảnh và máy chiếu</h2>
+      <p>Là thiết bị vào hay ra? Mô tả chức năng, các công nghệ chế tạo và các thông số của chúng.</p>
+    </div>
+  </div>
+  <div class="card">
+    <label for="vd5-note">Ghi chép bài Vận dụng của em</label>
+    <textarea id="vd5-note" data-draft placeholder="1. Máy quét ảnh: thiết bị … ; chức năng … ; công nghệ … ; thông số …&#10;2. Máy chiếu: thiết bị … ; chức năng … ; công nghệ … ; thông số …"></textarea>
+    <details class="guide"><summary>Gợi ý</summary><div class="guide-body"><strong>Máy quét ảnh</strong> là thiết bị <em>vào</em>: chuyển ảnh/tài liệu giấy thành ảnh số. Công nghệ: CCD, CIS; loại quét phẳng, nạp giấy tự động, cầm tay. Thông số: độ phân giải quang học (dpi), độ sâu màu (bit), tốc độ quét, khổ giấy, cổng kết nối.<br><strong>Máy chiếu</strong> là thiết bị <em>ra</em>: phóng hình ảnh từ máy tính lên màn chiếu. Công nghệ: LCD, DLP, laser. Thông số: cường độ sáng (lumen), độ phân giải, độ tương phản, tỉ lệ khung hình, tuổi thọ bóng đèn, cổng kết nối (VGA, HDMI…).</div></details>
+    <div class="actions"><button type="button" class="primary" data-report>↓ Tải kết quả &amp; ghi chú</button><button type="button" data-print>In bài học</button></div>
+  </div>
+</section>
+
+    <div class="cert" id="certificate" hidden>
+      <div class="eyebrow">Hoàn thành bài học</div>
+      <h2>Chúc mừng! Em đã chinh phục đủ 5 trạm · 100 XP</h2>
+      <p>Em có thể tải tệp kết quả để lưu lại quá trình học hoặc chuyển sang bài tiếp theo trong Chủ đề 1.</p>
+      <div class="actions" style="justify-content:center">
+        <button type="button" class="primary" data-report>↓ Tải kết quả học tập</button>
+        <a class="btn primary" href="tin-hoc-11.html">Về thư viện Tin học 11 →</a>
+      </div>
+    </div>
+
+    <div class="actions no-print" style="justify-content:space-between;margin-top:24px">
+      <a class="btn" href="Bai4_K11.html">← Bài 4</a>
+      <a class="btn primary" href="tin-hoc-11.html">Về thư viện Tin học 11 →</a>
+    </div>
+
+    <footer class="footer">
+      <span>GV Tăng Ngọc Phụng · Trường THPT Nguyễn Khuyến</span>
+      <span>Tin học 11 (Kết nối tri thức) · Chủ đề 1 · Bài 5 (tr. 27–31)</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title" style="margin-top:0">Bắt đầu lại bài học?</h2>
+  <p>Điểm, câu trả lời và ghi chú của bài này trên trình duyệt sẽ được xoá để em làm lại từ đầu.</p>
+  <button type="button" data-report>↓ Tải kết quả trước khi xoá</button>
+  <div class="actions">
+    <button type="button" id="reset-cancel">Giữ lại</button>
+    <button type="button" class="primary" id="reset-confirm">Bắt đầu lại</button>
+  </div>
+</dialog>
+
+<script>
+const CONFIG = {"key": "bai05-k11", "title": "Bài 5: Kết nối máy tính với các thiết bị số", "short": "Kết nối thiết bị số", "label": "Chủ đề 1 · Bài 5 · Trang 27–31", "pages": "Bài 5 (tr. 27–31)", "stations": ["vaora", "thongso", "cong", "ketnoi", "quiz5"], "activities": [
+ {"type":"matching","target":"scr-match","station":"thongso","label":"Trạm 02 · Màn hình & máy in",
+  "options":["Độ dài đường chéo màn hình, tính theo inch","Số điểm ảnh theo chiều ngang × chiều dọc","Số màu thể hiện được (đơn sắc 2 màu; 24 bit ≈ 16,7 triệu màu)","Số lần hiển thị lại hình ảnh trong một giây (Hz)","Thời gian cần thiết để đổi màu một điểm ảnh"],
+  "rows":[
+   {"id":"s_size","t":"Kích thước","a":0,"h":"Kích thước đo bằng đường chéo màn hình (inch)."},
+   {"id":"s_res","t":"Độ phân giải (VD: Full HD 1920 × 1080)","a":1,"h":"Độ phân giải là số điểm ảnh ngang × dọc."},
+   {"id":"s_col","t":"Khả năng thể hiện màu","a":2,"h":"Màu 24 bit thể hiện khoảng 16,7 triệu màu."},
+   {"id":"s_hz","t":"Tần số quét (50, 60, 75, 100 Hz)","a":3,"h":"Tần số quét = số lần hiển thị lại hình trong 1 giây."},
+   {"id":"s_rt","t":"Thời gian phản hồi (VD: 1 ms)","a":4,"h":"Thời gian phản hồi = thời gian đổi màu một điểm ảnh."}
+  ]},
+ {"type":"matching","target":"printer-match","station":null,"label":"",
+  "options":["Một hàng kim gõ vào băng mực; vẫn tốt nhất để in hoá đơn nhiều liên","Tia laser tạo điện áp trên trống tĩnh điện hút mực; phổ biến để in tài liệu","Phun hạt mực nước siêu nhỏ; hợp in ảnh màu, phông bạt quảng cáo","In trên giấy cảm ứng nhiệt; thường in hoá đơn bán hàng"],
+  "rows":[
+   {"id":"p_kim","t":"Máy in kim (máy in ma trận)","a":0,"h":"Máy in kim dùng hàng kim gõ vào băng mực."},
+   {"id":"p_laser","t":"Máy in laser","a":1,"h":"Máy in laser dùng tia laser và trống tĩnh điện."},
+   {"id":"p_phun","t":"Máy in phun","a":2,"h":"Máy in phun phun hạt mực siêu nhỏ."},
+   {"id":"p_nhiet","t":"Máy in nhiệt","a":3,"h":"Máy in nhiệt làm nóng giấy cảm ứng nhiệt."}
+  ]},
+ {"type":"matching","target":"port-match","station":"cong","label":"Trạm 03 · Cổng kết nối",
+  "options":["Cổng VGA","Cổng HDMI","Cổng USB Type-A","Cổng USB Type-B (máy in)","Cổng USB Type-C","Cổng mạng (RJ45/LAN)"],
+  "rows":[
+   {"id":"c_a","t":"Cổng A","a":0,"h":"A hình thang, 15 chân, màu xanh – VGA."},
+   {"id":"c_b","t":"Cổng B","a":1,"h":"B dẹt, vát hai góc dưới – HDMI."},
+   {"id":"c_c","t":"Cổng C","a":2,"h":"C chữ nhật dẹt – USB Type-A quen thuộc."},
+   {"id":"c_d","t":"Cổng D","a":3,"h":"D gần vuông, vát góc – USB Type-B thường dùng cho máy in."},
+   {"id":"c_e","t":"Cổng E","a":4,"h":"E nhỏ, bo tròn hai đầu, cắm chiều nào cũng được – USB Type-C."},
+   {"id":"c_f","t":"Cổng F","a":5,"h":"F có lẫy và 8 chân – cổng mạng."}
+  ]},
+ {"type":"quiz","target":"quiz5-box","station":"quiz5","label":"Trạm 05 · Tự kiểm tra Bài 5","rows":[
+  {"id":"q5_1","q":"Thiết bị nào sau đây vừa là thiết bị vào, vừa là thiết bị ra?","o":["Máy chiếu","Bộ nhớ ngoài kết nối qua cổng USB","Máy đọc mã vạch"],"a":1,"why":"Bộ nhớ USB trao đổi thông tin hai chiều với máy tính nên vừa là thiết bị vào vừa là thiết bị ra."},
+  {"id":"q5_2","q":"Độ phân giải của chuột đo bằng dpi là:","o":["Số điểm riêng rẽ chuột xác định được khi dịch chuyển một inch (2,54 cm)","Số lần nháy chuột trong một giây","Số nút trên chuột"],"a":0,"why":"dpi (dots per inch) – số điểm riêng rẽ mà chuột xác định được khi dịch chuyển 1 inch."},
+  {"id":"q5_3","q":"Người thuận tay trái muốn đổi nút chuột chính, cần chỉnh mục nào trong Settings → Devices → Mouse?","o":["Cursor speed","Select your primary button → Right","Roll the mouse wheel to scroll"],"a":1,"why":"Chọn lại nút ưu tiên là phải (Right) thay vì trái (Left) dưới vị trí “Select your primary button”."},
+  {"id":"q5_4","q":"Khi tần số quét của màn hình cao thì:","o":["Ảnh bị giật nhiều hơn","Thời gian tái hiện hình ảnh ngắn hơn thời gian lưu ảnh trên võng mạc nên ảnh không bị giật, đỡ mỏi mắt","Màn hình hiển thị nhiều màu hơn"],"a":1,"why":"Theo SGK: tần số quét cao → ảnh không bị giật, đỡ mỏi mắt. Tần số quét thường là 50, 60, 75 hay 100 Hz."},
+  {"id":"q5_5","q":"Cổng nào truyền đồng thời cả âm thanh và hình ảnh bằng tín hiệu số?","o":["VGA","HDMI","Cổng mạng"],"a":1,"why":"HDMI truyền tín hiệu số, cả âm thanh và hình ảnh, băng thông lớn. VGA dùng tín hiệu tương tự và không truyền âm thanh."},
+  {"id":"q5_6","q":"Cách kết nối thiết bị số với máy tính có phụ thuộc vào loại thiết bị không?","o":["Không, mọi thiết bị kết nối giống nhau","Có – không có phương thức chung; cần đọc tài liệu kĩ thuật của thiết bị để biết cách kết nối","Chỉ phụ thuộc vào hệ điều hành"],"a":1,"why":"SGK: không có một phương thức kết nối chung nào; cần đọc kĩ tài liệu kĩ thuật hoặc nhờ chuyên gia tư vấn."},
+  {"id":"q5_7","q":"Trước khi kết nối bluetooth với một thiết bị mới lần đầu, cần:","o":["Ghép đôi (pairing) để trao đổi tham số kết nối, có thể phải nhập mã xác thực","Cắm cáp USB","Cài lại hệ điều hành"],"a":0,"why":"Máy tính hay điện thoại cần ghép đôi với thiết bị để trao đổi tham số kết nối; một số thiết bị gửi mã xác thực yêu cầu gõ lại."},
+  {"id":"q5_8","q":"Máy in nào phù hợp nhất để in ảnh màu, phông bạt quảng cáo với chi phí thấp?","o":["Máy in kim","Máy in phun","Máy in nhiệt"],"a":1,"why":"Máy in phun phun các hạt mực màu siêu nhỏ, thích hợp in ảnh màu, phông bạt quảng cáo với kích thước đa dạng và chi phí thấp."}
+ ]}
+]};
+
+'use strict';
+const $ = id => document.getElementById(id);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORAGE = 'tin11-' + CONFIG.key + '-v1';
+let data = {awards:[], answers:{}, drafts:{}, checks:{}}, storageOK = true;
+try {
+  const s = JSON.parse(localStorage.getItem(STORAGE) || 'null');
+  if (s && typeof s === 'object' && !Array.isArray(s)) {
+    for (const k of ['answers','drafts','checks']) {
+      if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k])) data[k] = s[k];
+    }
+    if (Array.isArray(s.awards)) {
+      data.awards = [...new Set(s.awards.filter(x => CONFIG.stations.includes(x)))];
+    }
+  }
+} catch(e) { storageOK = false; }
+
+function save() {
+  try { localStorage.setItem(STORAGE, JSON.stringify(data)); storageOK = true; }
+  catch(e) { storageOK = false; }
+  const st = $('storage-status');
+  if (st) st.textContent = storageOK ? 'Tự lưu trên trình duyệt này.' : 'Không lưu được: hãy tải kết quả trước khi đóng.';
+}
+let toastTimer;
+function toast(t) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = t; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
+}
+function feedback(id, text, ok = null) {
+  const el = $(id); if (!el) return;
+  el.textContent = text;
+  el.className = 'feedback' + (ok === true ? ' good' : ok === false ? ' bad' : '');
+}
+function updateProgress() {
+  const total = CONFIG.stations.length;
+  const n = data.awards.length;
+  const xp = Math.round((n / total) * 100);
+  if ($('xp-count')) $('xp-count').textContent = xp;
+  if ($('progress-fill')) $('progress-fill').style.width = xp + '%';
+  if ($('progressbar')) $('progressbar').setAttribute('aria-valuenow', xp);
+  if ($('progress-caption')) $('progress-caption').textContent = n + '/' + total + ' trạm hoàn thành';
+  $$('[data-station]').forEach(e => e.classList.toggle('done', data.awards.includes(e.dataset.station)));
+  if ($('certificate')) $('certificate').hidden = n !== total;
+}
+function award(station, label) {
+  if (!CONFIG.stations.includes(station) || data.awards.includes(station)) return;
+  data.awards.push(station);
+  save();
+  updateProgress();
+  toast('+' + Math.round(100 / CONFIG.stations.length) + ' XP · Hoàn thành ' + (label || 'một trạm') + '!');
+}
+function downloadFile(name, content, type = 'text/plain;charset=utf-8') {
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', content], {type}));
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function exportReport() {
+  const lines = [
+    CONFIG.title,
+    'Thời gian xuất: ' + new Date().toLocaleString('vi-VN'),
+    'Điểm tích luỹ: ' + Math.round((data.awards.length / CONFIG.stations.length) * 100) + '/100 XP',
+    'Các trạm hoàn thành: ' + (data.awards.join(', ') || '(chưa có)'),
+    ''
+  ];
+  $$('textarea[data-draft], input[data-draft]').forEach(el => {
+    const lbl = document.querySelector('label[for="' + el.id + '"]')?.textContent || el.id;
+    lines.push('--- ' + lbl + ' ---', el.value || '(chưa nhập)', '');
+  });
+  if (typeof window.EXTRA_REPORT === 'function') {
+    lines.push(window.EXTRA_REPORT());
+  }
+  lines.push('--- CHI TIẾT BÀI LÀM (JSON) ---', JSON.stringify(data, null, 2));
+  downloadFile(CONFIG.key + '-ket-qua.txt', lines.join('\n'));
+}
+
+function mountQuestions(target, list, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = list.map((q, i) =>
+    '<fieldset class="question"><legend>' + esc((i + 1) + '. ' + q.q) + '</legend>' +
+    '<div class="options">' +
+    q.o.map((o, j) =>
+      '<button type="button" aria-pressed="false" data-q="' + q.id + '" data-choice="' + j + '">' +
+      '<span class="letter">' + String.fromCharCode(65 + j) + '</span><span>' + esc(o) + '</span></button>'
+    ).join('') +
+    '</div><div id="f-' + q.id + '" class="feedback" role="status"></div></fieldset>'
+  ).join('');
+
+  function paint(q) {
+    const a = data.answers[q.id];
+    if (!Number.isInteger(a) || a < 0 || a >= q.o.length) return;
+    root.querySelectorAll('[data-q="' + q.id + '"]').forEach(b => {
+      const chosen = Number(b.dataset.choice) === a;
+      b.classList.toggle('good', chosen && a === q.a);
+      b.classList.toggle('bad', chosen && a !== q.a);
+      b.setAttribute('aria-pressed', String(chosen));
+    });
+    feedback('f-' + q.id, (a === q.a ? 'Chính xác! ' : 'Chưa đúng, em thử chọn lại nhé. ') + q.why, a === q.a);
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const q = list.find(x => x.id === b.dataset.q); if (!q) return;
+    data.answers[q.id] = Number(b.dataset.choice);
+    paint(q); save();
+    if (station && list.every(x => data.answers[x.id] === x.a)) award(station, label);
+  });
+  list.forEach(paint);
+}
+
+function mountMatching(target, rows, opts, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = rows.map((r, i) =>
+    '<div class="pair-row"><label for="m-' + r.id + '">' + esc((i + 1) + '. ' + r.t) + '</label>' +
+    '<select id="m-' + r.id + '"><option value="">Chọn đáp án…</option>' +
+    opts.map((o, j) => '<option value="' + j + '">' + esc(o) + '</option>').join('') +
+    '</select></div>'
+  ).join('') +
+  '<div class="actions"><button type="button" class="primary" id="check-' + target + '">Kiểm tra ghép nối</button></div>' +
+  '<div class="feedback" id="fb-' + target + '" role="status"></div>';
+
+  rows.forEach(r => {
+    const el = $('m-' + r.id);
+    el.value = String(data.drafts[el.id] ?? '');
+    el.addEventListener('change', () => {
+      data.drafts[el.id] = el.value;
+      el.classList.remove('good', 'bad');
+      feedback('fb-' + target, '');
+      save();
+    });
+  });
+  $('check-' + target).addEventListener('click', () => {
+    let n = 0; const hints = [];
+    rows.forEach(r => {
+      const el = $('m-' + r.id);
+      const ok = el.value === String(r.a);
+      el.classList.toggle('good', ok);
+      el.classList.toggle('bad', !ok);
+      if (ok) n++; else hints.push(r.h);
+    });
+    const ok = n === rows.length;
+    feedback('fb-' + target, n + '/' + rows.length + ' câu đúng. ' + (ok ? 'Em đã ghép chính xác toàn bộ!' : hints.slice(0, 3).join(' ')), ok);
+    if (ok && station) award(station, label);
+  });
+}
+
+(CONFIG.activities || []).forEach(a => {
+  if (a.type === 'matching') mountMatching(a.target, a.rows, a.options, a.station, a.label);
+  else mountQuestions(a.target, a.rows, a.station, a.label);
+});
+
+$$('[data-draft]').forEach(el => {
+  el.value = typeof data.drafts[el.id] === 'string' ? data.drafts[el.id] : '';
+  el.addEventListener('input', () => { data.drafts[el.id] = el.value; save(); });
+});
+$$('[data-check]').forEach(el => {
+  const k = el.dataset.check;
+  el.checked = data.checks[k] === true;
+  el.addEventListener('change', () => { data.checks[k] = el.checked; save(); });
+});
+$$('[data-report]').forEach(el => el.addEventListener('click', exportReport));
+$$('[data-print]').forEach(el => el.addEventListener('click', () => window.print()));
+
+if ($('full-btn')) {
+  $('full-btn').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+}
+if ($('reset-open')) {
+  $('reset-open').addEventListener('click', () => $('reset-dialog').showModal());
+  $('reset-cancel').addEventListener('click', () => $('reset-dialog').close());
+  $('reset-confirm').addEventListener('click', () => {
+    try { localStorage.removeItem(STORAGE); } catch(e) {}
+    location.reload();
+  });
+}
+if ('IntersectionObserver' in window) {
+  const ob = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        $$('.sidenav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    }
+  }, {rootMargin: '-12% 0px -65% 0px'});
+  $$('main > section[id]').forEach(s => ob.observe(s));
+}
+updateProgress();
+save();
+
+// ===== Widget dùng chung Chủ đề 1 =====
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function shakeEl(el) { if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+// Xếp thứ tự: items đưa vào theo đúng thứ tự; hiển thị xáo trộn, HS bấm lần lượt.
+function mountOrder(target, items, station, label, fbId) {
+  const root = $(target); if (!root) return;
+  let step = 0;
+  const pool = shuffle(items.map((it, i) => ({...it, i})));
+  root.innerHTML =
+    '<div class="order-pool">' + pool.map(it => '<button type="button" data-oi="' + it.i + '">' + esc(it.t) + '</button>').join('') + '</div>' +
+    '<ol class="order-track" aria-live="polite"></ol>' +
+    '<div class="actions"><button type="button" class="small-btn" data-oreset>↺ Xếp lại</button></div>';
+  const track = root.querySelector('.order-track');
+  function done() {
+    feedback(fbId, 'Tuyệt vời! Em đã sắp xếp đúng toàn bộ trình tự.', true);
+    if (station) award(station, label);
+  }
+  root.addEventListener('click', e => {
+    if (e.target.closest('[data-oreset]')) { mountOrder(target, items, station, label, fbId); feedback(fbId, ''); return; }
+    const b = e.target.closest('[data-oi]'); if (!b || b.classList.contains('used')) return;
+    const i = Number(b.dataset.oi);
+    if (i === step) {
+      b.classList.add('used');
+      const it = items[i];
+      track.insertAdjacentHTML('beforeend', '<li>' + (it.k ? '<b>' + esc(it.k) + '</b>' : '') + '<span>' + esc(it.full || it.t) + '</span></li>');
+      step++;
+      if (step === items.length) done();
+      else feedback(fbId, 'Đúng rồi! Chọn mốc tiếp theo.', true);
+    } else {
+      shakeEl(b);
+      feedback(fbId, 'Chưa đúng thứ tự. ' + (items[i].hint || 'Hãy nghĩ xem sự kiện nào xảy ra sớm hơn.'), false);
+    }
+  });
+}
+
+// Phân loại vào nhóm: chạm thẻ rồi chạm nhóm.
+function mountBuckets(target, cfg) {
+  const root = $(target); if (!root) return;
+  const key = 'bk-' + target;
+  const place = (data.drafts[key] && typeof data.drafts[key] === 'object') ? data.drafts[key] : {};
+  let picked = null;
+  const cols = cfg.cols || cfg.buckets.length;
+  function render() {
+    const free = cfg.items.filter(it => !(it.id in place));
+    root.innerHTML =
+      '<p class="hint" style="margin:0 0 6px">Chạm vào một thẻ, sau đó chạm vào nhóm phù hợp. Chạm thẻ đã xếp để đưa về lại.</p>' +
+      '<div class="bk-pool">' + (free.length ? free.map(it =>
+        '<button type="button" class="bk-chip" data-bk="' + it.id + '" aria-pressed="' + (picked === it.id) + '">' + esc(it.t) + '</button>').join('')
+        : '<span class="hint">Đã xếp hết thẻ – bấm “Kiểm tra”.</span>') + '</div>' +
+      '<div class="bk-buckets" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' +
+      cfg.buckets.map((b, bi) =>
+        '<div class="bk-bucket' + (picked ? ' ready' : '') + '" role="button" tabindex="0" data-bucket="' + bi + '"><h4>' + esc(b) + '</h4><div class="bk-items">' +
+        cfg.items.filter(it => place[it.id] === bi).map(it => '<button type="button" class="bk-chip" data-back="' + it.id + '">' + esc(it.t) + '</button>').join('') +
+        '</div></div>').join('') + '</div>' +
+      '<div class="actions"><button type="button" class="primary" data-bkcheck>Kiểm tra</button><button type="button" data-bkreset>Làm lại</button></div>' +
+      '<div class="feedback" id="fb-' + target + '" role="status"></div>';
+  }
+  function persist() { data.drafts[key] = place; save(); }
+  root.addEventListener('click', e => {
+    const chip = e.target.closest('[data-bk]');
+    if (chip) { picked = picked === chip.dataset.bk ? null : chip.dataset.bk; render(); return; }
+    const back = e.target.closest('[data-back]');
+    if (back) { delete place[back.dataset.back]; persist(); render(); return; }
+    if (e.target.closest('[data-bkreset]')) { for (const k in place) delete place[k]; picked = null; persist(); render(); return; }
+    if (e.target.closest('[data-bkcheck]')) {
+      let n = 0; const hints = [];
+      cfg.items.forEach(it => {
+        const el = root.querySelector('[data-back="' + it.id + '"]');
+        const ok = place[it.id] === it.a;
+        if (el) el.classList.add(ok ? 'good' : 'bad');
+        if (ok) n++; else if (it.id in place && it.h) hints.push(it.h);
+      });
+      const missing = cfg.items.length - Object.keys(place).length;
+      const ok = n === cfg.items.length;
+      feedback('fb-' + target, n + '/' + cfg.items.length + ' thẻ đúng nhóm. ' +
+        (ok ? (cfg.win || 'Xuất sắc!') : (missing ? 'Còn ' + missing + ' thẻ chưa xếp. ' : '') + hints.slice(0, 2).join(' ')), ok);
+      if (ok && cfg.station) award(cfg.station, cfg.label);
+      return;
+    }
+    const bk = e.target.closest('[data-bucket]');
+    if (bk && picked) { place[picked] = Number(bk.dataset.bucket); picked = null; persist(); render(); }
+  });
+  root.addEventListener('keydown', e => {
+    const bk = e.target.closest('[data-bucket]');
+    if (bk && (e.key === 'Enter' || e.key === ' ') && picked) { e.preventDefault(); bk.click(); }
+  });
+  render();
+}
+
+// Điểm nóng: các phần tử [data-hot] trong root; khám phá đủ thì cộng điểm.
+function mountHotspots(rootId, info, panelId, station, label, need, onAll) {
+  const root = $(rootId); if (!root) return;
+  const key = 'hot-' + rootId;
+  const seen = new Set(Array.isArray(data.drafts[key]) ? data.drafts[key] : []);
+  const total = need || Object.keys(info).length;
+  function show(k) {
+    const it = info[k]; if (!it) return;
+    seen.add(k); data.drafts[key] = [...seen]; save();
+    root.querySelectorAll('[data-hot]').forEach(h => {
+      h.classList.toggle('seen', seen.has(h.dataset.hot));
+      h.setAttribute('aria-pressed', String(h.dataset.hot === k));
+    });
+    $(panelId).innerHTML = '<span class="seen-badge">Đã khám phá ' + Math.min(seen.size, total) + '/' + total + '</span>' +
+      '<h4 style="margin-top:10px">' + esc(it.t) + '</h4><p style="margin:0">' + it.d + '</p>';
+    if (seen.size >= total) { if (onAll) onAll(); else if (station) award(station, label); }
+  }
+  root.querySelectorAll('[data-hot]').forEach(h => {
+    h.classList.toggle('seen', seen.has(h.dataset.hot));
+    if (!h.hasAttribute('tabindex') && h.tagName !== 'BUTTON') h.setAttribute('tabindex', '0');
+    h.setAttribute('role', 'button');
+  });
+  root.addEventListener('click', e => { const h = e.target.closest('[data-hot]'); if (h) show(h.dataset.hot); });
+  root.addEventListener('keydown', e => {
+    const h = e.target.closest('[data-hot]');
+    if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(h.dataset.hot); }
+  });
+  return () => seen.size >= total;
+}
+
+// ===== Tương tác riêng của Bài 5 =====
+const connDone = new Set(Array.isArray(data.drafts.connTasks) ? data.drafts.connTasks : []);
+function cMark(t) {
+  if (connDone.has(t)) return; connDone.add(t); data.drafts.connTasks = [...connDone]; save(); cPaint();
+}
+function cPaint() {
+  $$('#conn-tasks li').forEach(li => li.classList.toggle('ok', connDone.has(li.dataset.t)));
+  if (connDone.size >= 7) { feedback('conn-fb', 'Hoàn thành! Em đã kết nối máy ảnh qua USB và thiết bị bluetooth.', true); award('ketnoi', 'Trạm 04 · Kết nối USB & bluetooth'); }
+  else if (connDone.size) feedback('conn-fb', 'Đã xong ' + connDone.size + '/7 nhiệm vụ.');
+}
+
+// ===== Trạm 01 =====
+mountBuckets('bk-io', {
+  buckets:['Thiết bị vào', 'Thiết bị ra', 'Vừa vào vừa ra'], station:'vaora', label:'Trạm 01 · Thiết bị vào – ra', win:'Phân loại chính xác!',
+  items:[
+    {id:'i1', t:'Bàn phím', a:0, h:'Bàn phím dùng để nhập dữ liệu.'},
+    {id:'i2', t:'Chuột', a:0, h:'Chuột là thiết bị chỉ định đối tượng – thiết bị vào.'},
+    {id:'i3', t:'Máy đọc mã vạch', a:0, h:'Máy đọc mã vạch nhập dữ liệu vào máy tính.'},
+    {id:'i4', t:'Máy quét ảnh', a:0, h:'Máy quét đưa ảnh từ giấy vào máy tính.'},
+    {id:'i5', t:'Camera số (webcam)', a:0, h:'Camera nhập hình ảnh vào máy tính.'},
+    {id:'i6', t:'Màn hình', a:1, h:'Màn hình hiển thị thông tin từ máy tính ra ngoài.'},
+    {id:'i7', t:'Máy in', a:1, h:'Máy in đưa thông tin ra giấy.'},
+    {id:'i8', t:'Máy chiếu', a:1, h:'Máy chiếu đưa hình ảnh ra màn chiếu.'},
+    {id:'i9', t:'Bộ nhớ USB', a:2, h:'Bộ nhớ USB trao đổi thông tin hai chiều.'}
+  ]
+});
+(function mouseLab() {
+  const area = $('marea'), vc = $('vc'), tg = $('tg');
+  let speed = 1, primary = 'left', hits = 0, miss = 0, last = null, pos = {x:60, y:60};
+  const place = () => { tg.style.left = (12 + Math.random() * 76) + '%'; tg.style.top = (18 + Math.random() * 70) + '%'; };
+  const draw = () => { vc.style.left = pos.x + 'px'; vc.style.top = pos.y + 'px'; };
+  area.addEventListener('pointerenter', e => { last = {x:e.clientX, y:e.clientY}; });
+  area.addEventListener('pointermove', e => {
+    if (!last) last = {x:e.clientX, y:e.clientY};
+    pos.x = Math.max(0, Math.min(area.clientWidth - 4, pos.x + (e.clientX - last.x) * speed));
+    pos.y = Math.max(0, Math.min(area.clientHeight - 4, pos.y + (e.clientY - last.y) * speed));
+    last = {x:e.clientX, y:e.clientY}; draw();
+  });
+  area.addEventListener('pointerleave', () => { last = null; });
+  function shot(btn) {
+    if (btn !== primary) { $('mmsg').textContent = 'Đó là nút phụ! Nút chính hiện tại là nút ' + (primary === 'left' ? 'TRÁI' : 'PHẢI') + '.'; return; }
+    const r = area.getBoundingClientRect(), t = tg.getBoundingClientRect();
+    const d = Math.hypot(r.left + pos.x - (t.left + t.width / 2), r.top + pos.y - (t.top + t.height / 2));
+    if (d < 16) { hits++; $('mmsg').textContent = 'Trúng! Tiếp tục…'; place(); } else { miss++; $('mmsg').textContent = 'Trượt rồi – thử chỉnh Cursor speed cho phù hợp.'; }
+    $('m-hits').textContent = hits; $('m-miss').textContent = miss;
+  }
+  area.addEventListener('click', () => shot('left'));
+  area.addEventListener('contextmenu', e => { e.preventDefault(); shot('right'); });
+  $('m-speed').addEventListener('input', e => { speed = Number(e.target.value); $('m-speed-v').textContent = speed.toLocaleString('vi-VN', {minimumFractionDigits:1}) + '×'; $('m-tip').textContent = speed > 2 ? 'Tốc độ cao: con trỏ đi xa với một cử động nhỏ – khó chỉnh vị trí chính xác.' : speed < .8 ? 'Tốc độ thấp: phải di chuột nhiều nhưng định vị rất chính xác.' : 'Tốc độ vừa phải cho công việc thông thường.'; });
+  $('m-primary').addEventListener('change', e => { primary = e.target.value; $('mmsg').textContent = 'Nút chính: ' + (primary === 'left' ? 'TRÁI' : 'PHẢI (cho người thuận tay trái)') + '.'; });
+  draw();
+})();
+
+// ===== Trạm 02: màn hình =====
+const scr = $('scr'), sctx = scr.getContext('2d');
+const SCR_OPTS = {
+  res:{h:'Độ phân giải', l:'Chọn độ phân giải', o:[['160x90', 'Rất thấp 160 × 90'], ['320x180', 'Thấp 320 × 180'], ['640x480', 'VGA 640 × 480'], ['1920x1080', 'Full HD 1920 × 1080']], d:'1920x1080'},
+  color:{h:'Khả năng thể hiện màu', l:'Chọn số bit màu', o:[['1', 'Đơn sắc (1 bit · 2 màu)'], ['3', '3 bit · 8 màu'], ['8', '8 bit · 256 màu'], ['24', '24 bit · ≈ 16,7 triệu màu']], d:'24'},
+  hz:{h:'Tần số quét', l:'Chọn tần số quét', o:[['8', '8 Hz (mô phỏng chậm)'], ['25', '25 Hz'], ['50', '50 Hz'], ['60', '60 Hz']], d:'60'}
+};
+let scrTab = 'res', hzTimer = null;
+function scene(ctx, w, h) {
+  const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#3f8fd8'); g.addColorStop(1, '#bfe3ff');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#f4c85d'; ctx.beginPath(); ctx.arc(w * .8, h * .25, h * .13, 0, 7); ctx.fill();
+  ctx.fillStyle = '#2e735c'; ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(w * .3, h * .45); ctx.lineTo(w * .6, h); ctx.fill();
+  ctx.fillStyle = '#246358'; ctx.beginPath(); ctx.moveTo(w * .35, h); ctx.lineTo(w * .68, h * .5); ctx.lineTo(w, h); ctx.fill();
+  const r = ctx.createLinearGradient(0, 0, w, 0); ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa'].forEach((c, i) => r.addColorStop(i / 5, c));
+  ctx.fillStyle = r; ctx.fillRect(w * .05, h * .82, w * .9, h * .1);
+  ctx.fillStyle = '#fff'; ctx.font = '700 ' + Math.round(h * .12) + 'px Segoe UI, Arial'; ctx.fillText('Tin học 11', w * .06, h * .2);
+}
+function quantize(bitsN) {
+  const img = sctx.getImageData(0, 0, scr.width, scr.height), d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (bitsN === 1) { const v = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) > 128 ? 255 : 0; d[i] = d[i + 1] = d[i + 2] = v; }
+    else if (bitsN === 3) { d[i] = d[i] > 127 ? 255 : 0; d[i + 1] = d[i + 1] > 127 ? 255 : 0; d[i + 2] = d[i + 2] > 127 ? 255 : 0; }
+    else if (bitsN === 8) { d[i] = Math.round(d[i] / 255 * 7) / 7 * 255; d[i + 1] = Math.round(d[i + 1] / 255 * 7) / 7 * 255; d[i + 2] = Math.round(d[i + 2] / 255 * 3) / 3 * 255; }
+  }
+  sctx.putImageData(img, 0, 0);
+}
+function scrDraw() {
+  const v = $('scr-sel').value; clearInterval(hzTimer); $('rtrack').hidden = scrTab !== 'hz';
+  if (scrTab === 'res') {
+    const [w, h] = v.split('x').map(Number);
+    const off = document.createElement('canvas'); off.width = Math.max(16, Math.round(440 * w / 1920)); off.height = Math.round(off.width * 9 / 16);
+    const oc = off.getContext('2d'); scene(oc, off.width, off.height);
+    sctx.imageSmoothingEnabled = false; sctx.clearRect(0, 0, 440, 248); sctx.drawImage(off, 0, 0, 440, 248);
+    $('scr-txt').textContent = 'Độ phân giải ' + w + ' × ' + h + ' = ' + (w * h).toLocaleString('vi-VN') + ' điểm ảnh. Trên cùng một kích thước màn hình, số điểm ảnh càng lớn thì hình càng nét – thấp quá sẽ thấy rõ từng “ô vuông” (mô phỏng so với Full HD).';
+  } else if (scrTab === 'color') {
+    scene(sctx, 440, 248); const b = Number(v); if (b < 24) quantize(b);
+    $('scr-txt').textContent = b === 1 ? 'Màn hình đơn sắc chỉ có hai màu.' : b === 24 ? 'Màu 24 bit thể hiện 2²⁴ = 16.777.216 (≈ 16,7 triệu) màu khác nhau – chuyển màu mượt.' : b + ' bit màu thể hiện được 2^' + b + ' = ' + (2 ** b) + ' màu – thấy rõ các mảng màu bị “bậc thang”.';
+  } else {
+    scene(sctx, 440, 248);
+    const hz = Number(v), box = $('rbox'); let x = 0, dir = 1;
+    hzTimer = setInterval(() => { x += dir * (360 / hz) * 1.2; if (x > 380 || x < 0) { dir *= -1; x = Math.max(0, Math.min(380, x)); } box.style.left = x + 'px'; }, 1000 / hz);
+    $('scr-txt').textContent = 'Tần số quét ' + hz + ' Hz: hình được vẽ lại ' + hz + ' lần mỗi giây. ' + (hz < 25 ? 'Quá thấp – chuyển động bị giật rõ.' : 'Tần số càng cao, chuyển động càng mượt, đỡ mỏi mắt. Thường dùng 50, 60, 75 hay 100 Hz.');
+  }
+}
+function scrSetTab(t) {
+  scrTab = t; const o = SCR_OPTS[t];
+  $$('#scr-tabs [data-st]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.st === t)));
+  $('scr-h').textContent = o.h; $('scr-lbl').textContent = o.l;
+  $('scr-sel').innerHTML = o.o.map(([v, n]) => '<option value="' + v + '"' + (v === o.d ? ' selected' : '') + '>' + n + '</option>').join('');
+  scrDraw();
+}
+$('scr-tabs').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) scrSetTab(b.dataset.st); });
+$('scr-sel').addEventListener('change', scrDraw);
+scrSetTab('res');
+
+// ===== Trạm 03: cắm cổng =====
+mountBuckets('bk-plug', {
+  buckets:['VGA', 'HDMI', 'USB', 'Cổng mạng'], cols:4, win:'Cắm đúng hết! Máy tính nhận thiết bị ngay nhờ plug & play.',
+  items:[
+    {id:'g1', t:'Máy chiếu đời cũ chỉ nhận tín hiệu tương tự', a:0, h:'Tín hiệu tương tự, không có âm thanh → VGA.'},
+    {id:'g2', t:'Tivi xem phim Full HD có cả âm thanh', a:1, h:'Hình ảnh độ phân giải cao kèm âm thanh → HDMI.'},
+    {id:'g3', t:'Chuột, bàn phím rời có dây', a:2, h:'USB đã thay thế cổng PS/2 cho bàn phím, chuột.'},
+    {id:'g4', t:'Máy in để bàn', a:2, h:'USB đã thay thế cổng Parallel cho máy in.'},
+    {id:'g5', t:'Ổ đĩa rời, thẻ nhớ', a:2, h:'Bộ nhớ ngoài thường cắm qua USB.'},
+    {id:'g6', t:'Dây mạng nối tới modem/switch', a:3, h:'Nối mạng có dây dùng cổng mạng (RJ45).'}
+  ]
+});
+
+// ===== Trạm 04: máy ảnh =====
+const cam = {plugged:false, path:[], copied:false};
+const CAM_FS = {DCIM:['IMG_0101.JPG', 'IMG_0102.JPG', 'IMG_0103.JPG'], MP_ROOT:[], PRIVATE:[]};
+function camRender() {
+  $('cam-lcd').textContent = cam.plugged ? 'USB Mode\nMass Storage' : 'Sẵn sàng chụp';
+  $('cam-lcd').style.whiteSpace = 'pre-line';
+  $('cam-cable').classList.toggle('on', cam.plugged);
+  $('cam-plug').textContent = cam.plugged ? '⏏ Rút cáp USB' : '🔌 Cắm cáp USB vào máy tính';
+  const tree = ['📁 Desktop', '📁 Documents', '🖼 Pictures' + (cam.copied ? ' (3)' : '')];
+  if (cam.plugged) tree.push('<button type="button" class="small-btn" data-cam="drive" style="justify-content:flex-start">💾 USB Drive (H:)</button>');
+  $('cam-tree').innerHTML = tree.map(t => t.startsWith('<') ? t : '<span>' + t + '</span>').join('');
+  $('cam-path').textContent = 'This PC' + (cam.path.length ? ' › USB Drive (H:) › ' + cam.path.slice(1).join(' › ') : '');
+  let pane = '';
+  if (!cam.path.length) pane = cam.plugged ? '<span class="hint">Một ổ đĩa mới xuất hiện: nháy vào “USB Drive (H:)”.</span>' : '<span class="hint">Chưa có thiết bị nào được kết nối.</span>';
+  else if (cam.path.length === 1) pane = Object.keys(CAM_FS).map(f => '<button type="button" class="small-btn" data-cam="open" data-f="' + f + '">📁 ' + f + '</button>').join('');
+  else pane = (CAM_FS[cam.path[1]].map(f => '<span class="small-btn btn" style="cursor:default">🖼 ' + f + '</span>').join('') || '<span class="hint">Thư mục trống</span>') + (cam.path[1] === 'DCIM' ? '<button type="button" class="small-btn primary" data-cam="copy">⧉ Sao chép tất cả về Pictures</button>' : '') + '<button type="button" class="small-btn" data-cam="up">⬆ Lên</button>';
+  $('cam-pane').innerHTML = pane;
+}
+$('cam-plug').addEventListener('click', () => { cam.plugged = !cam.plugged; cam.path = []; if (cam.plugged) { cMark('plug'); toast('Máy tính nhận thiết bị mới: USB Drive (H:)'); } camRender(); });
+document.querySelector('.cam-grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-cam]'); if (!b) return;
+  const a = b.dataset.cam;
+  if (a === 'drive') cam.path = ['H:'];
+  if (a === 'open') { cam.path = ['H:', b.dataset.f]; if (b.dataset.f === 'DCIM') cMark('dcim'); }
+  if (a === 'up') cam.path = ['H:'];
+  if (a === 'copy') { cam.copied = true; cMark('copy'); toast('Đã sao chép 3 ảnh vào Pictures.'); }
+  camRender();
+});
+camRender();
+
+// ===== Bluetooth =====
+const bt = {on:false, scanning:false, found:false, pairing:null, code:'', playing:false,
+  paired:[{n:'Bluetooth Mouse M336', k:'🖱', type:'Chuột', conn:true}, {n:'ACNOS', k:'🎧', type:'Âm thanh', conn:false}, {n:'BT SPEAKER', k:'🔊', type:'Âm thanh', conn:false}],
+  nearby:[{n:'BT-B9', k:'🎧', type:'Tai nghe', code:true}, {n:'BKsound DSP-9000', k:'🔊', type:'Loa', code:false}, {n:'My Car', k:'🚗', type:'Ô tô', code:true}]};
+function btRender() {
+  let h = '<h5>Bluetooth &amp; other devices</h5>';
+  h += '<div class="bt-row"><div><strong>Bluetooth</strong><small>' + (bt.on ? 'Đang bật · Có thể được phát hiện là “PC-PHONG-MAY”' : 'Tắt') + '</small></div><button type="button" class="switch" role="switch" aria-checked="' + bt.on + '" aria-label="Bật tắt bluetooth" data-bt="power"></button></div>';
+  if (bt.on) {
+    h += '<div><button type="button" data-bt="scan" style="margin:6px 0">＋ Add Bluetooth or other device</button></div>';
+    if (bt.scanning) h += '<p class="hint">Đang dò tìm thiết bị ở gần…</p>';
+    if (bt.found) h += '<div style="border:1px solid #c5d0d8;border-radius:8px;padding:6px;margin-bottom:8px"><small style="color:#51666d">Thiết bị tìm thấy:</small>' + bt.nearby.map((d, i) => '<div class="bt-row"><div>' + d.k + ' <strong>' + esc(d.n) + '</strong><small>' + d.type + '</small></div><button type="button" data-bt="pair" data-i="' + i + '">Ghép đôi</button></div>').join('') + '</div>';
+    if (bt.pairing) {
+      const d = bt.pairing;
+      h += '<div style="background:#eef6ff;border:1px solid #9cc3ef;border-radius:8px;padding:8px;margin-bottom:8px"><strong>Ghép đôi với ' + esc(d.n) + '</strong>' +
+        (d.code ? '<p style="margin:4px 0">Thiết bị gửi mã xác thực <strong style="font-family:Consolas,monospace;font-size:1rem">' + bt.code + '</strong>. Gõ lại mã:</p><input type="text" id="bt-code" inputmode="numeric" style="max-width:140px;min-height:32px;padding:4px 8px"> ' : '<p style="margin:4px 0">Thiết bị không yêu cầu mã.</p>') +
+        '<button type="button" class="primary" data-bt="confirm">Connect</button> <button type="button" data-bt="cancel">Huỷ</button><div id="bt-msg" style="color:#c5221f;font-size:.74rem"></div></div>';
+    }
+    h += '<div style="color:#51666d;font-weight:700;font-size:.74rem;margin-top:6px">Các thiết bị đã ghép đôi</div>' + bt.paired.map((d, i) => '<div class="bt-row"><div>' + d.k + ' <strong>' + esc(d.n) + '</strong><small>' + (d.conn ? 'Đã kết nối' : 'Đã ghép đôi') + '</small></div>' +
+      (d.type === 'Chuột' ? '' : d.conn ? '<span class="row" style="gap:6px">' + (bt.playing ? '<span class="eq" aria-label="Đang phát nhạc"><i></i><i></i><i></i><i></i></span>' : '') + '<button type="button" data-bt="play">' + (bt.playing ? '⏸ Dừng' : '▶ Phát nhạc') + '</button><button type="button" data-bt="disc" data-i="' + i + '">Ngắt</button></span>' : '<button type="button" data-bt="conn" data-i="' + i + '">Kết nối</button>') + '</div>').join('');
+  }
+  $('bt').innerHTML = h;
+}
+function connectAudio(i) {
+  const prev = bt.paired.find((d, j) => j !== i && d.conn && d.type !== 'Chuột');
+  bt.paired.forEach((d, j) => { if (d.type !== 'Chuột') d.conn = j === i; });
+  return prev;
+}
+$('bt').addEventListener('click', e => {
+  const b = e.target.closest('[data-bt]'); if (!b) return; const a = b.dataset.bt, i = Number(b.dataset.i);
+  if (a === 'power') { bt.on = !bt.on; if (!bt.on) { bt.found = bt.scanning = false; bt.pairing = null; bt.playing = false; bt.paired.forEach(d => { if (d.type !== 'Chuột') d.conn = false; }); } else cMark('bton'); }
+  if (a === 'scan') { bt.scanning = true; bt.found = false; btRender(); setTimeout(() => { bt.scanning = false; bt.found = true; btRender(); }, 1100); return; }
+  if (a === 'pair') { bt.pairing = bt.nearby[i]; bt.code = String(Math.floor(100000 + Math.random() * 899999)); }
+  if (a === 'cancel') bt.pairing = null;
+  if (a === 'confirm') {
+    const d = bt.pairing;
+    if (d.code && ($('bt-code').value || '').trim() !== bt.code) { $('bt-msg').textContent = 'Mã chưa khớp – ghép đôi thất bại.'; return; }
+    bt.nearby = bt.nearby.filter(x => x !== d); bt.paired.push({n:d.n, k:d.k, type:d.type, conn:false});
+    const prev = connectAudio(bt.paired.length - 1); bt.pairing = null; bt.found = false; bt.playing = false;
+    toast('Đã ghép đôi và kết nối ' + d.n + (prev ? ' · ' + prev.n + ' bị ngắt kết nối' : '')); cMark('pair');
+  }
+  if (a === 'conn') {
+    const prev = connectAudio(i); bt.playing = false;
+    feedback('conn-fb', 'Thiết bị đã ghép đôi sẵn: chỉ cần chọn tên và đợi kết nối. ' + (prev ? prev.n + ' đã tự ngắt – mỗi thời điểm, mỗi thiết bị chỉ kết nối bluetooth (âm thanh) với một thiết bị khác.' : ''));
+    if (connDone.has('pair') || prev) cMark('switch');
+  }
+  if (a === 'disc') { bt.paired[i].conn = false; bt.playing = false; }
+  if (a === 'play') { bt.playing = !bt.playing; if (bt.playing) { const d = bt.paired.find(x => x.conn && x.type !== 'Chuột'); toast('♪ Âm thanh đang phát qua ' + d.n); cMark('music'); } }
+  btRender();
+});
+btRender(); cPaint();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16303c">
+<meta name="description" content="Bài 3: Phần mềm nguồn mở và phần mềm chạy trên Internet – Chủ đề 1: Máy tính và xã hội tri thức (Tin học 11 Kết nối tri thức).">
+<title>Bài 3: Phần mềm nguồn mở và phần mềm chạy trên Internet | Tin học 11</title>
+<style>
+
+
+:root{
+  --bg:#f5f3ec;
+  --paper:#fffefb;
+  --ink:#17323b;
+  --muted:#51666d;
+  --line:#d9dfd6;
+  --teal:#0e6f69;
+  --teal-dark:#0a534f;
+  --soft:#e5f1ee;
+  --navy:#16303c;
+  --coral:#cc4f32;
+  --amber:#f4c85d;
+  --studio:#1c242b;
+  --studio-2:#252f38;
+  --studio-line:#374652;
+  --studio-ink:#e7eff2;
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn{
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 15px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font-weight:650;text-decoration:none;line-height:1.35;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+button:hover:not(:disabled),.btn:hover{border-color:var(--teal);background:var(--soft)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.primary:hover:not(:disabled){background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.accent-btn{background:var(--coral);color:#fff;border-color:var(--coral)}
+.accent-btn:hover:not(:disabled){background:#a93d24;color:#fff;border-color:#a93d24}
+.small-btn{padding:6px 11px;font-size:.82rem;border-radius:8px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #e07a32;outline-offset:3px}
+.skip{position:fixed;top:-90px;left:12px;z-index:90;background:#fff;padding:10px 14px;border-radius:8px;border:2px solid var(--teal)}
+.skip:focus{top:10px}
+
+.topbar{
+  position:sticky;top:0;z-index:30;
+  border-bottom:1px solid var(--line);
+  background:#fffefbf2;backdrop-filter:blur(10px);
+}
+.topinner{
+  max-width:1420px;margin:auto;padding:11px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.86rem;letter-spacing:.03em;white-space:nowrap}
+.brandmark{
+  width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--amber);
+  display:grid;place-items:center;font-size:1rem;flex-shrink:0;
+}
+.toplinks{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toplinks a{
+  font-size:.79rem;font-weight:650;text-decoration:none;color:var(--muted);
+  padding:5px 9px;border-radius:7px;border:1px solid transparent;
+}
+.toplinks a:hover{background:var(--soft);color:var(--teal)}
+.toplinks a[aria-current="page"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.top-tools{display:flex;gap:6px;align-items:center}
+.top-tools button{padding:6px 10px;font-size:.78rem}
+
+.layout{
+  max-width:1420px;margin:auto;padding:28px 26px 64px;
+  display:grid;grid-template-columns:232px minmax(0,1fr);gap:34px;
+}
+.sidebar{position:sticky;top:82px;align-self:start}
+.eyebrow{font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.course-name{font-size:1.08rem;font-weight:800;margin:8px 0 16px;line-height:1.3}
+.sidenav{display:grid;gap:4px}
+.sidenav a{
+  display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;
+  text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:500;
+}
+.sidenav a:hover,.sidenav a.active{background:#dfeee9;color:var(--teal);font-weight:650}
+.navnum{
+  font:700 .73rem Consolas,monospace;color:var(--teal);
+  min-width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+}
+.sidenav a.done .navnum{background:var(--teal);color:#fff}
+.progressbox{
+  padding:16px;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;margin:20px 0 10px;
+}
+.xp{font-size:1.55rem;letter-spacing:-.03em}
+.xp small{font-size:.82rem;color:var(--muted);font-weight:600}
+.progress{height:8px;background:#e4eae4;overflow:hidden;border-radius:10px;margin:10px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#21a69a);transition:width .3s}
+.hint,.small{font-size:.84rem}
+.muted,.hint{color:var(--muted)}
+.reset{border:0;background:none;padding:8px 0;font-size:.8rem;color:var(--muted);justify-content:flex-start}
+.reset:hover{background:none;color:var(--coral)}
+
+main{min-width:0}
+.hero{
+  border-radius:22px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) 235px;align-items:center;gap:24px;
+  background:linear-gradient(135deg,#152e3a 0%,#1d4b52 60%,#126963 100%);
+  color:#fff;padding:34px 36px;box-shadow:0 16px 40px -22px rgba(21,46,58,.45);
+}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(1.85rem,3.1vw,2.75rem);line-height:1.15;letter-spacing:-.03em;margin:12px 0 14px}
+.hero p{font-size:.98rem;color:#d6e9e7;margin:0;max-width:58ch}
+.hero .actions{margin-top:22px}
+.hero .btn-hero{background:var(--amber);border-color:var(--amber);color:#17323b;font-weight:750}
+.hero .btn-hero:hover{background:#ffd878;border-color:#ffd878}
+.hero .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;color:#b5d9d6;font-size:.76rem;margin-top:16px}
+.hero-art svg{width:100%;height:auto;display:block}
+
+.intro-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 28px}
+.intro-item{
+  display:flex;gap:12px;padding:14px 16px;border:1px solid var(--line);
+  border-radius:13px;background:var(--paper);font-size:.85rem;align-items:flex-start;
+}
+.intro-item b{font:800 1.15rem Consolas,monospace;color:var(--coral);line-height:1.2}
+
+.section{margin:34px 0;scroll-margin-top:84px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-size:1.52rem;line-height:1.28;letter-spacing:-.02em;margin:4px 0 0}
+.section-head p{font-size:.91rem;color:var(--muted);margin:6px 0 0;max-width:72ch}
+.points{
+  margin-top:6px;white-space:nowrap;font-size:.74rem;font-weight:750;
+  padding:4px 10px;border:1px solid #b9dacd;border-radius:20px;color:var(--teal);background:var(--soft);
+}
+
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin:13px 0;box-shadow:0 4px 18px -12px rgba(23,50,59,.14);
+}
+.card.tint{background:#eef5f2;border-color:#cde0d8}
+.card.warm{background:#fff8e8;border-color:#ecd7a7}
+.card h3{font-size:1.08rem;margin:0 0 10px;line-height:1.35}
+.card h4{font-size:.96rem;margin:14px 0 6px}
+.card p{margin:7px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2>.card,.grid3>.card{margin:0}
+
+.note{
+  padding:13px 16px;border:1px solid #e7d4a3;background:#fff8e1;
+  color:#5f4b18;border-radius:11px;margin:14px 0;font-size:.89rem;
+}
+.callout{
+  padding:15px 18px;background:var(--soft);border-left:4px solid var(--teal);
+  border-radius:0 11px 11px 0;margin:14px 0;font-size:.9rem;
+}
+.tag{
+  font-size:.71rem;padding:3px 9px;background:var(--soft);color:var(--teal);
+  border-radius:6px;display:inline-block;font-weight:750;letter-spacing:.03em;
+}
+.tag.coral{background:#fceae5;color:var(--coral)}
+kbd{
+  font:700 .8rem Consolas,monospace;border:1px solid #c3cfc8;border-bottom-width:3px;
+  border-radius:5px;padding:1px 6px;background:#f7f9f6;color:var(--ink);white-space:nowrap;
+}
+code{
+  font-family:Consolas,"Courier New",monospace;font-size:.92em;
+  background:#eaf2ee;color:var(--teal-dark);padding:1px 5px;border-radius:5px;
+}
+
+.row,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.actions{margin-top:14px}
+label{display:block;font-weight:650;font-size:.88rem;margin-bottom:5px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;min-width:0;padding:9px 11px;border:1px solid #b9c9c1;border-radius:8px;
+  min-height:42px;color:var(--ink);background:#fff;
+}
+textarea{min-height:110px;resize:vertical}
+input[type=range]{accent-color:var(--teal);width:100%;cursor:pointer}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+input[type=color]{width:46px;height:36px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}
+
+.pair-row{
+  display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center;
+  padding:13px 0;border-bottom:1px solid var(--line);
+}
+.pair-row:last-of-type{border-bottom:0}
+.pair-row label{margin:0;font-weight:500;font-size:.92rem}
+.good{border-color:#2e8562!important;background:#ebf8f0!important}
+.bad{border-color:#c65646!important;background:#fff0ec!important}
+.feedback{
+  padding:12px 14px;border-radius:10px;background:#e9f2fa;color:#235271;
+  font-size:.89rem;margin-top:12px;overflow-wrap:anywhere;
+}
+.feedback:empty{display:none}
+.feedback.good{background:#e6f6ec;color:#145f42}
+.feedback.bad{background:#ffefeb;color:#933229}
+
+fieldset{min-width:0}
+fieldset.question{
+  padding:19px 21px;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);margin:13px 0;
+}
+legend{padding:0 6px;font-size:.98rem;font-weight:700;color:var(--ink)}
+.options{display:grid;gap:8px;margin-top:8px}
+.options button{width:100%;text-align:left;justify-content:flex-start;font-weight:500;font-size:.91rem;padding:10px 13px}
+.letter{
+  display:grid;place-items:center;width:27px;height:27px;flex-shrink:0;
+  font:700 .78rem Consolas,monospace;border:1px solid var(--line);border-radius:6px;background:#f7faf8;
+}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf4f0;font-size:.8rem;color:var(--muted);font-weight:700}
+
+/* Interactive Studio Shell (GIMP / VideoPad mockups) */
+.studio{
+  background:var(--studio);color:var(--studio-ink);border-radius:16px;
+  border:1px solid var(--studio-line);overflow:hidden;margin:14px 0;
+  box-shadow:0 12px 30px -16px rgba(10,20,28,.55);
+}
+.studio-bar{
+  background:#151b21;border-bottom:1px solid var(--studio-line);
+  padding:9px 14px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:.78rem;color:#b2c4ce;
+}
+.studio-dots{display:inline-flex;gap:6px;align-items:center}
+.studio-dots i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#506473}
+.studio-dots i:first-child{background:#e06b58}
+.studio-dots i:nth-child(2){background:#eab852}
+.studio-dots i:nth-child(3){background:#57b57c}
+.studio-body{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:16px;align-items:start}
+.studio-canvas-wrap{
+  background:repeating-conic-gradient(#2d3740 0% 25%,#232b33 0% 50%) 50%/18px 18px;
+  border:1px solid var(--studio-line);border-radius:11px;padding:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:280px;
+}
+.studio-canvas-wrap canvas{
+  max-width:100%;height:auto;border-radius:6px;display:block;
+  box-shadow:0 6px 20px rgba(0,0,0,.38);touch-action:none;
+}
+.studio-panel{
+  background:var(--studio-2);border:1px solid var(--studio-line);
+  border-radius:11px;padding:14px;font-size:.84rem;
+}
+.studio-panel h4{margin:0 0 10px;font-size:.88rem;color:#fff;letter-spacing:.02em}
+.studio-panel label{color:#c9d8e0;font-size:.8rem;margin:8px 0 3px}
+.studio-panel select,.studio-panel input[type=text],.studio-panel input[type=number]{
+  background:#182027;color:#eef5f7;border-color:#445564;min-height:36px;padding:6px 9px;font-size:.83rem;
+}
+.studio-panel button{
+  background:#2d3a45;color:#eef5f7;border-color:#495b6b;font-size:.8rem;padding:7px 11px;
+}
+.studio-panel button:hover:not(:disabled){background:#384957;border-color:#74c7bf}
+.studio-panel button.active,.studio-panel button.primary{
+  background:var(--teal);border-color:var(--teal);color:#fff;
+}
+.studio-panel .sval{float:right;font-family:Consolas,monospace;color:var(--amber);font-weight:700}
+.studio-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.studio-tabs button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.steps-list{list-style:none;padding:0;margin:10px 0;counter-reset:st}
+.steps-list li{
+  counter-increment:st;position:relative;padding:0 0 12px 36px;font-size:.91rem;
+}
+.steps-list li::before{
+  content:counter(st,decimal-leading-zero);position:absolute;left:0;top:1px;
+  font:700 .75rem Consolas,monospace;padding:2px 6px;border-radius:6px;
+  background:var(--soft);color:var(--teal);
+}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:.89rem;font-weight:500;margin:8px 0;cursor:pointer}
+.checkline input{margin-top:3px}
+
+details.guide{
+  border:1px solid var(--line);border-radius:11px;padding:12px 15px;
+  background:#fbfcfa;margin:12px 0;
+}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:.9rem}
+details.guide .guide-body{margin-top:10px;font-size:.89rem;color:var(--ink)}
+
+.cert{
+  padding:26px;background:linear-gradient(135deg,#e4f4ee,#f7f5e6);
+  border:1px solid #a6d1c0;border-radius:18px;text-align:center;margin:26px 0;
+}
+.cert h2{margin:6px 0 8px}
+[hidden]{display:none!important}
+.toast{
+  position:fixed;z-index:60;bottom:22px;left:50%;transform:translateX(-50%);
+  padding:12px 20px;border-radius:12px;background:#143640;color:#fff;
+  box-shadow:0 10px 28px rgba(10,30,38,.38);font-size:.89rem;max-width:92vw;
+}
+.footer{
+  border-top:1px solid var(--line);padding:20px 0;margin-top:26px;
+  font-size:.8rem;color:var(--muted);display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;
+}
+dialog{
+  max-width:440px;width:calc(100% - 32px);border:1px solid var(--line);
+  padding:24px;border-radius:16px;color:var(--ink);background:var(--paper);
+}
+dialog::backdrop{background:rgba(15,34,42,.45)}
+
+@media(max-width:1120px){
+  .layout{grid-template-columns:198px minmax(0,1fr);gap:24px;padding:22px}
+  .hero{grid-template-columns:1fr 165px;padding:26px}
+  .studio-body{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .layout{display:block;padding:16px}
+  .sidebar{position:static}
+  .sidebar>.eyebrow,.course-name,.sidebar>.side-note{display:none}
+  .sidenav{display:flex;overflow-x:auto;gap:4px;padding-bottom:8px}
+  .sidenav a{white-space:nowrap;font-size:.8rem;padding:7px 10px}
+  .progressbox{display:flex;align-items:center;gap:14px;padding:10px 14px;margin:6px 0 10px}
+  .xp{font-size:1.15rem;white-space:nowrap}
+  .progressbox .progress{flex:1;min-width:45px;margin:0}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .topinner{padding:10px 16px}
+}
+@media(max-width:560px){
+  .hero{grid-template-columns:1fr;padding:22px}
+  .hero-art{display:none}
+  .intro-strip{grid-template-columns:1fr;gap:8px}
+  .card{padding:16px}
+  .pair-row{grid-template-columns:1fr;gap:7px}
+  .navnum{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .topbar,.sidebar,.hero-art,button,.btn,.toast,dialog,.no-print{display:none!important}
+  .layout{display:block;padding:0}
+  .hero{background:#fff;color:#000;border:1px solid #bbb;display:block;padding:16px}
+  .hero p,.hero .eyebrow,.hero-meta{color:#444}
+  .card,.studio{break-inside:avoid;box-shadow:none}
+  .studio{background:#fff;color:#000;border-color:#bbb}
+  .grid2,.grid3{display:block}
+  .card{margin:10px 0}
+  details.guide:not([open])>*:not(summary){display:block}
+}
+
+
+
+/* ===== Widget dùng chung Chủ đề 1 ===== */
+.studio-body>*,.grid2>*,.grid3>*{min-width:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.grid4>.card,.grid5>.card{margin:0}
+.mini{padding:14px 15px}
+.mini h3{font-size:.95rem;margin:6px 0 4px}
+.mini p{font-size:.85rem;margin:0}
+.big-num{font:800 1.6rem Consolas,monospace;color:var(--coral);line-height:1}
+.sgk-box{border:1.5px dashed #e3b45b;background:#fff8e8;border-radius:12px;padding:13px 16px;margin:14px 0;font-size:.9rem;color:#5b4512}
+.sgk-box b{color:#8a5a00}
+.qa-list{margin:6px 0 0;padding-left:20px;font-size:.9rem}
+.qa-list li{margin:3px 0}
+
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .35s}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* Xếp thứ tự */
+.order-pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.order-pool button{font-weight:550;font-size:.86rem;text-align:left;max-width:100%}
+.order-pool button.used{visibility:hidden}
+.order-track{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px;counter-reset:od}
+.order-track li{
+  counter-increment:od;display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;
+  background:#e6f6ec;border:1px solid #9fd3b6;font-size:.88rem;animation:pop .25s;
+}
+.order-track li::before{content:counter(od);font:700 .75rem Consolas,monospace;background:#2e8562;color:#fff;border-radius:6px;padding:2px 7px}
+.order-track li b{font-family:Consolas,monospace;color:#145f42}
+
+/* Phân loại vào nhóm */
+.bk-pool{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:10px;border:1.5px dashed #b9c9c1;border-radius:12px;background:#fbfcfa}
+.bk-chip{font-size:.84rem;font-weight:600;padding:7px 11px;border-radius:9px}
+.bk-chip[aria-pressed="true"]{background:var(--amber);border-color:#d9a42a;color:#3a2a00}
+.bk-buckets{display:grid;gap:10px;margin-top:12px}
+.bk-bucket{
+  border:2px solid var(--line);border-radius:13px;background:var(--paper);padding:10px;min-height:96px;
+  display:flex;flex-direction:column;gap:7px;cursor:pointer;text-align:left;align-items:stretch;justify-content:flex-start;
+}
+.bk-bucket:hover{border-color:var(--teal);background:var(--soft)}
+.bk-bucket.ready{border-color:#d9a42a;box-shadow:0 0 0 3px #f4c85d55}
+.bk-bucket h4{margin:0;font-size:.86rem;color:var(--teal)}
+.bk-bucket .bk-items{display:flex;flex-wrap:wrap;gap:6px}
+.bk-bucket .bk-chip{font-size:.8rem;padding:5px 9px}
+.bk-chip.good{border-color:#2e8562!important;background:#ebf8f0!important}
+.bk-chip.bad{border-color:#c65646!important;background:#fff0ec!important}
+
+/* Thẻ điểm nóng (hotspot) */
+.hot{cursor:pointer}
+.hot rect,.hot circle,.hot path{transition:stroke .15s,fill-opacity .15s}
+.hot:hover rect.hl,.hot:focus rect.hl,.hot.seen rect.hl{stroke:#f4c85d;stroke-width:3}
+.hot:focus{outline:none}
+.seen-badge{font:700 .72rem Consolas,monospace;padding:2px 8px;border-radius:12px;background:#2d3a45;color:#f4c85d}
+.info-panel{min-height:120px}
+.info-panel h4{margin:0 0 6px}
+
+/* Điện thoại mô phỏng */
+.phone{
+  width:250px;max-width:100%;margin:auto;border-radius:34px;background:#121a20;padding:12px;
+  box-shadow:0 14px 36px -14px rgba(0,0,0,.6);border:2px solid #34434f;
+}
+.phone-screen{
+  background:linear-gradient(180deg,#24324a,#2d2350);border-radius:24px;height:440px;overflow:hidden;
+  display:flex;flex-direction:column;color:#fff;font-size:.82rem;position:relative;
+}
+.phone-status{display:flex;justify-content:space-between;padding:8px 16px 4px;font:600 .72rem Consolas,monospace;color:#cfe0ea}
+.phone-body{flex:1;overflow:auto;padding:8px 12px}
+.phone-nav{display:flex;justify-content:space-around;padding:8px;border-top:1px solid #ffffff22}
+.phone-nav button{background:none;border:0;color:#cfe0ea;padding:4px 10px;font-size:.9rem}
+.phone-nav button:hover{background:#ffffff18}
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.app-ico{
+  background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px;font-size:.72rem;font-weight:600;
+}
+.app-ico span.ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.35rem;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.app-ico:hover{background:#ffffff14}
+.ph-list{display:grid;gap:6px}
+.ph-item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;border-radius:11px;background:#ffffff14}
+.ph-item small{color:#b9cad6;display:block}
+.ph-btn{background:#ffffff22;border:1px solid #ffffff33;color:#fff;font-size:.72rem;padding:4px 8px;border-radius:8px}
+.ph-btn:hover:not(:disabled){background:#ffffff38;border-color:#fff}
+.ph-btn.prim{background:#0e9f8f;border-color:#0e9f8f}
+.ph-input{width:100%;padding:7px 9px;border-radius:8px;border:1px solid #ffffff44;background:#0e1620;color:#fff;margin:3px 0 7px;font-size:.8rem;min-height:0}
+.ph-title{font-size:1rem;font-weight:700;margin:2px 0 8px}
+
+.tasklist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.tasklist li{position:relative;display:block;font-size:.86rem;padding:7px 10px 7px 30px;border-radius:9px;background:#f3f6f3;border:1px solid var(--line)}
+.tasklist li::before{content:"○";position:absolute;left:11px;top:7px;font-weight:800;color:var(--muted)}
+.tasklist li.ok{background:#e6f6ec;border-color:#9fd3b6}
+.tasklist li.ok::before{content:"✓";color:#2e8562}
+.studio .tasklist li{background:#182027;border-color:#374652;color:#d5e2e8}
+.studio .tasklist li.ok{background:#173a2c;border-color:#2e8562;color:#e6f6ec}
+
+@media(max-width:980px){.grid4,.grid5{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid4,.grid5{grid-template-columns:1fr}}
+@media print{.bk-pool,.order-pool{display:none}}
+
+/* ===== Bài 3 ===== */
+.code-flip{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.code-box{background:#0f1a20;color:#d6e6ec;border-radius:10px;padding:12px;font:500 .8rem/1.55 Consolas,monospace;min-height:150px;white-space:pre-wrap;word-break:break-all}
+.code-box.mc{color:#8fe3a8;letter-spacing:.04em}
+.code-box h5{margin:0 0 6px;font:700 .72rem 'Segoe UI',sans-serif;color:#f4c85d;letter-spacing:.06em;text-transform:uppercase}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.ladder button{flex-direction:column;align-items:flex-start;text-align:left;padding:12px;border-radius:12px;gap:4px;height:100%}
+.ladder button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.ladder button small{font-weight:500;opacity:.85}
+.rights{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.right{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:.8rem;background:#f3f5f3;color:var(--muted);transition:all .25s}
+.right b{display:block;font-size:1.3rem}
+.right.on{background:#e6f6ec;border-color:#2e8562;color:#145f42}
+.cmp-tog{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cmp-tog button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.cmp-cell{transition:background .2s}
+.cmp-cell.hl{background:#fff3c4}
+.devices{display:grid;grid-template-columns:1.4fr auto 1fr;gap:14px;align-items:center}
+.laptop{background:#2a3640;border-radius:12px 12px 4px 4px;padding:10px 10px 14px;position:relative}
+.laptop::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-10px;height:10px;background:#56646f;border-radius:0 0 12px 12px}
+.gdoc{background:#fff;color:#17323b;border-radius:6px;overflow:hidden;font-size:.78rem}
+.gdoc-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:#f1f3f4;border-bottom:1px solid #dadce0;gap:6px}
+.gdoc-bar b{color:#1a73e8}
+.gdoc textarea{border:0;border-radius:0;min-height:150px;font-size:.84rem;resize:none}
+.gdoc .sync{font-size:.7rem;color:#5f6368;white-space:nowrap}
+.gdoc .sync.off{color:#c5221f}
+.cloud{text-align:center;font-size:2.3rem;line-height:1}
+.cloud small{display:block;font-size:.72rem;color:#b7cbd4;margin-top:4px}
+.cloud.off{filter:grayscale(1);opacity:.5}
+.mini-phone{background:#121a20;border-radius:22px;padding:9px;border:2px solid #34434f}
+.mini-phone .gdoc textarea{min-height:190px;font-size:.78rem}
+@media(max-width:900px){.code-flip,.devices{grid-template-columns:1fr}.ladder{grid-template-columns:1fr}.rights{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Đến nội dung chính</a>
+<header class="topbar">
+  <div class="topinner">
+    <div class="brand"><span class="brandmark" aria-hidden="true">◈</span>TIN HỌC 11 · CHỦ ĐỀ 1</div>
+    <nav class="toplinks" aria-label="Chuyển bài trong Chủ đề 1"><a href="tin-hoc-11.html">Thư viện ↗</a><a href="Bai1_K11.html">Bài 1</a><a href="Bai2_K11.html">Bài 2</a><a href="Bai3_K11.html" aria-current="page">Bài 3</a><a href="Bai4_K11.html">Bài 4</a><a href="Bai5_K11.html">Bài 5</a></nav>
+    <div class="top-tools no-print">
+      <button type="button" data-print>In bài</button>
+      <button type="button" id="full-btn" aria-label="Toàn màn hình">⛶</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">Chủ đề 1 · Máy tính và xã hội tri thức</div>
+    <div class="course-name">Nguồn mở & phần mềm trực tuyến</div>
+    <nav class="sidenav" aria-label="Các phần trong bài"><a href="#batdau"><span class="navnum">00</span>Tổng quan</a><a href="#khoidong"><span class="navnum">01</span>Khởi động</a><a href="#tram1" data-station="chuyengiao"><span class="navnum">02</span>Ba cách chuyển giao</a><a href="#tram2" data-station="giayphep"><span class="navnum">03</span>Giấy phép GNU GPL</a><a href="#tram3" data-station="thaythe"><span class="navnum">04</span>Thương mại & nguồn mở</a><a href="#tram4" data-station="tructuyen"><span class="navnum">05</span>Phần mềm chạy trên Internet</a><a href="#kiemtra" data-station="quiz3"><span class="navnum">06</span>Luyện tập & Tự kiểm tra</a><a href="#vandung"><span class="navnum">07</span>Vận dụng</a></nav>
+    <div class="progressbox">
+      <strong class="xp"><span id="xp-count">0</span><small> / 100 XP</small></strong>
+      <div class="progress" id="progressbar" role="progressbar" aria-label="Tiến độ hoàn thành" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-fill" style="width:0%"></span>
+      </div>
+      <div class="hint" id="progress-caption">0/5 trạm hoàn thành</div>
+    </div>
+    <div class="hint side-note" id="storage-status">Tự lưu trên trình duyệt này.</div>
+    <button type="button" class="reset" id="reset-open">↺ Bắt đầu lại bài này</button>
+    <div class="hint side-note">Mỗi trạm cộng điểm một lần.<br>Em có thể thử lại thoải mái.</div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="batdau">
+      <div>
+        <div class="eyebrow">Chủ đề 1 · Bài 3 · Trang 15–20</div>
+        <h1>Mã nguồn được chia sẻ.<br>Phần mềm ở trên mây.</h1>
+        <p>Phân biệt phần mềm thương mại, phần mềm tự do và phần mềm nguồn mở; hiểu giấy phép GNU GPL; so sánh vai trò của phần mềm thương mại và nguồn mở; làm quen với phần mềm chạy trên Internet.</p>
+        <div class="actions">
+          <a class="btn btn-hero" href="#tram1">Bắt đầu khám phá ↗</a>
+          <a class="btn btn-ghost" href="#tram4">Thử soạn thảo trực tuyến</a>
+        </div>
+        <div class="hero-meta">
+          <span>5 trạm tích điểm</span>
+          <span>Mô phỏng trực tiếp trên trình duyệt</span>
+          <span>Dùng được ngoại tuyến</span>
+        </div>
+      </div>
+      <div class="hero-art"><svg viewBox="0 0 260 235" role="img" aria-label="Minh hoạ mã nguồn mở và đám mây">
+  <rect x="14" y="16" width="232" height="203" rx="18" fill="#1b3b45" stroke="#3c6e78" stroke-width="1.5"/>
+  <rect x="30" y="40" width="116" height="92" rx="8" fill="#0f1a20" stroke="#3c6e78"/>
+  <text x="40" y="62" fill="#f4c85d" font-family="Consolas,monospace" font-size="11">def chao():</text>
+  <text x="52" y="80" fill="#8fd18b" font-family="Consolas,monospace" font-size="11">print("Hi")</text>
+  <text x="40" y="100" fill="#9ad7cf" font-family="Consolas,monospace" font-size="11"># GPL v3</text>
+  <text x="40" y="120" fill="#cfe0ea" font-family="Consolas,monospace" font-size="11">&lt;/&gt; open</text>
+  <path d="M172 92 a22 22 0 0 1 42 -8 a18 18 0 0 1 14 32 h-58 a14 14 0 0 1 2 -24z" fill="#e5f1ee"/>
+  <path d="M150 86 h14" stroke="#f4c85d" stroke-width="3"/><path d="M160 80 l6 6 l-6 6" fill="none" stroke="#f4c85d" stroke-width="3"/>
+  <rect x="40" y="152" width="70" height="46" rx="6" fill="#2a3640"/><rect x="46" y="158" width="58" height="34" rx="3" fill="#fff"/>
+  <rect x="170" y="140" width="40" height="64" rx="8" fill="#121a20" stroke="#34434f" stroke-width="2"/><rect x="175" y="148" width="30" height="46" rx="3" fill="#fff"/>
+  <path d="M118 175 h44" stroke="#9ad7cf" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M196 120 v16" stroke="#9ad7cf" stroke-width="2" stroke-dasharray="4 4"/><path d="M84 132 v16" stroke="#9ad7cf" stroke-width="2" stroke-dasharray="4 4"/>
+</svg></div>
+    </section>
+
+    <div class="intro-strip"><div class="intro-item"><b>01</b><span>Trình bày một số khái niệm, so sánh phần mềm nguồn mở với phần mềm thương mại.</span></div><div class="intro-item"><b>02</b><span>Nêu được vai trò của phần mềm nguồn mở và phần mềm thương mại đối với sự phát triển của công nghệ thông tin.</span></div><div class="intro-item"><b>03</b><span>Làm quen với phần mềm chạy trên Internet.</span></div></div>
+    <noscript><div class="note">Hãy bật JavaScript để sử dụng các phòng thí nghiệm mô phỏng và câu hỏi tương tác.</div></noscript>
+
+<section class="section" id="khoidong">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Khởi động (SGK tr. 15)</div>
+      <h2>Mã nguồn và mã máy</h2>
+      <p>Với ngôn ngữ lập trình bậc cao, chương trình được viết gần với ngôn ngữ tự nhiên – gọi là <strong>mã nguồn</strong>. Để máy chạy được, chương trình được dịch thành dãy lệnh máy – gọi là <strong>mã máy</strong>.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="code-flip">
+      <div class="code-box" id="src-box"><h5>Mã nguồn (Python) – con người đọc được</h5>tuoi = int(input("Tuổi: "))
+if tuoi &gt;= 18:
+    print("Được bầu cử")
+else:
+    print("Chưa đủ tuổi")</div>
+      <button type="button" class="primary" id="compile-btn">Dịch ⟶</button>
+      <div class="code-box mc" id="mc-box"><h5>Mã máy – rất khó đọc, khó sửa</h5><span class="muted">Bấm “Dịch” để xem…</span></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">Mã máy rất khó đọc, hiểu nên việc chỉ chuyển giao mã máy còn giúp bảo vệ chống đánh cắp ý tưởng hay sửa đổi phần mềm. Phần mềm chuyển giao dưới dạng mã máy thường được gọi là <strong>phần mềm nguồn đóng</strong>. Vào những năm 1970, một số trường đại học ở Mỹ bắt đầu chia sẻ mã nguồn để cùng phát triển – dẫn tới sự ra đời của <strong>phần mềm nguồn mở</strong>.</p>
+    <label for="kd3-note">Theo em, lợi ích đối với cộng đồng trong việc chia sẻ mã nguồn là gì?</label>
+    <textarea id="kd3-note" data-draft placeholder="VD: nhiều người cùng phát hiện lỗi, học hỏi cách lập trình, cải tiến nhanh hơn…"></textarea>
+  </div>
+</section>
+
+<section class="section" id="tram1">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 1a · Hoạt động 1 · Trạm 01</div>
+      <h2>Ba cách chuyển giao phần mềm theo hướng “mở dần”</h2>
+      <p>Chọn từng bậc để xem người dùng có thêm những quyền gì, rồi phân loại các phần mềm quen thuộc.</p>
+    </div>
+    <span class="points">+20 XP</span>
+  </div>
+  <div class="card">
+    <div class="ladder" id="ladder">
+      <button type="button" data-lv="1" aria-pressed="true"><span class="tag coral">BẬC 1</span><strong>Phần mềm thương mại</strong><small>Bán phần mềm dưới dạng mã máy (commercial software).</small></button>
+      <button type="button" data-lv="2" aria-pressed="false"><span class="tag">BẬC 2</span><strong>Phần mềm tự do</strong><small>Cho dùng miễn phí, không cung cấp mã nguồn (free software).</small></button>
+      <button type="button" data-lv="3" aria-pressed="false"><span class="tag">BẬC 3</span><strong>Phần mềm nguồn mở</strong><small>Cung cấp cả mã nguồn để sửa, nâng cấp, phân phối lại (open-source).</small></button>
+    </div>
+    <div class="rights" id="rights">
+      <div class="right" data-r="1"><b>▶</b>Được sử dụng</div>
+      <div class="right" data-r="2"><b>₫0</b>Không phải trả tiền</div>
+      <div class="right" data-r="3"><b>&lt;/&gt;</b>Xem mã nguồn</div>
+      <div class="right" data-r="4"><b>✎</b>Sửa đổi, nâng cấp</div>
+      <div class="right" data-r="5"><b>⇄</b>Phân phối lại</div>
+    </div>
+    <div class="feedback" id="ladder-fb" role="status"></div>
+  </div>
+  <div class="grid3">
+    <div class="card mini"><span class="tag coral">THƯƠNG MẠI</span><h3>Để bán</h3><p>Hầu hết là nguồn đóng để bảo vệ ý tưởng, chống sửa đổi. VD: Microsoft Word, Photoshop.</p></div>
+    <div class="card mini"><span class="tag">TỰ DO</span><h3>Miễn phí, tự do dùng</h3><p>Không phải xin phép; có thể ở dạng mã máy hoặc mã nguồn. VD: Acrobat Reader (chỉ đọc, ghi chú, in PDF).</p></div>
+    <div class="card mini"><span class="tag">NGUỒN MỞ</span><h3>Có mã nguồn + giấy phép</h3><p>Thông thường là tự do và không được bảo hành. VD: Inkscape, GIMP, môi trường lập trình Python.</p></div>
+  </div>
+  <div class="card tint">
+    <h3>Phân loại phần mềm (Hình 3.1 và các ví dụ trong SGK)</h3>
+    <div id="bk-loai"></div>
+  </div>
+</section>
+
+<section class="section" id="tram2">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 1b · Hoạt động 2 · Trạm 02</div>
+      <h2>Giấy phép đối với phần mềm nguồn mở – GNU GPL</h2>
+      <p>Mỗi phần mềm đều có “giấy phép” (license) quy định điều kiện sử dụng. Đóng vai “thanh tra bản quyền”, hãy xét các tình huống dưới đây.</p>
+    </div>
+    <span class="points">+20 XP</span>
+  </div>
+  <div class="grid2">
+    <div class="card warm">
+      <span class="tag coral">HOẠT ĐỘNG 2 · MÂU THUẪN</span>
+      <p>Theo quy định về <strong>bản quyền</strong>, tác giả có quyền bảo vệ phần mềm chống bị sửa đổi; người đầu tư còn giữ quyền tạo bản sao, sửa đổi, nâng cấp, chuyển giao. Trong khi đó, phần mềm nguồn mở lại cho mọi người <strong>sửa đổi và phân phối lại</strong>.</p>
+      <p>→ Vì vậy cần có <strong>giấy phép</strong> cho phần mềm nguồn mở: cung cấp cho người dùng các quyền vốn bị cấm bởi quy định bản quyền; đồng thời quy định tác giả có được miễn trừ bảo hành không, người sửa đổi có phải ghi tên tác giả trước, có phải công khai mã nguồn bản sửa không.</p>
+    </div>
+    <div class="card">
+      <span class="tag">GNU GPL 3.0 (2007)</span>
+      <h3 style="margin-top:8px">Hai nội dung đáng chú ý</h3>
+      <ol class="qa-list">
+        <li><strong>Được sao chép và phân phối</strong>; có quyền yêu cầu trả phí cho việc chuyển giao nhưng phải thông báo rõ bản quyền gốc và miễn trừ trách nhiệm bảo hành.</li>
+        <li><strong>Được sửa đổi và phân phối bản sửa đổi</strong> với điều kiện: công bố mã nguồn phần sửa đổi, nêu rõ đó là bản đã thay đổi, chỉ rõ thành phần thay đổi; và áp dụng GPL cho phần thay đổi đó.</li>
+      </ol>
+      <p class="small muted">Phần mềm có nguồn gốc từ việc sửa đổi một phần mềm nguồn mở theo GPL cũng phải là phần mềm nguồn mở theo GPL.</p>
+    </div>
+  </div>
+  <div id="gpl-quiz"></div>
+</section>
+
+<section class="section" id="tram3">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 2 · Hoạt động 3 · Trạm 03</div>
+      <h2>Vai trò của phần mềm thương mại và phần mềm nguồn mở</h2>
+      <p>Hầu như lĩnh vực nào của tin học cũng có phần mềm nguồn mở thay thế được phần mềm nguồn đóng (Bảng 3.1). Ghép mỗi phần mềm thương mại với phần mềm nguồn mở cùng chức năng.</p>
+    </div>
+    <span class="points">+20 XP</span>
+  </div>
+  <div class="card tint">
+    <h3>Bảng 3.1 – Tìm phần mềm nguồn mở thay thế</h3>
+    <div id="match31"></div>
+  </div>
+  <div class="card">
+    <h3>Bảng 3.2 – So sánh phần mềm thương mại nguồn đóng và phần mềm nguồn mở</h3>
+    <div class="cmp-tog" id="cmp-tog"><button type="button" data-f="0" aria-pressed="false">Chi phí</button><button type="button" data-f="1" aria-pressed="false">Hỗ trợ kĩ thuật</button><button type="button" data-f="2" aria-pressed="false">Tính minh bạch</button><button type="button" data-f="3" aria-pressed="false">Sự phụ thuộc</button></div>
+    <div class="tablewrap"><table id="cmp-table">
+      <thead><tr><th>Yếu tố</th><th>Thương mại nguồn đóng</th><th>Nguồn mở</th></tr></thead>
+      <tbody>
+        <tr><td>Chi phí</td><td class="cmp-cell">Mất chi phí mua phần mềm và phí chuyển giao</td><td class="cmp-cell">Chỉ mất phí chuyển giao nếu có</td></tr>
+        <tr><td>Hỗ trợ kĩ thuật</td><td class="cmp-cell">Có</td><td class="cmp-cell">Không, nhưng có thể được hỗ trợ từ cộng đồng</td></tr>
+        <tr><td>Tính minh bạch</td><td class="cmp-cell">Khó kiểm soát những gì được cài cắm bên trong</td><td class="cmp-cell">Có thể kiểm soát được mã nguồn</td></tr>
+        <tr><td>Sự phụ thuộc của người dùng</td><td class="cmp-cell">Bị phụ thuộc vào nhà cung cấp về giải pháp và hỗ trợ kĩ thuật</td><td class="cmp-cell">Được cộng đồng phát triển theo chuẩn chung, không phụ thuộc vào riêng ai</td></tr>
+      </tbody>
+    </table></div>
+    <div class="feedback" id="cmp-fb" role="status"></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Phần mềm thương mại có hai loại</h3>
+      <div id="bk-goi"></div>
+    </div>
+    <div class="card warm">
+      <span class="tag coral">NGUỒN MỞ CÓ THAY THẾ HOÀN TOÀN ĐƯỢC KHÔNG?</span>
+      <p><strong>Không.</strong> Mỗi phần mềm nguồn mở đáp ứng nhu cầu <em>chung</em> của nhiều người, còn những nhu cầu <em>riêng</em> – phong phú hơn rất nhiều – thì chỉ phần mềm “đặt hàng” mới đáp ứng được. Hơn nữa, chính phần mềm thương mại đem lại nguồn tài chính chủ yếu để duy trì các tổ chức làm phần mềm.</p>
+      <p class="small muted">Lưu ý: phần mềm thương mại thường gắn với giải pháp riêng của nhà cung cấp nên người dùng dễ bị lệ thuộc cả về giải pháp lẫn hỗ trợ kĩ thuật.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tram4">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Phần 3 · Hoạt động 4 · Trạm 04</div>
+      <h2>Phần mềm chạy trên Internet</h2>
+      <p>Phần mềm cho phép sử dụng qua Internet mà <strong>không cần cài đặt</strong> vào máy. Thử soạn văn bản “kiểu Google Docs” trên máy tính ở trường rồi mở tiếp trên điện thoại ở nhà.</p>
+    </div>
+    <span class="points">+20 XP</span>
+  </div>
+  <div class="studio">
+    <div class="studio-bar"><span class="studio-dots"><i></i><i></i><i></i><strong style="margin-left:8px;color:#fff">Soạn thảo trực tuyến · Mô phỏng Hình 3.2</strong></span>
+      <label style="display:flex;gap:6px;align-items:center;margin:0;color:#e7eff2;font-weight:600"><input type="checkbox" id="net-toggle" checked> Có kết nối Internet</label></div>
+    <div class="studio-body" style="grid-template-columns:1fr">
+      <div class="devices">
+        <div><div class="laptop"><div class="gdoc">
+          <div class="gdoc-bar"><span>📄 <b>Docs</b> · Bài thu hoạch</span><span class="sync" id="sync-a">Đã lưu vào Drive</span></div>
+          <textarea id="doc-a" aria-label="Văn bản trên máy tính ở trường"></textarea>
+        </div></div><p class="small" style="color:#b7cbd4;text-align:center;margin-top:16px">💻 Máy tính ở trường (trình duyệt web)</p></div>
+        <div class="cloud" id="cloud">☁<small>Không gian lưu trữ<br>đám mây</small></div>
+        <div><div class="mini-phone"><div class="gdoc">
+          <div class="gdoc-bar"><span>📄 <b>Docs</b></span><span class="sync" id="sync-b">Đã đồng bộ</span></div>
+          <textarea id="doc-b" aria-label="Văn bản trên điện thoại ở nhà"></textarea>
+        </div></div><p class="small" style="color:#b7cbd4;text-align:center">📱 Điện thoại ở nhà</p></div>
+      </div>
+      <div class="studio-panel">
+        <h4>Nhiệm vụ</h4>
+        <ul class="tasklist" id="cloud-tasks">
+          <li data-t="typeA">Gõ vài câu vào văn bản trên máy tính ở trường</li>
+          <li data-t="seeB">Quan sát: văn bản tự động lưu và hiện ra trên điện thoại</li>
+          <li data-t="typeB">Sửa tiếp văn bản trên điện thoại</li>
+          <li data-t="off">Bỏ chọn “Có kết nối Internet” rồi gõ thử – chuyện gì xảy ra?</li>
+          <li data-t="on">Bật lại Internet để đồng bộ phần chưa lưu</li>
+        </ul>
+        <div class="feedback" id="cloud-fb" role="status"></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">LỢI ÍCH</span>
+      <p>Sử dụng được <strong>ở bất cứ đâu, bất cứ khi nào, trên bất cứ máy tính nào</strong> miễn là có kết nối Internet; chi phí rẻ hoặc không mất phí. Ví dụ: mạng xã hội, thư điện tử, mua sắm trực tuyến; Google Docs, Google Sheets, Google Slides có thể thay thế Word, Excel, PowerPoint.</p>
+      <p class="small muted">Lưu ý: cần có tài khoản Google và truy cập docs.google.com, sheets.google.com, slides.google.com.</p>
+    </div>
+    <div class="card tint">
+      <h3>Phần mềm nào chạy trên Internet?</h3>
+      <div id="bk-online"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kiemtra">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Củng cố · Trạm 05</div>
+      <h2>Luyện tập SGK (tr. 20) &amp; Tự kiểm tra</h2>
+      <p>Trả lời đúng toàn bộ câu hỏi để hoàn thành bài học.</p>
+    </div>
+    <span class="points">+20 XP</span>
+  </div>
+  <div class="grid2">
+    <div class="card tint">
+      <label for="lt3-1">Luyện tập 1. “Phần mềm nguồn mở càng phát triển thì thị trường phần mềm thương mại càng suy giảm” – đúng không? Tại sao?</label>
+      <textarea id="lt3-1" data-draft></textarea>
+      <details class="guide"><summary>Gợi ý</summary><div class="guide-body">Không hẳn. Nguồn mở chỉ đáp ứng nhu cầu chung; nhu cầu riêng cần phần mềm “đặt hàng”; nhiều doanh nghiệp còn kinh doanh dịch vụ, hỗ trợ kĩ thuật dựa trên nguồn mở. Hai loại phần mềm cùng tồn tại, bổ sung cho nhau.</div></details>
+    </div>
+    <div class="card tint">
+      <label for="lt3-2">Luyện tập 2. Phần mềm ở các trạm ATM có phải là phần mềm trực tuyến không?</label>
+      <textarea id="lt3-2" data-draft></textarea>
+      <details class="guide"><summary>Gợi ý</summary><div class="guide-body">Không. Phần mềm ATM được cài đặt sẵn trên máy ATM và kết nối với hệ thống của ngân hàng qua mạng riêng. Người dùng không thể truy cập phần mềm đó từ bất cứ máy tính nào qua trình duyệt như phần mềm chạy trên Internet.</div></details>
+    </div>
+  </div>
+  <div id="quiz3-box"></div>
+</section>
+
+<section class="section" id="vandung">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Vận dụng (SGK tr. 20)</div>
+      <h2>Đồ hoạ nguồn mở và chương trình Python</h2>
+      <p>1. Tìm tên một số phần mềm đồ hoạ nguồn mở và thương mại. 2. Chương trình Python đều ở dạng mã nguồn – liệu mọi phần mềm viết bằng Python đều là phần mềm nguồn mở?</p>
+    </div>
+  </div>
+  <div class="card">
+    <label for="vd3-note">Ghi chép bài Vận dụng của em</label>
+    <textarea id="vd3-note" data-draft placeholder="1. Đồ hoạ nguồn mở: … | Đồ hoạ thương mại: …&#10;2. Ý kiến của em về phần mềm viết bằng Python:"></textarea>
+    <details class="guide"><summary>Gợi ý</summary><div class="guide-body">Nguồn mở: GIMP, Inkscape, Krita, Blender, Scribus. Thương mại: Adobe Photoshop, Illustrator, CorelDRAW, Autodesk 3ds Max. Về Python: <strong>không</strong> – “có mã nguồn” chưa đủ để là nguồn mở. Phần mềm nguồn mở phải đi kèm <strong>giấy phép</strong> cho phép người dùng sử dụng, sửa đổi, phân phối lại. Một phần mềm viết bằng Python vẫn có thể là phần mềm thương mại có bản quyền.</div></details>
+    <div class="actions"><button type="button" class="primary" data-report>↓ Tải kết quả &amp; ghi chú</button><button type="button" data-print>In bài học</button></div>
+  </div>
+</section>
+
+    <div class="cert" id="certificate" hidden>
+      <div class="eyebrow">Hoàn thành bài học</div>
+      <h2>Chúc mừng! Em đã chinh phục đủ 5 trạm · 100 XP</h2>
+      <p>Em có thể tải tệp kết quả để lưu lại quá trình học hoặc chuyển sang bài tiếp theo trong Chủ đề 1.</p>
+      <div class="actions" style="justify-content:center">
+        <button type="button" class="primary" data-report>↓ Tải kết quả học tập</button>
+        <a class="btn primary" href="Bai4_K11.html">Sang Bài 4 →</a>
+      </div>
+    </div>
+
+    <div class="actions no-print" style="justify-content:space-between;margin-top:24px">
+      <a class="btn" href="Bai2_K11.html">← Bài 2</a>
+      <a class="btn primary" href="Bai4_K11.html">Sang Bài 4 →</a>
+    </div>
+
+    <footer class="footer">
+      <span>GV Tăng Ngọc Phụng · Trường THPT Nguyễn Khuyến</span>
+      <span>Tin học 11 (Kết nối tri thức) · Chủ đề 1 · Bài 3 (tr. 15–20)</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title" style="margin-top:0">Bắt đầu lại bài học?</h2>
+  <p>Điểm, câu trả lời và ghi chú của bài này trên trình duyệt sẽ được xoá để em làm lại từ đầu.</p>
+  <button type="button" data-report>↓ Tải kết quả trước khi xoá</button>
+  <div class="actions">
+    <button type="button" id="reset-cancel">Giữ lại</button>
+    <button type="button" class="primary" id="reset-confirm">Bắt đầu lại</button>
+  </div>
+</dialog>
+
+<script>
+const CONFIG = {"key": "bai03-k11", "title": "Bài 3: Phần mềm nguồn mở và phần mềm chạy trên Internet", "short": "Nguồn mở & phần mềm trực tuyến", "label": "Chủ đề 1 · Bài 3 · Trang 15–20", "pages": "Bài 3 (tr. 15–20)", "stations": ["chuyengiao", "giayphep", "thaythe", "tructuyen", "quiz3"], "activities": [
+ {"type":"quiz","target":"gpl-quiz","station":"giayphep","label":"Trạm 02 · Giấy phép GNU GPL","rows":[
+  {"id":"g1","q":"Bạn Minh sao chép bộ cài GIMP (giấy phép GPL) cho cả lớp cài vào máy ở nhà.","o":["Được phép","Không được phép"],"a":0,"why":"GPL cho phép sao chép và phân phối phần mềm."},
+  {"id":"g2","q":"Một cửa hàng bán đĩa cài Inkscape có thu phí, kèm thông báo rõ bản quyền gốc và miễn trừ trách nhiệm bảo hành.","o":["Được phép","Không được phép"],"a":0,"why":"GPL cho phép yêu cầu trả phí cho việc chuyển giao, miễn là thông báo rõ bản quyền gốc và miễn trừ bảo hành."},
+  {"id":"g3","q":"Công ty X sửa đổi một phần mềm GPL, rồi bán bản sửa đổi dưới dạng mã máy và giữ kín mã nguồn phần đã sửa.","o":["Được phép","Không được phép"],"a":1,"why":"Bản sửa đổi phải công bố mã nguồn phần sửa đổi và áp dụng GPL cho phần thay đổi."},
+  {"id":"g4","q":"Nhóm bạn Hà nâng cấp một phần mềm GPL, công bố mã nguồn, ghi rõ đây là bản đã thay đổi và các thành phần được thay đổi, phát hành theo GPL.","o":["Được phép","Không được phép"],"a":0,"why":"Đây đúng là điều kiện GPL đặt ra để được phân phối bản sửa đổi."},
+  {"id":"g5","q":"Khi phát hành bản sửa đổi, An xoá hết tên các tác giả trước đó và chỉ ghi tên mình.","o":["Được phép","Không được phép"],"a":1,"why":"GPL bảo đảm quyền đứng tên của các tác giả tham gia phát triển; phải thông báo rõ bản quyền gốc."},
+  {"id":"g6","q":"Trường mua 1 giấy phép Microsoft Word (cho 1 máy) rồi cài lên cả 30 máy phòng tin học.","o":["Được phép","Không được phép"],"a":1,"why":"Phần mềm thương mại chỉ được phép cài trên số lượng máy tính nhất định theo giấy phép đã trả tiền."}
+ ]},
+ {"type":"matching","target":"match31","station":"thaythe","label":"Trạm 03 · Thương mại & nguồn mở",
+  "options":["Writer (OpenOffice/LibreOffice)","Calc (OpenOffice/LibreOffice)","Impress (OpenOffice/LibreOffice)","LINUX và các phiên bản (Ubuntu, Red Hat…)","Android","MySQL, PostgreSQL","GIMP"],
+  "rows":[
+   {"id":"t1","t":"Microsoft Word (soạn thảo văn bản)","a":0,"h":"Word ↔ Writer."},
+   {"id":"t2","t":"Microsoft Excel (bảng tính)","a":1,"h":"Excel ↔ Calc."},
+   {"id":"t3","t":"Microsoft PowerPoint (trình chiếu)","a":2,"h":"PowerPoint ↔ Impress."},
+   {"id":"t4","t":"Windows (hệ điều hành máy tính)","a":3,"h":"Windows ↔ LINUX."},
+   {"id":"t5","t":"iOS (iPhone, iPad)","a":4,"h":"iOS ↔ Android."},
+   {"id":"t6","t":"Oracle, SQL Server (hệ quản trị cơ sở dữ liệu)","a":5,"h":"Oracle, SQL Server ↔ MySQL, PostgreSQL."},
+   {"id":"t7","t":"Photoshop (xử lí ảnh)","a":6,"h":"Photoshop ↔ GIMP."}
+  ]},
+ {"type":"quiz","target":"quiz3-box","station":"quiz3","label":"Trạm 05 · Tự kiểm tra Bài 3","rows":[
+  {"id":"q3_1","q":"Phần mềm nguồn đóng là phần mềm:","o":["Chuyển giao dưới dạng mã máy, không cung cấp mã nguồn","Luôn luôn miễn phí","Chỉ chạy được trên Internet"],"a":0,"why":"Phần mềm chuyển giao dưới dạng mã máy thường được gọi là phần mềm nguồn đóng."},
+  {"id":"q3_2","q":"Acrobat Reader (chỉ đọc, ghi chú và in PDF; tải miễn phí ở dạng mã máy) thuộc loại nào theo SGK?","o":["Phần mềm thương mại","Phần mềm tự do","Phần mềm nguồn mở"],"a":1,"why":"Hình 3.1: Acrobat Reader là phần mềm tự do ở dạng mã máy; muốn có thêm tính năng phải mua bản thương mại Acrobat Pro DC."},
+  {"id":"q3_3","q":"Ý nghĩa của yêu cầu “người sửa đổi phải công bố rõ phần nào đã sửa, sửa thế nào so với bản gốc” là:","o":["Để người sửa đổi được độc quyền","Bảo đảm quyền đứng tên của các tác giả, minh bạch các thay đổi và giúp phần mềm phát triển bền vững","Để phần mềm không bao giờ có lỗi"],"a":1,"why":"Công bố rõ thay đổi giúp ghi nhận đúng công sức của từng tác giả, người dùng biết rõ phiên bản và cộng đồng tiếp tục phát triển."},
+  {"id":"q3_4","q":"Phần mềm “đặt hàng” khác phần mềm “đóng gói” ở điểm nào?","o":["Được thiết kế theo yêu cầu của từng khách hàng và được bảo hành theo hợp đồng","Luôn miễn phí và có mã nguồn","Chỉ chạy trên điện thoại"],"a":0,"why":"Phần mềm đặt hàng (“may đo”) thiết kế chính xác theo yêu cầu riêng và được bảo hành theo hợp đồng; phần mềm đóng gói thiết kế theo yêu cầu chung của nhiều người."},
+  {"id":"q3_5","q":"Ưu điểm của phần mềm nguồn mở là:","o":["Luôn có hỗ trợ kĩ thuật chính thức","Chi phí thấp, minh bạch, không bị phụ thuộc nhiều vào nhà cung cấp","Đáp ứng mọi nhu cầu riêng của từng doanh nghiệp"],"a":1,"why":"Theo phần ghi nhớ SGK: ưu điểm của nguồn mở là chi phí thấp, minh bạch, không bị phụ thuộc nhiều vào nhà cung cấp."},
+  {"id":"q3_6","q":"Điều kiện tối thiểu để dùng phần mềm chạy trên Internet như Google Docs là:","o":["Cài đặt bộ Microsoft Office","Có kết nối Internet (và tài khoản của dịch vụ)","Máy tính có cấu hình rất mạnh"],"a":1,"why":"Phần mềm chạy trên Internet dùng được ở bất cứ đâu, trên bất cứ máy nào miễn là có kết nối Internet; Google Docs cần tài khoản Google."},
+  {"id":"q3_7","q":"Phần mềm sửa đổi từ một phần mềm nguồn mở theo GPL thì:","o":["Có thể đóng mã nguồn để bán","Cũng phải là phần mềm nguồn mở theo GPL","Không được phép phát hành"],"a":1,"why":"GPL buộc phần phát triển dựa trên phần mềm nguồn mở theo GPL cũng phải mở theo GPL – đảm bảo sự phát triển bền vững của nguồn mở."}
+ ]}
+]};
+
+'use strict';
+const $ = id => document.getElementById(id);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORAGE = 'tin11-' + CONFIG.key + '-v1';
+let data = {awards:[], answers:{}, drafts:{}, checks:{}}, storageOK = true;
+try {
+  const s = JSON.parse(localStorage.getItem(STORAGE) || 'null');
+  if (s && typeof s === 'object' && !Array.isArray(s)) {
+    for (const k of ['answers','drafts','checks']) {
+      if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k])) data[k] = s[k];
+    }
+    if (Array.isArray(s.awards)) {
+      data.awards = [...new Set(s.awards.filter(x => CONFIG.stations.includes(x)))];
+    }
+  }
+} catch(e) { storageOK = false; }
+
+function save() {
+  try { localStorage.setItem(STORAGE, JSON.stringify(data)); storageOK = true; }
+  catch(e) { storageOK = false; }
+  const st = $('storage-status');
+  if (st) st.textContent = storageOK ? 'Tự lưu trên trình duyệt này.' : 'Không lưu được: hãy tải kết quả trước khi đóng.';
+}
+let toastTimer;
+function toast(t) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = t; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
+}
+function feedback(id, text, ok = null) {
+  const el = $(id); if (!el) return;
+  el.textContent = text;
+  el.className = 'feedback' + (ok === true ? ' good' : ok === false ? ' bad' : '');
+}
+function updateProgress() {
+  const total = CONFIG.stations.length;
+  const n = data.awards.length;
+  const xp = Math.round((n / total) * 100);
+  if ($('xp-count')) $('xp-count').textContent = xp;
+  if ($('progress-fill')) $('progress-fill').style.width = xp + '%';
+  if ($('progressbar')) $('progressbar').setAttribute('aria-valuenow', xp);
+  if ($('progress-caption')) $('progress-caption').textContent = n + '/' + total + ' trạm hoàn thành';
+  $$('[data-station]').forEach(e => e.classList.toggle('done', data.awards.includes(e.dataset.station)));
+  if ($('certificate')) $('certificate').hidden = n !== total;
+}
+function award(station, label) {
+  if (!CONFIG.stations.includes(station) || data.awards.includes(station)) return;
+  data.awards.push(station);
+  save();
+  updateProgress();
+  toast('+' + Math.round(100 / CONFIG.stations.length) + ' XP · Hoàn thành ' + (label || 'một trạm') + '!');
+}
+function downloadFile(name, content, type = 'text/plain;charset=utf-8') {
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', content], {type}));
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function exportReport() {
+  const lines = [
+    CONFIG.title,
+    'Thời gian xuất: ' + new Date().toLocaleString('vi-VN'),
+    'Điểm tích luỹ: ' + Math.round((data.awards.length / CONFIG.stations.length) * 100) + '/100 XP',
+    'Các trạm hoàn thành: ' + (data.awards.join(', ') || '(chưa có)'),
+    ''
+  ];
+  $$('textarea[data-draft], input[data-draft]').forEach(el => {
+    const lbl = document.querySelector('label[for="' + el.id + '"]')?.textContent || el.id;
+    lines.push('--- ' + lbl + ' ---', el.value || '(chưa nhập)', '');
+  });
+  if (typeof window.EXTRA_REPORT === 'function') {
+    lines.push(window.EXTRA_REPORT());
+  }
+  lines.push('--- CHI TIẾT BÀI LÀM (JSON) ---', JSON.stringify(data, null, 2));
+  downloadFile(CONFIG.key + '-ket-qua.txt', lines.join('\n'));
+}
+
+function mountQuestions(target, list, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = list.map((q, i) =>
+    '<fieldset class="question"><legend>' + esc((i + 1) + '. ' + q.q) + '</legend>' +
+    '<div class="options">' +
+    q.o.map((o, j) =>
+      '<button type="button" aria-pressed="false" data-q="' + q.id + '" data-choice="' + j + '">' +
+      '<span class="letter">' + String.fromCharCode(65 + j) + '</span><span>' + esc(o) + '</span></button>'
+    ).join('') +
+    '</div><div id="f-' + q.id + '" class="feedback" role="status"></div></fieldset>'
+  ).join('');
+
+  function paint(q) {
+    const a = data.answers[q.id];
+    if (!Number.isInteger(a) || a < 0 || a >= q.o.length) return;
+    root.querySelectorAll('[data-q="' + q.id + '"]').forEach(b => {
+      const chosen = Number(b.dataset.choice) === a;
+      b.classList.toggle('good', chosen && a === q.a);
+      b.classList.toggle('bad', chosen && a !== q.a);
+      b.setAttribute('aria-pressed', String(chosen));
+    });
+    feedback('f-' + q.id, (a === q.a ? 'Chính xác! ' : 'Chưa đúng, em thử chọn lại nhé. ') + q.why, a === q.a);
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const q = list.find(x => x.id === b.dataset.q); if (!q) return;
+    data.answers[q.id] = Number(b.dataset.choice);
+    paint(q); save();
+    if (station && list.every(x => data.answers[x.id] === x.a)) award(station, label);
+  });
+  list.forEach(paint);
+}
+
+function mountMatching(target, rows, opts, station, label) {
+  const root = $(target); if (!root) return;
+  root.innerHTML = rows.map((r, i) =>
+    '<div class="pair-row"><label for="m-' + r.id + '">' + esc((i + 1) + '. ' + r.t) + '</label>' +
+    '<select id="m-' + r.id + '"><option value="">Chọn đáp án…</option>' +
+    opts.map((o, j) => '<option value="' + j + '">' + esc(o) + '</option>').join('') +
+    '</select></div>'
+  ).join('') +
+  '<div class="actions"><button type="button" class="primary" id="check-' + target + '">Kiểm tra ghép nối</button></div>' +
+  '<div class="feedback" id="fb-' + target + '" role="status"></div>';
+
+  rows.forEach(r => {
+    const el = $('m-' + r.id);
+    el.value = String(data.drafts[el.id] ?? '');
+    el.addEventListener('change', () => {
+      data.drafts[el.id] = el.value;
+      el.classList.remove('good', 'bad');
+      feedback('fb-' + target, '');
+      save();
+    });
+  });
+  $('check-' + target).addEventListener('click', () => {
+    let n = 0; const hints = [];
+    rows.forEach(r => {
+      const el = $('m-' + r.id);
+      const ok = el.value === String(r.a);
+      el.classList.toggle('good', ok);
+      el.classList.toggle('bad', !ok);
+      if (ok) n++; else hints.push(r.h);
+    });
+    const ok = n === rows.length;
+    feedback('fb-' + target, n + '/' + rows.length + ' câu đúng. ' + (ok ? 'Em đã ghép chính xác toàn bộ!' : hints.slice(0, 3).join(' ')), ok);
+    if (ok && station) award(station, label);
+  });
+}
+
+(CONFIG.activities || []).forEach(a => {
+  if (a.type === 'matching') mountMatching(a.target, a.rows, a.options, a.station, a.label);
+  else mountQuestions(a.target, a.rows, a.station, a.label);
+});
+
+$$('[data-draft]').forEach(el => {
+  el.value = typeof data.drafts[el.id] === 'string' ? data.drafts[el.id] : '';
+  el.addEventListener('input', () => { data.drafts[el.id] = el.value; save(); });
+});
+$$('[data-check]').forEach(el => {
+  const k = el.dataset.check;
+  el.checked = data.checks[k] === true;
+  el.addEventListener('change', () => { data.checks[k] = el.checked; save(); });
+});
+$$('[data-report]').forEach(el => el.addEventListener('click', exportReport));
+$$('[data-print]').forEach(el => el.addEventListener('click', () => window.print()));
+
+if ($('full-btn')) {
+  $('full-btn').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+}
+if ($('reset-open')) {
+  $('reset-open').addEventListener('click', () => $('reset-dialog').showModal());
+  $('reset-cancel').addEventListener('click', () => $('reset-dialog').close());
+  $('reset-confirm').addEventListener('click', () => {
+    try { localStorage.removeItem(STORAGE); } catch(e) {}
+    location.reload();
+  });
+}
+if ('IntersectionObserver' in window) {
+  const ob = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        $$('.sidenav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    }
+  }, {rootMargin: '-12% 0px -65% 0px'});
+  $$('main > section[id]').forEach(s => ob.observe(s));
+}
+updateProgress();
+save();
+
+// ===== Widget dùng chung Chủ đề 1 =====
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function shakeEl(el) { if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+// Xếp thứ tự: items đưa vào theo đúng thứ tự; hiển thị xáo trộn, HS bấm lần lượt.
+function mountOrder(target, items, station, label, fbId) {
+  const root = $(target); if (!root) return;
+  let step = 0;
+  const pool = shuffle(items.map((it, i) => ({...it, i})));
+  root.innerHTML =
+    '<div class="order-pool">' + pool.map(it => '<button type="button" data-oi="' + it.i + '">' + esc(it.t) + '</button>').join('') + '</div>' +
+    '<ol class="order-track" aria-live="polite"></ol>' +
+    '<div class="actions"><button type="button" class="small-btn" data-oreset>↺ Xếp lại</button></div>';
+  const track = root.querySelector('.order-track');
+  function done() {
+    feedback(fbId, 'Tuyệt vời! Em đã sắp xếp đúng toàn bộ trình tự.', true);
+    if (station) award(station, label);
+  }
+  root.addEventListener('click', e => {
+    if (e.target.closest('[data-oreset]')) { mountOrder(target, items, station, label, fbId); feedback(fbId, ''); return; }
+    const b = e.target.closest('[data-oi]'); if (!b || b.classList.contains('used')) return;
+    const i = Number(b.dataset.oi);
+    if (i === step) {
+      b.classList.add('used');
+      const it = items[i];
+      track.insertAdjacentHTML('beforeend', '<li>' + (it.k ? '<b>' + esc(it.k) + '</b>' : '') + '<span>' + esc(it.full || it.t) + '</span></li>');
+      step++;
+      if (step === items.length) done();
+      else feedback(fbId, 'Đúng rồi! Chọn mốc tiếp theo.', true);
+    } else {
+      shakeEl(b);
+      feedback(fbId, 'Chưa đúng thứ tự. ' + (items[i].hint || 'Hãy nghĩ xem sự kiện nào xảy ra sớm hơn.'), false);
+    }
+  });
+}
+
+// Phân loại vào nhóm: chạm thẻ rồi chạm nhóm.
+function mountBuckets(target, cfg) {
+  const root = $(target); if (!root) return;
+  const key = 'bk-' + target;
+  const place = (data.drafts[key] && typeof data.drafts[key] === 'object') ? data.drafts[key] : {};
+  let picked = null;
+  const cols = cfg.cols || cfg.buckets.length;
+  function render() {
+    const free = cfg.items.filter(it => !(it.id in place));
+    root.innerHTML =
+      '<p class="hint" style="margin:0 0 6px">Chạm vào một thẻ, sau đó chạm vào nhóm phù hợp. Chạm thẻ đã xếp để đưa về lại.</p>' +
+      '<div class="bk-pool">' + (free.length ? free.map(it =>
+        '<button type="button" class="bk-chip" data-bk="' + it.id + '" aria-pressed="' + (picked === it.id) + '">' + esc(it.t) + '</button>').join('')
+        : '<span class="hint">Đã xếp hết thẻ – bấm “Kiểm tra”.</span>') + '</div>' +
+      '<div class="bk-buckets" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' +
+      cfg.buckets.map((b, bi) =>
+        '<div class="bk-bucket' + (picked ? ' ready' : '') + '" role="button" tabindex="0" data-bucket="' + bi + '"><h4>' + esc(b) + '</h4><div class="bk-items">' +
+        cfg.items.filter(it => place[it.id] === bi).map(it => '<button type="button" class="bk-chip" data-back="' + it.id + '">' + esc(it.t) + '</button>').join('') +
+        '</div></div>').join('') + '</div>' +
+      '<div class="actions"><button type="button" class="primary" data-bkcheck>Kiểm tra</button><button type="button" data-bkreset>Làm lại</button></div>' +
+      '<div class="feedback" id="fb-' + target + '" role="status"></div>';
+  }
+  function persist() { data.drafts[key] = place; save(); }
+  root.addEventListener('click', e => {
+    const chip = e.target.closest('[data-bk]');
+    if (chip) { picked = picked === chip.dataset.bk ? null : chip.dataset.bk; render(); return; }
+    const back = e.target.closest('[data-back]');
+    if (back) { delete place[back.dataset.back]; persist(); render(); return; }
+    if (e.target.closest('[data-bkreset]')) { for (const k in place) delete place[k]; picked = null; persist(); render(); return; }
+    if (e.target.closest('[data-bkcheck]')) {
+      let n = 0; const hints = [];
+      cfg.items.forEach(it => {
+        const el = root.querySelector('[data-back="' + it.id + '"]');
+        const ok = place[it.id] === it.a;
+        if (el) el.classList.add(ok ? 'good' : 'bad');
+        if (ok) n++; else if (it.id in place && it.h) hints.push(it.h);
+      });
+      const missing = cfg.items.length - Object.keys(place).length;
+      const ok = n === cfg.items.length;
+      feedback('fb-' + target, n + '/' + cfg.items.length + ' thẻ đúng nhóm. ' +
+        (ok ? (cfg.win || 'Xuất sắc!') : (missing ? 'Còn ' + missing + ' thẻ chưa xếp. ' : '') + hints.slice(0, 2).join(' ')), ok);
+      if (ok && cfg.station) award(cfg.station, cfg.label);
+      return;
+    }
+    const bk = e.target.closest('[data-bucket]');
+    if (bk && picked) { place[picked] = Number(bk.dataset.bucket); picked = null; persist(); render(); }
+  });
+  root.addEventListener('keydown', e => {
+    const bk = e.target.closest('[data-bucket]');
+    if (bk && (e.key === 'Enter' || e.key === ' ') && picked) { e.preventDefault(); bk.click(); }
+  });
+  render();
+}
+
+// Điểm nóng: các phần tử [data-hot] trong root; khám phá đủ thì cộng điểm.
+function mountHotspots(rootId, info, panelId, station, label, need, onAll) {
+  const root = $(rootId); if (!root) return;
+  const key = 'hot-' + rootId;
+  const seen = new Set(Array.isArray(data.drafts[key]) ? data.drafts[key] : []);
+  const total = need || Object.keys(info).length;
+  function show(k) {
+    const it = info[k]; if (!it) return;
+    seen.add(k); data.drafts[key] = [...seen]; save();
+    root.querySelectorAll('[data-hot]').forEach(h => {
+      h.classList.toggle('seen', seen.has(h.dataset.hot));
+      h.setAttribute('aria-pressed', String(h.dataset.hot === k));
+    });
+    $(panelId).innerHTML = '<span class="seen-badge">Đã khám phá ' + Math.min(seen.size, total) + '/' + total + '</span>' +
+      '<h4 style="margin-top:10px">' + esc(it.t) + '</h4><p style="margin:0">' + it.d + '</p>';
+    if (seen.size >= total) { if (onAll) onAll(); else if (station) award(station, label); }
+  }
+  root.querySelectorAll('[data-hot]').forEach(h => {
+    h.classList.toggle('seen', seen.has(h.dataset.hot));
+    if (!h.hasAttribute('tabindex') && h.tagName !== 'BUTTON') h.setAttribute('tabindex', '0');
+    h.setAttribute('role', 'button');
+  });
+  root.addEventListener('click', e => { const h = e.target.closest('[data-hot]'); if (h) show(h.dataset.hot); });
+  root.addEventListener('keydown', e => {
+    const h = e.target.closest('[data-hot]');
+    if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(h.dataset.hot); }
+  });
+  return () => seen.size >= total;
+}
+
+// ===== Tương tác riêng của Bài 3 =====
+// Dịch mã nguồn → mã máy (minh hoạ)
+$('compile-btn').addEventListener('click', () => {
+  const hex = []; let s = 0x5a;
+  for (let i = 0; i < 72; i++) { s = (s * 73 + 41) % 256; hex.push(s.toString(16).padStart(2, '0').toUpperCase()); }
+  const box = $('mc-box'); box.innerHTML = '<h5>Mã máy – rất khó đọc, khó sửa</h5>'; let i = 0;
+  const t = setInterval(() => { box.insertAdjacentText('beforeend', hex[i] + (i % 12 === 11 ? '\n' : ' ')); if (++i >= hex.length) clearInterval(t); }, 18);
+});
+
+// Bậc chuyển giao
+const LV = {1:[1], 2:[1, 2], 3:[1, 2, 3, 4, 5]};
+const LV_TXT = {
+  1:'Bậc 1 – Thương mại: người dùng phải mua mới được quyền sử dụng; nhận mã máy nên không xem, không sửa được và chỉ cài trên số máy theo giấy phép.',
+  2:'Bậc 2 – Tự do: thêm quyền dùng miễn phí, không phải xin phép (có thể có điều kiện). Thường vẫn ở dạng mã máy.',
+  3:'Bậc 3 – Nguồn mở: có cả mã nguồn nên được tự sửa đổi, cải tiến, phát triển và phân phối lại theo giấy phép. Lợi ích người dùng tăng dần theo hướng “mở”!'
+};
+function setLv(n) {
+  $$('#ladder [data-lv]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.lv) === n)));
+  $$('#rights .right').forEach(r => r.classList.toggle('on', LV[n].includes(Number(r.dataset.r))));
+  feedback('ladder-fb', LV_TXT[n]);
+}
+$('ladder').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b) setLv(Number(b.dataset.lv)); });
+setLv(1);
+mountBuckets('bk-loai', {
+  buckets:['Phần mềm thương mại', 'Phần mềm tự do (miễn phí, mã máy)', 'Phần mềm nguồn mở'],
+  station:'chuyengiao', label:'Trạm 01 · Ba cách chuyển giao', win:'Em đã phân biệt rõ ba loại phần mềm!',
+  items:[
+    {id:'s1', t:'Microsoft Word', a:0, h:'Word là phần mềm để bán – thương mại.'},
+    {id:'s2', t:'Photoshop', a:0, h:'Photoshop là phần mềm thương mại.'},
+    {id:'s3', t:'Acrobat Pro DC', a:0, h:'Acrobat Pro DC phải mua – thương mại.'},
+    {id:'s4', t:'Acrobat Reader', a:1, h:'Acrobat Reader tải miễn phí ở dạng mã máy – phần mềm tự do.'},
+    {id:'s5', t:'Inkscape', a:2, h:'Inkscape được cung cấp cả mã nguồn – nguồn mở.'},
+    {id:'s6', t:'GIMP', a:2, h:'GIMP là phần mềm nguồn mở.'},
+    {id:'s7', t:'Môi trường lập trình Python', a:2, h:'Môi trường lập trình Python là nguồn mở (SGK tr. 16).'},
+    {id:'s8', t:'Windows', a:0, h:'Windows là hệ điều hành thương mại của Microsoft.'},
+    {id:'s9', t:'Ubuntu', a:2, h:'Ubuntu là biến thể LINUX nguồn mở.'}
+  ]
+});
+
+// Bảng 3.2 – làm nổi yếu tố
+const CMP_TXT = [
+  'Chi phí: nguồn mở giúp người dùng có giải pháp tốt với đầu tư thấp.',
+  'Hỗ trợ kĩ thuật: thương mại có hỗ trợ chính thức; nguồn mở dựa vào cộng đồng.',
+  'Minh bạch: với nguồn mở, ai cũng có thể kiểm tra mã nguồn xem có gì “cài cắm” bên trong.',
+  'Phụ thuộc: phần mềm thương mại gắn với giải pháp riêng nên người dùng dễ lệ thuộc nhà cung cấp.'
+];
+$('cmp-tog').addEventListener('click', e => {
+  const b = e.target.closest('[data-f]'); if (!b) return; const f = Number(b.dataset.f);
+  $$('#cmp-tog [data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $$('#cmp-table tbody tr').forEach((tr, i) => tr.querySelectorAll('.cmp-cell').forEach(td => td.classList.toggle('hl', i === f)));
+  feedback('cmp-fb', CMP_TXT[f]);
+});
+mountBuckets('bk-goi', {
+  buckets:['Phần mềm “đặt hàng” (may đo)', 'Phần mềm “đóng gói”'], win:'Chính xác!',
+  items:[
+    {id:'p1', t:'Điều khiển một dây chuyền lắp ráp', a:0, h:'Dây chuyền riêng của nhà máy → đặt hàng.'},
+    {id:'p2', t:'Đặt xe trên di động của một hãng taxi', a:0, h:'Theo yêu cầu riêng của hãng taxi → đặt hàng.'},
+    {id:'p3', t:'Quản lí học sinh theo yêu cầu riêng của trường em', a:0, h:'Thiết kế cho một khách hàng cụ thể → đặt hàng.'},
+    {id:'p4', t:'Photoshop', a:1, h:'Photoshop thiết kế cho nhu cầu chung của nhiều người → đóng gói.'},
+    {id:'p5', t:'Microsoft Word', a:1, h:'Word là phần mềm thương mại đóng gói.'}
+  ]
+});
+
+// Soạn thảo trực tuyến
+const cloudDone = new Set(Array.isArray(data.drafts.cloudTasks) ? data.drafts.cloudTasks : []);
+function cMark(t) { if (cloudDone.has(t)) return; cloudDone.add(t); data.drafts.cloudTasks = [...cloudDone]; save(); cPaint(); }
+function cPaint() {
+  $$('#cloud-tasks li').forEach(li => li.classList.toggle('ok', cloudDone.has(li.dataset.t)));
+  if (cloudDone.size >= 5) { feedback('cloud-fb', 'Em đã trải nghiệm đủ: dùng ở bất cứ đâu, trên bất cứ thiết bị nào – miễn là có Internet!', true); award('tructuyen', 'Trạm 04 · Phần mềm chạy trên Internet'); }
+}
+let cloudText = 'Bài thu hoạch: Phần mềm chạy trên Internet\n', online = true, pending = {a:false, b:false}, syncTimer = {};
+$('doc-a').value = cloudText; $('doc-b').value = cloudText;
+function setSync(side, txt, off) { const el = $('sync-' + side); el.textContent = txt; el.classList.toggle('off', !!off); }
+function onEdit(side) {
+  const other = side === 'a' ? 'b' : 'a';
+  if (!online) { pending[side] = true; setSync(side, '⚠ Đang ngoại tuyến – chưa lưu lên đám mây', true); cMark('off'); return; }
+  setSync(side, 'Đang lưu…');
+  clearTimeout(syncTimer[side]);
+  syncTimer[side] = setTimeout(() => {
+    cloudText = $('doc-' + side).value; pending[side] = false;
+    setSync(side, side === 'a' ? 'Đã lưu vào Drive' : 'Đã đồng bộ');
+    if (document.activeElement !== $('doc-' + other)) { $('doc-' + other).value = cloudText; setSync(other, '↻ Vừa cập nhật từ thiết bị khác'); if (side === 'a') cMark('seeB'); }
+    if (side === 'a' && cloudText.trim().length > 50) cMark('typeA');
+    if (side === 'b') cMark('typeB');
+  }, 700);
+}
+$('doc-a').addEventListener('input', () => onEdit('a'));
+$('doc-b').addEventListener('input', () => onEdit('b'));
+$('net-toggle').addEventListener('change', e => {
+  online = e.target.checked; $('cloud').classList.toggle('off', !online);
+  if (!online) { feedback('cloud-fb', 'Mất kết nối: văn bản không lưu được lên đám mây, thiết bị kia không nhận được thay đổi. Hãy gõ thử!', false); }
+  else {
+    feedback('cloud-fb', 'Đã kết nối lại – phần thay đổi được đồng bộ.', true);
+    for (const s of ['a', 'b']) if (pending[s]) { onEdit(s); if (cloudDone.has('off')) cMark('on'); }
+  }
+});
+cPaint();
+mountBuckets('bk-online', {
+  buckets:['Chạy trên Internet (không cần cài đặt)', 'Cài đặt và chạy trên máy'], win:'Đúng rồi!',
+  items:[
+    {id:'o1', t:'Gmail trên trình duyệt', a:0, h:'Gmail là thư điện tử trực tuyến.'},
+    {id:'o2', t:'Google Sheets', a:0, h:'Google Sheets là bảng tính trực tuyến.'},
+    {id:'o3', t:'Trang mua sắm trực tuyến', a:0, h:'Ứng dụng mua sắm trên mạng dùng qua Internet.'},
+    {id:'o4', t:'Microsoft Excel cài trong máy', a:1, h:'Excel phải cài đặt vào máy.'},
+    {id:'o5', t:'GIMP', a:1, h:'GIMP được tải về và cài đặt.'},
+    {id:'o6', t:'Paint của Windows', a:1, h:'Paint cài sẵn trong Windows, chạy trên máy.'}
+  ]
+});
+
+</script>
+</body>
+</html>
