@@ -704,16 +704,15 @@ function newKey_() {
 
 // Mỗi bài cộng điểm ghi vào một trang tính riêng
 var KTTX_QUIZZES = {
-  "kttx1-tin10": { sheetName: "KTTX1_Tin10", bonusHeader: "Cộng vào KTTX1 (× 0,2)" },
-  "kttx-xau-tin10": { sheetName: "KTTX_Xau_Tin10", bonusHeader: "Cộng vào KTTX2/KTTX3 (× 0,2)" }
+  // bonusFactor: điểm bài tập (thang 10) nhân hệ số này rồi cộng vào điểm KTTX
+  "kttx1-tin10": { sheetName: "KTTX1_Tin10", bonusFactor: 0.2, bonusHeader: "Cộng vào KTTX1 (× 0,2)" },
+  "kttx-xau-tin10": { sheetName: "KTTX_Xau_Tin10", bonusFactor: 0.3, bonusHeader: "Cộng vào KTTX2/KTTX3 (× 0,3)" }
 };
 
 var KTTX_SETTINGS = {
   classes: ["TC_TIN_13", "TC_TIN_14", "TC_TIN_15", "Lớp khác"],
   mcqMax: 9,
-  essayMax: 1,
-  // Điểm bài tập (thang 10) nhân hệ số này rồi cộng vào điểm KTTX
-  bonusFactor: 0.2
+  essayMax: 1
 };
 
 var KTTX_HEADERS = [
@@ -773,7 +772,7 @@ function kttxSubmit_(payload) {
     sheet.getRange("E:E").setNumberFormat("@");
     sheet.getRange("M:O").setNumberFormat("@").setWrap(false);
   }
-  kttxAddBonusColumn_(sheet, quiz.bonusHeader);
+  kttxAddBonusColumn_(sheet, quiz);
 
   var key = (cls + "|" + name).toUpperCase();
   var attempt = 1;
@@ -795,7 +794,7 @@ function kttxSubmit_(payload) {
     essay === null ? "Chưa chấm" : essay,
     essay === null ? "" : passed,
     mcq + (essay || 0),
-    kttxBonus_(mcq + (essay || 0)),
+    kttxBonus_(mcq + (essay || 0), quiz.bonusFactor),
     minutes >= 0 ? Math.round(minutes * 10) / 10 : "",
     safeCellText_(cleanText_(payload.problem, 80)),
     safeCellText_(cleanText_(payload.detail, 2000)),
@@ -805,22 +804,29 @@ function kttxSubmit_(payload) {
   return { ok: true, attempt: attempt };
 }
 
-function kttxBonus_(total) {
-  return Math.round(Number(total) * KTTX_SETTINGS.bonusFactor * 100) / 100;
+function kttxBonus_(total, factor) {
+  return Math.round(Number(total) * factor * 100) / 100;
 }
 
 /**
- * Trang tính tạo trước khi có cột "Cộng vào KTTX…" thì chèn cột này ngay sau
- * "Tổng điểm" (cột J) và tính lại cho các dòng đã có.
+ * Cột K là "Cộng vào KTTX… (× hệ số)". Trang tính tạo trước khi có cột này thì
+ * chèn cột ngay sau "Tổng điểm" (cột J); nếu cột đã có nhưng ghi hệ số cũ thì
+ * sửa tiêu đề. Cả hai trường hợp đều tính lại điểm cộng cho các dòng đã có.
  */
-function kttxAddBonusColumn_(sheet, header) {
-  if (String(sheet.getRange(1, 11).getValue()) === header) return;
-  sheet.insertColumnAfter(10);
-  sheet.getRange(1, 11).setValue(header).setFontWeight("bold").setBackground("#34618f").setFontColor("#ffffff");
+function kttxAddBonusColumn_(sheet, quiz) {
+  var header = quiz.bonusHeader;
+  var current = String(sheet.getRange(1, 11).getValue());
+  if (current === header) return;
+  if (current.indexOf("Cộng vào KTTX") === 0) {
+    sheet.getRange(1, 11).setValue(header);
+  } else {
+    sheet.insertColumnAfter(10);
+    sheet.getRange(1, 11).setValue(header).setFontWeight("bold").setBackground("#34618f").setFontColor("#ffffff");
+  }
   var rows = sheet.getLastRow() - 1;
   if (rows < 1) return;
   var bonus = sheet.getRange(2, 10, rows, 1).getValues().map(function (row) {
-    return [row[0] === "" ? "" : kttxBonus_(row[0])];
+    return [row[0] === "" ? "" : kttxBonus_(row[0], quiz.bonusFactor)];
   });
   sheet.getRange(2, 11, rows, 1).setNumberFormat("0.##").setValues(bonus);
 }

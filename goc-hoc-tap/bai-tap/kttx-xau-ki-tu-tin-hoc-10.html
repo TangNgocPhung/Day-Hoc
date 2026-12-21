@@ -352,8 +352,8 @@
     </div>
     <div class="formula-box">
       <span class="formula-label">CÁCH TÍNH ĐIỂM KTTX LẦN 2 HOẶC LẦN 3</span>
-      <p class="formula">Điểm KTTX (lần 2 hoặc lần 3) = Điểm kiểm tra tại lớp + Điểm cộng tương tác tại lớp <em>(nếu có)</em> + Điểm bài tập cộng điểm × 0,2 <em>(nếu có làm)</em></p>
-      <p class="formula-note">Bài tập này chấm trên thang 10, nhân 0,2 nên cộng thêm tối đa <strong>2 điểm</strong>. Ví dụ: bài tập được 8 điểm → cộng 8 × 0,2 = <strong>1,6 điểm</strong> vào KTTX lần 2 hoặc lần 3 (cô sẽ ghi vào một trong hai cột). Không làm thì không bị trừ điểm.</p>
+      <p class="formula">Điểm KTTX (lần 2 hoặc lần 3) = Điểm kiểm tra tại lớp + Điểm cộng tương tác tại lớp <em>(nếu có)</em> + Điểm bài tập cộng điểm × 0,3 <em>(nếu có làm)</em></p>
+      <p class="formula-note">Bài tập này chấm trên thang 10, nhân 0,3 nên cộng thêm tối đa <strong>3 điểm</strong>. Ví dụ: bài tập được 8 điểm → cộng 8 × 0,3 = <strong>2,4 điểm</strong> vào KTTX lần 2 hoặc lần 3 (cô sẽ ghi vào một trong hai cột). Không làm thì không bị trừ điểm.</p>
     </div>
   </header>
 
@@ -442,7 +442,7 @@
       <div class="score-tile"><span>Trắc nghiệm</span><strong id="scoreMcq"></strong></div>
       <div class="score-tile"><span>Tự luận</span><strong id="scoreEssay"></strong></div>
       <div class="score-tile total"><span>Tổng điểm</span><strong id="scoreTotal"></strong></div>
-      <div class="score-tile"><span>Cộng vào KTTX (× 0,2)</span><strong id="scoreBonus"></strong></div>
+      <div class="score-tile"><span>Cộng vào KTTX (× 0,3)</span><strong id="scoreBonus"></strong></div>
     </div>
     <p class="result-note" id="resultNote" hidden></p>
     <p class="answer-string" id="answerString"></p>
@@ -808,7 +808,7 @@
     $('scoreMcq').textContent = fmtScore(r.mcq) + ' / 9';
     $('scoreEssay').textContent = r.essay === null ? '? / 1' : fmtScore(r.essay) + ' / 1';
     $('scoreTotal').textContent = fmtScore(r.mcq + (r.essay || 0)) + ' / 10';
-    $('scoreBonus').textContent = '+' + fmtScore((r.mcq + (r.essay || 0)) * 0.2);
+    $('scoreBonus').textContent = '+' + fmtScore(Math.round((r.mcq + (r.essay || 0)) * 0.3 * 100) / 100);
     $('answerString').textContent = 'Đúng ' + r.correct + '/' + MCQ_COUNT + ' câu trắc nghiệm' +
       (r.essay === null ? '' : ' · Tự luận đúng ' + r.passed + '/10 test');
     $('resultNote').hidden = r.essay !== null;
