@@ -691,22 +691,28 @@ function newKey_() {
 
 
 /* =====================================================================
- * KẾT QUẢ BÀI TẬP CỘNG ĐIỂM KTTX (trang bai-tap/kttx1-cong-diem-tin-hoc-10.html)
+ * KẾT QUẢ BÀI TẬP CỘNG ĐIỂM KTTX
+ *   - kttx1-tin10    : bai-tap/kttx1-cong-diem-tin-hoc-10.html (Bài 16–20)
+ *   - kttx-xau-tin10 : bai-tap/kttx-xau-ki-tu-tin-hoc-10.html (Bài 24–25)
  *
- * Học sinh nộp bài thì trang gửi một yêu cầu "kttxSubmit"; mỗi lần nộp ghi
- * thành một dòng ở trang tính KTTX_SETTINGS.sheetName (tự tạo nếu chưa có),
+ * Học sinh nộp bài thì trang gửi một yêu cầu "kttxSubmit" kèm mã bài (quiz);
+ * mỗi lần nộp ghi thành một dòng ở trang tính của bài đó (KTTX_QUIZZES, tự tạo nếu chưa có),
  * trong cùng bảng tính với sổ điểm cộng. Không cần mã đồng bộ vì chỉ ghi thêm,
  * không đọc hay sửa được dòng nào. Cột "Lần nộp" đếm theo họ tên + lớp để cô
  * nhận ra học sinh nộp nhiều lần.
  * ===================================================================== */
 
+// Mỗi bài cộng điểm ghi vào một trang tính riêng
+var KTTX_QUIZZES = {
+  "kttx1-tin10": { sheetName: "KTTX1_Tin10", bonusHeader: "Cộng vào KTTX1 (× 0,2)" },
+  "kttx-xau-tin10": { sheetName: "KTTX_Xau_Tin10", bonusHeader: "Cộng vào KTTX2/KTTX3 (× 0,2)" }
+};
+
 var KTTX_SETTINGS = {
-  sheetName: "KTTX1_Tin10",
-  quizId: "kttx1-tin10",
   classes: ["TC_TIN_13", "TC_TIN_14", "TC_TIN_15", "Lớp khác"],
   mcqMax: 9,
   essayMax: 1,
-  // Điểm bài tập (thang 10) nhân hệ số này rồi cộng vào điểm KTTX lần 1
+  // Điểm bài tập (thang 10) nhân hệ số này rồi cộng vào điểm KTTX
   bonusFactor: 0.2
 };
 
@@ -721,15 +727,24 @@ var KTTX_HEADERS = [
   "Điểm tự luận",
   "Số test đúng",
   "Tổng điểm",
-  "Cộng vào KTTX1 (× 0,2)",
+  "Cộng vào KTTX (× 0,2)", // thay bằng bonusHeader của từng bài
   "Thời gian làm (phút)",
   "Bài tự luận",
   "Chi tiết trắc nghiệm",
   "Chương trình Python"
 ];
 
+function kttxHeaders_(quiz) {
+  var headers = KTTX_HEADERS.slice();
+  headers[10] = quiz.bonusHeader;
+  return headers;
+}
+
 function kttxSubmit_(payload) {
-  if (cleanText_(payload.quiz, 30) !== KTTX_SETTINGS.quizId) return { ok: false, message: "Bài kiểm tra không hợp lệ." };
+  var quizId = cleanText_(payload.quiz, 30);
+  var quiz = Object.prototype.hasOwnProperty.call(KTTX_QUIZZES, quizId) ? KTTX_QUIZZES[quizId] : null;
+  if (!quiz) return { ok: false, message: "Bài kiểm tra không hợp lệ." };
+  var headers = kttxHeaders_(quiz);
   var cls = cleanText_(payload.cls, 30);
   var name = cleanText_(payload.name, 80);
   if (KTTX_SETTINGS.classes.indexOf(cls) === -1) return { ok: false, message: "Lớp không hợp lệ." };
@@ -747,18 +762,18 @@ function kttxSubmit_(payload) {
   }
 
   var spreadsheet = dcSpreadsheet_();
-  var sheet = spreadsheet.getSheetByName(KTTX_SETTINGS.sheetName);
+  var sheet = spreadsheet.getSheetByName(quiz.sheetName);
   if (!sheet) {
-    sheet = spreadsheet.insertSheet(KTTX_SETTINGS.sheetName);
-    sheet.appendRow(KTTX_HEADERS);
+    sheet = spreadsheet.insertSheet(quiz.sheetName);
+    sheet.appendRow(headers);
     sheet.setFrozenRows(1);
-    sheet.getRange(1, 1, 1, KTTX_HEADERS.length).setFontWeight("bold").setBackground("#34618f").setFontColor("#ffffff");
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#34618f").setFontColor("#ffffff");
     sheet.getRange("A:A").setNumberFormat("dd/mm/yyyy hh:mm:ss");
     sheet.getRange("B:C").setNumberFormat("@");
     sheet.getRange("E:E").setNumberFormat("@");
     sheet.getRange("M:O").setNumberFormat("@").setWrap(false);
   }
-  kttxAddBonusColumn_(sheet);
+  kttxAddBonusColumn_(sheet, quiz.bonusHeader);
 
   var key = (cls + "|" + name).toUpperCase();
   var attempt = 1;
@@ -795,11 +810,10 @@ function kttxBonus_(total) {
 }
 
 /**
- * Trang tính tạo trước khi có cột "Cộng vào KTTX1" thì chèn cột này ngay sau
+ * Trang tính tạo trước khi có cột "Cộng vào KTTX…" thì chèn cột này ngay sau
  * "Tổng điểm" (cột J) và tính lại cho các dòng đã có.
  */
-function kttxAddBonusColumn_(sheet) {
-  var header = KTTX_HEADERS[10];
+function kttxAddBonusColumn_(sheet, header) {
   if (String(sheet.getRange(1, 11).getValue()) === header) return;
   sheet.insertColumnAfter(10);
   sheet.getRange(1, 11).setValue(header).setFontWeight("bold").setBackground("#34618f").setFontColor("#ffffff");

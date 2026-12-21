@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bài tập cộng điểm KTTX lần 2 hoặc lần 3 Tin học 10 — 18 câu trắc nghiệm bốc ngẫu nhiên từ ngân hàng 100 câu (Bài 24–25: xâu kí tự) và 1 câu lập trình Python chấm tự động bằng test case.">
+<title>Bài Tập Cộng Điểm KTTX · Xâu kí tự</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root {
+    --bg: #EFF1EC;
+    --surface: #FFFFFF;
+    --surface-2: #F6F7F1;
+    --ink: #232823;
+    --ink-muted: #5B6259;
+    --ink-faint: #8B9186;
+    --rule: #DEE2D5;
+    --border: #D6DACC;
+    --on-accent: #FFFFFF;
+
+    --accent-1: #34618F;
+    --good: #2D7A4F;
+    --bad: #A33B3B;
+    --warn: #93650F;
+    --code-bg: #1F2430;
+    --code-ink: #E6E9EF;
+
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+
+    --shadow: 0 10px 30px -14px rgba(35, 40, 35, 0.28);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1B1D18;
+      --surface: #232620;
+      --surface-2: #292C24;
+      --ink: #ECEEE5;
+      --ink-muted: #ABB2A0;
+      --ink-faint: #767C6B;
+      --rule: #363A30;
+      --border: #383C31;
+      --on-accent: #15160F;
+
+      --accent-1: #82B2E1;
+      --good: #7FCB9A;
+      --bad: #E58A8A;
+      --warn: #E2B864;
+      --code-bg: #15171C;
+      --code-ink: #E6E9EF;
+
+      --shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #1B1D18;
+    --surface: #232620;
+    --surface-2: #292C24;
+    --ink: #ECEEE5;
+    --ink-muted: #ABB2A0;
+    --ink-faint: #767C6B;
+    --rule: #363A30;
+    --border: #383C31;
+    --on-accent: #15160F;
+
+    --accent-1: #82B2E1;
+    --good: #7FCB9A;
+    --bad: #E58A8A;
+    --warn: #E2B864;
+    --code-bg: #15171C;
+    --code-ink: #E6E9EF;
+
+    --shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+  [hidden] { display: none !important; }
+  code, pre, kbd { font-family: var(--font-mono); }
+  p code, li code, .q-text code, .opt-text code, td code {
+    font-size: 0.88em; padding: 0.05rem 0.32rem; border-radius: 5px;
+    background: color-mix(in srgb, var(--accent-1) 12%, var(--surface)); color: var(--ink);
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    border-bottom: 1px solid var(--border);
+    border-top: 4px solid var(--accent-1);
+    backdrop-filter: blur(10px);
+  }
+  .topbar-inner {
+    max-width: 900px; margin: 0 auto;
+    padding: 0.7rem clamp(1rem, 4vw, 2rem);
+    display: flex; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; flex-wrap: wrap;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.84rem; font-weight: 600; text-decoration: none; color: var(--ink-muted);
+  }
+  .back-link:hover { color: var(--accent-1); }
+  .back-link svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .live-status { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .live-pill {
+    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; color: var(--ink-muted);
+    border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 0.2rem 0.6rem;
+  }
+  .live-pill strong { color: var(--accent-1); }
+
+  .page { max-width: 900px; margin: 0 auto; padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 4rem; }
+
+  .masthead { max-width: 700px; margin-bottom: 1.5rem; }
+  .masthead-eyebrow {
+    display: block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.12em; color: var(--ink-faint); margin-bottom: 0.75rem;
+  }
+  .masthead-title {
+    font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4.4vw, 2.6rem);
+    line-height: 1.08; margin: 0 0 0.6rem; text-wrap: balance;
+  }
+  .masthead-sub { font-size: 1rem; color: var(--ink-muted); margin: 0; max-width: 64ch; }
+  .summary-strip { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0 0; }
+  .summary-pill {
+    font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; color: var(--ink-muted);
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.8rem;
+  }
+  .summary-pill strong { color: var(--accent-1); }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: clamp(1rem, 3vw, 1.4rem); box-shadow: var(--shadow); margin-top: 1.25rem;
+  }
+  .panel h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; margin: 0 0 0.35rem; }
+  .panel-note { color: var(--ink-muted); font-size: 0.9rem; margin: 0 0 1rem; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; }
+  .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .field select, .field input {
+    width: 100%; font: inherit; font-size: 0.92rem; color: var(--ink);
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 0.55rem 0.7rem;
+  }
+  .field select:focus, .field input:focus, textarea:focus { outline: 2px solid var(--accent-1); outline-offset: 1px; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+    font: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    padding: 0.6rem 1rem; border-radius: 9px; border: 1px solid var(--accent-1);
+    background: var(--accent-1); color: var(--on-accent); transition: transform 0.14s ease;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 2px; }
+  .btn--ghost { background: transparent; color: var(--accent-1); }
+  .btn--quiet { background: transparent; color: var(--ink-muted); border-color: var(--border); }
+  .btn--big { font-size: 0.95rem; padding: 0.75rem 1.3rem; }
+
+  .paper-meta {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: baseline;
+    font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); margin-top: 1rem;
+    padding-top: 0.9rem; border-top: 1px dashed var(--border);
+  }
+  .paper-meta strong { color: var(--ink); font-size: 0.95rem; }
+
+  .part-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+    margin: 2.25rem 0 0.9rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border);
+  }
+  .part-head h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; margin: 0; }
+  .part-head span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); }
+
+  .q-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 0.95rem 1.05rem; min-width: 0;
+  }
+  .q-top { display: flex; gap: 0.7rem; align-items: flex-start; }
+  .q-num {
+    flex: 0 0 auto; min-width: 2.2rem; height: 2.2rem; border-radius: 9px; padding: 0 0.3rem;
+    display: flex; align-items: center; justify-content: center;
+    background: color-mix(in srgb, var(--accent-1) 14%, var(--surface)); color: var(--accent-1);
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.86rem;
+  }
+  .q-body { min-width: 0; flex: 1 1 auto; }
+  .q-tag { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-faint); }
+  .q-text { margin: 0.1rem 0 0.5rem; font-weight: 600; }
+  .q-code, .code-block {
+    margin: 0 0 0.7rem; padding: 0.7rem 0.85rem; border-radius: 9px; overflow-x: auto;
+    background: var(--code-bg); color: var(--code-ink); font-size: 0.84rem; line-height: 1.5; white-space: pre;
+  }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.45rem; }
+  .opt {
+    display: flex; gap: 0.55rem; align-items: flex-start; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 9px; padding: 0.5rem 0.65rem; background: var(--surface-2);
+    font-size: 0.92rem; min-width: 0;
+  }
+  .opt:hover { border-color: var(--accent-1); }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt-letter {
+    flex: 0 0 auto; width: 1.55rem; height: 1.55rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--ink-faint); font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--ink-muted);
+  }
+  .opt-text { min-width: 0; overflow-wrap: anywhere; }
+  .opt input:checked + .opt-letter { background: var(--accent-1); border-color: var(--accent-1); color: var(--on-accent); }
+  .opt:has(input:checked) { border-color: var(--accent-1); background: color-mix(in srgb, var(--accent-1) 9%, var(--surface)); }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--accent-1); outline-offset: 1px; }
+
+  .problem-statement p { margin: 0 0 0.6rem; }
+  .problem-statement ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+  .io-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.6rem; margin: 0.4rem 0 0.8rem; }
+  .io-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+  .io-box h4 { margin: 0; padding: 0.4rem 0.7rem; font-size: 0.76rem; font-family: var(--font-mono); color: var(--ink-muted); border-bottom: 1px solid var(--border); }
+  .io-box .io-cols { display: grid; grid-template-columns: 1fr 1fr; }
+  .io-box pre { margin: 0; padding: 0.55rem 0.7rem; font-size: 0.84rem; white-space: pre-wrap; }
+  .io-box pre + pre { border-left: 1px solid var(--border); }
+  .io-label { display: block; font-family: var(--font-body); font-size: 0.68rem; font-weight: 700; color: var(--ink-faint); margin-bottom: 0.15rem; }
+
+  .editor-wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0.8rem; margin-top: 0.6rem; }
+  .editor-label { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .editor-label span { font-weight: 500; color: var(--ink-faint); font-size: 0.74rem; }
+  textarea.code-input, textarea.stdin-input {
+    width: 100%; font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.55;
+    background: var(--code-bg); color: var(--code-ink); border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.7rem 0.8rem; resize: vertical; tab-size: 4;
+  }
+  textarea.code-input { min-height: 260px; }
+  textarea.stdin-input { min-height: 84px; }
+  .run-output {
+    margin: 0.3rem 0 0; min-height: 84px; max-height: 220px; overflow: auto;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.6rem 0.75rem; font-size: 0.84rem; white-space: pre-wrap;
+  }
+  .run-output.is-error { color: var(--bad); }
+  .engine-status { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-faint); }
+  .engine-status[data-kind="ready"] { color: var(--good); }
+  .engine-status[data-kind="error"] { color: var(--bad); }
+
+  .test-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; margin: 1.1rem 0 0.5rem; }
+  .test-summary strong { font-family: var(--font-display); font-size: 1.25rem; }
+  .test-summary span { color: var(--ink-muted); font-size: 0.86rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table.tests { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  table.tests th, table.tests td { text-align: left; padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.tests th { font-size: 0.72rem; font-family: var(--font-mono); color: var(--ink-muted); background: var(--surface-2); }
+  table.tests tr:last-child td { border-bottom: 0; }
+  table.tests pre { margin: 0; font-size: 0.8rem; white-space: pre-wrap; max-height: 7.5em; overflow: auto; }
+  .tstat { font-weight: 700; white-space: nowrap; }
+  .tstat.ok { color: var(--good); }
+  .tstat.fail { color: var(--bad); }
+  .tstat.wait { color: var(--ink-faint); }
+  .muted { color: var(--ink-faint); font-style: italic; }
+
+  .submit-zone { margin-top: 2rem; text-align: center; }
+  .submit-zone p { color: var(--ink-muted); font-size: 0.86rem; margin: 0.6rem 0 0; }
+
+  .result-card {
+    margin-top: 1.5rem; border: 2px solid var(--accent-1); border-radius: 16px; background: var(--surface);
+    padding: clamp(1rem, 3vw, 1.5rem); box-shadow: var(--shadow);
+  }
+  .result-card h2 { font-family: var(--font-display); font-weight: 600; margin: 0 0 0.2rem; font-size: 1.4rem; }
+  .result-who { color: var(--ink-muted); font-size: 0.9rem; margin: 0 0 1rem; }
+  .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; }
+  .score-tile { border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 0.85rem; background: var(--surface-2); }
+  .score-tile span { display: block; font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); }
+  .score-tile strong { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; }
+  .score-tile.total { border-color: var(--accent-1); background: color-mix(in srgb, var(--accent-1) 10%, var(--surface)); }
+  .score-tile.total strong { color: var(--accent-1); font-size: 2.1rem; }
+  .answer-string { margin: 1rem 0 0; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); overflow-wrap: anywhere; }
+  .result-note { font-size: 0.84rem; color: var(--warn); margin: 0.8rem 0 0; }
+  .formula-box {
+    margin-top: 1.25rem; padding: 0.9rem 1.05rem; border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--accent-1) 45%, var(--border));
+    background: color-mix(in srgb, var(--accent-1) 8%, var(--surface));
+  }
+  .formula-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent-1); }
+  .formula { margin: 0.35rem 0 0.4rem; font-weight: 700; line-height: 1.5; }
+  .formula em { font-weight: 500; color: var(--ink-muted); }
+  .formula-note { margin: 0; font-size: 0.88rem; color: var(--ink-muted); }
+  .formula-note strong { color: var(--ink); }
+  .sync-status { margin: 0.9rem 0 0; font-size: 0.88rem; font-weight: 600; color: var(--ink-muted); }
+  .sync-status[data-kind="ok"] { color: var(--good); }
+  .sync-status[data-kind="error"] { color: var(--bad); }
+
+  .empty-state { text-align: center; padding: 2.5rem 1rem; color: var(--ink-muted); }
+  .empty-state p { margin: 0 0 1rem; }
+
+  .site-footer { border-top: 1px solid var(--border); background: var(--surface-2); margin-top: 3rem; }
+  .footer-inner {
+    max-width: 900px; margin: 0 auto; padding: 1.4rem clamp(1.25rem, 4vw, 2rem);
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  }
+  .footer-logo { width: 44px; height: 44px; object-fit: contain; flex: 0 0 auto; }
+  .footer-text { font-size: 0.82rem; color: var(--ink-muted); margin: 0; }
+  .footer-text strong { color: var(--ink); }
+
+  @media (max-width: 680px) {
+    .editor-wrap { grid-template-columns: 1fr; }
+    .opts { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --shadow: none; }
+    .topbar, .site-footer, .btn, .btn-row, .submit-zone, .no-print, .editor-run { display: none !important; }
+    body { background: #fff; }
+    .q-card, .result-card, .panel { break-inside: avoid; }
+    .q-code, .code-block, textarea.code-input { background: #f3f3f3 !important; color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-back" viewBox="0 0 24 24"><polyline points="15,5 8,12 15,19"></polyline></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-link" href="../bai-hoc/index.html">
+      <svg aria-hidden="true"><use href="#icon-back"></use></svg>
+      Về bài giảng Tin học 10
+    </a>
+    <div class="live-status" aria-live="polite">
+      <span class="live-pill">Mã đề · <strong id="liveSeed">—</strong></span>
+      <span class="live-pill">Trắc nghiệm · <strong id="liveMcq">0/18</strong></span>
+      <span class="live-pill">Tự luận · <strong id="liveTests">chưa chấm</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <header class="masthead">
+    <span class="masthead-eyebrow">TIN HỌC 10 · KIỂM TRA THƯỜNG XUYÊN LẦN 2 HOẶC LẦN 3</span>
+    <h1 class="masthead-title">Bài tập cộng điểm KTTX · Xâu kí tự</h1>
+    <p class="masthead-sub">Nội dung Bài 24 (Xâu kí tự) và Bài 25 (Một số lệnh làm việc với xâu kí tự): truy cập kí tự theo chỉ số, <code>len()</code>, duyệt xâu bằng <code>for</code>, toán tử <code>in</code>, các lệnh <code>find()</code>, <code>split()</code>, <code>join()</code>. Mỗi lần bấm <em>Tạo đề</em>, máy bốc ngẫu nhiên 18 câu từ ngân hàng 100 câu và đảo thứ tự câu hỏi, đáp án.</p>
+    <div class="summary-strip">
+      <span class="summary-pill">Trắc nghiệm · <strong>18 câu · 9 điểm</strong></span>
+      <span class="summary-pill">Tự luận · <strong>1 câu lập trình · 1 điểm</strong></span>
+      <span class="summary-pill">Ngân hàng · <strong>100 câu TN · 4 bài lập trình</strong></span>
+      <span class="summary-pill">Chấm tự luận · <strong>10 test case</strong></span>
+    </div>
+    <div class="formula-box">
+      <span class="formula-label">CÁCH TÍNH ĐIỂM KTTX LẦN 2 HOẶC LẦN 3</span>
+      <p class="formula">Điểm KTTX (lần 2 hoặc lần 3) = Điểm kiểm tra tại lớp + Điểm cộng tương tác tại lớp <em>(nếu có)</em> + Điểm bài tập cộng điểm × 0,2 <em>(nếu có làm)</em></p>
+      <p class="formula-note">Bài tập này chấm trên thang 10, nhân 0,2 nên cộng thêm tối đa <strong>2 điểm</strong>. Ví dụ: bài tập được 8 điểm → cộng 8 × 0,2 = <strong>1,6 điểm</strong> vào KTTX lần 2 hoặc lần 3 (cô sẽ ghi vào một trong hai cột). Không làm thì không bị trừ điểm.</p>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="infoTitle">
+    <h2 id="infoTitle">Thông tin học sinh</h2>
+    <p class="panel-note" id="infoNote">Chọn lớp và họ tên trước khi nộp bài. Mỗi em chỉ nộp <strong>một lần</strong>: nộp xong, đề được khoá lại và điểm tự động gửi về sổ của cô.</p>
+    <div class="form-grid">
+      <div class="field">
+        <label for="classSelect">Lớp</label>
+        <select id="classSelect"></select>
+      </div>
+      <div class="field">
+        <label for="nameInput">Họ và tên</label>
+        <input id="nameInput" list="nameList" autocomplete="off" placeholder="Gõ hoặc chọn tên của em">
+        <datalist id="nameList"></datalist>
+      </div>
+    </div>
+    <div class="btn-row" id="newPaperRow">
+      <button type="button" class="btn btn--big" id="newPaperBtn">Tạo đề</button>
+    </div>
+    <div class="paper-meta" id="paperMeta" hidden>
+      <span>Mã đề <strong id="seedLabel"></strong></span>
+      <span id="startedLabel"></span>
+      <span id="problemLabel"></span>
+    </div>
+  </section>
+
+  <div id="emptyState" class="empty-state">
+    <p>Chưa có đề. Bấm <strong>Tạo đề</strong> để bốc 18 câu trắc nghiệm và 1 bài lập trình.</p>
+  </div>
+
+  <div id="paper" hidden>
+    <div class="part-head">
+      <h2>Phần I · Trắc nghiệm</h2>
+      <span>18 câu · mỗi câu 0,5 điểm</span>
+    </div>
+    <ol class="q-list" id="qList"></ol>
+
+    <div class="part-head">
+      <h2>Phần II · Tự luận</h2>
+      <span>1 câu · 1 điểm · đúng mỗi test được 0,1 điểm</span>
+    </div>
+    <section class="panel" aria-labelledby="problemTitle">
+      <h2 id="problemTitle"></h2>
+      <div class="problem-statement" id="problemStatement"></div>
+
+      <div class="editor-wrap">
+        <div>
+          <div class="editor-label"><label for="codeInput">Chương trình Python của em</label><span>Phím Tab chèn 4 dấu cách</span></div>
+          <textarea id="codeInput" class="code-input" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </div>
+        <div class="editor-run">
+          <div class="editor-label"><label for="stdinInput">Dữ liệu vào để chạy thử</label><span>mỗi dòng một giá trị</span></div>
+          <textarea id="stdinInput" class="stdin-input" spellcheck="false"></textarea>
+          <div class="btn-row" style="margin-top:0.5rem">
+            <button type="button" class="btn btn--ghost" id="runBtn">Chạy thử</button>
+            <button type="button" class="btn" id="testBtn">Chấm bằng 10 test</button>
+          </div>
+          <div class="editor-label" style="margin-top:0.7rem">Kết quả chạy thử <span class="engine-status" id="engineStatus" data-kind="loading">Đang tải Python…</span></div>
+          <pre class="run-output" id="runOutput" aria-live="polite">Kết quả sẽ hiện ở đây.</pre>
+        </div>
+      </div>
+
+      <div class="test-summary">
+        <strong id="testScore">Chưa chấm</strong>
+        <span id="testHint">Bấm “Chấm bằng 10 test” để kiểm tra. Test 1–2 là ví dụ trong đề; test 3–10 là test ẩn, chỉ báo đúng hoặc sai.</span>
+      </div>
+      <div class="table-wrap">
+        <table class="tests">
+          <thead><tr><th>Test</th><th>Dữ liệu vào</th><th>Kết quả đúng</th><th>Chương trình em in ra</th><th>Kết luận</th></tr></thead>
+          <tbody id="testBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="submit-zone" id="submitZone">
+      <button type="button" class="btn btn--big" id="submitBtn">Nộp bài và xem điểm</button>
+      <p>Khi nộp, máy tự chấm lại phần tự luận bằng 10 test, gửi điểm về sổ của cô và khoá đề — em sẽ không xem lại đề được nữa.</p>
+    </div>
+  </div>
+
+  <section class="result-card" id="resultCard" hidden aria-labelledby="resultTitle">
+    <h2 id="resultTitle">Em đã nộp bài</h2>
+    <p class="result-who" id="resultWho"></p>
+    <div class="score-grid">
+      <div class="score-tile"><span>Trắc nghiệm</span><strong id="scoreMcq"></strong></div>
+      <div class="score-tile"><span>Tự luận</span><strong id="scoreEssay"></strong></div>
+      <div class="score-tile total"><span>Tổng điểm</span><strong id="scoreTotal"></strong></div>
+      <div class="score-tile"><span>Cộng vào KTTX (× 0,2)</span><strong id="scoreBonus"></strong></div>
+    </div>
+    <p class="result-note" id="resultNote" hidden></p>
+    <p class="answer-string" id="answerString"></p>
+    <p class="sync-status" id="syncStatus" data-kind="sending" aria-live="polite"></p>
+    <div class="btn-row">
+      <button type="button" class="btn" id="retryBtn" hidden>Gửi lại kết quả cho cô</button>
+      <button type="button" class="btn btn--ghost" id="printBtn">In / Lưu PDF</button>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <img class="footer-logo" src="../assets/logo-thpt-nguyen-khuyen.png" alt="Logo Trường THPT Nguyễn Khuyến" width="44" height="44" loading="lazy">
+    <p class="footer-text"><strong>Trường THPT Nguyễn Khuyến</strong> · Góc học tập môn Tin học · GV: Tăng Ngọc Phụng</p>
+  </div>
+</footer>
+
+<script src="../data/student-rosters.js"></script>
+<!-- Dùng chung địa chỉ /exec của Apps Script với sổ điểm cộng (xem seat-registration-backend/Code.gs, phần KTTX) -->
+<script src="../diem-cong-config.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var MCQ_COUNT = 18;
+  var MCQ_POINT = 0.5;
+  var STORE_KEY = 'kttx-xau-tin10-cong-diem-v1';
+  var TEST_TIMEOUT_MS = 4000;
+  var SKULPT_URLS = [
+    'https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js',
+    'https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js'
+  ];
+
+  /* ===== Ngân hàng 100 câu: 50 câu mỗi bài. Đáp án đúng luôn ở vị trí đầu tiên (o[0]); khi tạo đề sẽ đảo vị trí. ===== */
+  var BANK = [
+    /* ---------- Bài 24 · Xâu kí tự ---------- */
+    {"b": 24, "q": "Trong Python, xâu kí tự là", "o": ["một dãy các kí tự đặt trong cặp dấu nháy đơn, nháy kép hoặc ba dấu nháy", "một dãy các số nguyên đặt trong cặp ngoặc vuông", "một danh sách có thể gán lại từng phần tử", "một kiểu dữ liệu chỉ chứa chữ cái tiếng Anh"], "e": "Xâu là dãy kí tự, viết trong cặp nháy đơn `'…'`, nháy kép `\"…\"` hoặc ba dấu nháy `\"\"\"…\"\"\"`."},
+    {"b": 24, "q": "Câu lệnh nào sau đây KHÔNG tạo được biến kiểu xâu kí tự?", "o": ["`s = Thời khoá biểu`", "`s = \"Thời khoá biểu\"`", "`s = 'Hoa học trò'`", "`s = \"\"\"Mình về mình có nhớ ta\"\"\"`"], "e": "Xâu phải được đặt trong cặp dấu nháy; thiếu dấu nháy Python hiểu là tên biến/lệnh và báo lỗi."},
+    {"b": 24, "q": "Muốn viết một xâu kí tự trải dài trên nhiều dòng (như một đoạn thơ), ta đặt xâu trong", "o": ["ba dấu nháy `\"\"\"…\"\"\"`", "cặp ngoặc tròn `( )`", "cặp ngoặc vuông `[ ]`", "cặp ngoặc nhọn `{ }`"], "e": "Ba dấu nháy cho phép xâu xuống dòng, ví dụ câu thơ \"Mình về mình có nhớ ta…\"."},
+    {"b": 24, "q": "Biểu thức nào sau đây KHÔNG phải là một xâu kí tự hợp lệ?", "o": ["`11111111 = 256`", "`\"123&*()+-ABC\"`", "`\"1010110&0101001\"`", "`\"Tây Nguyên\"`"], "e": "Không có dấu nháy bao quanh nên đây không phải xâu. Các xâu còn lại chứa kí tự bất kì nhưng đều nằm trong dấu nháy."},
+    {"b": 24, "q": "Kết quả của `len(\"Tây Nguyên\")` là", "o": ["10", "9", "2", "11"], "e": "Đếm cả dấu cách: T-â-y-(cách)-N-g-u-y-ê-n gồm 10 kí tự."},
+    {"b": 24, "q": "Kết quả của `len(\"123&*()+-ABC\")` là", "o": ["12", "6", "9", "3"], "e": "Mỗi chữ số, chữ cái hay dấu đều là một kí tự: tổng 12 kí tự."},
+    {"b": 24, "q": "Sau lệnh `s = \"Thời khoá biểu\"`, lệnh `len(s)` cho kết quả", "c": "s = \"Thời khoá biểu\"", "o": ["14", "12", "3", "15"], "e": "Có 12 chữ cái và 2 dấu cách: 14 kí tự (ví dụ trong SGK)."},
+    {"b": 24, "q": "Sau lệnh `s = \"Thời khoá biểu\"`, biểu thức `s[0]` có giá trị là", "c": "s = \"Thời khoá biểu\"", "o": ["`\"T\"`", "`\"h\"`", "`\"Thời\"`", "Lỗi vì chỉ số bắt đầu từ 1"], "e": "Chỉ số của xâu bắt đầu từ 0, nên `s[0]` là kí tự đầu tiên \"T\"."},
+    {"b": 24, "q": "Sau lệnh `s = \"Thời khoá biểu\"`, biểu thức `s[10]` có giá trị là", "c": "s = \"Thời khoá biểu\"", "o": ["`\"b\"`", "`\"á\"`", "`\"i\"`", "`\" \"`"], "e": "Đếm từ 0: T0 h1 ờ2 i3 (cách)4 k5 h6 o7 á8 (cách)9 b10 (ví dụ trong SGK)."},
+    {"b": 24, "q": "Chỉ số của kí tự đầu tiên trong một xâu kí tự là", "o": ["0", "1", "-1", "`len(s)`"], "e": "Giống danh sách, chỉ số của xâu bắt đầu từ 0."},
+    {"b": 24, "q": "Xâu `s` có độ dài `n`. Chỉ số của kí tự cuối cùng là", "o": ["`n - 1`", "`n`", "`n + 1`", "1"], "e": "Chỉ số chạy từ 0 đến `len(s) - 1`."},
+    {"b": 24, "q": "Sau lệnh `s = \"Python\"`, thực hiện `print(s[6])` thì", "c": "s = \"Python\"", "o": ["Python báo lỗi IndexError vì chỉ số vượt quá phạm vi", "in ra n", "in ra P", "in ra xâu rỗng"], "e": "\"Python\" có 6 kí tự, chỉ số hợp lệ từ 0 đến 5."},
+    {"b": 24, "q": "Sau lệnh `s = \"Python\"`, biểu thức `s[len(s) - 1]` có giá trị là", "c": "s = \"Python\"", "o": ["`\"n\"`", "`\"o\"`", "`\"P\"`", "Lỗi IndexError"], "e": "`len(s) - 1 = 5` là chỉ số kí tự cuối: \"n\"."},
+    {"b": 24, "q": "Thực hiện các lệnh sau thì kết quả là", "c": "s = \"abc\"\ns[0] = \"A\"", "o": ["Báo lỗi TypeError vì không thay đổi được từng kí tự của xâu", "s trở thành \"Abc\"", "s trở thành \"A\"", "Báo lỗi IndexError"], "e": "Python không cho phép gán lại từng kí tự của xâu (ví dụ 2 trong SGK)."},
+    {"b": 24, "q": "Điểm khác nhau quan trọng giữa xâu kí tự và danh sách là", "o": ["Không gán lại được từng kí tự của xâu, còn phần tử của danh sách thì gán lại được", "Xâu không truy cập được từng kí tự theo chỉ số", "Không dùng được hàm `len()` với xâu", "Không duyệt được xâu bằng lệnh `for`"], "e": "Xâu giống danh sách các kí tự nhưng không sửa được từng kí tự."},
+    {"b": 24, "q": "Trong Python, một kí tự (ví dụ \"A\") là", "o": ["xâu có độ dài bằng 1", "kiểu dữ liệu riêng tên là char", "một số nguyên", "một danh sách có 1 phần tử"], "e": "Python không có kiểu kí tự riêng; kí tự chính là xâu có độ dài 1."},
+    {"b": 24, "q": "Xâu rỗng là", "o": ["xâu không có kí tự nào, ví dụ `empty = \"\"`", "xâu chỉ gồm một dấu cách", "xâu có giá trị `\"0\"`", "biến chưa được gán giá trị"], "e": "Xâu rỗng có độ dài 0, viết là `\"\"`."},
+    {"b": 24, "q": "Kết quả của `len(\"\")` là", "o": ["0", "1", "2", "Lỗi"], "e": "Xâu rỗng không có kí tự nào."},
+    {"b": 24, "q": "Kết quả của `len(\" \")` (giữa hai dấu nháy là một dấu cách) là", "o": ["1", "0", "2", "Lỗi"], "e": "Dấu cách cũng là một kí tự."},
+    {"b": 24, "q": "Kết quả của `len(\"a b c\")` là", "o": ["5", "3", "2", "6"], "e": "3 chữ cái và 2 dấu cách: 5 kí tự."},
+    {"b": 24, "q": "Các kí tự trong xâu của Python thuộc bảng mã", "o": ["Unicode", "ASCII 7 bit", "TCVN3", "Chỉ gồm chữ cái tiếng Anh"], "e": "Xâu trong Python là dãy các kí tự Unicode nên viết được tiếng Việt có dấu."},
+    {"b": 24, "q": "Đoạn lệnh sau in ra", "c": "s = \"abc\"\nfor i in range(len(s)):\n    print(s[i], end=\" \")", "o": ["a b c", "abc", "0 1 2", "3"], "e": "i chạy theo chỉ số 0, 1, 2; in s[i] cách nhau dấu cách."},
+    {"b": 24, "q": "Trong lệnh `for i in range(len(s)):`, biến `i` lần lượt nhận", "o": ["các chỉ số từ 0 đến `len(s) - 1`", "từng kí tự của xâu s", "các chỉ số từ 1 đến `len(s)`", "các giá trị từ 0 đến `len(s)`"], "e": "Cách duyệt theo chỉ số; kí tự tại chỉ số i là `s[i]`."},
+    {"b": 24, "q": "Trong lệnh `for ch in s:`, biến `ch` lần lượt nhận", "o": ["từng kí tự của xâu s, từ đầu đến cuối", "các chỉ số của xâu s", "độ dài của xâu s", "từng kí tự của xâu s, từ cuối về đầu"], "e": "Cách duyệt theo từng kí tự của xâu."},
+    {"b": 24, "q": "Sau khi thực hiện đoạn lệnh sau, chương trình in ra", "c": "s = \"81723\"\nskq = \"\"\nfor ch in s:\n    if int(ch) % 2 != 0:\n        skq = skq + ch\nprint(skq)", "o": ["173", "82", "81723", "11"], "e": "Giữ lại các chữ số lẻ 1, 7, 3 và nối thành xâu \"173\" (câu hỏi trong SGK)."},
+    {"b": 24, "q": "Cho `s1 = \"abc\"`, `s2 = \"ababcabca\"`. Biểu thức nào cho kết quả False?", "c": "s1 = \"abc\"\ns2 = \"ababcabca\"", "o": ["`\"abc123\" in s2`", "`s1 in s2`", "`s1 + s1 in s2`", "`\"abcabca\" in s2`"], "e": "s2 không chứa \"abc123\". Ba biểu thức còn lại đều True (câu hỏi trong SGK)."},
+    {"b": 24, "q": "Cho `s1 = \"abc\"`, `s2 = \"ababcabca\"`. Biểu thức `s1 + s1 in s2` có giá trị", "c": "s1 = \"abc\"\ns2 = \"ababcabca\"", "o": ["True", "False", "\"abcabc\"", "Lỗi"], "e": "Phép `+` thực hiện trước: \"abcabc\" là xâu con của \"ababcabca\" (bắt đầu tại chỉ số 2)."},
+    {"b": 24, "q": "Biểu thức `\"ac\" in \"abcd\"` có giá trị", "o": ["False", "True", "2", "Lỗi"], "e": "Xâu con phải gồm các kí tự liền nhau; \"a\" và \"c\" không đứng cạnh nhau."},
+    {"b": 24, "q": "Biểu thức `\"A\" in \"abc\"` có giá trị", "o": ["False", "True", "0", "Lỗi"], "e": "Python phân biệt chữ hoa và chữ thường."},
+    {"b": 24, "q": "Biểu thức `s1 in s2` (với s1, s2 là hai xâu) trả về True khi", "o": ["s1 là xâu con của s2", "s2 là xâu con của s1", "s1 và s2 có cùng độ dài", "s1 có ít kí tự hơn s2"], "e": "`s1 in s2` trả lại True nếu s1 là xâu con của s2."},
+    {"b": 24, "q": "Đoạn lệnh sau in ra", "c": "s = \"Hello\"\ndem = 0\nfor ch in s:\n    if ch == \"l\":\n        dem = dem + 1\nprint(dem)", "o": ["2", "1", "5", "0"], "e": "Xâu \"Hello\" có hai chữ \"l\"."},
+    {"b": 24, "q": "Đoạn lệnh sau in ra", "c": "s = \"a1b2c3\"\nt = \"\"\nfor ch in s:\n    if ch in \"0123456789\":\n        t = t + ch\nprint(t)", "o": ["123", "abc", "6", "a1b2c3"], "e": "Chỉ nối các kí tự là chữ số."},
+    {"b": 24, "q": "Đoạn lệnh sau in ra", "c": "s = \"abc\"\nt = \"\"\nfor ch in s:\n    t = ch + t\nprint(t)", "o": ["cba", "abc", "aabbcc", "c"], "e": "Mỗi kí tự được ghép vào trước xâu t nên xâu bị đảo ngược."},
+    {"b": 24, "q": "Cho xâu `S` có ít nhất 3 kí tự. Biểu thức nào cho xâu con gồm ba kí tự đầu tiên của S?", "o": ["`S[0:3]`", "`S[1:3]`", "`S[0:2]`", "`S[3]`"], "e": "`S[0:3]` lấy các kí tự có chỉ số 0, 1, 2 (luyện tập trong SGK)."},
+    {"b": 24, "q": "Đoạn lệnh sau in ra", "c": "s = \"Tin học 10\"\nprint(s[0:3])", "o": ["Tin", "Ti", "in ", "Tin h"], "e": "Lấy kí tự có chỉ số 0, 1, 2."},
+    {"b": 24, "q": "Điều kiện nào kiểm tra kí tự `ch` là một chữ số?", "o": ["`ch in \"0123456789\"`", "`ch == \"0123456789\"`", "`\"0123456789\" in ch`", "`ch in range(10)`"], "e": "`ch` là xâu 1 kí tự; kiểm tra nó có nằm trong xâu các chữ số không."},
+    {"b": 24, "q": "Đoạn lệnh sau in ra", "c": "S = \"ab10c\"\nkq = False\nfor i in range(len(S) - 1):\n    if S[i] == \"1\" and S[i + 1] == \"0\":\n        kq = True\n        break\nprint(kq)", "o": ["True", "False", "2", "10"], "e": "Tại i = 2 có S[2] = \"1\" và S[3] = \"0\" (nhiệm vụ 2 phần thực hành)."},
+    {"b": 24, "q": "Khi kiểm tra xâu S có chứa \"10\" bằng cách xét `S[i]` và `S[i + 1]`, vì sao vòng lặp viết `for i in range(len(S) - 1):`?", "o": ["Để chỉ số `i + 1` không vượt quá chỉ số cuối của xâu", "Để bỏ qua kí tự đầu tiên", "Vì chỉ số của xâu bắt đầu từ 1", "Để chương trình chạy nhanh gấp đôi"], "e": "Nếu i chạy tới `len(S) - 1` thì `S[i + 1]` gây lỗi IndexError."},
+    {"b": 24, "q": "Đoạn lệnh chèn xâu s1 vào giữa xâu s2 sau đây in ra", "c": "s1 = \"XY\"\ns2 = \"abcd\"\nk = len(s2) // 2\nprint(s2[0:k] + s1 + s2[k:len(s2)])", "o": ["abXYcd", "XYabcd", "abcdXY", "aXYbcd"], "e": "k = 4 // 2 = 2: ghép \"ab\" + \"XY\" + \"cd\" (vận dụng trong SGK)."},
+    {"b": 24, "q": "Biểu thức `\"Tin\" + \" \" + \"học\"` có giá trị", "o": ["`\"Tin học\"`", "`\"Tinhọc\"`", "`\"Tin + học\"`", "Lỗi"], "e": "Phép `+` nối các xâu theo thứ tự."},
+    {"b": 24, "q": "Biểu thức `\"5\" + \"3\"` có giá trị", "o": ["`\"53\"`", "8", "`\"8\"`", "Lỗi"], "e": "Hai xâu nối với nhau, không cộng số."},
+    {"b": 24, "q": "Thực hiện `print(\"5\" + 3)` thì", "o": ["Báo lỗi TypeError vì không cộng được xâu với số", "in ra 8", "in ra 53", "in ra 5 3"], "e": "Phải đổi kiểu trước: `int(\"5\") + 3` hoặc `\"5\" + str(3)`."},
+    {"b": 24, "q": "Biểu thức `\"-\" * 5` có giá trị", "o": ["`\"-----\"`", "`\"-5\"`", "-5", "Lỗi"], "e": "Xâu nhân số nguyên n là lặp lại xâu n lần."},
+    {"b": 24, "q": "Sau lệnh `s = \"Python\"`, biểu thức `s[1] + s[3]` có giá trị", "c": "s = \"Python\"", "o": ["`\"yh\"`", "`\"Pt\"`", "`\"yt\"`", "4"], "e": "P0 y1 t2 h3 o4 n5: `s[1]` = \"y\", `s[3]` = \"h\"."},
+    {"b": 24, "q": "Đoạn lệnh sau in ra", "c": "s = \"banana\"\nfor i in range(len(s)):\n    if s[i] == \"a\":\n        print(i, end=\" \")", "o": ["1 3 5", "2 4 6", "a a a", "3"], "e": "Chữ \"a\" ở các chỉ số 1, 3, 5."},
+    {"b": 24, "q": "Sau lệnh `s = \"Hà Nội\"`, lệnh `len(s)` cho kết quả", "c": "s = \"Hà Nội\"", "o": ["6", "5", "2", "7"], "e": "H, à, (cách), N, ộ, i: 6 kí tự Unicode."},
+    {"b": 24, "q": "Đoạn lệnh đếm số từ của một câu (các từ cách nhau đúng một dấu cách) sau in ra", "c": "s = \"Em yêu Tin học\"\ndem = 0\nfor ch in s:\n    if ch == \" \":\n        dem = dem + 1\nprint(dem + 1)", "o": ["4", "3", "14", "5"], "e": "Có 3 dấu cách nên có 4 từ."},
+    {"b": 24, "q": "Với `s = \"Hoa học trò\"`, lệnh nào in ra chữ \"H\"?", "o": ["`print(s[0])`", "`print(s[1])`", "`print(s[\"H\"])`", "`print(s(0))`"], "e": "Truy cập kí tự bằng chỉ số đặt trong ngoặc vuông, bắt đầu từ 0."},
+    {"b": 24, "q": "Đoạn lệnh sau in ra", "c": "s = \"Tin hoc\"\nfor ch in s:\n    print(ch, end=\"\")", "o": ["Tin hoc", "T i n   h o c", "Tinhoc", "chỉ in chữ c"], "e": "`end=\"\"` in các kí tự liền nhau, kể cả dấu cách."},
+    {"b": 24, "q": "Đoạn lệnh sau in ra", "c": "s = \"2026\"\nt = 0\nfor ch in s:\n    t = t + int(ch)\nprint(t)", "o": ["10", "2026", "8", "Lỗi"], "e": "Cộng các chữ số: 2 + 0 + 2 + 6 = 10."},
+    /* ---------- Bài 25 · Một số lệnh làm việc với xâu kí tự ---------- */
+    {"b": 25, "q": "Biểu thức `\"abc\" in \"123abc\"` có giá trị", "o": ["True", "False", "3", "Lỗi"], "e": "\"abc\" là xâu con của \"123abc\"."},
+    {"b": 25, "q": "Biểu thức `\"010\" in \"1101\"` có giá trị", "o": ["False", "True", "1", "Lỗi"], "e": "\"1101\" không có ba kí tự liền nhau nào là \"010\"."},
+    {"b": 25, "q": "Biểu thức `\"010\" in \"001100\"` có giá trị", "o": ["False", "True", "2", "Lỗi"], "e": "Các xâu con độ dài 3 là 001, 011, 110, 100: không có \"010\" (câu hỏi trong SGK)."},
+    {"b": 25, "q": "Biểu thức kiểm tra `<xâu 1>` có nằm trong `<xâu 2>` hay không là", "o": ["`<xâu 1> in <xâu 2>`", "`<xâu 2> in <xâu 1>`", "`<xâu 1>.in(<xâu 2>)`", "`<xâu 1> == <xâu 2>`"], "e": "Kết quả là True nếu xâu 1 là xâu con của xâu 2, ngược lại là False."},
+    {"b": 25, "q": "Cho `s = \"ab bc cd 123 456 00\"`. Lệnh `s.find(\"b\")` trả về", "c": "s = \"ab bc cd 123 456 00\"", "o": ["1", "0", "2", "-1"], "e": "Vị trí xuất hiện đầu tiên của \"b\" là chỉ số 1 (ví dụ trong SGK)."},
+    {"b": 25, "q": "Cho `s = \"ab bc cd 123 456 00\"`. Lệnh `s.find(\"12\")` trả về", "c": "s = \"ab bc cd 123 456 00\"", "o": ["9", "10", "8", "-1"], "e": "Xâu \"12\" bắt đầu tại chỉ số 9 (ví dụ trong SGK)."},
+    {"b": 25, "q": "Cho `s = \"ab bc cd 123 456 00\"`. Lệnh `s.find(\"AB\")` trả về", "c": "s = \"ab bc cd 123 456 00\"", "o": ["-1", "0", "False", "Lỗi"], "e": "Không có \"AB\" (chữ hoa) trong s nên trả về -1."},
+    {"b": 25, "q": "Lệnh `<xâu mẹ>.find(<xâu con>)` trả về giá trị nào khi KHÔNG tìm thấy xâu con?", "o": ["-1", "0", "False", "Báo lỗi"], "e": "find() trả về -1 nếu không tìm thấy."},
+    {"b": 25, "q": "Cách viết đúng để thực hiện một phương thức của xâu là", "o": ["`<xâu>.<phương thức>`", "`<phương thức>.<xâu>`", "`<xâu>:<phương thức>`", "`<xâu>-><phương thức>`"], "e": "Ví dụ: `s.find(\"a\")`, `s.split()`."},
+    {"b": 25, "q": "Cho `sub = \"Đà Nẵng\"`, `s = \"Hà Nội - Đà Nẵng - Hồ Chí Minh\"`. Lệnh `s.find(sub)` trả về", "c": "sub = \"Đà Nẵng\"\ns = \"Hà Nội - Đà Nẵng - Hồ Chí Minh\"", "o": ["9", "10", "2", "-1"], "e": "\"Hà Nội - \" có 9 kí tự (chỉ số 0–8) nên \"Đà Nẵng\" bắt đầu tại 9 (ví dụ 3 trong SGK)."},
+    {"b": 25, "q": "Cho `sub = \"Đà Nẵng\"`, `s = \"Hà Nội - Đà Nẵng - Hồ Chí Minh\"`. Lệnh `s.find(sub, 10)` trả về", "c": "sub = \"Đà Nẵng\"\ns = \"Hà Nội - Đà Nẵng - Hồ Chí Minh\"", "o": ["-1", "9", "10", "19"], "e": "Tìm từ chỉ số 10 trở đi thì không còn \"Đà Nẵng\" nữa."},
+    {"b": 25, "q": "Lệnh `\"abababab\".find(\"ab\", 4)` trả về", "o": ["4", "0", "2", "6"], "e": "Tìm bắt đầu từ chỉ số 4: gặp \"ab\" ngay tại 4 (câu hỏi trong SGK)."},
+    {"b": 25, "q": "Lệnh `\"abababab\".find(\"ba\", 4)` trả về", "o": ["5", "1", "4", "-1"], "e": "Từ chỉ số 4, \"ba\" xuất hiện đầu tiên tại chỉ số 5."},
+    {"b": 25, "q": "Lệnh `<xâu mẹ>.find(<xâu con>, start)` có ý nghĩa là", "o": ["tìm vị trí đầu tiên của xâu con trong xâu mẹ, bắt đầu tìm từ chỉ số start", "tìm xâu con có độ dài start", "tìm xâu con start lần", "chỉ tìm trong start kí tự đầu tiên"], "e": "Tham số start cho biết vị trí bắt đầu tìm."},
+    {"b": 25, "q": "Cho `c = \"Trường Sơn\"`, `m = \"Bước chân trên dải Trường Sơn\"`. Lệnh `m.find(c)` trả về", "c": "c = \"Trường Sơn\"\nm = \"Bước chân trên dải Trường Sơn\"", "o": ["19", "18", "20", "-1"], "e": "\"Bước chân trên dải \" có 19 kí tự nên \"Trường Sơn\" bắt đầu tại chỉ số 19."},
+    {"b": 25, "q": "Điểm khác nhau giữa toán tử `in` và lệnh `find()` khi tìm xâu con là", "o": ["`in` chỉ trả về True/False, còn `find()` trả về vị trí của xâu con (hoặc -1)", "`in` trả về vị trí, còn `find()` trả về True/False", "`in` chỉ dùng cho danh sách, không dùng cho xâu", "Hai cách cho kết quả giống hệt nhau"], "e": "Cả hai đều tìm được xâu con, nhưng chỉ find() cho biết vị trí."},
+    {"b": 25, "q": "Kết quả của `\"Tiên học lễ hậu học văn\".split()` là", "o": ["`['Tiên', 'học', 'lễ', 'hậu', 'học', 'văn']`", "`\"Tiên học lễ hậu học văn\"`", "`['Tiên học lễ hậu học văn']`", "`6`"], "e": "split() không tham số tách xâu theo dấu cách thành danh sách các từ."},
+    {"b": 25, "q": "Cho `st = \"0,1,2,3,4,5,6,10\"`. Lệnh `len(st.split(\",\"))` trả về", "c": "st = \"0,1,2,3,4,5,6,10\"", "o": ["8", "7", "16", "9"], "e": "Tách theo dấu phẩy được 8 phần tử: \"0\", \"1\", …, \"6\", \"10\"."},
+    {"b": 25, "q": "Lệnh `split()` không có tham số sẽ tách xâu theo", "o": ["dấu cách (khoảng trắng)", "dấu phẩy", "từng kí tự", "dấu chấm"], "e": "Kí tự tách mặc định là dấu cách; có thể thay bằng kí tự khác, ví dụ `split(\",\")`."},
+    {"b": 25, "q": "Kết quả của lệnh `split()` thuộc kiểu dữ liệu", "o": ["danh sách (list) các xâu", "xâu kí tự (str)", "số nguyên (int)", "lôgic (bool)"], "e": "split() tách xâu thành các từ và đưa vào một danh sách."},
+    {"b": 25, "q": "Cú pháp đúng của lệnh `split()` là", "o": ["`<xâu mẹ>.split(<kí tự tách>)`", "`split(<xâu mẹ>, <kí tự tách>)`", "`<kí tự tách>.split(<xâu mẹ>)`", "`<xâu mẹ>.split[<kí tự tách>]`"], "e": "Ví dụ: `st.split(\",\")`."},
+    {"b": 25, "q": "Cho `A = [\"Tiên\", \"học\", \"lễ\"]`. Lệnh `\" \".join(A)` trả về", "c": "A = [\"Tiên\", \"học\", \"lễ\"]", "o": ["`\"Tiên học lễ\"`", "`\"Tiênhọclễ\"`", "`['Tiên học lễ']`", "`\"Tiên, học, lễ\"`"], "e": "join() nối các phần tử của danh sách, xen giữa là dấu cách."},
+    {"b": 25, "q": "Lệnh `\",\".join([\"0\", \"1\", \"2\"])` trả về", "o": ["`\"0,1,2\"`", "`\"012\"`", "`\"0, 1, 2\"`", "`['0,1,2']`"], "e": "Nối các phần tử bằng dấu phẩy."},
+    {"b": 25, "q": "Cú pháp đúng của lệnh `join()` là", "o": ["`\"kí tự nối\".join(<danh sách>)`", "`<danh sách>.join(\"kí tự nối\")`", "`join(<danh sách>, \"kí tự nối\")`", "`\"kí tự nối\".split(<danh sách>)`"], "e": "Gọi join() từ xâu dùng để nối, tham số là danh sách các xâu."},
+    {"b": 25, "q": "Lệnh `join()` có tác dụng", "o": ["ngược với `split()`: nối các xâu trong danh sách thành một xâu", "giống `split()`: tách xâu thành danh sách", "tìm vị trí xâu con", "đếm số từ trong xâu"], "e": "split() tách xâu → danh sách; join() nối danh sách → xâu."},
+    {"b": 25, "q": "Lệnh `\"-\".join([\"a\", \"b\", \"c\"])` trả về", "o": ["`\"a-b-c\"`", "`\"-a-b-c-\"`", "`\"abc\"`", "`\"a-b-c-\"`"], "e": "Kí tự nối chỉ đặt giữa các phần tử."},
+    {"b": 25, "q": "Lệnh `\"\".join([\"Tin\", \"Học\"])` trả về", "o": ["`\"TinHọc\"`", "`\"Tin Học\"`", "`\"\"`", "Lỗi"], "e": "Nối bằng xâu rỗng thì các phần tử đứng liền nhau."},
+    {"b": 25, "q": "Thực hiện `\" \".join([1, 2, 3])` thì", "o": ["Báo lỗi TypeError vì các phần tử không phải là xâu", "trả về `\"1 2 3\"`", "trả về `\"123\"`", "trả về 6"], "e": "join() chỉ nối được danh sách gồm các xâu."},
+    {"b": 25, "q": "Cho `s = \"gà,vịt,chó,lợn,ngựa,cá\"`. Lệnh nào tạo xâu mới thay các dấu \",\" bằng dấu cách?", "o": ["`\" \".join(s.split(\",\"))`", "`\",\".join(s.split(\" \"))`", "`s.split(\",\").join(\" \")`", "`\" \".split(s.join(\",\"))`"], "e": "Tách theo dấu phẩy được danh sách các con vật, rồi nối lại bằng dấu cách (câu hỏi trong SGK)."},
+    {"b": 25, "q": "Cho `s = \"  Tin   học   10  \"`. Lệnh `\" \".join(s.split())` trả về", "c": "s = \"  Tin   học   10  \"", "o": ["`\"Tin học 10\"`", "`\"  Tin   học   10  \"`", "`\"Tinhọc10\"`", "`\" Tin học 10 \"`"], "e": "split() bỏ mọi khoảng trắng thừa; join() nối lại với đúng một dấu cách (nhiệm vụ 2 phần thực hành)."},
+    {"b": 25, "q": "Lệnh `len(\"a   b\".split())` (giữa a và b có 3 dấu cách) trả về", "o": ["2", "4", "3", "5"], "e": "split() không tham số coi nhiều dấu cách liền nhau là một chỗ tách."},
+    {"b": 25, "q": "Đoạn lệnh sau in ra", "c": "s = \"3 5 7\"\nsline = s.split()\nn = len(sline)\nprint(n)", "o": ["3", "5", "15", "2"], "e": "Tách được 3 phần tử \"3\", \"5\", \"7\"."},
+    {"b": 25, "q": "Đoạn lệnh sau in ra", "c": "s = \"3 5 7\"\nt = 0\nfor x in s.split():\n    t = t + int(x)\nprint(t)", "o": ["15", "357", "3", "Lỗi"], "e": "Mỗi phần tử được đổi sang số rồi cộng: 3 + 5 + 7 = 15."},
+    {"b": 25, "q": "Đoạn lệnh sau in ra", "c": "s = \"3 5 7\"\nt = \"\"\nfor x in s.split():\n    t = t + x\nprint(t)", "o": ["357", "15", "3 5 7", "Lỗi"], "e": "Các phần tử là xâu nên `+` là nối xâu."},
+    {"b": 25, "q": "Sau khi `sline = s.split()`, muốn tính tổng các số thì phải đổi từng phần tử bằng `int()` hoặc `float()` vì", "o": ["các phần tử của danh sách sau khi tách vẫn là xâu kí tự", "split() tự đổi các phần tử thành số thực", "Python không cộng được số nguyên", "danh sách không duyệt được bằng for"], "e": "Dữ liệu nhập vào là xâu; split() chỉ tách thành các xâu nhỏ hơn."},
+    {"b": 25, "q": "Đoạn lệnh sau in ra", "c": "hoten = \"Nguyễn Văn An\"\nsline = hoten.split()\nprint(sline[len(sline) - 1])", "o": ["An", "Nguyễn", "Văn An", "3"], "e": "Phần tử cuối của danh sách là tên."},
+    {"b": 25, "q": "Đoạn lệnh tách họ đệm sau in ra", "c": "sline = \"Nguyễn Văn An\".split()\nm = len(sline) - 1\ndel sline[m]\nprint(\" \".join(sline))", "o": ["Nguyễn Văn", "An", "Nguyễn Văn An", "Văn An"], "e": "Xoá tên (phần tử cuối) rồi nối phần còn lại (nhiệm vụ 3 phần thực hành)."},
+    {"b": 25, "q": "Lệnh `\"Nguyễn Thị Hương\".split()[0]` trả về", "o": ["`\"Nguyễn\"`", "`\"Hương\"`", "`\"N\"`", "`\"Thị\"`"], "e": "Phần tử đầu (chỉ số 0) của danh sách các từ là họ."},
+    {"b": 25, "q": "Lệnh `len(\"Lê Thị Thu Hương\".split())` trả về", "o": ["4", "16", "3", "1"], "e": "Họ tên có 4 từ."},
+    {"b": 25, "q": "Đoạn lệnh sau in ra", "c": "ds = [\"Lê Hương\", \"Hương Giang\", \"Trần Thu Hương\"]\ndem = 0\nfor hoten in ds:\n    tu = hoten.split()\n    if tu[len(tu) - 1] == \"Hương\":\n        dem = dem + 1\nprint(dem)", "o": ["2", "3", "1", "0"], "e": "Chỉ so sánh tên (từ cuối): \"Hương Giang\" có tên là Giang."},
+    {"b": 25, "q": "Đếm số bạn tên \"Hương\" bằng điều kiện `\"Hương\" in hoten` có thể cho kết quả sai vì", "o": ["đếm cả bạn có chữ \"Hương\" ở họ đệm, ví dụ \"Hương Giang\"", "toán tử `in` không dùng được với xâu tiếng Việt", "`in` chỉ tìm được một kí tự", "`in` trả về vị trí chứ không phải True/False"], "e": "Nên tách tên bằng split() rồi so sánh từ cuối với \"Hương\"."},
+    {"b": 25, "q": "Lệnh `\"2026-12-21\".split(\"-\")` trả về", "o": ["`['2026', '12', '21']`", "`[2026, 12, 21]`", "`\"2026 12 21\"`", "`['2026-12-21']`"], "e": "Tách theo dấu \"-\"; các phần tử vẫn là xâu."},
+    {"b": 25, "q": "Đoạn lệnh sau in ra", "c": "s = \"2026-12-21\"\nthang = int(s.split(\"-\")[1])\nprint(thang + 1)", "o": ["13", "121", "2027", "Lỗi"], "e": "Phần tử chỉ số 1 là \"12\", đổi sang số rồi cộng 1."},
+    {"b": 25, "q": "Lệnh `\"Hà Nội\".find(\"Nội\")` trả về", "o": ["3", "2", "4", "-1"], "e": "H0 à1 (cách)2 N3."},
+    {"b": 25, "q": "Lệnh `\"hello\".find(\"l\")` trả về", "o": ["2", "3", "1", "-1"], "e": "Lấy vị trí xuất hiện đầu tiên."},
+    {"b": 25, "q": "Lệnh `\"hello\".find(\"l\", 3)` trả về", "o": ["3", "2", "4", "-1"], "e": "Tìm từ chỉ số 3: chữ \"l\" thứ hai nằm ở chỉ số 3."},
+    {"b": 25, "q": "Lệnh `\"hello\".find(\"L\")` trả về", "o": ["-1", "2", "3", "0"], "e": "find() phân biệt chữ hoa và chữ thường."},
+    {"b": 25, "q": "Đoạn lệnh sau in ra", "c": "s = \"ab ab ab\"\ndem = 0\nk = s.find(\"ab\")\nwhile k != -1:\n    dem = dem + 1\n    k = s.find(\"ab\", k + 1)\nprint(dem)", "o": ["3", "2", "1", "Lặp vô hạn"], "e": "Mỗi lần tìm tiếp từ sau vị trí vừa thấy; hết thì find() trả về -1."},
+    {"b": 25, "q": "Để tách xâu `s = \"a;b;c\"` thành danh sách `[\"a\", \"b\", \"c\"]`, ta dùng lệnh", "o": ["`s.split(\";\")`", "`s.split()`", "`\";\".join(s)`", "`s.find(\";\")`"], "e": "Kí tự tách là dấu chấm phẩy."},
+    {"b": 25, "q": "Đoạn lệnh sau in ra", "c": "s = \"12 18\"\na, b = s.split()\nprint(int(a) + int(b))", "o": ["30", "1218", "12 18", "Lỗi"], "e": "split() cho hai xâu \"12\" và \"18\", gán đồng thời cho a, b rồi đổi sang số."}
+  ];
+
+  /* ===== Bài tự luận: mỗi đề bốc 1 bài; mỗi bài 10 test (test 1–2 là ví dụ trong đề). Kết quả đúng sinh từ lời giải mẫu. ===== */
+  var PROBLEMS = [
+    {"id": "p1", "title": "Đếm chữ số trong xâu", "html": "<p>Viết chương trình nhập một xâu kí tự <code>S</code> (có thể chứa chữ cái, chữ số, dấu cách và các kí tự khác; 1 ≤ độ dài ≤ 200) và in ra <strong>số lượng kí tự là chữ số</strong> (từ 0 đến 9) có trong S.</p><ul><li><strong>Dữ liệu vào:</strong> một dòng chứa xâu <code>S</code>.</li><li><strong>Kết quả:</strong> in ra một số nguyên là số chữ số có trong S.</li></ul><p>Giải thích ví dụ 1: xâu \"Lop 10A1\" có các chữ số 1, 0, 1 nên in ra 3.</p>", "tests": [{"in": "Lop 10A1", "out": "3"}, {"in": "Tin học", "out": "0"}, {"in": "2026", "out": "4"}, {"in": "a1b2c3d4e5", "out": "5"}, {"in": "x", "out": "0"}, {"in": "0", "out": "1"}, {"in": "Ngày 21/12/2026", "out": "8"}, {"in": "Trường THPT Nguyễn Khuyến 2026", "out": "4"}, {"in": "SĐT: 0903 123 456", "out": "10"}, {"in": "Bài 24 và Bài 25 có 100 câu, 4 bài", "out": "8"}], "starter": "S = input()\n# Duyệt từng kí tự của S để đếm các chữ số\n"},
+    {"id": "p2", "title": "Đếm số lần xuất hiện xâu \"10\"", "html": "<p>Cho xâu nhị phân <code>S</code> chỉ gồm các kí tự <code>0</code> và <code>1</code> (1 ≤ độ dài ≤ 200). Viết chương trình nhập S và in ra <strong>số vị trí k mà S[k] = \"1\" và S[k + 1] = \"0\"</strong>, tức là số lần xâu con \"10\" xuất hiện trong S.</p><ul><li><strong>Dữ liệu vào:</strong> một dòng chứa xâu <code>S</code>.</li><li><strong>Kết quả:</strong> in ra một số nguyên là số lần xuất hiện xâu \"10\". Nếu không có thì in ra 0.</li></ul><p>Giải thích ví dụ 1: trong \"1010\", xâu \"10\" xuất hiện tại chỉ số 0 và chỉ số 2 nên in ra 2.</p>", "tests": [{"in": "1010", "out": "2"}, {"in": "110100", "out": "2"}, {"in": "1", "out": "0"}, {"in": "100", "out": "1"}, {"in": "10", "out": "1"}, {"in": "011010", "out": "2"}, {"in": "1001001100", "out": "3"}, {"in": "1111", "out": "0"}, {"in": "1010101010", "out": "5"}, {"in": "110110110110110110110110110110110110110110110110110110110110", "out": "20"}], "starter": "S = input()\n# Gợi ý: duyệt i trong range(len(S) - 1) và xét S[i], S[i + 1]\n"},
+    {"id": "p3", "title": "Tổng các số nhập trên một dòng", "html": "<p>Viết chương trình nhập <strong>trên một dòng</strong> nhiều số nguyên (có thể âm), các số cách nhau bởi dấu cách (có thể có nhiều dấu cách liền nhau). In ra <strong>tổng các số</strong> đã nhập.</p><ul><li><strong>Dữ liệu vào:</strong> một dòng chứa các số nguyên cách nhau bởi dấu cách (ít nhất 1 số, không quá 100 số).</li><li><strong>Kết quả:</strong> in ra một số nguyên là tổng các số.</li></ul><p>Giải thích ví dụ 2: 10 + (−3) + 7 = 14.</p>", "tests": [{"in": "1 2 3 4 5", "out": "15"}, {"in": "10 -3 7", "out": "14"}, {"in": "5", "out": "5"}, {"in": "-1 -2 -3", "out": "-6"}, {"in": "0 0 0", "out": "0"}, {"in": "100   200    300", "out": "600"}, {"in": "7 -7", "out": "0"}, {"in": "1 2 3 4 5 6 7 8 9 10", "out": "55"}, {"in": "999 1", "out": "1000"}, {"in": "-50 25 -25 1000 -999 50", "out": "1"}], "starter": "s = input()\n# Gợi ý: dùng s.split() để tách thành danh sách, đổi từng phần tử sang số bằng int()\n"},
+    {"id": "p4", "title": "Đếm số bạn trùng tên", "html": "<p>Viết chương trình nhập số tự nhiên <code>n</code> (1 ≤ n ≤ 50), tiếp theo nhập họ tên đầy đủ của <code>n</code> học sinh, cuối cùng nhập một tên <code>T</code>. In ra <strong>số bạn trong lớp có tên đúng bằng T</strong>. Tên là <strong>từ cuối cùng</strong> của họ tên; các từ trong họ tên có thể cách nhau nhiều dấu cách.</p><ul><li><strong>Dữ liệu vào:</strong> dòng đầu là <code>n</code>; n dòng tiếp theo, mỗi dòng một họ tên; dòng cuối là tên <code>T</code> cần đếm.</li><li><strong>Kết quả:</strong> in ra một số nguyên là số bạn có tên T.</li></ul><p>Giải thích ví dụ 1: có 2 bạn tên Hương là Nguyễn Thị Hương và Trần Thu Hương; bạn Phạm Hương Giang có tên là Giang nên không tính.</p>", "tests": [{"in": "4\nNguyễn Thị Hương\nLê Văn An\nTrần Thu Hương\nPhạm Hương Giang\nHương", "out": "2"}, {"in": "3\nLê Minh Anh\nVõ Tuấn Kiệt\nĐỗ Bảo Ngọc\nHùng", "out": "0"}, {"in": "1\nAn\nAn", "out": "1"}, {"in": "5\nLê Văn Nam\nTrần Nam\nPhan Hoài Nam\nNguyễn Thành Nam\nĐinh Nam\nNam", "out": "5"}, {"in": "3\nNguyễn  Văn   An\nHoàng An Khang\nPhan Văn Toàn\nAn", "out": "1"}, {"in": "4\nNguyễn Thị Lan Anh\nTrần Anh Tuấn\nLê Ngọc Anh\nVũ Tuấn Anh\nAnh", "out": "3"}, {"in": "3\nLê Văn Bình\nTrần Bình An\nPhạm Thị An\nAn", "out": "2"}, {"in": "6\nĐặng Minh Khoa\nLý Gia Huy\nBùi Đức Huy\nHồ Quang Huy\nNgô Huy Hoàng\nMai Anh Thư\nHuy", "out": "3"}, {"in": "4\nTạ Thanh Hà\nLâm Thu Hà\nVương Hà My\nĐào Trà My\nMy", "out": "2"}, {"in": "8\nNguyễn Văn Phúc\nTrần Thị Mai\nLê Phúc Lâm\nPhạm Minh Phúc\nHuỳnh Gia Phúc\nVõ Thị Hồng\nĐỗ Phúc An\nCao Văn Phúc\nPhúc", "out": "4"}], "starter": "n = int(input())\n# Nhập n họ tên, rồi nhập tên T bằng input()\n"}
+  ];
+  var SAMPLE_TESTS = 2;
+
+  // Số thứ tự của từng câu trong bài của nó (1–50), dùng để ghi chi tiết bài làm lên Google Sheet
+  var BANK_NO = (function () {
+    var seen = {};
+    return BANK.map(function (q) { seen[q.b] = (seen[q.b] || 0) + 1; return seen[q.b]; });
+  })();
+
+  /* ===== Tiện ích ===== */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmt(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  function fmtScore(x) { return (Math.round(x * 100) / 100).toLocaleString('vi-VN', { maximumFractionDigits: 2 }); }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rnd) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function loadStore() {
+    try { var raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* bỏ qua khi trình duyệt chặn lưu */ }
+  }
+  function nowText(ts) {
+    var d = new Date(ts);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ' · ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+
+  /* ===== Sinh đề theo mã: chia đều số câu cho mỗi bài (2 bài × 9 câu) ===== */
+  function buildPaper(seed) {
+    var rnd = mulberry32(seed);
+    var byLesson = {};
+    BANK.forEach(function (q, idx) { (byLesson[q.b] = byLesson[q.b] || []).push(idx); });
+    var lessons = Object.keys(byLesson).map(Number);
+    var perLesson = {};
+    lessons.forEach(function (b) { perLesson[b] = Math.floor(MCQ_COUNT / lessons.length); });
+    var extra = MCQ_COUNT - Math.floor(MCQ_COUNT / lessons.length) * lessons.length;
+    shuffle(lessons.slice(), rnd).slice(0, extra).forEach(function (b) { perLesson[b]++; });
+    var picked = [];
+    lessons.forEach(function (b) {
+      picked = picked.concat(shuffle(byLesson[b].slice(), rnd).slice(0, perLesson[b]));
+    });
+    shuffle(picked, rnd);
+    var questions = picked.map(function (idx) {
+      return { idx: idx, order: shuffle([0, 1, 2, 3], rnd) };
+    });
+    var problem = PROBLEMS[Math.floor(rnd() * PROBLEMS.length)].id;
+    return { questions: questions, problem: problem };
+  }
+  function problemById(id) {
+    for (var i = 0; i < PROBLEMS.length; i++) if (PROBLEMS[i].id === id) return PROBLEMS[i];
+    return PROBLEMS[0];
+  }
+
+  /* ===== Trạng thái ===== */
+  var state = null;
+  var paper = null;
+
+  function freshState(seed) {
+    var built = buildPaper(seed);
+    return {
+      seed: seed,
+      startedAt: Date.now(),
+      answers: {},
+      code: problemById(built.problem).starter,
+      stdin: problemById(built.problem).tests[0].in,
+      testResults: null,
+      testedCode: null,
+      submitted: false,
+      result: null,
+      cls: state ? state.cls : '',
+      name: state ? state.name : ''
+    };
+  }
+
+  /* ===== Danh sách lớp, học sinh ===== */
+  var rosters = (window.STUDENT_ROSTERS || {});
+  var classKeys = Object.keys(rosters).filter(function (k) { return /^TC_TIN_/.test(k); }).sort();
+  function fillClasses() {
+    var sel = $('classSelect');
+    var html = '<option value="">— Chọn lớp —</option>';
+    classKeys.forEach(function (k) { html += '<option value="' + esc(k) + '">' + esc(rosters[k].label || k) + '</option>'; });
+    html += '<option value="__other">Lớp khác</option>';
+    sel.innerHTML = html;
+  }
+  function fillNames() {
+    var cls = $('classSelect').value;
+    var list = (rosters[cls] && rosters[cls].students) || [];
+    $('nameList').innerHTML = list.map(function (s) { return '<option value="' + esc(s.name) + '">'; }).join('');
+  }
+
+  /* ===== Hiển thị đề ===== */
+  function renderPaper() {
+    paper = buildPaper(state.seed);
+    $('emptyState').hidden = true;
+    $('paper').hidden = false;
+    $('paperMeta').hidden = false;
+    $('seedLabel').textContent = state.seed;
+    $('liveSeed').textContent = state.seed;
+    $('startedLabel').textContent = 'Tạo lúc ' + nowText(state.startedAt);
+    var prob = problemById(paper.problem);
+    $('problemLabel').textContent = 'Tự luận: ' + prob.title;
+
+    var html = '';
+    paper.questions.forEach(function (pq, i) {
+      var q = BANK[pq.idx];
+      html += '<li class="q-card" id="q' + i + '"><div class="q-top"><span class="q-num">' + (i + 1) + '</span><div class="q-body">' +
+        '<span class="q-tag">BÀI ' + q.b + '</span>' +
+        '<p class="q-text">' + fmt(q.q) + '</p>' +
+        (q.c ? '<pre class="q-code">' + esc(q.c) + '</pre>' : '') +
+        '<div class="opts" role="radiogroup" aria-label="Câu ' + (i + 1) + '">';
+      pq.order.forEach(function (optIdx, pos) {
+        var letter = 'ABCD'.charAt(pos);
+        html += '<label class="opt" data-pos="' + pos + '"><input type="radio" name="q' + i + '" value="' + pos + '">' +
+          '<span class="opt-letter">' + letter + '</span><span class="opt-text">' + fmt(q.o[optIdx]) + '</span></label>';
+      });
+      html += '</div></div></div></li>';
+    });
+    $('qList').innerHTML = html;
+
+    Object.keys(state.answers).forEach(function (k) {
+      var input = document.querySelector('input[name="q' + k + '"][value="' + state.answers[k] + '"]');
+      if (input) input.checked = true;
+    });
+
+    $('problemTitle').textContent = 'Câu 19. ' + prob.title;
+    var ex = '<div class="io-grid">';
+    for (var t = 0; t < SAMPLE_TESTS; t++) {
+      ex += '<div class="io-box"><h4>Ví dụ ' + (t + 1) + '</h4><div class="io-cols"><pre><span class="io-label">Dữ liệu vào</span>' + esc(prob.tests[t].in) +
+        '</pre><pre><span class="io-label">Kết quả</span>' + esc(prob.tests[t].out) + '</pre></div></div>';
+    }
+    ex += '</div>';
+    $('problemStatement').innerHTML = prob.html + ex +
+      '<p class="muted" style="font-size:0.84rem">Lưu ý: dùng <code>input()</code> để nhập (có thể ghi lời nhắc), máy chấm lấy <strong>số cuối cùng</strong> chương trình in ra để so với kết quả đúng.</p>';
+
+    $('codeInput').value = state.code;
+    $('stdinInput').value = state.stdin;
+    renderTests();
+    updateLive();
+  }
+
+  function updateLive() {
+    var n = state ? Object.keys(state.answers).length : 0;
+    $('liveMcq').textContent = n + '/' + MCQ_COUNT;
+    if (!state || !state.testResults) { $('liveTests').textContent = 'chưa chấm'; return; }
+    var passed = state.testResults.filter(function (r) { return r.ok; }).length;
+    var stale = state.testedCode !== state.code && !state.submitted;
+    $('liveTests').textContent = passed + '/' + state.testResults.length + ' test' + (stale ? ' (cũ)' : '');
+  }
+
+  /* ===== Bảng test ===== */
+  function renderTests() {
+    var prob = problemById(paper.problem);
+    var rows = '';
+    prob.tests.forEach(function (t, i) {
+      var r = state.testResults && state.testResults[i];
+      var visible = i < SAMPLE_TESTS;
+      var stat = !r ? '<span class="tstat wait">Chưa chạy</span>' :
+        r.ok ? '<span class="tstat ok">✓ Đúng</span>' : '<span class="tstat fail">✗ ' + esc(r.label) + '</span>';
+      var got = !r ? '<span class="muted">—</span>' :
+        (visible || r.ok ? '<pre>' + esc(r.shown) + '</pre>' : '<span class="muted">Test ẩn</span>');
+      rows += '<tr><td><strong>' + (i + 1) + '</strong>' + (i < SAMPLE_TESTS ? '<br><span class="muted">ví dụ</span>' : '') + '</td>' +
+        '<td>' + (visible ? '<pre>' + esc(t.in) + '</pre>' : '<span class="muted">Test ẩn</span>') + '</td>' +
+        '<td>' + (visible ? '<pre>' + esc(t.out) + '</pre>' : '<span class="muted">Test ẩn</span>') + '</td>' +
+        '<td>' + got + '</td><td>' + stat + '</td></tr>';
+    });
+    $('testBody').innerHTML = rows;
+    if (state.testResults) {
+      var passed = state.testResults.filter(function (r) { return r.ok; }).length;
+      $('testScore').textContent = 'Đúng ' + passed + '/' + prob.tests.length + ' test · ' + fmtScore(passed / prob.tests.length) + ' điểm';
+      $('testHint').textContent = state.testedCode !== state.code && !state.submitted
+        ? 'Em đã sửa chương trình sau lần chấm này — bấm chấm lại để cập nhật.'
+        : (passed === prob.tests.length ? 'Tuyệt vời! Chương trình đúng với mọi test.' : 'Xem test sai để sửa. Gợi ý: thử các trường hợp biên như xâu chỉ có 1 kí tự, nhiều dấu cách liền nhau.');
+    } else {
+      $('testScore').textContent = 'Chưa chấm';
+    }
+    updateLive();
+  }
+
+  /* ===== Khoá bài sau khi nộp: ẩn hẳn đề, chỉ còn bảng điểm ===== */
+  function showLocked() {
+    $('paper').hidden = true;
+    $('emptyState').hidden = true;
+    $('paperMeta').hidden = true;
+    $('newPaperRow').hidden = true;
+    $('qList').innerHTML = '';
+    $('codeInput').value = '';
+    $('classSelect').disabled = true;
+    $('nameInput').disabled = true;
+    $('infoNote').textContent = 'Em đã nộp bài. Đề đã được khoá, không xem lại hay làm lại được.';
+    $('liveSeed').textContent = state.seed;
+    $('liveMcq').textContent = 'đã nộp';
+    $('liveTests').textContent = 'đã nộp';
+    $('resultCard').hidden = false;
+    renderResult();
+  }
+
+  function renderResult() {
+    var r = state.result;
+    if (!r) return;
+    $('resultWho').textContent = r.name + ' · ' + r.cls + ' · Mã đề ' + state.seed + ' · Nộp lúc ' + nowText(r.at);
+    $('scoreMcq').textContent = fmtScore(r.mcq) + ' / 9';
+    $('scoreEssay').textContent = r.essay === null ? '? / 1' : fmtScore(r.essay) + ' / 1';
+    $('scoreTotal').textContent = fmtScore(r.mcq + (r.essay || 0)) + ' / 10';
+    $('scoreBonus').textContent = '+' + fmtScore((r.mcq + (r.essay || 0)) * 0.2);
+    $('answerString').textContent = 'Đúng ' + r.correct + '/' + MCQ_COUNT + ' câu trắc nghiệm' +
+      (r.essay === null ? '' : ' · Tự luận đúng ' + r.passed + '/10 test');
+    $('resultNote').hidden = r.essay !== null;
+    $('resultNote').textContent = 'Không tải được bộ chạy Python nên phần tự luận chưa chấm tự động. Cô sẽ chấm tay dựa trên chương trình em đã viết.';
+    renderSync();
+  }
+
+  /* ===== Gửi kết quả về Google Sheet ===== */
+  var SYNC_URL = (window.DIEM_CONG_CONFIG && window.DIEM_CONG_CONFIG.apiUrl) || '';
+  var sending = false;
+
+  function renderSync() {
+    var el = $('syncStatus');
+    var sync = state.sync || {};
+    if (sync.ok) {
+      el.dataset.kind = 'ok';
+      el.textContent = '✓ Đã lưu kết quả vào sổ của cô' + (sync.attempt > 1 ? ' (lần nộp thứ ' + sync.attempt + ')' : '') + '.';
+    } else if (sending) {
+      el.dataset.kind = 'sending';
+      el.textContent = 'Đang gửi kết quả cho cô…';
+    } else {
+      el.dataset.kind = 'error';
+      el.textContent = '✗ Chưa gửi được kết quả' + (sync.message ? ' (' + sync.message + ')' : '') +
+        '. Kiểm tra Internet rồi bấm “Gửi lại”. Đừng tắt trang khi chưa gửi được.';
+    }
+    $('retryBtn').hidden = !!sync.ok || sending;
+  }
+
+  function sendResult() {
+    if (sending || !state || !state.submitted || (state.sync && state.sync.ok)) return;
+    if (!SYNC_URL) { state.sync = { ok: false, message: 'chưa cài địa chỉ Google Sheet' }; renderSync(); return; }
+    sending = true;
+    renderSync();
+    var r = state.result;
+    fetch(SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'kttxSubmit', quiz: 'kttx-xau-tin10',
+        cls: r.cls, name: r.name, seed: String(state.seed),
+        mcq: r.mcq, correct: r.correct, essay: r.essay, passed: r.passed,
+        minutes: (r.at - state.startedAt) / 60000,
+        problem: r.problem, detail: r.detail, code: r.code
+      })
+    }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).then(function (res) {
+      if (!res.ok) throw new Error(res.message || 'Google Sheet báo lỗi');
+      state.sync = { ok: true, attempt: res.attempt || 1 };
+    }).catch(function (err) {
+      state.sync = { ok: false, message: String(err && err.message || err) };
+    }).then(function () {
+      sending = false;
+      saveStore();
+      renderSync();
+    });
+  }
+
+  /* ===== Bộ chạy Python (Skulpt trong Web Worker) ===== */
+  var worker = null, workerReady = false, readyWaiters = [], pendingRun = null, runTimer = null;
+
+  function workerSource() {
+    return [
+      'var out = "";',
+      'self.onmessage = async function (e) {',
+      '  var d = e.data;',
+      '  if (d.type === "init") {',
+      '    try { importScripts(' + SKULPT_URLS.map(function (u) { return JSON.stringify(u); }).join(', ') + ');',
+      '      if (!self.Sk || !Sk.misceval || !Sk.builtinFiles) throw new Error("Thiếu thành phần Skulpt");',
+      '      self.postMessage({ type: "ready" });',
+      '    } catch (err) { self.postMessage({ type: "loadError", error: String(err && err.message || err) }); }',
+      '    return;',
+      '  }',
+      '  if (d.type === "run") {',
+      '    out = "";',
+      '    var lines = d.stdin === "" ? [] : d.stdin.replace(/\\r/g, "").split("\\n");',
+      '    var pos = 0;',
+      '    try {',
+      '      Sk.configure({',
+      '        output: function (t) { out += t; if (out.length > 20000) throw new Error("Chương trình in ra quá nhiều dữ liệu"); },',
+      '        read: function (f) { if (!Sk.builtinFiles.files[f]) throw new Error("Không tìm thấy thư viện: " + f); return Sk.builtinFiles.files[f]; },',
+      '        inputfun: function (prompt) {',
+      '          if (pos >= lines.length) throw new Error("EOFError: Hết dữ liệu vào — chương trình gọi input() nhiều hơn số dòng dữ liệu");',
+      '          var v = lines[pos++];',
+      '          if (d.echo) out += (prompt || "") + v + "\\n";',
+      '          return v;',
+      '        },',
+      '        inputfunTakesPrompt: true,',
+      '        execLimit: ' + (TEST_TIMEOUT_MS - 500) + ',',
+      '        __future__: Sk.python3',
+      '      });',
+      '      await Sk.misceval.asyncToPromise(function () { return Sk.importMainWithBody("<stdin>", false, d.code, true); });',
+      '      self.postMessage({ type: "done", id: d.id, ok: true, out: out });',
+      '    } catch (err) {',
+      '      self.postMessage({ type: "done", id: d.id, ok: false, out: out, error: String(err && err.toString ? err.toString() : err) });',
+      '    }',
+      '  }',
+      '};'
+    ].join('\n');
+  }
+
+  function setEngine(text, kind) { var el = $('engineStatus'); el.textContent = text; el.dataset.kind = kind; }
+
+  function startWorker() {
+    if (worker) worker.terminate();
+    workerReady = false;
+    setEngine('Đang tải Python…', 'loading');
+    try {
+      var url = URL.createObjectURL(new Blob([workerSource()], { type: 'text/javascript' }));
+      worker = new Worker(url);
+    } catch (e) {
+      worker = null; setEngine('Không tạo được bộ chạy Python', 'error'); flushWaiters(false); return;
+    }
+    worker.onmessage = function (e) {
+      var d = e.data;
+      if (d.type === 'ready') { workerReady = true; setEngine('Python sẵn sàng', 'ready'); flushWaiters(true); }
+      else if (d.type === 'loadError') { setEngine('Không tải được Python (kiểm tra Internet)', 'error'); flushWaiters(false); }
+      else if (d.type === 'done' && pendingRun && pendingRun.id === d.id) {
+        clearTimeout(runTimer);
+        var cb = pendingRun.cb; pendingRun = null; cb(d);
+      }
+    };
+    worker.onerror = function () { setEngine('Không tải được Python (kiểm tra Internet)', 'error'); flushWaiters(false); };
+    worker.postMessage({ type: 'init' });
+  }
+  function flushWaiters(ok) { var w = readyWaiters; readyWaiters = []; w.forEach(function (f) { f(ok); }); }
+  function whenReady() {
+    return new Promise(function (resolve) {
+      if (workerReady) return resolve(true);
+      readyWaiters.push(resolve);
+      if (!worker) startWorker();
+      setTimeout(function () { if (!workerReady) { var i = readyWaiters.indexOf(resolve); if (i >= 0) { readyWaiters.splice(i, 1); resolve(false); } } }, 20000);
+    });
+  }
+
+  var runCounter = 0;
+  function runPython(code, stdin, echo) {
+    return whenReady().then(function (ok) {
+      if (!ok) return { ok: false, loadFailed: true, out: '', error: 'Không tải được bộ chạy Python.' };
+      return new Promise(function (resolve) {
+        var id = ++runCounter;
+        pendingRun = { id: id, cb: resolve };
+        runTimer = setTimeout(function () {
+          if (pendingRun && pendingRun.id === id) {
+            pendingRun = null;
+            resolve({ ok: false, timeout: true, out: '', error: 'Quá thời gian ' + (TEST_TIMEOUT_MS / 1000) + ' giây (có thể bị lặp vô hạn).' });
+            startWorker();
+          }
+        }, TEST_TIMEOUT_MS);
+        worker.postMessage({ type: 'run', id: id, code: code, stdin: stdin, echo: echo });
+      });
+    });
+  }
+
+  function shortError(msg) {
+    msg = String(msg || '').replace(/^ExternalError:\s*(\w*Error:\s*)?/, '');
+    var m = msg.match(/\w+Error[^\n]*/);
+    return (m ? m[0] : msg).slice(0, 160);
+  }
+
+  /* So sánh: lấy số cuối cùng chương trình in ra, so với kết quả đúng */
+  function judge(res, expected) {
+    if (res.timeout || /TimeLimitError/.test(res.error || '')) {
+      return { ok: false, timeout: true, label: 'Quá thời gian', shown: 'Chạy quá lâu, có thể bị lặp vô hạn.' };
+    }
+    if (!res.ok) return { ok: false, label: 'Lỗi chạy', shown: shortError(res.error) };
+    var nums = (res.out.match(/-?\d+(?:\.\d+)?/g) || []);
+    var shown = res.out.trim().slice(-200) || '(không in gì)';
+    if (!nums.length) return { ok: false, label: 'Sai', shown: shown };
+    var got = Number(nums[nums.length - 1]);
+    var ok = Math.abs(got - Number(expected)) < 1e-9;
+    return { ok: ok, label: ok ? 'Đúng' : 'Sai', shown: shown };
+  }
+
+  var testing = false;
+  function runAllTests() {
+    if (testing) return Promise.resolve(state.testResults);
+    testing = true;
+    var prob = problemById(paper.problem);
+    var code = state.code;
+    $('testBtn').disabled = true; $('runBtn').disabled = true; $('submitBtn').disabled = true;
+    var results = [];
+    var timeouts = 0;
+    var chain = Promise.resolve();
+    prob.tests.forEach(function (t, i) {
+      chain = chain.then(function () {
+        // Hai test liên tiếp chạy quá lâu thì coi như lặp vô hạn, không chạy các test còn lại
+        if (timeouts >= 2) {
+          results.push({ ok: false, timeout: true, label: 'Quá thời gian', shown: 'Bỏ qua vì các test trước bị lặp vô hạn.' });
+          return;
+        }
+        $('testScore').textContent = 'Đang chấm test ' + (i + 1) + '/' + prob.tests.length + '…';
+        return runPython(code, t.in, false).then(function (res) {
+          if (res.loadFailed) throw res;
+          var verdict = judge(res, t.out);
+          timeouts = verdict.timeout ? timeouts + 1 : 0;
+          results.push(verdict);
+        });
+      });
+    });
+    return chain.then(function () {
+      state.testResults = results;
+      state.testedCode = code;
+      saveStore();
+      renderTests();
+      return results;
+    }).catch(function () {
+      $('testScore').textContent = 'Không chấm được';
+      $('testHint').textContent = 'Chưa tải được bộ chạy Python. Kiểm tra kết nối Internet rồi thử lại.';
+      return null;
+    }).then(function (r) {
+      testing = false;
+      $('testBtn').disabled = state.submitted; $('runBtn').disabled = false; $('submitBtn').disabled = false;
+      return r;
+    });
+  }
+
+  /* ===== Sự kiện ===== */
+  function newPaper(seed) {
+    state = freshState(seed);
+    saveStore();
+    renderPaper();
+    window.scrollTo({ top: $('paper').offsetTop - 80, behavior: 'smooth' });
+  }
+
+  $('newPaperBtn').addEventListener('click', function () {
+    if (state && state.submitted) return;
+    if (state && Object.keys(state.answers).length > 0 &&
+        !confirm('Em đang làm dở đề ' + state.seed + '. Tạo đề mới sẽ xoá bài đang làm. Tiếp tục?')) return;
+    newPaper(100000 + Math.floor(Math.random() * 900000));
+  });
+  $('retryBtn').addEventListener('click', sendResult);
+  $('printBtn').addEventListener('click', function () { window.print(); });
+
+  $('classSelect').addEventListener('change', function () {
+    fillNames();
+    if (state) { state.cls = this.value; saveStore(); }
+  });
+  $('nameInput').addEventListener('input', function () {
+    if (state) { state.name = this.value; saveStore(); }
+  });
+
+  $('qList').addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t.name || state.submitted) return;
+    state.answers[t.name.slice(1)] = Number(t.value);
+    saveStore();
+    updateLive();
+  });
+
+  var codeSaveTimer = null;
+  $('codeInput').addEventListener('input', function () {
+    state.code = this.value;
+    clearTimeout(codeSaveTimer);
+    codeSaveTimer = setTimeout(function () { saveStore(); if (state.testResults && !testing) renderTests(); else updateLive(); }, 300);
+  });
+  $('codeInput').addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || this.readOnly) return;
+    e.preventDefault();
+    var s = this.selectionStart, en = this.selectionEnd;
+    this.value = this.value.slice(0, s) + '    ' + this.value.slice(en);
+    this.selectionStart = this.selectionEnd = s + 4;
+    this.dispatchEvent(new Event('input'));
+  });
+  $('stdinInput').addEventListener('input', function () { state.stdin = this.value; saveStore(); });
+
+  $('runBtn').addEventListener('click', function () {
+    var out = $('runOutput');
+    out.classList.remove('is-error');
+    out.textContent = 'Đang chạy…';
+    $('runBtn').disabled = true;
+    runPython(state.code, $('stdinInput').value.replace(/\s+$/, ''), true).then(function (res) {
+      $('runBtn').disabled = false;
+      if (res.ok) { out.textContent = res.out || '(Chương trình chạy xong, không in gì)'; return; }
+      out.classList.add('is-error');
+      out.textContent = (res.out ? res.out + '\n' : '') + (res.timeout ? res.error : 'Lỗi: ' + res.error);
+    });
+  });
+  $('testBtn').addEventListener('click', runAllTests);
+
+  $('submitBtn').addEventListener('click', function () {
+    var cls = $('classSelect').value === '__other' ? 'Lớp khác' : $('classSelect').value;
+    var name = $('nameInput').value.trim();
+    if (!cls || !name) { alert('Em hãy chọn lớp và nhập họ tên trước khi nộp bài.'); $('classSelect').focus(); return; }
+    var missing = MCQ_COUNT - Object.keys(state.answers).length;
+    if (!confirm((missing ? 'Em còn ' + missing + ' câu trắc nghiệm chưa chọn. ' : '') +
+        'Nộp bài? Sau khi nộp, đề sẽ bị khoá: em không sửa, không xem lại và không làm lại được nữa.')) return;
+    state.code = $('codeInput').value;
+    // Không cho sửa bài trong lúc máy chấm lại phần tự luận
+    $('paper').inert = true;
+    $('submitBtn').textContent = 'Đang chấm và nộp bài…';
+    var need = !state.testResults || state.testedCode !== state.code;
+    (need ? runAllTests() : Promise.resolve(state.testResults)).then(function (results) {
+      var correct = 0, detail = [];
+      paper.questions.forEach(function (pq, i) {
+        var q = BANK[pq.idx];
+        var picked = state.answers[i];
+        var keyPos = pq.order.indexOf(0);
+        if (picked === keyPos) correct++;
+        // VD "3.B18#05:C✓" — câu 3 của đề là câu 5 của Bài 18 trong ngân hàng, em chọn C, đúng
+        detail.push((i + 1) + '.B' + q.b + '#' + ('0' + (BANK_NO[pq.idx])).slice(-2) + ':' +
+          (picked === undefined ? '-' : 'ABCD'.charAt(picked)) + (picked === keyPos ? '✓' : '✗'));
+      });
+      var passed = results ? results.filter(function (r) { return r.ok; }).length : 0;
+      state.result = {
+        at: Date.now(), cls: cls, name: name,
+        mcq: correct * MCQ_POINT, correct: correct,
+        essay: results ? passed / results.length : null, passed: passed,
+        problem: problemById(paper.problem).title,
+        detail: detail.join(' '),
+        code: state.code
+      };
+      state.submitted = true;
+      state.sync = null;
+      // Xoá bài làm khỏi bộ nhớ máy, chỉ giữ mã đề và kết quả
+      state.answers = {};
+      state.testResults = null;
+      saveStore();
+      showLocked();
+      sendResult();
+      window.scrollTo({ top: $('resultCard').offsetTop - 90, behavior: 'smooth' });
+    });
+  });
+
+  /* ===== Khởi động ===== */
+  fillClasses();
+  state = loadStore();
+  if (state && typeof state.seed === 'number') {
+    if (state.cls) { $('classSelect').value = state.cls; fillNames(); }
+    if (state.name) $('nameInput').value = state.name;
+    if (state.submitted) {
+      showLocked();
+      sendResult();
+    } else {
+      renderPaper();
+    }
+  } else {
+    state = null;
+  }
+  if (!state || !state.submitted) startWorker();
+})();
+</script>
+</body>
+</html>
