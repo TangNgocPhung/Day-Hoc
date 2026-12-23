@@ -1,4 +1,4 @@
-/* Bài 9–19: dùng trực tiếp trên GitHub Pages hoặc mở từ thư mục. */
+/* Bài 9–21: dùng trực tiếp trên GitHub Pages hoặc mở từ thư mục. */
 (()=>{'use strict';
 const C=JSON.parse(document.getElementById('lesson-data').textContent),$=id=>document.getElementById(id),key='gddp10-mach-nguon-v1-'+C.id;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
