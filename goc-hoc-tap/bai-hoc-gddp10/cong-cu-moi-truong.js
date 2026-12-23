@@ -1,0 +1,37 @@
+/* Bài 22: giải mã AQI. Bài 23: xưởng biểu đồ. Không lưu và không gửi dữ liệu. */
+(()=>{'use strict';
+const $=id=>document.getElementById(id),st=document.createElement('style');
+st.textContent='.layout>*{min-width:0}#reading .worksheet select{display:block;width:100%;padding:11px;margin-top:5px;border:1px solid #a5b19c;border-radius:9px;background:#fffefa}.mt-scroll{overflow-x:auto}.aq-out{padding:16px;border:1px solid #a5b19c;border-left:14px solid #a5b19c;border-radius:12px;background:#fffefa;margin:12px 0}.aq-dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid #555;margin-right:8px;vertical-align:-2px}.ch-rows{display:grid;gap:8px;margin:14px 0}.ch-rows div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}.ch-rows input{width:100%;padding:10px;border:1px solid #a5b19c;border-radius:9px;background:#fffefa}#chBox svg{display:block;width:100%;height:auto;margin-top:14px;border:1px solid #d9dccf;border-radius:12px}';
+document.head.append(st);
+if($('aqGo')){
+ const M=[[50,'Tốt','#00e400','Không khí tốt, sinh hoạt ngoài trời bình thường.'],[100,'Trung bình','#ffff00','Chấp nhận được. Người nhạy cảm (trẻ nhỏ, người già, người có bệnh hô hấp, tim mạch) nên theo dõi sức khoẻ.'],[150,'Kém','#ff7e00','Người nhạy cảm nên giảm hoạt động mạnh ngoài trời.'],[200,'Xấu','#ff0000','Mọi người nên giảm vận động mạnh ngoài trời; người nhạy cảm hạn chế ra ngoài.'],[300,'Rất xấu','#8f3f97','Hạn chế tối đa hoạt động ngoài trời; ưu tiên ở trong nhà.'],[500,'Nguy hại','#7e0023','Nên ở trong nhà, đóng cửa và theo dõi khuyến cáo của cơ quan chức năng.']];
+ const el=(t,x)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;return e},dot=c=>{const s=el('span');s.className='aq-dot';s.style.background=c;return s};
+ const t=el('table');t.className='rubric';const h=t.createTHead().insertRow();['AQI','Mức','Gợi ý'].forEach(x=>h.append(el('th',x)));const b=t.createTBody();
+ M.forEach((m,i)=>{const r=b.insertRow();r.append(el('td',(i?M[i-1][0]+1:0)+'–'+m[0]));const c=el('td');c.append(dot(m[2]),m[1]);r.append(c,el('td',m[3]))});$('aqTable').append(t);
+ $('aqGo').onclick=()=>{const o=$('aqOut'),raw=$('aqIn').value.trim(),v=Number(raw);o.textContent='';if(raw===''||!Number.isFinite(v)||v<0||v>500){o.style.borderLeftColor='#a5b19c';o.textContent='Hãy nhập một số từ 0 đến 500.';return}
+  const n=Math.round(v),m=M.find(x=>n<=x[0]),w=$('aqWhere').value.trim();o.style.borderLeftColor=m[2];const s=el('strong');s.append(dot(m[2]),'AQI '+n+' · Mức '+m[1]);o.append(s,el('p',m[3]),el('p',w?'Ghi vào bảng: AQI '+n+'; '+w+'; nguồn: …':'Còn thiếu nơi đo và giờ đo: bổ sung để số liệu dùng được.'))};
+}
+if($('chGo')){
+ const NS='http://www.w3.org/2000/svg',SETS=[{t:'Rác sinh hoạt phát sinh mỗi ngày theo khu vực trước sáp nhập',u:'tấn/ngày',s:'Sở NN&MT TP.HCM, họp báo 30/7/2026 (Vietstock)',r:[['TP.HCM cũ','10.500'],['Bình Dương cũ','2.400'],['Bà Rịa – Vũng Tàu cũ','1.100']]},{t:'Nước thải sinh hoạt ở TP.HCM được thu gom, xử lí',u:'%',s:'Sở NN&MT TP.HCM (VOV, 4/12/2026)',r:[['Đã thu gom, xử lí','19,5'],['Chưa được thu gom, xử lí','80,5']]},{t:'',u:'',s:'',r:[]}];
+ const num=x=>{x=x.trim().replace(/\s/g,'');if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(x))x=x.replace(/\./g,'');x=x.replace(',','.');return /^\d+(\.\d+)?$/.test(x)?Number(x):NaN},vi=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:2});
+ const rows=$('chRows');for(let i=0;i<6;i++){const d=document.createElement('div');['Tên mục '+(i+1),'Số liệu'].forEach((p,j)=>{const n=document.createElement('input');n.placeholder=p;n.maxLength=j?16:50;n.setAttribute('aria-label',j?'Số liệu mục '+(i+1):p);if(j)n.inputMode='decimal';d.append(n)});rows.append(d)}
+ const wrap=(s,n)=>{const o=[''];s.split(/\s+/).forEach(w=>{const l=o.length-1;if((o[l]+' '+w).trim().length>n&&o[l])o.push(w);else o[l]=(o[l]+' '+w).trim()});return o};
+ let svg=null;
+ function draw(){const box=$('chBox'),msg=$('chMsg'),data=[];box.textContent='';svg=null;
+  for(const d of rows.children){const[a,b]=[...d.children].map(x=>x.value.trim());if(!a&&!b)continue;const v=num(b);if(!a||!Number.isFinite(v)){msg.textContent='Dòng “'+(a||b)+'” chưa đủ hoặc số không hợp lệ. Cách viết: 10.500 hoặc 19,5.';return}data.push([a,v])}
+  if(data.length<2){msg.textContent='Cần ít nhất hai mục để so sánh.';return}
+  const T=$('chTitle').value.trim(),U=$('chUnit').value.trim(),SR=$('chSrc').value.trim(),max=Math.max(...data.map(d=>d[1]));if(!max){msg.textContent='Các số liệu đều bằng 0, chưa thể vẽ biểu đồ.';return}
+  const W=Math.max(260,Math.min(720,box.clientWidth||600)),ch=Math.floor((W-32)/8.6),g=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;return e};
+  svg=g('svg',{xmlns:NS,role:'img','aria-label':(T||'Biểu đồ thanh')+': '+data.map(d=>d[0]+' '+vi(d[1])+' '+U).join('; '),'font-family':'Segoe UI, Arial, sans-serif'});const bg=g('rect',{width:W,fill:'#fffefa'});svg.append(bg);let y=30;
+  wrap(T||'(Chưa đặt tên biểu đồ)',ch).forEach(l=>{svg.append(g('text',{x:16,y,'font-size':16,'font-weight':700,fill:'#1f2f29'},l));y+=21});if(U){svg.append(g('text',{x:16,y,'font-size':13,fill:'#56635b'},'Đơn vị: '+U));y+=20}y+=6;const full=W-32-88;
+  data.forEach(([a,v])=>{wrap(a,ch).forEach(l=>{svg.append(g('text',{x:16,y:y+10,'font-size':14,fill:'#1f2f29'},l));y+=18});const w=v/max*full,r=Math.min(4,w);const p=g('path',{d:'M16 '+y+'h'+(w-r)+'q'+r+' 0 '+r+' '+r+'v'+(22-2*r)+'q0 '+r+' -'+r+' '+r+'h-'+(w-r)+'z',fill:'#2f7560'});p.append(g('title',{},a+': '+vi(v)+' '+U));svg.append(p,g('text',{x:16+w+8,y:y+16,'font-size':14,'font-weight':700,fill:'#1f2f29'},vi(v)));y+=40});
+  y+=8;wrap('Nguồn: '+(SR||'(chưa ghi)'),Math.floor((W-32)/6.6)).forEach(l=>{svg.append(g('text',{x:16,y,'font-size':12,fill:'#56635b'},l));y+=16});
+  bg.setAttribute('height',y);svg.setAttribute('viewBox','0 0 '+W+' '+y);svg.setAttribute('width',W);svg.setAttribute('height',y);box.append(svg);
+  const miss=[[T,'tên biểu đồ'],[U,'đơn vị'],[SR,'nguồn và thời điểm']].filter(x=>!x[0]).map(x=>x[1]),sum=data.reduce((a,d)=>a+d[1],0),hi=data.reduce((a,d)=>d[1]>a[1]?d:a);
+  msg.textContent=(miss.length?'Còn thiếu: '+miss.join(', ')+'. ':'Đủ tên, đơn vị và nguồn. ')+(U==='%'&&sum>100.05?'Tổng vượt 100%: kiểm tra xem các mục có cùng thuộc một tổng thể không. ':'')+'Lớn nhất: '+hi[0]+' ('+vi(hi[1])+(U?' '+U:'')+'). Em giải thích điều này thế nào?'}
+ function load(){const s=SETS[$('chSet').value];$('chTitle').value=s.t;$('chUnit').value=s.u;$('chSrc').value=s.s;[...rows.children].forEach((d,i)=>{d.children[0].value=s.r[i]?.[0]||'';d.children[1].value=s.r[i]?.[1]||''});if(s.r.length)draw();else{$('chBox').textContent='';svg=null;$('chMsg').textContent='Nhập số liệu của nhóm rồi bấm Vẽ biểu đồ.'}}
+ $('chSet').onchange=load;$('chGo').onclick=draw;
+ $('chSave').onclick=()=>{draw();if(!svg)return;const w=+svg.getAttribute('width'),h=+svg.getAttribute('height'),im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);x.drawImage(im,0,0,w,h);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bieu-do-moi-truong.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})};im.onerror=()=>{$('chMsg').textContent='Chưa tạo được ảnh. Em có thể chụp màn hình biểu đồ.'};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg))};
+ load();
+}
+})();
