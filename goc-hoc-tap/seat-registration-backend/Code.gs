@@ -694,6 +694,7 @@ function newKey_() {
  * KẾT QUẢ BÀI TẬP CỘNG ĐIỂM KTTX
  *   - kttx1-tin10    : bai-tap/kttx1-cong-diem-tin-hoc-10.html (Bài 16–20)
  *   - kttx-xau-tin10 : bai-tap/kttx-xau-ki-tu-tin-hoc-10.html (Bài 24–25)
+ *   - kttx-ds-tin10  : bai-tap/kttx-danh-sach-tin-hoc-10.html (Bài 22–23, chỉ trắc nghiệm)
  *
  * Học sinh nộp bài thì trang gửi một yêu cầu "kttxSubmit" kèm mã bài (quiz);
  * mỗi lần nộp ghi thành một dòng ở trang tính của bài đó (KTTX_QUIZZES, tự tạo nếu chưa có),
@@ -704,14 +705,17 @@ function newKey_() {
 
 // Mỗi bài cộng điểm ghi vào một trang tính riêng
 var KTTX_QUIZZES = {
+  // mcqOnly: bài chỉ có trắc nghiệm (20 câu, 10 điểm), không có phần tự luận
   // bonusFactor: điểm bài tập (thang 10) nhân hệ số này rồi cộng vào điểm KTTX
   "kttx1-tin10": { sheetName: "KTTX1_Tin10", bonusFactor: 0.2, bonusHeader: "Cộng vào KTTX1 (× 0,2)" },
-  "kttx-xau-tin10": { sheetName: "KTTX_Xau_Tin10", bonusFactor: 0.3, bonusHeader: "Cộng vào KTTX2/KTTX3 (× 0,3)" }
+  "kttx-xau-tin10": { sheetName: "KTTX_Xau_Tin10", bonusFactor: 0.3, bonusHeader: "Cộng vào KTTX2/KTTX3 (× 0,3)" },
+  "kttx-ds-tin10": { sheetName: "KTTX_DanhSach_Tin10", bonusFactor: 0.2, bonusHeader: "Cộng vào KTTX2/KTTX3 (× 0,2)", mcqOnly: true, mcqMax: 10, mcqCount: 20 }
 };
 
 var KTTX_SETTINGS = {
   classes: ["TC_TIN_13", "TC_TIN_14", "TC_TIN_15", "Lớp khác"],
   mcqMax: 9,
+  mcqCount: 18,
   essayMax: 1
 };
 
@@ -751,9 +755,10 @@ function kttxSubmit_(payload) {
 
   var mcq = Number(payload.mcq);
   var correct = Number(payload.correct);
-  var essay = payload.essay === null || payload.essay === undefined ? null : Number(payload.essay);
+  var essay = quiz.mcqOnly || payload.essay === null || payload.essay === undefined ? null : Number(payload.essay);
   var passed = Number(payload.passed);
-  if (!(mcq >= 0 && mcq <= KTTX_SETTINGS.mcqMax) || !(correct >= 0 && correct <= 18)) {
+  if (!(mcq >= 0 && mcq <= (quiz.mcqMax || KTTX_SETTINGS.mcqMax)) ||
+      !(correct >= 0 && correct <= (quiz.mcqCount || KTTX_SETTINGS.mcqCount))) {
     return { ok: false, message: "Điểm trắc nghiệm không hợp lệ." };
   }
   if (essay !== null && !(essay >= 0 && essay <= KTTX_SETTINGS.essayMax)) {
@@ -791,7 +796,7 @@ function kttxSubmit_(payload) {
     safeCellText_(cleanText_(payload.seed, 10)),
     mcq,
     correct,
-    essay === null ? "Chưa chấm" : essay,
+    quiz.mcqOnly ? "Không có" : essay === null ? "Chưa chấm" : essay,
     essay === null ? "" : passed,
     mcq + (essay || 0),
     kttxBonus_(mcq + (essay || 0), quiz.bonusFactor),

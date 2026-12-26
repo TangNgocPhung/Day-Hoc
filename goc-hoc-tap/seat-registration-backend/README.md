@@ -73,3 +73,5 @@ Trang `bai-tap/kttx1-cong-diem-tin-hoc-10.html` gửi yêu cầu `kttxSubmit` kh
 Cột `Cộng vào KTTX1 (× 0,2)` = `Tổng điểm` × 0,2 (hệ số `KTTX_SETTINGS.bonusFactor`), là số điểm cộng vào KTTX lần 1. Trang tính tạo trước khi có cột này sẽ được tự chèn cột và tính lại ở lần nộp kế tiếp.
 
 Cột `Lần nộp` đếm theo họ tên + lớp: nếu một em nộp nhiều lần (ví dụ xóa dữ liệu trình duyệt để làm lại), cô lấy dòng có `Lần nộp = 1`. Cột `Chi tiết trắc nghiệm` ghi dạng `3.B18#05:C✓` = câu 3 của đề là câu số 5 của Bài 18 trong ngân hàng, em chọn C, đúng.
+
+Trang `bai-tap/kttx-danh-sach-tin-hoc-10.html` (Bài 22–23, mã `kttx-ds-tin10`) chỉ có 20 câu trắc nghiệm, thang 10, hệ số × 0,2; kết quả ghi vào trang tính `KTTX_DanhSach_Tin10`. Sau khi thêm bài mới vào `KTTX_QUIZZES` phải dán lại `Code.gs` và triển khai **phiên bản mới** thì bài mới gửi được điểm.
