@@ -415,6 +415,7 @@
 <script src="../data/student-rosters.js"></script>
 <!-- Dùng chung địa chỉ /exec của Apps Script với sổ điểm cộng (xem seat-registration-backend/Code.gs, phần KTTX) -->
 <script src="../diem-cong-config.js"></script>
+<script src="kttx-khoa.js"></script>
 <script>
 (function () {
   'use strict';
@@ -807,6 +808,15 @@
   /* ===== Khởi động ===== */
   fillClasses();
   state = loadStore();
+  // Bài đang bị cô khoá (kttx-khoa.js): không cho tạo đề hay làm tiếp. Em đã nộp vẫn xem được điểm và gửi lại.
+  if (window.KTTX_KHOA && window.KTTX_KHOA['kttx-danh-sach-tin-hoc-10'] && !(state && state.submitted)) {
+    $('newPaperRow').hidden = true;
+    $('classSelect').disabled = true;
+    $('nameInput').disabled = true;
+    $('infoNote').textContent = 'Bài tập này đã được cô khoá, hiện không nhận bài làm.';
+    $('emptyState').innerHTML = '<p>🔒 <strong>Bài tập đã khoá.</strong></p>';
+    return;
+  }
   if (state && typeof state.seed === 'number') {
     if (state.cls) { $('classSelect').value = state.cls; fillNames(); }
     if (state.name) $('nameInput').value = state.name;

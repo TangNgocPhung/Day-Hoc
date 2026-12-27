@@ -528,7 +528,17 @@
     color: var(--accent);
   }
 
-  .resource-link:hover {
+  .resource-link--locked,
+  .resource-link--locked:hover {
+    background: transparent;
+    border: 1px dashed var(--ink-muted);
+    color: var(--ink-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .resource-link:not(.resource-link--locked):hover {
     transform: translateY(-1px);
     box-shadow: 0 7px 14px -10px var(--accent);
   }
@@ -1603,5 +1613,6 @@
   } catch (e) {}
 })();
 </script>
+<script src="bai-tap/kttx-khoa.js"></script>
 </body>
 </html>
