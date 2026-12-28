@@ -3,7 +3,7 @@
    trang mục lục và chính trang bài tập đều đọc theo file này. */
 window.KTTX_KHOA = {
   'kttx1-cong-diem-tin-hoc-10': true,    // KTTX lần 1 · Bài 16–20
-  'kttx-xau-ki-tu-tin-hoc-10': true,     // KTTX lần 2/3 · Bài 24–25
+  'kttx-xau-ki-tu-tin-hoc-10': false,    // KTTX lần 2/3 · Bài 24–25
   'kttx-danh-sach-tin-hoc-10': false     // KTTX lần 2/3 (Lần 2) · Bài 22–23
 };
 
