@@ -695,6 +695,7 @@ function newKey_() {
  *   - kttx1-tin10    : bai-tap/kttx1-cong-diem-tin-hoc-10.html (Bài 16–20)
  *   - kttx-xau-tin10 : bai-tap/kttx-xau-ki-tu-tin-hoc-10.html (Bài 24–25)
  *   - kttx-ds-tin10  : bai-tap/kttx-danh-sach-tin-hoc-10.html (Bài 22–23, chỉ trắc nghiệm)
+ *   - kttx-ham-tin10 : bai-tap/kttx-ham-tin-hoc-10.html (Bài 26, chỉ trắc nghiệm)
  *
  * Học sinh nộp bài thì trang gửi một yêu cầu "kttxSubmit" kèm mã bài (quiz);
  * mỗi lần nộp ghi thành một dòng ở trang tính của bài đó (KTTX_QUIZZES, tự tạo nếu chưa có),
@@ -709,7 +710,8 @@ var KTTX_QUIZZES = {
   // bonusFactor: điểm bài tập (thang 10) nhân hệ số này rồi cộng vào điểm KTTX
   "kttx1-tin10": { sheetName: "KTTX1_Tin10", bonusFactor: 0.2, bonusHeader: "Cộng vào KTTX1 (× 0,2)" },
   "kttx-xau-tin10": { sheetName: "KTTX_Xau_Tin10", bonusFactor: 0.3, bonusHeader: "Cộng vào KTTX2/KTTX3 (× 0,3)" },
-  "kttx-ds-tin10": { sheetName: "KTTX_DanhSach_Tin10", bonusFactor: 0.2, bonusHeader: "Cộng vào KTTX2/KTTX3 (× 0,2)", mcqOnly: true, mcqMax: 10, mcqCount: 20 }
+  "kttx-ds-tin10": { sheetName: "KTTX_DanhSach_Tin10", bonusFactor: 0.2, bonusHeader: "Cộng vào KTTX2/KTTX3 (× 0,2)", mcqOnly: true, mcqMax: 10, mcqCount: 20 },
+  "kttx-ham-tin10": { sheetName: "KTTX_Ham_Tin10", bonusFactor: 0.2, bonusHeader: "Cộng vào KTTX2/KTTX3 (× 0,2)", mcqOnly: true, mcqMax: 10, mcqCount: 20 }
 };
 
 var KTTX_SETTINGS = {

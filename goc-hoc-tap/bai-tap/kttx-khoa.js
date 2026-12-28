@@ -4,7 +4,8 @@
 window.KTTX_KHOA = {
   'kttx1-cong-diem-tin-hoc-10': true,    // KTTX lần 1 · Bài 16–20
   'kttx-xau-ki-tu-tin-hoc-10': false,    // KTTX lần 2/3 · Bài 24–25
-  'kttx-danh-sach-tin-hoc-10': false     // KTTX lần 2/3 (Lần 2) · Bài 22–23
+  'kttx-danh-sach-tin-hoc-10': false,    // KTTX lần 2/3 (Lần 2) · Bài 22–23
+  'kttx-ham-tin-hoc-10': false           // KTTX lần 2/3 (Lần 3) · Bài 26
 };
 
 /* Trang mục lục: thay nút "Làm bài" của bài đang khoá bằng nhãn "Đã khoá" */

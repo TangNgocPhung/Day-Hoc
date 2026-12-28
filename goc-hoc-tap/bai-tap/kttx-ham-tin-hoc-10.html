@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bài tập cộng điểm KTTX lần 2 hoặc lần 3 (Lần 3) Tin học 10 — 20 câu trắc nghiệm bốc ngẫu nhiên từ ngân hàng 100 câu (Bài 26: Hàm trong Python).">
+<title>Bài Tập Cộng Điểm KTTX (Lần 3) · Hàm trong Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root {
+    --bg: #EFF1EC;
+    --surface: #FFFFFF;
+    --surface-2: #F6F7F1;
+    --ink: #232823;
+    --ink-muted: #5B6259;
+    --ink-faint: #8B9186;
+    --rule: #DEE2D5;
+    --border: #D6DACC;
+    --on-accent: #FFFFFF;
+
+    --accent-1: #34618F;
+    --good: #2D7A4F;
+    --bad: #A33B3B;
+    --warn: #93650F;
+    --code-bg: #1F2430;
+    --code-ink: #E6E9EF;
+
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+
+    --shadow: 0 10px 30px -14px rgba(35, 40, 35, 0.28);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1B1D18;
+      --surface: #232620;
+      --surface-2: #292C24;
+      --ink: #ECEEE5;
+      --ink-muted: #ABB2A0;
+      --ink-faint: #767C6B;
+      --rule: #363A30;
+      --border: #383C31;
+      --on-accent: #15160F;
+
+      --accent-1: #82B2E1;
+      --good: #7FCB9A;
+      --bad: #E58A8A;
+      --warn: #E2B864;
+      --code-bg: #15171C;
+      --code-ink: #E6E9EF;
+
+      --shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #1B1D18;
+    --surface: #232620;
+    --surface-2: #292C24;
+    --ink: #ECEEE5;
+    --ink-muted: #ABB2A0;
+    --ink-faint: #767C6B;
+    --rule: #363A30;
+    --border: #383C31;
+    --on-accent: #15160F;
+
+    --accent-1: #82B2E1;
+    --good: #7FCB9A;
+    --bad: #E58A8A;
+    --warn: #E2B864;
+    --code-bg: #15171C;
+    --code-ink: #E6E9EF;
+
+    --shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+  [hidden] { display: none !important; }
+  code, pre, kbd { font-family: var(--font-mono); }
+  p code, li code, .q-text code, .opt-text code, td code {
+    font-size: 0.88em; padding: 0.05rem 0.32rem; border-radius: 5px;
+    background: color-mix(in srgb, var(--accent-1) 12%, var(--surface)); color: var(--ink);
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    border-bottom: 1px solid var(--border);
+    border-top: 4px solid var(--accent-1);
+    backdrop-filter: blur(10px);
+  }
+  .topbar-inner {
+    max-width: 900px; margin: 0 auto;
+    padding: 0.7rem clamp(1rem, 4vw, 2rem);
+    display: flex; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; flex-wrap: wrap;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.84rem; font-weight: 600; text-decoration: none; color: var(--ink-muted);
+  }
+  .back-link:hover { color: var(--accent-1); }
+  .back-link svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .live-status { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .live-pill {
+    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; color: var(--ink-muted);
+    border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 0.2rem 0.6rem;
+  }
+  .live-pill strong { color: var(--accent-1); }
+
+  .page { max-width: 900px; margin: 0 auto; padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 4rem; }
+
+  .masthead { max-width: 700px; margin-bottom: 1.5rem; }
+  .masthead-eyebrow {
+    display: block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.12em; color: var(--ink-faint); margin-bottom: 0.75rem;
+  }
+  .masthead-title {
+    font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 4.4vw, 2.6rem);
+    line-height: 1.08; margin: 0 0 0.6rem; text-wrap: balance;
+  }
+  .masthead-sub { font-size: 1rem; color: var(--ink-muted); margin: 0; max-width: 64ch; }
+  .summary-strip { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0 0; }
+  .summary-pill {
+    font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; color: var(--ink-muted);
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.8rem;
+  }
+  .summary-pill strong { color: var(--accent-1); }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: clamp(1rem, 3vw, 1.4rem); box-shadow: var(--shadow); margin-top: 1.25rem;
+  }
+  .panel h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; margin: 0 0 0.35rem; }
+  .panel-note { color: var(--ink-muted); font-size: 0.9rem; margin: 0 0 1rem; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; }
+  .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .field select, .field input {
+    width: 100%; font: inherit; font-size: 0.92rem; color: var(--ink);
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 0.55rem 0.7rem;
+  }
+  .field select:focus, .field input:focus, textarea:focus { outline: 2px solid var(--accent-1); outline-offset: 1px; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+    font: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    padding: 0.6rem 1rem; border-radius: 9px; border: 1px solid var(--accent-1);
+    background: var(--accent-1); color: var(--on-accent); transition: transform 0.14s ease;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 2px; }
+  .btn--ghost { background: transparent; color: var(--accent-1); }
+  .btn--quiet { background: transparent; color: var(--ink-muted); border-color: var(--border); }
+  .btn--big { font-size: 0.95rem; padding: 0.75rem 1.3rem; }
+
+  .paper-meta {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: baseline;
+    font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); margin-top: 1rem;
+    padding-top: 0.9rem; border-top: 1px dashed var(--border);
+  }
+  .paper-meta strong { color: var(--ink); font-size: 0.95rem; }
+
+  .part-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+    margin: 2.25rem 0 0.9rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border);
+  }
+  .part-head h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; margin: 0; }
+  .part-head span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); }
+
+  .q-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 0.95rem 1.05rem; min-width: 0;
+  }
+  .q-top { display: flex; gap: 0.7rem; align-items: flex-start; }
+  .q-num {
+    flex: 0 0 auto; min-width: 2.2rem; height: 2.2rem; border-radius: 9px; padding: 0 0.3rem;
+    display: flex; align-items: center; justify-content: center;
+    background: color-mix(in srgb, var(--accent-1) 14%, var(--surface)); color: var(--accent-1);
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.86rem;
+  }
+  .q-body { min-width: 0; flex: 1 1 auto; }
+  .q-tag { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-faint); }
+  .q-text { margin: 0.1rem 0 0.5rem; font-weight: 600; }
+  .q-code, .code-block {
+    margin: 0 0 0.7rem; padding: 0.7rem 0.85rem; border-radius: 9px; overflow-x: auto;
+    background: var(--code-bg); color: var(--code-ink); font-size: 0.84rem; line-height: 1.5; white-space: pre;
+  }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.45rem; }
+  .opt {
+    display: flex; gap: 0.55rem; align-items: flex-start; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 9px; padding: 0.5rem 0.65rem; background: var(--surface-2);
+    font-size: 0.92rem; min-width: 0;
+  }
+  .opt:hover { border-color: var(--accent-1); }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt-letter {
+    flex: 0 0 auto; width: 1.55rem; height: 1.55rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--ink-faint); font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--ink-muted);
+  }
+  .opt-text { min-width: 0; overflow-wrap: anywhere; }
+  .opt input:checked + .opt-letter { background: var(--accent-1); border-color: var(--accent-1); color: var(--on-accent); }
+  .opt:has(input:checked) { border-color: var(--accent-1); background: color-mix(in srgb, var(--accent-1) 9%, var(--surface)); }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--accent-1); outline-offset: 1px; }
+
+  .problem-statement p { margin: 0 0 0.6rem; }
+  .problem-statement ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+  .io-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.6rem; margin: 0.4rem 0 0.8rem; }
+  .io-box { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+  .io-box h4 { margin: 0; padding: 0.4rem 0.7rem; font-size: 0.76rem; font-family: var(--font-mono); color: var(--ink-muted); border-bottom: 1px solid var(--border); }
+  .io-box .io-cols { display: grid; grid-template-columns: 1fr 1fr; }
+  .io-box pre { margin: 0; padding: 0.55rem 0.7rem; font-size: 0.84rem; white-space: pre-wrap; }
+  .io-box pre + pre { border-left: 1px solid var(--border); }
+  .io-label { display: block; font-family: var(--font-body); font-size: 0.68rem; font-weight: 700; color: var(--ink-faint); margin-bottom: 0.15rem; }
+
+  .editor-wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0.8rem; margin-top: 0.6rem; }
+  .editor-label { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .editor-label span { font-weight: 500; color: var(--ink-faint); font-size: 0.74rem; }
+  textarea.code-input, textarea.stdin-input {
+    width: 100%; font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.55;
+    background: var(--code-bg); color: var(--code-ink); border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.7rem 0.8rem; resize: vertical; tab-size: 4;
+  }
+  textarea.code-input { min-height: 260px; }
+  textarea.stdin-input { min-height: 84px; }
+  .run-output {
+    margin: 0.3rem 0 0; min-height: 84px; max-height: 220px; overflow: auto;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.6rem 0.75rem; font-size: 0.84rem; white-space: pre-wrap;
+  }
+  .run-output.is-error { color: var(--bad); }
+  .engine-status { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-faint); }
+  .engine-status[data-kind="ready"] { color: var(--good); }
+  .engine-status[data-kind="error"] { color: var(--bad); }
+
+  .test-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; margin: 1.1rem 0 0.5rem; }
+  .test-summary strong { font-family: var(--font-display); font-size: 1.25rem; }
+  .test-summary span { color: var(--ink-muted); font-size: 0.86rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+
+  .lan-moi {
+    display: inline-block; padding: 0 0.35em; border-radius: 6px;
+    background: #FFE94D; color: #C00000; font-weight: 700; white-space: nowrap;
+  }
+
+  .submit-zone { margin-top: 2rem; text-align: center; }
+  .submit-zone p { color: var(--ink-muted); font-size: 0.86rem; margin: 0.6rem 0 0; }
+
+  .result-card {
+    margin-top: 1.5rem; border: 2px solid var(--accent-1); border-radius: 16px; background: var(--surface);
+    padding: clamp(1rem, 3vw, 1.5rem); box-shadow: var(--shadow);
+  }
+  .result-card h2 { font-family: var(--font-display); font-weight: 600; margin: 0 0 0.2rem; font-size: 1.4rem; }
+  .result-who { color: var(--ink-muted); font-size: 0.9rem; margin: 0 0 1rem; }
+  .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; }
+  .score-tile { border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 0.85rem; background: var(--surface-2); }
+  .score-tile span { display: block; font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); }
+  .score-tile strong { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; }
+  .score-tile.total { border-color: var(--accent-1); background: color-mix(in srgb, var(--accent-1) 10%, var(--surface)); }
+  .score-tile.total strong { color: var(--accent-1); font-size: 2.1rem; }
+  .formula-box {
+    margin-top: 1.25rem; padding: 0.9rem 1.05rem; border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--accent-1) 45%, var(--border));
+    background: color-mix(in srgb, var(--accent-1) 8%, var(--surface));
+  }
+  .formula-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent-1); }
+  .formula { margin: 0.35rem 0 0.4rem; font-weight: 700; line-height: 1.5; }
+  .formula em { font-weight: 500; color: var(--ink-muted); }
+  .formula-note { margin: 0; font-size: 0.88rem; color: var(--ink-muted); }
+  .formula-note strong { color: var(--ink); }
+  .sync-status { margin: 0.9rem 0 0; font-size: 0.88rem; font-weight: 600; color: var(--ink-muted); }
+  .sync-status[data-kind="ok"] { color: var(--good); }
+  .sync-status[data-kind="error"] { color: var(--bad); }
+
+  .empty-state { text-align: center; padding: 2.5rem 1rem; color: var(--ink-muted); }
+  .empty-state p { margin: 0 0 1rem; }
+
+  .site-footer { border-top: 1px solid var(--border); background: var(--surface-2); margin-top: 3rem; }
+  .footer-inner {
+    max-width: 900px; margin: 0 auto; padding: 1.4rem clamp(1.25rem, 4vw, 2rem);
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  }
+  .footer-logo { width: 44px; height: 44px; object-fit: contain; flex: 0 0 auto; }
+  .footer-text { font-size: 0.82rem; color: var(--ink-muted); margin: 0; }
+  .footer-text strong { color: var(--ink); }
+
+  @media (max-width: 680px) {
+    .editor-wrap { grid-template-columns: 1fr; }
+    .opts { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --shadow: none; }
+    .topbar, .site-footer, .btn, .btn-row, .submit-zone, .no-print, .editor-run { display: none !important; }
+    body { background: #fff; }
+    .q-card, .result-card, .panel { break-inside: avoid; }
+    .q-code, .code-block, textarea.code-input { background: #f3f3f3 !important; color: #111 !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-back" viewBox="0 0 24 24"><polyline points="15,5 8,12 15,19"></polyline></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-link" href="../bai-hoc/index.html">
+      <svg aria-hidden="true"><use href="#icon-back"></use></svg>
+      Về bài giảng Tin học 10
+    </a>
+    <div class="live-status" aria-live="polite">
+      <span class="live-pill">Mã đề · <strong id="liveSeed">—</strong></span>
+      <span class="live-pill">Trắc nghiệm · <strong id="liveMcq">0/20</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <header class="masthead">
+    <span class="masthead-eyebrow">TIN HỌC 10 · KIỂM TRA THƯỜNG XUYÊN LẦN 2 HOẶC LẦN 3</span>
+    <h1 class="masthead-title">Bài tập cộng điểm KTTX <mark class="lan-moi">Lần 3</mark> · Hàm trong Python</h1>
+    <p class="masthead-sub">Nội dung Bài 26 (Hàm trong Python): các hàm thiết kế sẵn, định nghĩa hàm bằng <code>def</code>, tham số, lời gọi hàm, lệnh <code>return</code>, hàm có và không trả lại giá trị, đọc hiểu các hàm như <code>prime()</code>, <code>numbers()</code>. Khi bấm <em>Tạo đề</em>, máy bốc ngẫu nhiên 20 câu từ ngân hàng 100 câu và đảo thứ tự câu hỏi, đáp án.</p>
+    <div class="summary-strip">
+      <span class="summary-pill">Trắc nghiệm · <strong>20 câu · 10 điểm</strong></span>
+      <span class="summary-pill">Tự luận · <strong>không có</strong></span>
+      <span class="summary-pill">Ngân hàng · <strong>100 câu</strong></span>
+      <span class="summary-pill">Cộng tối đa · <strong>2 điểm</strong></span>
+    </div>
+    <div class="formula-box">
+      <span class="formula-label">CÁCH TÍNH ĐIỂM KTTX LẦN 2 HOẶC LẦN 3</span>
+      <p class="formula">Điểm KTTX (lần 2 hoặc lần 3) = Điểm kiểm tra tại lớp + Điểm cộng tương tác tại lớp <em>(nếu có)</em> + Điểm bài tập cộng điểm × 0,2 <em>(nếu có làm)</em></p>
+      <p class="formula-note">Mỗi câu đúng được 0,5 điểm, chấm trên thang 10 rồi nhân 0,2 nên cộng thêm tối đa <strong>2 điểm</strong>. Ví dụ: đúng 16 câu được 8 điểm → cộng 8 × 0,2 = <strong>1,6 điểm</strong> vào KTTX lần 2 hoặc lần 3 (cô sẽ ghi vào một trong hai cột). Không làm thì không bị trừ điểm.</p>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="infoTitle">
+    <h2 id="infoTitle">Thông tin học sinh</h2>
+    <p class="panel-note" id="infoNote">Chọn lớp và họ tên trước khi nộp bài. Mỗi em chỉ nộp <strong>một lần</strong>: nộp xong, đề được khoá lại và điểm tự động gửi về sổ của cô.</p>
+    <div class="form-grid">
+      <div class="field">
+        <label for="classSelect">Lớp</label>
+        <select id="classSelect"></select>
+      </div>
+      <div class="field">
+        <label for="nameInput">Họ và tên</label>
+        <input id="nameInput" list="nameList" autocomplete="off" placeholder="Gõ hoặc chọn tên của em">
+        <datalist id="nameList"></datalist>
+      </div>
+    </div>
+    <div class="btn-row" id="newPaperRow">
+      <button type="button" class="btn btn--big" id="newPaperBtn">Tạo đề</button>
+    </div>
+    <div class="paper-meta" id="paperMeta" hidden>
+      <span>Mã đề <strong id="seedLabel"></strong></span>
+      <span id="startedLabel"></span>
+    </div>
+  </section>
+
+  <div id="emptyState" class="empty-state">
+    <p>Chưa có đề. Bấm <strong>Tạo đề</strong> để bốc 20 câu trắc nghiệm.</p>
+  </div>
+
+  <div id="paper" hidden>
+    <div class="part-head">
+      <h2>Trắc nghiệm</h2>
+      <span>20 câu · mỗi câu 0,5 điểm</span>
+    </div>
+    <ol class="q-list" id="qList"></ol>
+
+    <div class="submit-zone" id="submitZone">
+      <button type="button" class="btn btn--big" id="submitBtn">Nộp bài và xem điểm</button>
+      <p>Khi nộp, máy tự chấm, gửi điểm về sổ của cô và khoá đề — em sẽ không xem lại đề được nữa.</p>
+    </div>
+  </div>
+
+  <section class="result-card" id="resultCard" hidden aria-labelledby="resultTitle">
+    <h2 id="resultTitle">Em đã nộp bài</h2>
+    <p class="result-who" id="resultWho"></p>
+    <div class="score-grid">
+      <div class="score-tile"><span>Số câu đúng</span><strong id="scoreCorrect"></strong></div>
+      <div class="score-tile total"><span>Tổng điểm</span><strong id="scoreTotal"></strong></div>
+      <div class="score-tile"><span>Cộng vào KTTX (× 0,2)</span><strong id="scoreBonus"></strong></div>
+    </div>
+    <p class="sync-status" id="syncStatus" data-kind="sending" aria-live="polite"></p>
+    <div class="btn-row">
+      <button type="button" class="btn" id="retryBtn" hidden>Gửi lại kết quả cho cô</button>
+      <button type="button" class="btn btn--ghost" id="printBtn">In / Lưu PDF</button>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <img class="footer-logo" src="../assets/logo-thpt-nguyen-khuyen.png" alt="Logo Trường THPT Nguyễn Khuyến" width="44" height="44" loading="lazy">
+    <p class="footer-text"><strong>Trường THPT Nguyễn Khuyến</strong> · Góc học tập môn Tin học · GV: Tăng Ngọc Phụng</p>
+  </div>
+</footer>
+
+<script src="../data/student-rosters.js"></script>
+<!-- Dùng chung địa chỉ /exec của Apps Script với sổ điểm cộng (xem seat-registration-backend/Code.gs, phần KTTX) -->
+<script src="../diem-cong-config.js"></script>
+<script src="kttx-khoa.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var MCQ_COUNT = 20;
+  var MCQ_POINT = 0.5;
+  var BONUS_FACTOR = 0.2;
+  var STORE_KEY = 'kttx-ham-tin10-cong-diem-v1';
+  /* ===== Ngân hàng 100 câu: Bài 26, chia 4 phần (p) × 25 câu. Đáp án đúng luôn ở vị trí đầu tiên (o[0]); khi tạo đề sẽ đảo vị trí. ===== */
+  var BANK = [
+    /* ---------- Phần 1 · Hàm thiết kế sẵn của Python (câu 1–25) ---------- */
+    {"b": 26, "p": 1, "q": "Trong Python, chương trình con được gọi là", "o": ["hàm", "biến", "xâu", "danh sách"], "e": "Trong Python, các hàm chính là các chương trình con."},
+    {"b": 26, "p": 1, "q": "Về hình thức, điểm chung của các lệnh `print()`, `len()`, `int()`, `type()` là", "o": ["có cặp dấu ngoặc tròn sau tên lệnh", "đều in dữ liệu ra màn hình", "đều phải có đúng một tham số", "đều trả lại một số nguyên"], "e": "Chúng đều là hàm, tên lệnh đi kèm cặp ngoặc tròn chứa tham số (nếu có)."},
+    {"b": 26, "p": 1, "q": "Các hàm như `abs()`, `len()`, `print()` mà ta dùng ngay không cần định nghĩa được gọi là", "o": ["hàm thiết kế sẵn", "hàm tự định nghĩa", "từ khoá", "biến kiểu hàm"], "e": "Python cung cấp sẵn các hàm này để người dùng sử dụng."},
+    {"b": 26, "p": 1, "q": "Cú pháp gọi hàm trong Python có dạng chung là", "o": ["`<tên hàm>(<danh sách tham số hàm>)`", "`<tên hàm>[<danh sách tham số hàm>]`", "`def <tên hàm>: <danh sách tham số hàm>`", "`<danh sách tham số hàm>.<tên hàm>`"], "e": "Viết tên hàm, sau đó là danh sách tham số trong cặp ngoặc tròn."},
+    {"b": 26, "p": 1, "q": "Dữ liệu viết trong cặp dấu ngoặc tròn khi gọi hàm được gọi là", "o": ["tham số của hàm", "tên của hàm", "thân của hàm", "kiểu của hàm"], "e": "Ví dụ xâu \"52\" là tham số của int() trong lệnh int(\"52\")."},
+    {"b": 26, "p": 1, "q": "Trong lệnh `x = int(\"52\")`, tham số của hàm `int()` là", "o": ["xâu `\"52\"`", "số nguyên 52", "biến `x`", "dấu `=`"], "e": "Tham số là xâu \"52\"; giá trị trả lại là số 52, được gán cho x."},
+    {"b": 26, "p": 1, "q": "Hàm nào sau đây có thể gọi mà để trống phần trong dấu ngoặc?", "o": ["`input()`", "`abs()`", "`len()`", "`ord()`"], "e": "x = input() yêu cầu nhập một xâu, không cần tham số. Ba hàm còn lại bắt buộc có tham số."},
+    {"b": 26, "p": 1, "q": "Hàm nào cho biết kiểu dữ liệu của một biến?", "o": ["`type()`", "`str()`", "`input()`", "`print()`"], "e": "type(y) trả lại kiểu dữ liệu của biến y."},
+    {"b": 26, "p": 1, "q": "Hàm nào trả lại độ dài của một xâu hoặc số phần tử của một danh sách?", "o": ["`len()`", "`abs()`", "`range()`", "`round()`"], "e": "len là viết tắt của length (độ dài)."},
+    {"b": 26, "p": 1, "q": "Chức năng của hàm `float()` khi tham số là xâu `\"3.5\"` là", "o": ["chuyển xâu thành số thực 3.5", "làm tròn thành số nguyên 4", "đếm số kí tự của xâu", "in xâu ra màn hình"], "e": "float() chuyển tham số thành số thực."},
+    {"b": 26, "p": 1, "q": "Muốn đổi số nguyên `n` thành xâu kí tự để ghép với xâu khác, ta dùng", "o": ["`str(n)`", "`int(n)`", "`len(n)`", "`list(n)`"], "e": "str() chuyển giá trị thành xâu kí tự."},
+    {"b": 26, "p": 1, "q": "Nhóm nào sau đây chỉ gồm các hàm thiết kế sẵn của Python?", "o": ["`abs()`, `round()`, `input()`", "`def`, `return`, `print()`", "`if`, `while`, `for`", "`len()`, `return`, `else`"], "e": "def, return, if, while, for, else là từ khoá, không phải hàm."},
+    {"b": 26, "p": 1, "q": "Lệnh nào sau đây in dòng chữ Thời khoá biểu ra màn hình?", "o": ["`print(\"Thời khoá biểu\")`", "`print[\"Thời khoá biểu\"]`", "`input(\"Thời khoá biểu\") = x`", "`def(\"Thời khoá biểu\")`"], "e": "Hàm print() với tham số là xâu cần in."},
+    {"b": 26, "p": 1, "q": "Lệnh `abs(-7)` trả về giá trị nào?", "o": ["`7`", "`-7`", "`0`", "`49`"], "e": "abs() trả lại giá trị tuyệt đối."},
+    {"b": 26, "p": 1, "q": "Lệnh `len(\"Python\")` trả về giá trị nào?", "o": ["`6`", "`5`", "`7`", "`1`"], "e": "Xâu có 6 kí tự."},
+    {"b": 26, "p": 1, "q": "Lệnh `len(\"Tin 10\")` trả về giá trị nào?", "o": ["`6`", "`5`", "`2`", "`10`"], "e": "Dấu cách cũng là một kí tự: 3 + 1 + 2 = 6."},
+    {"b": 26, "p": 1, "q": "Lệnh `int(\"52\")` trả về giá trị nào?", "o": ["`52`", "`'52'`", "`52.0`", "`5`"], "e": "int() chuyển xâu \"52\" thành số nguyên 52."},
+    {"b": 26, "p": 1, "q": "Lệnh `str(2026)` trả về giá trị nào?", "o": ["`'2026'`", "`2026`", "`2026.0`", "`4`"], "e": "Kết quả là xâu kí tự."},
+    {"b": 26, "p": 1, "q": "Lệnh `list(\"abc\")` trả về giá trị nào?", "o": ["`['a', 'b', 'c']`", "`['abc']`", "`'a b c'`", "`3`"], "e": "list() tạo danh sách gồm từng kí tự của xâu."},
+    {"b": 26, "p": 1, "q": "Lệnh `int(7.9)` trả về giá trị nào?", "o": ["`7`", "`8`", "`7.9`", "`9`"], "e": "int() lấy phần nguyên, không làm tròn."},
+    {"b": 26, "p": 1, "q": "Lệnh `round(7.9)` trả về giá trị nào?", "o": ["`8`", "`7`", "`7.9`", "`9`"], "e": "round() làm tròn đến số nguyên gần nhất."},
+    {"b": 26, "p": 1, "q": "Lệnh `float(5)` trả về giá trị nào?", "o": ["`5.0`", "`5`", "`'5.0'`", "`0.5`"], "e": "float() chuyển số nguyên thành số thực."},
+    {"b": 26, "p": 1, "q": "Lệnh `divmod(17, 5)` trả về giá trị nào?", "o": ["`(3, 2)`", "`(2, 3)`", "`3.4`", "`(5, 17)`"], "e": "divmod(a, b) trả lại thương nguyên 3 và số dư 2."},
+    {"b": 26, "p": 1, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "x = \"12\"\ny = int(x)\nprint(x + x, y + y)", "o": ["1212 24", "24 24", "1212 1212", "24 1212"], "e": "x là xâu nên + là ghép xâu; y là số nên + là cộng."},
+    {"b": 26, "p": 1, "q": "Khi nhập `00125`, chương trình sau in ra kết quả nào?", "c": "s = input()\nprint(len(str(int(s))))", "o": ["3", "5", "2", "4"], "e": "int(\"00125\") = 125, str thành \"125\" có 3 kí tự."},
+    /* ---------- Phần 2 · Định nghĩa và gọi hàm (câu 26–50) ---------- */
+    {"b": 26, "p": 2, "q": "Từ khoá nào dùng để định nghĩa một hàm trong Python?", "o": ["`def`", "`return`", "`function`", "`import`"], "e": "Hàm được định nghĩa bằng từ khoá def."},
+    {"b": 26, "p": 2, "q": "Dòng đầu tiên nào sau đây định nghĩa đúng hàm `tong` có hai tham số `a`, `b`?", "o": ["`def tong(a, b):`", "`def tong(a, b)`", "`def tong a, b:`", "`tong def(a, b):`"], "e": "Sau def là tên hàm, tham số trong ngoặc tròn và kết thúc bằng dấu hai chấm."},
+    {"b": 26, "p": 2, "q": "Khối lệnh mô tả hàm được viết ở đâu?", "o": ["Sau dấu `:` và viết lùi vào, thẳng hàng", "Trước từ khoá `def`", "Trong cặp dấu ngoặc tròn sau tên hàm", "Trong cặp dấu ngoặc nhọn `{ }`"], "e": "Khối lệnh của hàm viết sau dấu \":\", lùi vào và thẳng hàng."},
+    {"b": 26, "p": 2, "q": "Phát biểu nào sau đây ĐÚNG về tham số khi định nghĩa hàm?", "o": ["Hàm có thể có hoặc không có tham số", "Hàm bắt buộc có ít nhất một tham số", "Hàm chỉ được có tối đa một tham số", "Tham số luôn phải là số nguyên"], "e": "Ví dụ hàm meeting() không có tham số, hàm inc(n) có một tham số."},
+    {"b": 26, "p": 2, "q": "Tên hàm nào sau đây đặt KHÔNG hợp lệ?", "o": ["`2so`", "`so_2`", "`tinhTong`", "`_dem`"], "e": "Tên hàm theo quy tắc đặt tên định danh: không bắt đầu bằng chữ số."},
+    {"b": 26, "p": 2, "q": "Tên nào sau đây có thể dùng làm tên hàm tự định nghĩa?", "o": ["`tinh_tong`", "`tinh tong`", "`tinh-tong`", "`return`"], "e": "Tên không chứa dấu cách, dấu trừ và không trùng từ khoá."},
+    {"b": 26, "p": 2, "q": "Hàm do người lập trình tự viết bằng từ khoá `def` được gọi là", "o": ["hàm tự định nghĩa", "hàm thiết kế sẵn", "hàm bắt buộc", "hàm hệ thống"], "e": "Python cho phép người dùng tự thiết lập các hàm riêng."},
+    {"b": 26, "p": 2, "q": "Cho định nghĩa hàm sau. Tên hàm và tham số lần lượt là", "c": "def inc(n):\n    return n + 1", "o": ["`inc` và `n`", "`n` và `inc`", "`def` và `inc`", "`inc` và `n + 1`"], "e": "Sau def là tên hàm inc, trong ngoặc là tham số n."},
+    {"b": 26, "p": 2, "q": "Với hàm sau, lời gọi nào đúng?", "c": "def thong_bao(msg):\n    print(\"Xin chào bạn\", msg)\n    return", "o": ["`thong_bao(\"Trần Quang Minh\")`", "`thong_bao[\"Trần Quang Minh\"]`", "`def thong_bao(\"Trần Quang Minh\")`", "`thong_bao \"Trần Quang Minh\"`"], "e": "Gọi hàm bằng tên hàm và tham số trong ngoặc tròn."},
+    {"b": 26, "p": 2, "q": "Hàm sau bị lỗi cú pháp vì", "c": "def binh_phuong(n)\n    return n * n", "o": ["thiếu dấu `:` ở cuối dòng `def`", "thiếu lệnh `print()`", "tên hàm không hợp lệ", "hàm chỉ có một tham số"], "e": "Dòng def phải kết thúc bằng dấu hai chấm."},
+    {"b": 26, "p": 2, "q": "Hàm sau bị lỗi vì", "c": "def binh_phuong(n):\nreturn n * n", "o": ["khối lệnh của hàm không được viết lùi vào", "thiếu dấu ngoặc tròn sau tên hàm", "không được dùng phép nhân trong `return`", "tham số `n` chưa được khai báo kiểu"], "e": "Lệnh return phải viết lùi vào so với def."},
+    {"b": 26, "p": 2, "q": "Hàm sau có bao nhiêu tham số?", "c": "def tb(a, b, c):\n    return (a + b + c) / 3", "o": ["3", "2", "1", "0"], "e": "Ba tham số là a, b, c."},
+    {"b": 26, "p": 2, "q": "Lí do chính để viết một nhóm lệnh thường lặp lại thành hàm là", "o": ["viết một lần, dùng lại ở nhiều chỗ bằng lời gọi hàm", "để Python không báo lỗi cú pháp", "để máy tính không cần bộ nhớ", "để không phải dùng biến trong chương trình"], "e": "Khi cần thực hiện khối lệnh, ta chỉ cần gọi chương trình con tương ứng."},
+    {"b": 26, "p": 2, "q": "Để gọi hàm `meeting` không có tham số, ta viết", "o": ["`meeting()`", "`meeting`", "`def meeting():`", "`meeting(:)`"], "e": "Vẫn phải viết cặp ngoặc tròn dù hàm không có tham số."},
+    {"b": 26, "p": 2, "q": "Muốn viết hàm `chao` nhận tên một bạn rồi in lời chào, dòng định nghĩa phù hợp là", "o": ["`def chao(ten):`", "`def chao():`", "`def chao(\"ten\"):`", "`print chao(ten):`"], "e": "Tên bạn là dữ liệu đưa vào nên cần một tham số ten; tham số không đặt trong nháy."},
+    {"b": 26, "p": 2, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def inc(n):\n    return n + 1\n\nprint(inc(3))", "o": ["4", "3", "31", "n + 1"], "e": "n nhận giá trị 3, hàm trả lại 3 + 1 = 4."},
+    {"b": 26, "p": 2, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(a, b):\n    return a - b\n\nprint(f(3, 10))", "o": ["-7", "7", "13", "30"], "e": "a = 3, b = 10 theo thứ tự nên kết quả là 3 - 10."},
+    {"b": 26, "p": 2, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def thong_bao(msg):\n    print(\"Xin chào bạn\", msg)\n    return\n\nthong_bao(\"Minh\")", "o": ["Xin chào bạn Minh", "Xin chào bạn msg", "Minh", "Không in gì"], "e": "msg nhận giá trị \"Minh\"."},
+    {"b": 26, "p": 2, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def chao():\n    print(\"A\", end=\" \")\n\nprint(\"B\", end=\" \")\nchao()\nprint(\"C\", end=\" \")", "o": ["B A C", "A B C", "B C A", "B C"], "e": "Khối lệnh của hàm chỉ chạy khi hàm được gọi."},
+    {"b": 26, "p": 2, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def chao():\n    print(\"Xin chào\")\n\nprint(\"Hết\")", "o": ["Hết", "Xin chào", "Xin chào Hết", "Hết Xin chào"], "e": "Hàm chỉ được định nghĩa mà không được gọi nên không in lời chào."},
+    {"b": 26, "p": 2, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def sao(n):\n    print(\"*\" * n, end=\" \")\n\nsao(1)\nsao(3)\nsao(2)", "o": ["* *** **", "* ** ***", "******", "1 3 2"], "e": "Mỗi lời gọi in số dấu * bằng tham số."},
+    {"b": 26, "p": 2, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def Inday(n):\n    for k in range(n):\n        print(k, end=\" \")\n\nInday(4)", "o": ["0 1 2 3", "1 2 3 4", "0 1 2 3 4", "4"], "e": "range(4) gồm các số từ 0 đến 3."},
+    {"b": 26, "p": 2, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def gap_doi(x):\n    return x * 2\n\nprint(gap_doi(\"ab\"))", "o": ["abab", "ab2", "aabb", "Báo lỗi"], "e": "Tham số là xâu nên * 2 là lặp xâu hai lần."},
+    {"b": 26, "p": 2, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def dt(a, b):\n    return a * b\n\nprint(dt(2, 3) + dt(4, 5))", "o": ["26", "14", "120", "620"], "e": "6 + 20 = 26."},
+    {"b": 26, "p": 2, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def tong(a, b):\n    return a + b\n\nprint(tong(5))", "o": ["Báo lỗi", "5", "10", "0"], "e": "Hàm có hai tham số nhưng lời gọi chỉ truyền một giá trị."},
+    /* ---------- Phần 3 · Giá trị trả lại, lệnh return (câu 51–75) ---------- */
+    {"b": 26, "p": 3, "q": "Trong khai báo hàm, để hàm trả lại giá trị thì cần có", "o": ["câu lệnh `return` có `<giá trị>` đi kèm", "câu lệnh `print()` ở cuối hàm", "câu lệnh `input()` ở đầu hàm", "ít nhất hai tham số"], "e": "return <giá trị> trả kết quả về nơi gọi hàm."},
+    {"b": 26, "p": 3, "q": "Khi thực hiện một lời gọi hàm mà gặp lệnh `return` thì", "o": ["hàm kết thúc ngay", "hàm chạy lại từ đầu", "chương trình dừng hẳn", "máy bỏ qua `return` và chạy tiếp các lệnh sau trong hàm"], "e": "Hàm kết thúc khi gặp return; chương trình tiếp tục ở nơi gọi hàm."},
+    {"b": 26, "p": 3, "q": "Một hàm KHÔNG trả lại giá trị có thể được viết bằng cách", "o": ["dùng `return` không có giá trị hoặc bỏ hẳn `return`", "bắt buộc viết `return 0`", "bỏ từ khoá `def`", "không viết khối lệnh nào"], "e": "Có thể dùng return không có <giá trị> hoặc không cần return."},
+    {"b": 26, "p": 3, "q": "Phát biểu nào sau đây ĐÚNG về lệnh `return`?", "o": ["Một hàm có thể có nhiều lệnh `return`", "Mỗi hàm chỉ được có một lệnh `return`", "Mọi hàm đều bắt buộc có `return`", "`return` in giá trị ra màn hình"], "e": "Ví dụ hàm prime(n) ở phần vận dụng có ba lệnh return."},
+    {"b": 26, "p": 3, "q": "Hàm nào sau đây có trả lại giá trị?", "o": ["`def f(x): return x + 1`", "`def f(x): print(x + 1)`", "`def f(x): return`", "`def f(x): x = x + 1`"], "e": "Chỉ hàm đầu có return kèm giá trị."},
+    {"b": 26, "p": 3, "q": "Hàm sau thuộc loại nào?", "c": "def Nhap_xau():\n    msg = input(\"Nhập một xâu: \")\n    return msg", "o": ["Không có tham số, có trả lại giá trị", "Có tham số, có trả lại giá trị", "Không có tham số, không trả lại giá trị", "Có tham số, không trả lại giá trị"], "e": "Ngoặc trống nên không có tham số; return msg trả lại xâu đã nhập."},
+    {"b": 26, "p": 3, "q": "Hàm sau thuộc loại nào?", "c": "def Inday(n):\n    for k in range(n):\n        print(k, end=\" \")", "o": ["Có tham số, không trả lại giá trị", "Có tham số, có trả lại giá trị", "Không có tham số, có trả lại giá trị", "Không có tham số, không trả lại giá trị"], "e": "Hàm có tham số n, chỉ in ra màn hình và không có return."},
+    {"b": 26, "p": 3, "q": "Hàm sau thuộc loại nào?", "c": "def meeting():\n    ten = input(\"Nhập họ tên của em: \")\n    print(\"Xin chào\", ten)", "o": ["Không có tham số, không trả lại giá trị", "Không có tham số, có trả lại giá trị", "Có tham số, có trả lại giá trị", "Có tham số, không trả lại giá trị"], "e": "ten là biến trong hàm, không phải tham số; hàm chỉ in lời chào."},
+    {"b": 26, "p": 3, "q": "Điểm khác nhau giữa `return x` và `print(x)` trong hàm là", "o": ["`return x` trả giá trị về nơi gọi, `print(x)` hiện giá trị ra màn hình", "`return x` hiện giá trị ra màn hình, `print(x)` trả giá trị về nơi gọi", "`return x` chỉ dùng với số, `print(x)` chỉ dùng với xâu", "hai lệnh hoàn toàn giống nhau"], "e": "Giá trị return có thể gán cho biến hoặc dùng để tính tiếp."},
+    {"b": 26, "p": 3, "q": "Hàm `f` có trả lại giá trị. Muốn lưu kết quả của `f(5)` vào biến `y`, ta viết", "o": ["`y = f(5)`", "`f(5) = y`", "`return y = f(5)`", "`def y = f(5)`"], "e": "Giá trị trả lại của hàm được gán cho biến bên trái dấu bằng."},
+    {"b": 26, "p": 3, "q": "Điền vào chỗ trống để hàm trả lại bình phương của `n`.", "c": "def binh_phuong(n):\n    ..........", "o": ["`return n * n`", "`print(n * n)`", "`return`", "`n = n * n`"], "e": "Cần return kèm giá trị n * n."},
+    {"b": 26, "p": 3, "q": "Điền vào chỗ trống để hàm trả lại `True` khi `n` chẵn, `False` khi `n` lẻ.", "c": "def chan(n):\n    ..........", "o": ["`return n % 2 == 0`", "`return n % 2 == 1`", "`return n // 2 == 0`", "`print(n % 2 == 0)`"], "e": "n chẵn khi n chia 2 dư 0; phải dùng return để trả lại giá trị."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(n):\n    return n\n    n = n + 5\n\nprint(f(1))", "o": ["1", "6", "5", "Báo lỗi"], "e": "Hàm kết thúc ở return, lệnh sau không được thực hiện."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(x):\n    print(\"A\", end=\" \")\n    return x\n    print(\"B\", end=\" \")\n\nprint(f(2))", "o": ["A 2", "A B 2", "2 A", "A 2 B"], "e": "In A, gặp return thì kết thúc, trả lại 2."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(n):\n    if n > 0:\n        return \"duong\"\n    return \"khong duong\"\n\nprint(f(0))", "o": ["khong duong", "duong", "0", "Không in gì"], "e": "0 > 0 sai nên chạy lệnh return thứ hai."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def lon(a, b):\n    if a > b:\n        return a\n    else:\n        return b\n\nprint(lon(8, 5))", "o": ["8", "5", "8 5", "True"], "e": "8 > 5 đúng nên trả lại a = 8."},
+    {"b": 26, "p": 3, "q": "Lưu đoạn sau vào tệp rồi chạy chương trình. Màn hình hiện gì?", "c": "def f(x):\n    return x + 2\n\nf(5)", "o": ["Không in gì", "7", "5", "x + 2"], "e": "Hàm trả lại 7 nhưng chương trình không có lệnh print()."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(x):\n    return x * 3\n\ny = f(2)\ny = f(y)\nprint(y)", "o": ["18", "6", "12", "9"], "e": "f(2) = 6, f(6) = 18."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(x):\n    print(x, end=\" \")\n\ny = f(3)\nprint(y)", "o": ["3 None", "3 3", "3", "None 3"], "e": "Hàm in 3 nhưng không trả lại giá trị nên y nhận None."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(n):\n    for k in range(1, 10):\n        if k * k > n:\n            return k\n\nprint(f(10))", "o": ["4", "3", "9", "10"], "e": "k = 4 là số đầu tiên có 16 > 10; hàm kết thúc ngay."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(s):\n    for ch in s:\n        return ch\n\nprint(f(\"Tin\"))", "o": ["T", "n", "Tin", "T i n"], "e": "return nằm trong vòng lặp nên hàm kết thúc ngay ở kí tự đầu."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def am(n):\n    return n < 0\n\nprint(am(-4))", "o": ["True", "False", "-4", "4"], "e": "Hàm trả lại giá trị của phép so sánh -4 < 0."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(a):\n    if a % 2 == 0:\n        return a // 2\n    return 3 * a + 1\n\nprint(f(6), f(3))", "o": ["3 10", "3 1", "19 10", "3.0 10"], "e": "6 chẵn → 3; 3 lẻ → 10."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(x):\n    return x + 1\n\nprint(f(1) * f(2))", "o": ["6", "3", "5", "2"], "e": "f(1) = 2, f(2) = 3, tích bằng 6."},
+    {"b": 26, "p": 3, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def xep(d):\n    if d >= 8:\n        return \"G\"\n    if d >= 6.5:\n        return \"K\"\n    return \"TB\"\n\nprint(xep(9), xep(7), xep(5))", "o": ["G K TB", "G G G", "TB K G", "G K K"], "e": "Mỗi lần gọi chỉ một lệnh return được thực hiện."},
+    /* ---------- Phần 4 · Đọc hiểu và vận dụng (câu 76–100) ---------- */
+    {"b": 26, "p": 4, "q": "Trong hàm sau, biến `C` dùng để", "c": "def prime(n):\n    C = 0\n    k = 1\n    while k < n:\n        if n % k == 0:\n            C = C + 1\n        k = k + 1\n    if C == 1:\n        return True\n    else:\n        return False", "o": ["đếm số ước của `n` nhỏ hơn `n`", "đếm số ước nguyên tố của `n`", "tính tổng các ước của `n`", "lưu ước lớn nhất của `n`"], "e": "k chạy từ 1 đến n - 1, mỗi ước tìm được làm C tăng 1."},
+    {"b": 26, "p": 4, "q": "Trong hàm sau, vì sao điều kiện để `n` là số nguyên tố là `C == 1`?", "c": "def prime(n):\n    C = 0\n    k = 1\n    while k < n:\n        if n % k == 0:\n            C = C + 1\n        k = k + 1\n    if C == 1:\n        return True\n    else:\n        return False", "o": ["Vì số nguyên tố chỉ có một ước nhỏ hơn nó là 1", "Vì số nguyên tố chỉ có đúng một ước", "Vì `k` bắt đầu từ 1", "Vì 1 là số nguyên tố"], "e": "Xét các số từ 1 đến n - 1, số nguyên tố chỉ chia hết cho 1."},
+    {"b": 26, "p": 4, "q": "Với hàm sau, khi gọi `prime(6)` thì giá trị cuối cùng của `C` là", "c": "def prime(n):\n    C = 0\n    k = 1\n    while k < n:\n        if n % k == 0:\n            C = C + 1\n        k = k + 1\n    if C == 1:\n        return True\n    else:\n        return False", "o": ["3", "4", "2", "1"], "e": "6 có các ước nhỏ hơn 6 là 1, 2, 3."},
+    {"b": 26, "p": 4, "q": "Trong hàm sau, lệnh `return False` đầu tiên được thực hiện khi", "c": "def prime(n):\n    if n < 2:\n        return False\n    k = 2\n    while k < n:\n        if n % k == 0:\n            return False\n        k = k + 1\n    return True", "o": ["`n` bằng 0 hoặc 1", "`n` là số chẵn", "`n` bằng 2", "`n` có ước khác 1 và chính nó"], "e": "Với n là số tự nhiên, n < 2 nghĩa là n bằng 0 hoặc 1, không phải số nguyên tố."},
+    {"b": 26, "p": 4, "q": "Trong hàm sau, khi gọi `prime(35)`, hàm kết thúc lúc `k` bằng", "c": "def prime(n):\n    if n < 2:\n        return False\n    k = 2\n    while k < n:\n        if n % k == 0:\n            return False\n        k = k + 1\n    return True", "o": ["5", "7", "2", "34"], "e": "35 không chia hết cho 2, 3, 4; đến k = 5 thì chia hết nên return False."},
+    {"b": 26, "p": 4, "q": "Hai cách viết hàm `prime(n)` trong bài khác nhau ở chỗ cách viết sau", "c": "def prime(n):\n    if n < 2:\n        return False\n    k = 2\n    while k < n:\n        if n % k == 0:\n            return False\n        k = k + 1\n    return True", "o": ["dừng ngay khi tìm thấy một ước trong khoảng từ 2 đến n - 1", "đếm hết tất cả các ước rồi mới kết luận", "không cần dùng vòng lặp", "trả lại số ước của n"], "e": "Nhờ return False trong vòng lặp, hàm không cần kiểm tra tiếp."},
+    {"b": 26, "p": 4, "q": "Trong hàm sau, lệnh `return True` được thực hiện khi", "c": "def prime(n):\n    if n < 2:\n        return False\n    k = 2\n    while k < n:\n        if n % k == 0:\n            return False\n        k = k + 1\n    return True", "o": ["đã thử hết `k` từ 2 đến n - 1 mà không có ước nào", "gặp ước đầu tiên của `n`", "`n` nhỏ hơn 2", "`k` bằng 2"], "e": "Kết thúc vòng lặp mà chưa return False nghĩa là n là số nguyên tố."},
+    {"b": 26, "p": 4, "q": "Nếu chuyển lệnh `return True` ở cuối hàm sau vào trong vòng lặp `while`, ngay sau lệnh `k = k + 1`, thì `prime(9)` trả lại", "c": "def prime(n):\n    if n < 2:\n        return False\n    k = 2\n    while k < n:\n        if n % k == 0:\n            return False\n        k = k + 1\n    return True", "o": ["`True` (sai, vì 9 không là số nguyên tố)", "`False` (đúng, vì 9 chia hết cho 3)", "giá trị 3", "báo lỗi cú pháp"], "e": "Với k = 2, 9 không chia hết cho 2 nên hàm return True ngay, chưa kịp thử k = 3."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def prime(n):\n    if n < 2:\n        return False\n    k = 2\n    while k < n:\n        if n % k == 0:\n            return False\n        k = k + 1\n    return True\n\nprint(prime(1), prime(2), prime(9))", "o": ["False True False", "True True False", "False False False", "False True True"], "e": "1 không là số nguyên tố, 2 là số nguyên tố, 9 = 3 × 3."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def prime(n):\n    if n < 2:\n        return False\n    k = 2\n    while k < n:\n        if n % k == 0:\n            return False\n        k = k + 1\n    return True\n\nfor m in range(1, 12):\n    if prime(m):\n        print(m, end=\" \")", "o": ["2 3 5 7 11", "1 2 3 5 7 11", "2 3 5 7", "2 3 5 7 9 11"], "e": "In các số nguyên tố từ 1 đến 11."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def prime(n):\n    if n < 2:\n        return False\n    k = 2\n    while k < n:\n        if n % k == 0:\n            return False\n        k = k + 1\n    return True\n\nn = 12\nfor k in range(1, n + 1):\n    if n % k == 0 and prime(k):\n        print(k, end=\" \")", "o": ["2 3", "1 2 3 4 6 12", "2 3 4 6", "2 2 3"], "e": "Các ước nguyên tố của 12 là 2 và 3."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def numbers(s):\n    dem = 0\n    for ch in s:\n        if \"0\" <= ch <= \"9\":\n            dem = dem + 1\n    return dem\n\nprint(numbers(\"0101abc\"))", "o": ["4", "3", "7", "2"], "e": "Xâu có bốn chữ số 0, 1, 0, 1."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def numbers(s):\n    dem = 0\n    for ch in s:\n        if \"0\" <= ch <= \"9\":\n            dem = dem + 1\n    return dem\n\nprint(numbers(\"Lop 10A1\"))", "o": ["3", "2", "11", "8"], "e": "Các chữ số là 1, 0, 1."},
+    {"b": 26, "p": 4, "q": "Trong hàm sau, nếu viết `return dem` lùi vào thẳng hàng với lệnh `if` thì", "c": "def numbers(s):\n    dem = 0\n    for ch in s:\n        if \"0\" <= ch <= \"9\":\n            dem = dem + 1\n    return dem", "o": ["hàm kết thúc ngay sau khi xét kí tự đầu tiên", "kết quả của hàm không thay đổi", "hàm lặp vô hạn", "Python báo lỗi cú pháp"], "e": "Khi đó return nằm trong vòng for nên hàm kết thúc ở lần lặp đầu."},
+    {"b": 26, "p": 4, "q": "Điền điều kiện vào chỗ trống để hàm đếm số chữ cái tiếng Anh (cả hoa và thường) trong xâu `s`.", "c": "def letters(s):\n    dem = 0\n    for ch in s:\n        if ..........:\n            dem = dem + 1\n    return dem", "o": ["`\"a\" <= ch <= \"z\" or \"A\" <= ch <= \"Z\"`", "`\"a\" <= ch <= \"z\" and \"A\" <= ch <= \"Z\"`", "`\"0\" <= ch <= \"9\"`", "`ch == \"a\" or ch == \"Z\"`"], "e": "Một kí tự là chữ thường hoặc chữ hoa nên dùng or."},
+    {"b": 26, "p": 4, "q": "Điền vào chỗ trống để hàm trả lại tổng 1 + 2 + ... + n.", "c": "def tong(n):\n    S = 0\n    for k in ..........:\n        S = S + k\n    return S", "o": ["`range(1, n + 1)`", "`range(n)`", "`range(1, n)`", "`range(n + 1, 1)`"], "e": "range(1, n + 1) gồm các số từ 1 đến n."},
+    {"b": 26, "p": 4, "q": "Hàm sau trả lại giá trị gì?", "c": "def f(A):\n    m = A[0]\n    for x in A:\n        if x > m:\n            m = x\n    return m", "o": ["Số lớn nhất trong danh sách `A` (khác rỗng)", "Số nhỏ nhất trong danh sách `A` (khác rỗng)", "Tổng các số trong danh sách `A`", "Số phần tử của danh sách `A`"], "e": "Mỗi khi gặp x lớn hơn m thì cập nhật m."},
+    {"b": 26, "p": 4, "q": "Với số nguyên dương `n`, hàm sau trả lại giá trị gì?", "c": "def f(n):\n    d = 0\n    for k in range(1, n + 1):\n        if n % k == 0:\n            d = d + 1\n    return d", "o": ["Số các ước của `n`", "Tổng các ước của `n`", "Ước lớn nhất của `n`", "Số các bội của `n`"], "e": "d tăng 1 với mỗi k từ 1 đến n mà n chia hết cho k."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(n):\n    S = 0\n    for k in range(1, n + 1):\n        if n % k == 0:\n            S = S + k\n    return S\n\nprint(f(6))", "o": ["12", "6", "4", "21"], "e": "Tổng các ước của 6: 1 + 2 + 3 + 6 = 12."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def gt(n):\n    P = 1\n    for k in range(1, n + 1):\n        P = P * k\n    return P\n\nprint(gt(4))", "o": ["24", "10", "4", "16"], "e": "1 × 2 × 3 × 4 = 24."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def dem(s, c):\n    d = 0\n    for ch in s:\n        if ch == c:\n            d = d + 1\n    return d\n\nprint(dem(\"banana\", \"a\"))", "o": ["3", "2", "1", "6"], "e": "Kí tự a xuất hiện 3 lần."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(n):\n    S = 0\n    while n > 0:\n        S = S + n % 10\n        n = n // 10\n    return S\n\nprint(f(2026))", "o": ["10", "4", "2026", "6202"], "e": "Tổng các chữ số: 2 + 0 + 2 + 6 = 10."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(A):\n    d = 0\n    for x in A:\n        if x % 2 == 0:\n            d = d + 1\n    return d\n\nprint(f([3, 4, 8, 7, 0]))", "o": ["3", "2", "12", "5"], "e": "Các số chẵn là 4, 8, 0."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def bp(x):\n    return x * x\n\ndef tong_bp(a, b):\n    return bp(a) + bp(b)\n\nprint(tong_bp(3, 4))", "o": ["25", "49", "14", "7"], "e": "9 + 16 = 25. Trong hàm có thể gọi một hàm khác."},
+    {"b": 26, "p": 4, "q": "Đoạn chương trình sau in ra kết quả nào?", "c": "def f(s):\n    kq = \"\"\n    for ch in s:\n        kq = ch + kq\n    return kq\n\nprint(f(\"Tin\"))", "o": ["niT", "Tin", "T", "nnn"], "e": "Mỗi kí tự mới được ghép vào phía trước nên xâu bị đảo ngược."}
+  ];
+
+  // Số thứ tự của từng câu trong bài của nó (1–100), dùng để ghi chi tiết bài làm lên Google Sheet
+  var BANK_NO = (function () {
+    var seen = {};
+    return BANK.map(function (q) { seen[q.b] = (seen[q.b] || 0) + 1; return seen[q.b]; });
+  })();
+
+  /* ===== Tiện ích ===== */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmt(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  function fmtScore(x) { return (Math.round(x * 100) / 100).toLocaleString('vi-VN', { maximumFractionDigits: 2 }); }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rnd) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function loadStore() {
+    try { var raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* bỏ qua khi trình duyệt chặn lưu */ }
+  }
+  function nowText(ts) {
+    var d = new Date(ts);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ' · ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+
+  /* ===== Sinh đề theo mã: chia đều số câu cho mỗi phần (4 phần × 5 câu) ===== */
+  function buildPaper(seed) {
+    var rnd = mulberry32(seed);
+    var byLesson = {};
+    BANK.forEach(function (q, idx) { (byLesson[q.p] = byLesson[q.p] || []).push(idx); });
+    var lessons = Object.keys(byLesson).map(Number);
+    var perLesson = {};
+    lessons.forEach(function (b) { perLesson[b] = Math.floor(MCQ_COUNT / lessons.length); });
+    var extra = MCQ_COUNT - Math.floor(MCQ_COUNT / lessons.length) * lessons.length;
+    shuffle(lessons.slice(), rnd).slice(0, extra).forEach(function (b) { perLesson[b]++; });
+    var picked = [];
+    lessons.forEach(function (b) {
+      picked = picked.concat(shuffle(byLesson[b].slice(), rnd).slice(0, perLesson[b]));
+    });
+    shuffle(picked, rnd);
+    var questions = picked.map(function (idx) {
+      return { idx: idx, order: shuffle([0, 1, 2, 3], rnd) };
+    });
+    return { questions: questions };
+  }
+
+  /* ===== Trạng thái ===== */
+  var state = null;
+  var paper = null;
+
+  function freshState(seed) {
+    return {
+      seed: seed,
+      startedAt: Date.now(),
+      answers: {},
+      submitted: false,
+      result: null,
+      cls: state ? state.cls : '',
+      name: state ? state.name : ''
+    };
+  }
+
+  /* ===== Danh sách lớp, học sinh ===== */
+  var rosters = (window.STUDENT_ROSTERS || {});
+  var classKeys = Object.keys(rosters).filter(function (k) { return /^TC_TIN_/.test(k); }).sort();
+  function fillClasses() {
+    var sel = $('classSelect');
+    var html = '<option value="">— Chọn lớp —</option>';
+    classKeys.forEach(function (k) { html += '<option value="' + esc(k) + '">' + esc(rosters[k].label || k) + '</option>'; });
+    html += '<option value="__other">Lớp khác</option>';
+    sel.innerHTML = html;
+  }
+  function fillNames() {
+    var cls = $('classSelect').value;
+    var list = (rosters[cls] && rosters[cls].students) || [];
+    $('nameList').innerHTML = list.map(function (s) { return '<option value="' + esc(s.name) + '">'; }).join('');
+  }
+
+  /* ===== Hiển thị đề ===== */
+  function renderPaper() {
+    paper = buildPaper(state.seed);
+    $('emptyState').hidden = true;
+    $('paper').hidden = false;
+    $('paperMeta').hidden = false;
+    $('seedLabel').textContent = state.seed;
+    $('liveSeed').textContent = state.seed;
+    $('startedLabel').textContent = 'Tạo lúc ' + nowText(state.startedAt);
+    var html = '';
+    paper.questions.forEach(function (pq, i) {
+      var q = BANK[pq.idx];
+      html += '<li class="q-card" id="q' + i + '"><div class="q-top"><span class="q-num">' + (i + 1) + '</span><div class="q-body">' +
+        '<span class="q-tag">BÀI ' + q.b + '</span>' +
+        '<p class="q-text">' + fmt(q.q) + '</p>' +
+        (q.c ? '<pre class="q-code">' + esc(q.c) + '</pre>' : '') +
+        '<div class="opts" role="radiogroup" aria-label="Câu ' + (i + 1) + '">';
+      pq.order.forEach(function (optIdx, pos) {
+        var letter = 'ABCD'.charAt(pos);
+        html += '<label class="opt" data-pos="' + pos + '"><input type="radio" name="q' + i + '" value="' + pos + '">' +
+          '<span class="opt-letter">' + letter + '</span><span class="opt-text">' + fmt(q.o[optIdx]) + '</span></label>';
+      });
+      html += '</div></div></div></li>';
+    });
+    $('qList').innerHTML = html;
+
+    Object.keys(state.answers).forEach(function (k) {
+      var input = document.querySelector('input[name="q' + k + '"][value="' + state.answers[k] + '"]');
+      if (input) input.checked = true;
+    });
+
+    updateLive();
+  }
+
+  function updateLive() {
+    var n = state ? Object.keys(state.answers).length : 0;
+    $('liveMcq').textContent = n + '/' + MCQ_COUNT;
+  }
+
+  /* ===== Khoá bài sau khi nộp: ẩn hẳn đề, chỉ còn bảng điểm ===== */
+  function showLocked() {
+    $('paper').hidden = true;
+    $('emptyState').hidden = true;
+    $('paperMeta').hidden = true;
+    $('newPaperRow').hidden = true;
+    $('qList').innerHTML = '';
+    $('classSelect').disabled = true;
+    $('nameInput').disabled = true;
+    $('infoNote').textContent = 'Em đã nộp bài. Đề đã được khoá, không xem lại hay làm lại được.';
+    $('liveSeed').textContent = state.seed;
+    $('liveMcq').textContent = 'đã nộp';
+    $('resultCard').hidden = false;
+    renderResult();
+  }
+
+  function renderResult() {
+    var r = state.result;
+    if (!r) return;
+    $('resultWho').textContent = r.name + ' · ' + r.cls + ' · Mã đề ' + state.seed + ' · Nộp lúc ' + nowText(r.at);
+    $('scoreCorrect').textContent = r.correct + ' / ' + MCQ_COUNT;
+    $('scoreTotal').textContent = fmtScore(r.mcq) + ' / 10';
+    $('scoreBonus').textContent = '+' + fmtScore(Math.round(r.mcq * BONUS_FACTOR * 100) / 100);
+    renderSync();
+  }
+
+  /* ===== Gửi kết quả về Google Sheet ===== */
+  var SYNC_URL = (window.DIEM_CONG_CONFIG && window.DIEM_CONG_CONFIG.apiUrl) || '';
+  var sending = false;
+
+  function renderSync() {
+    var el = $('syncStatus');
+    var sync = state.sync || {};
+    if (sync.ok) {
+      el.dataset.kind = 'ok';
+      el.textContent = '✓ Đã lưu kết quả vào sổ của cô' + (sync.attempt > 1 ? ' (lần nộp thứ ' + sync.attempt + ')' : '') + '.';
+    } else if (sending) {
+      el.dataset.kind = 'sending';
+      el.textContent = 'Đang gửi kết quả cho cô…';
+    } else {
+      el.dataset.kind = 'error';
+      el.textContent = '✗ Chưa gửi được kết quả' + (sync.message ? ' (' + sync.message + ')' : '') +
+        '. Kiểm tra Internet rồi bấm “Gửi lại”. Đừng tắt trang khi chưa gửi được.';
+    }
+    $('retryBtn').hidden = !!sync.ok || sending;
+  }
+
+  function sendResult() {
+    if (sending || !state || !state.submitted || (state.sync && state.sync.ok)) return;
+    if (!SYNC_URL) { state.sync = { ok: false, message: 'chưa cài địa chỉ Google Sheet' }; renderSync(); return; }
+    sending = true;
+    renderSync();
+    var r = state.result;
+    fetch(SYNC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'kttxSubmit', quiz: 'kttx-ham-tin10',
+        cls: r.cls, name: r.name, seed: String(state.seed),
+        mcq: r.mcq, correct: r.correct, essay: null,
+        minutes: (r.at - state.startedAt) / 60000,
+        detail: r.detail
+      })
+    }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).then(function (res) {
+      if (!res.ok) throw new Error(res.message || 'Google Sheet báo lỗi');
+      state.sync = { ok: true, attempt: res.attempt || 1 };
+    }).catch(function (err) {
+      state.sync = { ok: false, message: String(err && err.message || err) };
+    }).then(function () {
+      sending = false;
+      saveStore();
+      renderSync();
+    });
+  }
+
+  /* ===== Sự kiện ===== */
+  function newPaper(seed) {
+    state = freshState(seed);
+    saveStore();
+    renderPaper();
+    window.scrollTo({ top: $('paper').offsetTop - 80, behavior: 'smooth' });
+  }
+
+  $('newPaperBtn').addEventListener('click', function () {
+    if (state && state.submitted) return;
+    if (state && Object.keys(state.answers).length > 0 &&
+        !confirm('Em đang làm dở đề ' + state.seed + '. Tạo đề mới sẽ xoá bài đang làm. Tiếp tục?')) return;
+    newPaper(100000 + Math.floor(Math.random() * 900000));
+  });
+  $('retryBtn').addEventListener('click', sendResult);
+  $('printBtn').addEventListener('click', function () { window.print(); });
+
+  $('classSelect').addEventListener('change', function () {
+    fillNames();
+    if (state) { state.cls = this.value; saveStore(); }
+  });
+  $('nameInput').addEventListener('input', function () {
+    if (state) { state.name = this.value; saveStore(); }
+  });
+
+  $('qList').addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t.name || state.submitted) return;
+    state.answers[t.name.slice(1)] = Number(t.value);
+    saveStore();
+    updateLive();
+  });
+
+  $('submitBtn').addEventListener('click', function () {
+    var cls = $('classSelect').value === '__other' ? 'Lớp khác' : $('classSelect').value;
+    var name = $('nameInput').value.trim();
+    if (!cls || !name) { alert('Em hãy chọn lớp và nhập họ tên trước khi nộp bài.'); $('classSelect').focus(); return; }
+    var missing = MCQ_COUNT - Object.keys(state.answers).length;
+    if (!confirm((missing ? 'Em còn ' + missing + ' câu chưa chọn. ' : '') +
+        'Nộp bài? Sau khi nộp, đề sẽ bị khoá: em không sửa, không xem lại và không làm lại được nữa.')) return;
+    var correct = 0, detail = [];
+    paper.questions.forEach(function (pq, i) {
+      var q = BANK[pq.idx];
+      var picked = state.answers[i];
+      var keyPos = pq.order.indexOf(0);
+      if (picked === keyPos) correct++;
+      // VD "3.B26#05:C✓" — câu 3 của đề là câu 5 của Bài 26 trong ngân hàng, em chọn C, đúng
+      detail.push((i + 1) + '.B' + q.b + '#' + String(BANK_NO[pq.idx]).padStart(2, '0') + ':' +
+        (picked === undefined ? '-' : 'ABCD'.charAt(picked)) + (picked === keyPos ? '✓' : '✗'));
+    });
+    state.result = {
+      at: Date.now(), cls: cls, name: name,
+      mcq: correct * MCQ_POINT, correct: correct,
+      detail: detail.join(' ')
+    };
+    state.submitted = true;
+    state.sync = null;
+    // Xoá bài làm khỏi bộ nhớ máy, chỉ giữ mã đề và kết quả
+    state.answers = {};
+    saveStore();
+    showLocked();
+    sendResult();
+    window.scrollTo({ top: $('resultCard').offsetTop - 90, behavior: 'smooth' });
+  });
+
+  /* ===== Khởi động ===== */
+  fillClasses();
+  state = loadStore();
+  // Bài đang bị cô khoá (kttx-khoa.js): không cho tạo đề hay làm tiếp. Em đã nộp vẫn xem được điểm và gửi lại.
+  if (window.KTTX_KHOA && window.KTTX_KHOA['kttx-ham-tin-hoc-10'] && !(state && state.submitted)) {
+    $('newPaperRow').hidden = true;
+    $('classSelect').disabled = true;
+    $('nameInput').disabled = true;
+    $('infoNote').textContent = 'Bài tập này đã được cô khoá, hiện không nhận bài làm.';
+    $('emptyState').innerHTML = '<p>🔒 <strong>Bài tập đã khoá.</strong></p>';
+    return;
+  }
+  if (state && typeof state.seed === 'number') {
+    if (state.cls) { $('classSelect').value = state.cls; fillNames(); }
+    if (state.name) $('nameInput').value = state.name;
+    if (state.submitted) {
+      showLocked();
+      sendResult();
+    } else {
+      renderPaper();
+    }
+  } else {
+    state = null;
+  }
+})();
+</script>
+</body>
+</html>
