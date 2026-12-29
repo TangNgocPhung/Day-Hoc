@@ -525,7 +525,7 @@
         Tin học 11 · Phiếu luyện tập
       </p>
       <h1>Bài 26: Công cụ tinh chỉnh màu sắc và công cụ chọn</h1>
-      <p class="subtitle">Tải ảnh mẫu, làm 3 bài thực hành trên phần mềm GIMP, sau đó trả lời 10 câu trắc nghiệm và bấm <strong>Chấm bài</strong> để xem điểm.</p>
+      <p class="subtitle">Tải ảnh mẫu, làm 3 bài thực hành trên phần mềm GIMP, trả lời 10 câu trắc nghiệm rồi bấm <strong>Chấm bài</strong> để xem điểm. Cuối cùng, nộp ảnh đã làm cho cô ở Phần 3.</p>
     </header>
 
     <section class="info-card" aria-label="Thông tin học sinh">
@@ -659,7 +659,12 @@
       </div>
     </section>
 
-    <p class="footer-note">Ảnh thực hành: danielbuechele (toà tháp, CC BY 2.0, đã chỉnh sửa); vultilion (bông hoa, CC BY 2.0, đã chỉnh sửa); Stefan van der Walt (con mèo, CC0).<br>Bài làm được lưu trên chính thiết bị đang sử dụng. Trang này không tự gửi dữ liệu lên Internet.</p>
+    <section id="nop-bai" data-lesson="26">
+      <h2 class="part-title">Phần 3 · Nộp bài cho cô</h2>
+      <div class="quiz-intro"><p>Muốn nộp bài, em hãy mở phiếu này trên trang web Góc Học Tập khi máy có mạng.</p></div>
+    </section>
+
+    <p class="footer-note">Ảnh thực hành: danielbuechele (toà tháp, CC BY 2.0, đã chỉnh sửa); vultilion (bông hoa, CC BY 2.0, đã chỉnh sửa); Stefan van der Walt (con mèo, CC0).<br>Bài làm được lưu trên chính thiết bị đang sử dụng. Dữ liệu chỉ được gửi cho cô khi em bấm Nộp bài.</p>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1033,5 +1038,8 @@
     document.getElementById("copy-btn").addEventListener("click", copyResult);
     document.getElementById("print-btn").addEventListener("click", () => window.print());
   </script>
+  <script src="../diem-cong-config.js"></script>
+  <script src="../data/student-rosters.js"></script>
+  <script src="nop-bai.js"></script>
 </body>
 </html>

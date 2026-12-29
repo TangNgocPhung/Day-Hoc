@@ -124,8 +124,10 @@ function doGet(e) {
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
-    lock.waitLock(15000);
     var payload = JSON.parse((e.postData && e.postData.contents) || "{}");
+    // Tải tệp lên Drive mất nhiều giây nên tự khoá ở bước cần thiết, không giữ khoá chung.
+    if (NOP_BAI_ACTIONS.indexOf(payload.action) !== -1) return jsonResponse_(nopBaiPost_(payload));
+    lock.waitLock(15000);
     if (DIEM_CONG_ACTIONS.indexOf(payload.action) !== -1) return jsonResponse_(diemCongPost_(payload));
     if (payload.action === "addPayment") return jsonResponse_(addPayment_(payload));
     if (payload.action === "kttxSubmit") return jsonResponse_(kttxSubmit_(payload));
@@ -836,4 +838,213 @@ function kttxAddBonusColumn_(sheet, quiz) {
     return [row[0] === "" ? "" : kttxBonus_(row[0], quiz.bonusFactor)];
   });
   sheet.getRange(2, 11, rows, 1).setNumberFormat("0.##").setValues(bonus);
+}
+
+/* =====================================================================
+ * NỘP BÀI THỰC HÀNH GIMP VÀO GOOGLE DRIVE (bai-tap/nop-bai.js)
+ *
+ * Tệp lưu trong Drive của cô: Nộp bài GIMP Tin học 11 / Bài 25 / 11A4 / tệp.
+ * Trang web gửi từng tệp ("nopBaiTep"), sau đó gửi "nopBaiXong" để ghi một
+ * dòng vào trang tính NopBai_GIMP_Tin11. Tên tệp có mã lần nộp nên gửi lại khi
+ * mạng chập chờn không tạo tệp hay dòng trùng.
+ *
+ * Lần đầu: chạy hàm setupNopBai một lần để cấp quyền Drive, rồi triển khai
+ * phiên bản mới.
+ * ===================================================================== */
+
+var NOP_BAI_ACTIONS = ["nopBaiTep", "nopBaiXong"];
+
+var NOP_BAI = {
+  rootFolderName: "Nộp bài GIMP Tin học 11",
+  sheetName: "NopBai_GIMP_Tin11",
+  lessons: ["25", "26", "27"],
+  classes: ["11A4", "11A6", "11H", "11L3", "11L4", "Lớp khác"],
+  exercises: 3,
+  filesPerExercise: 3,
+  maxBytes: 10 * 1024 * 1024,
+  maxSubmissions: 20, // số lần nộp tối đa của một em cho một bài
+  types: { jpg: "image/jpeg", png: "image/png", xcf: "image/x-xcf" }
+};
+
+var NOP_BAI_HEADERS = [
+  "Thời gian nộp", "Bài", "Lớp", "Họ và tên", "Lần nộp",
+  "Thực hành 1", "Thực hành 2", "Thực hành 3",
+  "Số bước đã đánh dấu", "Điểm trắc nghiệm",
+  "Trả lời 1", "Trả lời 2", "Trả lời 3", "Mã lần nộp"
+];
+
+/** Chạy một lần trong trình soạn thảo Apps Script để cấp quyền và tạo thư mục, trang tính. */
+function setupNopBai() {
+  nopBaiSheet_();
+  console.log("Thư mục nộp bài: " + nopBaiRoot_().getUrl());
+}
+
+function nopBaiPost_(payload) {
+  try {
+    var info = {
+      lesson: cleanText_(payload.lesson, 5),
+      cls: cleanText_(payload.cls, 30),
+      name: cleanText_(payload.name, 60).replace(/[\\\/:*?"<>|]/g, " ").replace(/\s+/g, " ").trim().toUpperCase(),
+      id: String(payload.id || "")
+    };
+    if (NOP_BAI.lessons.indexOf(info.lesson) === -1) return { ok: false, message: "Bài không hợp lệ." };
+    if (NOP_BAI.classes.indexOf(info.cls) === -1) return { ok: false, message: "Lớp không hợp lệ." };
+    if (!info.name) return { ok: false, message: "Thiếu họ tên." };
+    if (!/^\d{6}-\d{6}$/.test(info.id)) return { ok: false, message: "Mã lần nộp không hợp lệ." };
+    return payload.action === "nopBaiTep" ? nopBaiTep_(payload, info) : nopBaiXong_(payload, info);
+  } catch (error) {
+    console.error(error);
+    return { ok: false, message: "Google Drive đang bận. Em chờ một chút rồi bấm nộp lại." };
+  }
+}
+
+function nopBaiTep_(payload, info) {
+  var fileName = nopBaiFileName_(info, payload);
+  if (!fileName) return { ok: false, message: "Tệp không hợp lệ. Chỉ nhận ảnh jpg, png hoặc tệp xcf." };
+  var data = String(payload.data || "");
+  if (data.length > Math.ceil(NOP_BAI.maxBytes / 3) * 4) return { ok: false, message: "Tệp lớn hơn 10 MB." };
+  if (nopBaiRows_(nopBaiSheet_(), info).length >= NOP_BAI.maxSubmissions) {
+    return { ok: false, message: "Em đã nộp bài này quá nhiều lần. Hãy báo cô." };
+  }
+  var ext = String(payload.ext);
+  var bytes = Utilities.base64Decode(data);
+  if (!nopBaiSignatureOk_(bytes, ext)) return { ok: false, message: "Nội dung tệp không đúng định dạng " + ext + "." };
+
+  var folder = nopBaiFolder_(info);
+  if (!folder.getFilesByName(fileName).hasNext()) {
+    folder.createFile(Utilities.newBlob(bytes, NOP_BAI.types[ext], fileName));
+  }
+  return { ok: true };
+}
+
+function nopBaiXong_(payload, info) {
+  var folder = nopBaiFolder_(info);
+  var links = [[], [], []];
+  var files = toArray_(payload.files).slice(0, NOP_BAI.exercises * NOP_BAI.filesPerExercise);
+  if (!files.length) return { ok: false, message: "Chưa có tệp nào." };
+  for (var i = 0; i < files.length; i++) {
+    var fileName = nopBaiFileName_(info, files[i] || {});
+    var found = fileName ? folder.getFilesByName(fileName) : null;
+    if (!found || !found.hasNext()) return { ok: false, code: "missing-file", message: "Có tệp chưa tải lên được. Em bấm nộp lại." };
+    links[Number(files[i].exercise) - 1].push(found.next().getUrl());
+  }
+
+  var score = payload.score === null || payload.score === undefined ? null : Number(payload.score);
+  var notes = toArray_(payload.notes);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sheet = nopBaiSheet_();
+    var rows = nopBaiRows_(sheet, info);
+    for (var j = 0; j < rows.length; j++) {
+      if (String(rows[j][13]) === info.id) return { ok: true, attempt: Number(rows[j][4]) };
+    }
+    var attempt = rows.length + 1;
+    sheet.appendRow([
+      new Date(), "Bài " + info.lesson, info.cls, safeCellText_(info.name), attempt,
+      links[0].join("\n"), links[1].join("\n"), links[2].join("\n"),
+      safeCellText_(cleanText_(payload.steps, 10)),
+      score !== null && score >= 0 && score <= 10 ? score : "Chưa chấm",
+      safeCellText_(cleanText_(notes[0], 1000)),
+      safeCellText_(cleanText_(notes[1], 1000)),
+      safeCellText_(cleanText_(notes[2], 1000)),
+      info.id
+    ]);
+    SpreadsheetApp.flush();
+    return { ok: true, attempt: attempt };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Ví dụ: "NGUYỄN VĂN A - TH 25.1 - 261229-143005.jpg"; tệp thứ hai của cùng bài thêm "(2)". */
+function nopBaiFileName_(info, file) {
+  var exercise = Number(file.exercise);
+  var index = Number(file.index);
+  var ext = String(file.ext || "");
+  if ([1, 2, 3].indexOf(exercise) === -1) return "";
+  if (!(index >= 1 && index <= NOP_BAI.filesPerExercise && index === Math.floor(index))) return "";
+  if (!Object.prototype.hasOwnProperty.call(NOP_BAI.types, ext)) return "";
+  return info.name + " - TH " + info.lesson + "." + exercise + " - " + info.id + (index > 1 ? " (" + index + ")" : "") + "." + ext;
+}
+
+function nopBaiSignatureOk_(bytes, ext) {
+  var head = bytes.slice(0, 8).map(function (value) { return value & 255; });
+  if (ext === "jpg") return head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
+  if (ext === "png") return head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
+  return String.fromCharCode.apply(null, head) === "gimp xcf";
+}
+
+function nopBaiRows_(sheet, info) {
+  return dataRows_(sheet).filter(function (row) {
+    return String(row[1]) === "Bài " + info.lesson && String(row[2]) === info.cls && String(row[3]) === info.name;
+  });
+}
+
+function nopBaiSheet_() {
+  var spreadsheet = dcSpreadsheet_();
+  var sheet = spreadsheet.getSheetByName(NOP_BAI.sheetName);
+  if (sheet) return sheet;
+  var lock = LockService.getScriptLock();
+  var held = lock.hasLock();
+  if (!held) lock.waitLock(20000);
+  try {
+    sheet = spreadsheet.getSheetByName(NOP_BAI.sheetName);
+    if (sheet) return sheet;
+    dcPrepareSheet_(spreadsheet, NOP_BAI.sheetName, NOP_BAI_HEADERS, "#173c73");
+    sheet = spreadsheet.getSheetByName(NOP_BAI.sheetName);
+    sheet.getRange("A:A").setNumberFormat("dd/mm/yyyy hh:mm:ss");
+    sheet.getRange("B:D").setNumberFormat("@");
+    sheet.getRange("I:I").setNumberFormat("@");
+    sheet.getRange("K:N").setNumberFormat("@");
+    SpreadsheetApp.flush();
+    return sheet;
+  } finally {
+    if (!held) lock.releaseLock();
+  }
+}
+
+function nopBaiRoot_() {
+  return nopBaiCachedFolder_("NOP_BAI_ROOT", function () { return DriveApp.createFolder(NOP_BAI.rootFolderName); });
+}
+
+function nopBaiFolder_(info) {
+  return nopBaiCachedFolder_("NOP_BAI_" + info.lesson + "_" + info.cls, function () {
+    var lesson = nopBaiCachedFolder_("NOP_BAI_" + info.lesson, function () {
+      return nopBaiRoot_().createFolder("Bài " + info.lesson);
+    });
+    return lesson.createFolder(info.cls);
+  });
+}
+
+/** Nhớ mã thư mục để hai em nộp cùng lúc không tạo hai thư mục; thư mục bị xoá thì tạo lại. */
+function nopBaiCachedFolder_(key, create) {
+  var properties = PropertiesService.getScriptProperties();
+  var folder = nopBaiFolderById_(properties.getProperty(key));
+  if (folder) return folder;
+  var lock = LockService.getScriptLock();
+  var held = lock.hasLock();
+  if (!held) lock.waitLock(20000);
+  try {
+    folder = nopBaiFolderById_(properties.getProperty(key));
+    if (!folder) {
+      folder = create();
+      properties.setProperty(key, folder.getId());
+    }
+    return folder;
+  } finally {
+    if (!held) lock.releaseLock();
+  }
+}
+
+function nopBaiFolderById_(id) {
+  if (!id) return null;
+  try {
+    var folder = DriveApp.getFolderById(id);
+    return folder.isTrashed() ? null : folder;
+  } catch (error) {
+    // Mất mạng tạm thời thì báo lỗi để nộp lại, không tạo thư mục mới.
+    if (/not found|No item with the given ID|không tìm thấy/i.test(String(error && error.message))) return null;
+    throw error;
+  }
 }
