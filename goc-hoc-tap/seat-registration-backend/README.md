@@ -75,3 +75,17 @@ Cột `Cộng vào KTTX1 (× 0,2)` = `Tổng điểm` × 0,2 (hệ số `KTTX_SE
 Cột `Lần nộp` đếm theo họ tên + lớp: nếu một em nộp nhiều lần (ví dụ xóa dữ liệu trình duyệt để làm lại), cô lấy dòng có `Lần nộp = 1`. Cột `Chi tiết trắc nghiệm` ghi dạng `3.B18#05:C✓` = câu 3 của đề là câu số 5 của Bài 18 trong ngân hàng, em chọn C, đúng.
 
 Trang `bai-tap/kttx-danh-sach-tin-hoc-10.html` (Bài 22–23, mã `kttx-ds-tin10`) chỉ có 20 câu trắc nghiệm, thang 10, hệ số × 0,2; kết quả ghi vào trang tính `KTTX_DanhSach_Tin10`. Trang `bai-tap/kttx-ham-tin-hoc-10.html` (Bài 26, mã `kttx-ham-tin10`) cùng cấu trúc, ghi vào trang tính `KTTX_Ham_Tin10`. Sau khi thêm bài mới vào `KTTX_QUIZZES` phải dán lại `Code.gs` và triển khai **phiên bản mới** thì bài mới gửi được điểm.
+
+## Nộp bài thực hành GIMP vào Google Drive (cùng file `Code.gs`)
+
+Phiếu `bai-tap/bai-tap-bai-25…27-tin-hoc-11.html` có phần **Nộp bài cho cô** (`bai-tap/nop-bai.js`), dùng chung URL `/exec` trong `../diem-cong-config.js`. Học sinh không cần tài khoản Google.
+
+Cài đặt lần đầu:
+
+1. Dán lại toàn bộ `Code.gs` vào Apps Script và lưu.
+2. Chọn hàm `setupNopBai`, bấm **Chạy** và **cấp quyền Google Drive** khi được hỏi. Nhật ký thực thi in ra đường dẫn thư mục nộp bài.
+3. **Triển khai > Quản lý bản triển khai > (bút chì) > Phiên bản mới > Triển khai.**
+
+Tệp lưu ở `Nộp bài GIMP Tin học 11 / Bài 25 / 11A4 / NGUYỄN VĂN A - TH 25.1 - 261229-143005.jpg`, chỉ chủ Drive xem được. Có thể đổi tên hoặc di chuyển thư mục vì script nhớ theo mã thư mục. Mỗi lần nộp ghi một dòng vào trang tính `NopBai_GIMP_Tin11` kèm liên kết tới từng tệp, điểm trắc nghiệm và câu trả lời.
+
+Giới hạn: tệp jpg, png, xcf; tối đa 10 MB mỗi tệp, 3 tệp mỗi bài thực hành, 20 lần nộp mỗi bài. Thêm lớp hoặc bài mới: sửa `NOP_BAI.classes`, `NOP_BAI.lessons` (và `CLASSES` trong `nop-bai.js`) rồi triển khai phiên bản mới.
