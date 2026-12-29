@@ -78,7 +78,7 @@ Trang `bai-tap/kttx-danh-sach-tin-hoc-10.html` (Bài 22–23, mã `kttx-ds-tin10
 
 ## Nộp bài thực hành GIMP vào Google Drive (cùng file `Code.gs`)
 
-Phiếu `bai-tap/bai-tap-bai-25…27-tin-hoc-11.html` có phần **Nộp bài cho cô** (`bai-tap/nop-bai.js`), dùng chung URL `/exec` trong `../diem-cong-config.js`. Học sinh không cần tài khoản Google.
+Phiếu `bai-tap/bai-tap-bai-25…28-tin-hoc-11.html` có phần **Nộp bài cho cô** (`bai-tap/nop-bai.js`), dùng chung URL `/exec` trong `../diem-cong-config.js`. Học sinh không cần tài khoản Google.
 
 Cài đặt lần đầu:
 
@@ -88,4 +88,4 @@ Cài đặt lần đầu:
 
 Tệp lưu ở `Nộp bài GIMP Tin học 11 / Bài 25 / 11A4 / NGUYỄN VĂN A - TH 25.1 - 261229-143005.jpg`, chỉ chủ Drive xem được. Có thể đổi tên hoặc di chuyển thư mục vì script nhớ theo mã thư mục. Mỗi lần nộp ghi một dòng vào trang tính `NopBai_GIMP_Tin11` kèm liên kết tới từng tệp, điểm trắc nghiệm và câu trả lời.
 
-Giới hạn: tệp jpg, png, xcf; tối đa 10 MB mỗi tệp, 3 tệp mỗi bài thực hành, 20 lần nộp mỗi bài. Thêm lớp hoặc bài mới: sửa `NOP_BAI.classes`, `NOP_BAI.lessons` (và `CLASSES` trong `nop-bai.js`) rồi triển khai phiên bản mới.
+Giới hạn: tệp jpg, png, xcf (riêng Bài 28 là gif, xcf); tối đa 10 MB mỗi tệp, 3 tệp mỗi bài thực hành, 20 lần nộp mỗi bài. Thêm lớp hoặc bài mới: sửa `NOP_BAI.classes`, `NOP_BAI.lessons` (và `CLASSES` trong `nop-bai.js`) rồi triển khai phiên bản mới.

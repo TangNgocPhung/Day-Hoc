@@ -1,4 +1,4 @@
-/* Phần "Nộp bài cho cô" của phiếu thực hành GIMP (Bài 25, 26, 27 Tin học 11).
+/* Phần "Nộp bài cho cô" của phiếu thực hành GIMP (Bài 25–28 Tin học 11).
    Gửi từng tệp về Apps Script để lưu vào Google Drive, rồi ghi một dòng vào
    trang tính. Phía máy chủ: mục NỘP BÀI trong seat-registration-backend/Code.gs.
    Tệp này đọc lastScore, stepBoxes, essayBoxes của phiếu. */
@@ -14,6 +14,8 @@
   const MAX_BYTES = 10 * 1024 * 1024;
   const MAX_FILES = 3;
   const lesson = root.dataset.lesson;
+  const animated = lesson === "28"; // Bài 28 nộp ảnh động
+  const TYPES = animated ? ["gif", "xcf"] : ["jpg", "png", "xcf"];
   const rosters = window.STUDENT_ROSTERS || {};
   const titles = Array.from(document.querySelectorAll(".practice-card h3")).map(h => h.textContent);
   const nameInput = document.getElementById("student-name");
@@ -48,7 +50,7 @@
   root.innerHTML = `
     <h2 class="part-title">Phần 3 · Nộp bài cho cô</h2>
     <div class="submit-card">
-      <p class="submit-hint">Chọn ảnh em đã xuất từ GIMP (jpg, png) hoặc tệp xcf. Mỗi bài thực hành tối đa ${MAX_FILES} tệp, mỗi tệp không quá 10 MB. Điểm trắc nghiệm và câu trả lời của em được gửi kèm.</p>
+      <p class="submit-hint">Chọn ${animated ? "ảnh động em đã xuất từ GIMP (gif)" : "ảnh em đã xuất từ GIMP (jpg, png)"} hoặc tệp xcf. Mỗi bài thực hành tối đa ${MAX_FILES} tệp, mỗi tệp không quá 10 MB. Điểm trắc nghiệm và câu trả lời của em được gửi kèm.</p>
       <div class="submit-who">
         <div><label for="submit-class">Lớp</label><select id="submit-class"><option value="">Chọn lớp</option>${CLASSES.map(c => `<option>${c}</option>`).join("")}</select></div>
         <div><label for="submit-name">Họ và tên</label><input id="submit-name" type="text" maxlength="60" list="submit-names" autocomplete="off" placeholder="Chọn lớp trước, rồi chọn tên của em"><datalist id="submit-names"></datalist></div>
@@ -67,7 +69,7 @@
   titles.forEach((title, i) => {
     const row = document.createElement("div");
     row.className = "submit-row";
-    row.innerHTML = `<label for="submit-file-${i}"></label><input id="submit-file-${i}" type="file" multiple accept=".jpg,.jpeg,.png,.xcf"><ul class="submit-files"></ul>`;
+    row.innerHTML = `<label for="submit-file-${i}"></label><input id="submit-file-${i}" type="file" multiple accept="${animated ? ".gif,.xcf" : ".jpg,.jpeg,.png,.xcf"}"><ul class="submit-files"></ul>`;
     row.querySelector("label").textContent = title;
     row.querySelector("input").addEventListener("change", event => {
       addFiles(i, Array.from(event.target.files));
@@ -102,7 +104,7 @@
     changed();
     const problems = [];
     files.forEach(file => {
-      if (!["jpg", "png", "xcf"].includes(extOf(file))) problems.push(`${file.name}: chỉ nhận jpg, png, xcf`);
+      if (!TYPES.includes(extOf(file))) problems.push(`${file.name}: chỉ nhận ${TYPES.join(", ")}`);
       else if (file.size > MAX_BYTES) problems.push(`${file.name}: lớn hơn 10 MB`);
       else if (!file.size) problems.push(`${file.name}: tệp rỗng`);
       else if (chosen[i].length >= MAX_FILES) problems.push(`${file.name}: đã đủ ${MAX_FILES} tệp`);
@@ -180,8 +182,8 @@
     }
     if (result.ok) return result;
     if (result.code === "missing-file") submission.sent.clear();
-    // Bản Apps Script cũ chưa có chức năng nộp bài.
-    if (result.message === "Yêu cầu không hợp lệ.") throw new Error("Cổng nộp bài chưa mở. Em giữ lại tệp và báo cô nhé.");
+    // Bản Apps Script cũ chưa có chức năng nộp bài, hoặc chưa có bài này.
+    if (["Yêu cầu không hợp lệ.", "Bài không hợp lệ."].includes(result.message)) throw new Error("Cổng nộp bài chưa mở. Em giữ lại tệp và báo cô nhé.");
     throw new Error(result.message || "Chưa nộp được bài.");
   }
 

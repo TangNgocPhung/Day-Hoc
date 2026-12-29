@@ -857,13 +857,13 @@ var NOP_BAI_ACTIONS = ["nopBaiTep", "nopBaiXong"];
 var NOP_BAI = {
   rootFolderName: "Nộp bài GIMP Tin học 11",
   sheetName: "NopBai_GIMP_Tin11",
-  lessons: ["25", "26", "27"],
+  lessons: ["25", "26", "27", "28"],
   classes: ["11A4", "11A6", "11H", "11L3", "11L4", "Lớp khác"],
   exercises: 3,
   filesPerExercise: 3,
   maxBytes: 10 * 1024 * 1024,
   maxSubmissions: 20, // số lần nộp tối đa của một em cho một bài
-  types: { jpg: "image/jpeg", png: "image/png", xcf: "image/x-xcf" }
+  types: { jpg: "image/jpeg", png: "image/png", gif: "image/gif", xcf: "image/x-xcf" }
 };
 
 var NOP_BAI_HEADERS = [
@@ -900,7 +900,7 @@ function nopBaiPost_(payload) {
 
 function nopBaiTep_(payload, info) {
   var fileName = nopBaiFileName_(info, payload);
-  if (!fileName) return { ok: false, message: "Tệp không hợp lệ. Chỉ nhận ảnh jpg, png hoặc tệp xcf." };
+  if (!fileName) return { ok: false, message: "Tệp không hợp lệ. Chỉ nhận ảnh jpg, png, gif hoặc tệp xcf." };
   var data = String(payload.data || "");
   if (data.length > Math.ceil(NOP_BAI.maxBytes / 3) * 4) return { ok: false, message: "Tệp lớn hơn 10 MB." };
   if (nopBaiRows_(nopBaiSheet_(), info).length >= NOP_BAI.maxSubmissions) {
@@ -972,7 +972,9 @@ function nopBaiSignatureOk_(bytes, ext) {
   var head = bytes.slice(0, 8).map(function (value) { return value & 255; });
   if (ext === "jpg") return head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
   if (ext === "png") return head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
-  return String.fromCharCode.apply(null, head) === "gimp xcf";
+  var text = String.fromCharCode.apply(null, head);
+  if (ext === "gif") return text.slice(0, 6) === "GIF89a" || text.slice(0, 6) === "GIF87a";
+  return text === "gimp xcf";
 }
 
 function nopBaiRows_(sheet, info) {
