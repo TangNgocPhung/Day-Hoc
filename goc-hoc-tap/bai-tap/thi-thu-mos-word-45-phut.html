@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Đề thi thử MOS Word mô phỏng phòng thi: 6 project, 30 task, 45 phút, làm trên Word thật và tự chấm điểm.">
+<title>Thi thử MOS Word – 45 phút</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root {
+    --bg: #EFF1EC; --surface: #FFFFFF; --surface-2: #F6F7F1; --ink: #232823; --ink-muted: #5B6259;
+    --border: #D6DACC; --accent: #256F69; --on-accent: #FFFFFF; --bad: #A33B3B; --good: #2F7031; --flag: #9A5F17;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1B1D18; --surface: #232620; --surface-2: #292C24; --ink: #ECEEE5; --ink-muted: #ABB2A0;
+      --border: #41463A; --accent: #6FD1C6; --on-accent: #15160F; --bad: #EE9090; --good: #8FD08F; --flag: #E3A868;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--font-body); min-height: 100vh; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font: 600 clamp(1.8rem, 5vw, 2.5rem)/1.15 var(--font-display); text-wrap: balance; }
+  h2 { font-size: 1.2rem; line-height: 1.35; }
+  a { color: var(--accent); }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .muted { color: var(--ink-muted); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem 1.1rem; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 600; font-size: .92rem; text-decoration: none; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn--main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn[aria-pressed="true"] { border-color: currentColor; background: var(--surface-2); }
+  .btn:disabled { opacity: .45; cursor: default; }
+
+  /* Màn hình bắt đầu và kết quả */
+  .sheet { max-width: 760px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3rem) 1.25rem 4rem; display: grid; gap: 1.5rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; padding: 1rem 0; border-block: 1px solid var(--border); margin: 0; }
+  .facts dt { font-size: .85rem; color: var(--ink-muted); }
+  .facts dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
+  .rules { margin: 0; padding-left: 1.3rem; display: grid; gap: .5rem; }
+  .fields { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+  .fields label { display: grid; gap: .3rem; font-weight: 600; font-size: .92rem; }
+  .fields input { min-height: 46px; width: 100%; padding: .5rem .8rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-weight: 400; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+
+  /* Phòng thi */
+  #exam { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; padding: .6rem 1.25rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .bar .who { font-size: .9rem; color: var(--ink-muted); margin-right: auto; }
+  .clock { font: 600 1.45rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+  .clock.low { color: var(--bad); }
+  .alert { padding: .7rem 1.25rem; background: var(--bad); color: var(--surface); font-weight: 600; }
+  .work { width: 100%; max-width: 1040px; margin: 0 auto; padding: 1.25rem; display: grid; gap: 1.25rem; align-content: start; }
+  .projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
+  .projects button { min-height: 52px; padding: .4rem .3rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); cursor: pointer; font-weight: 600; font-size: .88rem; line-height: 1.3; }
+  .projects button span { display: block; font-weight: 400; font-size: .76rem; color: var(--ink-muted); }
+  .projects button.sent span { color: var(--good); font-weight: 600; }
+  .projects button[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 -3px var(--accent); }
+  .files { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .files > div { display: grid; gap: .6rem; align-content: start; justify-items: start; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  .files .drop { border-style: dashed; }
+  .drop.over { border-color: var(--accent); background: var(--surface-2); }
+  .files p { font-size: .9rem; overflow-wrap: anywhere; }
+  .status.ok { color: var(--good); font-weight: 600; } .status.err { color: var(--bad); font-weight: 600; }
+  .panel { position: sticky; bottom: 0; background: var(--surface); border-top: 3px solid var(--accent); }
+  .panel-in { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem 1rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: .25rem; padding-top: .5rem; border-bottom: 1px solid var(--border); }
+  .tabs button { min-height: 42px; padding: .4rem .8rem; border: 0; border-bottom: 3px solid transparent; background: none; cursor: pointer; font-size: .9rem; font-weight: 600; color: var(--ink-muted); }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--accent); }
+  .tabs .done::after { content: ' ✓'; color: var(--good); } .tabs .flag::before { content: '⚑ '; color: var(--flag); } .tabs .miss::after { content: ' ✗'; color: var(--bad); }
+  .task { min-height: 7.2rem; padding: .9rem 0; display: grid; gap: .6rem; align-content: start; }
+  .task > p:first-child { font-size: 1.05rem; max-width: 75ch; }
+  .cp { display: inline; padding: 0; border: 0; border-bottom: 2px dotted var(--accent); background: none; color: var(--accent); font-weight: 600; cursor: copy; text-align: left; }
+  .panel .row > :last-child { margin-left: auto; }
+  .fails { margin: 0; padding-left: 1.2rem; color: var(--bad); font-size: .92rem; }
+  details { font-size: .92rem; } summary { cursor: pointer; font-weight: 600; }
+  #toast { position: fixed; left: 50%; top: 4.5rem; transform: translateX(-50%); z-index: 5; padding: .5rem 1rem; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: .9rem; }
+  dialog { max-width: 480px; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; background: var(--surface); color: var(--ink); }
+  dialog::backdrop { background: rgba(0, 0, 0, .5); }
+  dialog > * + * { margin-top: 1rem; }
+
+  /* Kết quả */
+  .score { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.5rem; padding: 1.25rem 0; border-block: 1px solid var(--border); }
+  .score b { font: 600 3.4rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .score .v { font-size: 1.15rem; font-weight: 700; } .pass { color: var(--good); } .fail { color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { padding: .55rem .4rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rp { display: grid; gap: .5rem; }
+  .rp li { padding: .7rem 0; border-bottom: 1px solid var(--border); display: grid; gap: .35rem; }
+  .rp ol { list-style: none; margin: 0; padding: 0; }
+  .rp .t { font-weight: 600; } .rp .cp { cursor: auto; color: inherit; border: 0; }
+  @media (max-width: 640px) {
+    .projects { grid-template-columns: repeat(3, 1fr); } .files, .fields { grid-template-columns: 1fr; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; } .tabs button { white-space: nowrap; }
+  }
+  @media (max-height: 620px) { .bar, .panel { position: static; } }
+  @media print { .noprint { display: none !important; } body { background: #fff; color: #000; } .rp li { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<main id="start" class="sheet">
+  <p><a href="../index.html">← Về Góc Học Tập</a></p>
+  <div>
+    <h1>Thi thử MOS Word</h1>
+    <p class="muted">Mô phỏng phòng thi MO-110. Em làm trực tiếp trên Microsoft Word, trang này giữ giờ và chấm từng task.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Thời gian</dt><dd>45 phút</dd></div>
+    <div><dt>Project</dt><dd>6</dd></div>
+    <div><dt>Task</dt><dd>30</dd></div>
+    <div><dt>Điểm đạt</dt><dd>700 / 1000</dd></div>
+  </dl>
+  <ol class="rules">
+    <li>Mỗi project có một tệp Word. Tải tệp về, mở bằng Word và bấm <b>Enable Editing</b> nếu được hỏi.</li>
+    <li>Làm các task của project ngay trên tệp đó, rồi lưu bằng <b>Ctrl+S</b> và đóng Word. Không đổi sang định dạng khác.</li>
+    <li>Nộp tệp lên đúng project. Em có thể nộp lại nhiều lần, lần nộp cuối được tính.</li>
+    <li>Hết 45 phút, em còn 3 phút chỉ để nộp các tệp đã lưu. Project không nộp tệp được 0 điểm.</li>
+  </ol>
+  <p class="muted">Cần Word bản cài trên máy tính (2019 trở lên hoặc Microsoft 365). Bài làm được chấm ngay trên máy của em, không gửi đi đâu.</p>
+  <form id="form" class="sheet" style="padding:0;margin:0;gap:1rem">
+    <div class="fields">
+      <label>Họ và tên<input id="fName" autocomplete="name" required maxlength="60"></label>
+      <label>Lớp<input id="fClass" required maxlength="10" placeholder="10A1"></label>
+    </div>
+    <div class="row">
+      <button class="btn btn--main" value="exam">Bắt đầu thi 45 phút</button>
+      <button class="btn" value="practice">Luyện tập không giới hạn giờ</button>
+    </div>
+    <p class="muted">Chế độ luyện tập báo đúng sai ngay sau khi nộp và có hướng dẫn cho từng task.</p>
+  </form>
+  <p>Máy không có mạng khi thi? <a id="zip" download>Tải trước cả 6 tệp dữ liệu (ZIP)</a>.</p>
+</main>
+
+<div id="exam" hidden>
+  <header class="bar">
+    <div><strong id="xTitle"></strong></div>
+    <div class="who" id="who"></div>
+    <div class="clock" id="clock" role="timer" aria-label="Thời gian còn lại"></div>
+    <button class="btn" id="finishBtn">Kết thúc</button>
+  </header>
+  <div><div class="alert" id="alert" role="alert" hidden></div></div>
+  <div class="work">
+    <nav class="projects" id="projects" aria-label="Danh sách project"></nav>
+    <div><h2 id="pName"></h2><p class="muted" id="pIntro"></p></div>
+    <div class="files">
+      <div>
+        <h3>1. Tải tệp dữ liệu</h3>
+        <a class="btn btn--main" id="dl" download>Tải tệp Word</a>
+        <p class="muted" id="dlName"></p>
+      </div>
+      <div class="drop" id="drop">
+        <h3>2. Nộp tệp đã làm</h3>
+        <button class="btn" id="pick">Chọn tệp để nộp</button>
+        <input type="file" id="file" accept=".docx" hidden>
+        <p class="status muted" id="status" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <section class="panel" aria-label="Yêu cầu của project">
+    <div class="panel-in">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="task" id="task" role="tabpanel"></div>
+      <div class="row">
+        <button class="btn" id="doneBtn">Đánh dấu đã làm</button>
+        <button class="btn" id="flagBtn">Xem lại sau</button>
+        <button class="btn btn--main" id="nextBtn"></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<main id="result" class="sheet" hidden></main>
+
+<dialog id="dlg">
+  <h2>Kết thúc bài làm?</h2>
+  <p id="dlgText"></p>
+  <div class="row"><button class="btn" id="dlgNo">Làm tiếp</button><button class="btn btn--main" id="dlgYes">Kết thúc và xem điểm</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="thi-thu-mos-word-45-phut.js"></script>
+<script>
+(function () {
+  'use strict';
+  const M = window.MOSWord, KEY = 'thi-thu-mos-word-45-phut', GRACE = 3 * 60000;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const hm = t => new Date(t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  const pageTitle = document.title;
+  let S = null, note = {}, tick = null, toastT = null;
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* chế độ riêng tư: vẫn làm bài được, chỉ không khôi phục khi tải lại */ } };
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const show = id => ['start', 'exam', 'result'].forEach(x => { $(x).hidden = x !== id; });
+
+  function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; }, 1600); }
+
+  /* ----- Bắt đầu ----- */
+  $('zip').href = M.FILES + 'ThiThu_MOS_Word_45Phut.zip';
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const now = Date.now();
+    S = { mode: e.submitter && e.submitter.value === 'practice' ? 'practice' : 'exam', name: $('fName').value.trim(), cls: $('fClass').value.trim(),
+      start: now, deadline: now + M.MINUTES * 60000, p: 0, t: 0, sent: {}, done: {}, flag: {}, end: null };
+    note = {}; save(); enter();
+  });
+
+  function enter() {
+    show('exam'); scrollTo(0, 0);
+    $('who').textContent = S.name + ' · ' + S.cls;
+    draw(); clock(); clearInterval(tick);
+    if (S.mode === 'exam') tick = setInterval(clock, 500);
+  }
+
+  /* ----- Đồng hồ: tính theo giờ kết thúc nên tải lại trang không được thêm giờ ----- */
+  function clock() {
+    if (S.mode !== 'exam') { $('clock').textContent = 'Luyện tập'; $('clock').classList.remove('low'); $('alert').hidden = true; return; }
+    const now = Date.now(), grace = now >= S.deadline;
+    if (now >= S.deadline + GRACE) return finish();
+    const s = Math.ceil(((grace ? S.deadline + GRACE : S.deadline) - now) / 1000);
+    const txt = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    $('clock').textContent = txt; document.title = txt + (grace ? ' nộp bài' : ' còn lại') + ' – MOS Word';
+    $('clock').classList.toggle('low', grace || s <= 300);
+    const m = grace ? 'Hết giờ làm bài. Em còn 3 phút để nộp các tệp đã lưu trước khi hết giờ.' : s <= 300 ? 'Còn dưới 5 phút. Hãy lưu và nộp tệp của các project đã làm.' : '';
+    if ($('alert').textContent !== m) $('alert').textContent = m;
+    $('alert').hidden = !m;
+  }
+
+  /* ----- Vẽ phòng thi ----- */
+  function draw() {
+    const pr = M.PROJECTS[S.p], sent = S.sent[S.p], prac = S.mode === 'practice';
+    $('xTitle').textContent = 'Project ' + (S.p + 1) + ' / ' + M.PROJECTS.length;
+    $('projects').innerHTML = M.PROJECTS.map((x, i) => {
+      const n = x.tasks.filter((_, j) => S.done[i + '.' + j]).length;
+      return '<button data-p="' + i + '"' + (S.sent[i] ? ' class="sent"' : '') + (i === S.p ? ' aria-current="true"' : '') + '>Project ' + (i + 1) + '<span>' + (S.sent[i] ? 'Đã nộp tệp' : n + '/' + x.tasks.length + ' đã làm') + '</span></button>';
+    }).join('');
+    $('pName').textContent = pr.name; $('pIntro').textContent = pr.intro;
+    $('dl').href = M.FILES + pr.file; $('dl').setAttribute('download', pr.file); $('dlName').textContent = pr.file;
+    const st = $('status'), n = note[S.p];
+    st.className = 'status ' + (n ? 'err' : sent ? 'ok' : 'muted');
+    st.textContent = n || (sent ? 'Đã nhận ' + sent.file + ' lúc ' + hm(sent.at) + (prac ? '. Đúng ' + sent.r.filter(x => x.ok).length + '/' + sent.r.length + ' task.' : '. Nộp lại sẽ thay tệp cũ.') : 'Lưu và đóng tệp trong Word trước khi nộp. Có thể kéo thả tệp vào đây.');
+
+    $('tabs').innerHTML = pr.tasks.map((t, i) => {
+      const k = S.p + '.' + i, r = prac && sent ? (sent.r[i].ok ? 'done' : 'miss') : S.done[k] ? 'done' : '';
+      return '<button role="tab" data-t="' + i + '" aria-selected="' + (i === S.t) + '" class="' + r + (S.flag[k] ? ' flag' : '') + '">Task ' + (i + 1) + '</button>';
+    }).join('');
+    const t = pr.tasks[S.t], k = S.p + '.' + S.t, r = prac && sent && sent.r[S.t];
+    $('task').innerHTML = '<p>' + t.text + '</p>' + (r && !r.ok ? '<ul class="fails">' + r.fails.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' : '') +
+      (prac ? '<details><summary>Hướng dẫn</summary><p>' + esc(t.steps) + '</p></details>' : '');
+    $('doneBtn').setAttribute('aria-pressed', !!S.done[k]); $('flagBtn').setAttribute('aria-pressed', !!S.flag[k]);
+    const lastT = S.t === pr.tasks.length - 1, lastP = S.p === M.PROJECTS.length - 1;
+    $('nextBtn').textContent = !lastT ? 'Task tiếp theo' : !lastP ? 'Project tiếp theo' : 'Kết thúc';
+  }
+
+  const go = (p, t) => { S.p = p; S.t = t; save(); draw(); };
+  $('projects').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) go(+b.dataset.p, 0); });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) go(S.p, +b.dataset.t); });
+  const toggle = o => { const k = S.p + '.' + S.t; if (o[k]) delete o[k]; else o[k] = 1; save(); draw(); };
+  $('doneBtn').addEventListener('click', () => toggle(S.done));
+  $('flagBtn').addEventListener('click', () => toggle(S.flag));
+  $('nextBtn').addEventListener('click', () => {
+    if (S.t < M.PROJECTS[S.p].tasks.length - 1) go(S.p, S.t + 1);
+    else if (S.p < M.PROJECTS.length - 1) go(S.p + 1, 0);
+    else ask();
+  });
+  $('task').addEventListener('click', async e => {
+    const b = e.target.closest('.cp'); if (!b) return;
+    try { await navigator.clipboard.writeText(b.textContent); toast('Đã sao chép: ' + b.textContent); }
+    catch (err) { getSelection().selectAllChildren(b); toast('Bấm Ctrl+C để sao chép'); }
+  });
+
+  /* ----- Nộp tệp ----- */
+  async function submit(file) {
+    if (!file) return;
+    const p = S.p, run = S;
+    try {
+      if (!/\.docx$/i.test(file.name)) throw new Error('Chỉ nhận tệp .docx. Hãy lưu bài ở định dạng Word Document.');
+      if (S.mode === 'exam' && file.lastModified > S.deadline + 5000) throw new Error('Tệp này được lưu sau khi hết giờ nên không được nhận.');
+      let buf;
+      try { buf = await file.arrayBuffer(); } catch (e) { throw new Error('Không đọc được tệp. Hãy đóng tệp trong Word rồi nộp lại.'); }
+      const r = await M.grade(p, buf);
+      if (S !== run || S.end) return;
+      S.sent[p] = { file: file.name, at: Date.now(), r }; delete note[p]; save();
+    } catch (e) { if (S !== run || S.end) return; note[p] = e.message + (S.sent[p] ? ' Tệp nộp trước đó vẫn được giữ.' : ''); }
+    draw();
+  }
+  $('pick').addEventListener('click', () => $('file').click());
+  $('file').addEventListener('change', e => { submit(e.target.files[0]); e.target.value = ''; });
+  ['dragover', 'drop'].forEach(n => window.addEventListener(n, e => e.preventDefault()));
+  $('drop').addEventListener('dragover', () => $('drop').classList.add('over'));
+  $('drop').addEventListener('dragleave', () => $('drop').classList.remove('over'));
+  $('drop').addEventListener('drop', e => { $('drop').classList.remove('over'); submit(e.dataTransfer.files[0]); });
+
+  /* ----- Kết thúc ----- */
+  function ask() {
+    const miss = M.PROJECTS.map((_, i) => i).filter(i => !S.sent[i]).map(i => i + 1), fl = Object.keys(S.flag).length;
+    $('dlgText').textContent = (miss.length ? 'Chưa nộp tệp của project ' + miss.join(', ') + '. Các project này sẽ được 0 điểm. ' : 'Em đã nộp tệp của cả 6 project. ') +
+      (fl ? 'Còn ' + fl + ' task đang đánh dấu xem lại. ' : '') + 'Sau khi kết thúc, em không nộp thêm được nữa.';
+    $('dlg').showModal();
+  }
+  $('finishBtn').addEventListener('click', ask);
+  $('dlgNo').addEventListener('click', () => $('dlg').close());
+  $('dlgYes').addEventListener('click', () => { $('dlg').close(); finish(); });
+
+  function finish() {
+    clearInterval(tick); if ($('dlg').open) $('dlg').close();
+    if (!S.end) { S.end = S.mode === 'exam' ? Math.min(Date.now(), S.deadline + GRACE) : Date.now(); save(); }
+    document.title = pageTitle; report(); show('result'); scrollTo(0, 0);
+  }
+
+  function report() {
+    let ok = 0, all = 0; const sk = {};
+    const parts = M.PROJECTS.map((pr, i) => {
+      const sent = S.sent[i]; let n = 0;
+      const li = pr.tasks.map((t, j) => {
+        const r = sent ? sent.r[j] : { ok: false, fails: ['Chưa nộp tệp của project này.'] };
+        const g = sk[t.skill] = sk[t.skill] || [0, 0]; g[1]++; all++;
+        if (r.ok) { g[0]++; ok++; n++; }
+        return '<li><div class="t ' + (r.ok ? 'pass' : 'fail') + '">' + (r.ok ? '✓ Đúng' : '✗ Chưa đúng') + ' · Task ' + (j + 1) + ': ' + t.title + '</div><div>' + t.text.replace(/<button[^>]*>/g, '<b>').replace(/<\/button>/g, '</b>') + '</div>' +
+          (r.ok ? '' : '<ul class="fails">' + r.fails.map(f => '<li style="display:list-item;border:0;padding:0">' + esc(f) + '</li>').join('') + '</ul><div class="muted"><b>Cách làm:</b> ' + esc(t.steps) + '</div>') + '</li>';
+      }).join('');
+      return '<section class="rp"><h2>Project ' + (i + 1) + ': ' + pr.name + ' (' + n + '/' + pr.tasks.length + ')</h2><ol>' + li + '</ol></section>';
+    }).join('');
+    const sc = Math.round(ok / all * 1000), pass = sc >= M.PASS, min = Math.max(1, Math.round((S.end - S.start) / 60000));
+    $('result').innerHTML = '<div><h1>Kết quả thi thử MOS Word</h1><p class="muted">' + esc(S.name) + ' · Lớp ' + esc(S.cls) + ' · ' + new Date(S.end).toLocaleString('vi-VN') + (S.mode === 'exam' ? ' · Làm trong ' + min + ' phút' : ' · Chế độ luyện tập') + '</p></div>' +
+      '<div class="score"><b>' + sc + '</b><span class="v ' + (pass ? 'pass">Đạt' : 'fail">Chưa đạt') + '</span><span>Đúng ' + ok + '/' + all + ' task · Thang 10: ' + (ok / all * 10).toFixed(1).replace('.', ',') + ' · Cần ' + M.PASS + ' điểm để đạt</span></div>' +
+      '<table><thead><tr><th>Nhóm kỹ năng MO-110</th><th class="num">Đúng</th><th class="num">Tỉ lệ</th></tr></thead><tbody>' + Object.keys(sk).map(k => '<tr><td>' + M.SKILLS[k] + '</td><td class="num">' + sk[k][0] + '/' + sk[k][1] + '</td><td class="num">' + Math.round(sk[k][0] / sk[k][1] * 100) + '%</td></tr>').join('') + '</tbody></table>' +
+      '<div class="row noprint"><button class="btn btn--main" id="pr">In hoặc lưu PDF</button><button class="btn" id="again">Làm lại từ đầu</button><a class="btn" href="../index.html">Về Góc Học Tập</a></div>' + parts;
+    $('pr').onclick = () => print();
+    $('again').onclick = () => {
+      if (!confirm('Xóa kết quả này và làm lại từ đầu?')) return;
+      $('fName').value = S.name; $('fClass').value = S.cls; S = null; localStorage.removeItem(KEY); show('start'); scrollTo(0, 0);
+    };
+  }
+
+  /* ----- Khôi phục khi tải lại trang ----- */
+  S = load();
+  if (S && S.end) finish(); else if (S) enter();
+})();
+</script>
+</body>
+</html>
