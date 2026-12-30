@@ -1,4 +1,4 @@
-/* Đề thi thử MOS Word 45 phút: nội dung 6 project / 30 task và bộ chấm tệp .docx.
+/* Đề thi thử MOS Word 45 phút: nội dung Đề 1 (6 project / 30 task) và bộ chấm tệp .docx dùng chung cho các đề.
    Tệp học sinh nộp được đọc ngay trong trình duyệt, không gửi lên máy chủ.
    Mỗi task có check(d) trả về danh sách [đạt?, "điều còn thiếu"]; task đạt khi mọi mục đều đạt. */
 (function () {
@@ -138,7 +138,11 @@
       const ov = kids(num, 'lvlOverride').find(o => at(o, 'ilvl') === lv);
       const ab = all(this.numbering, 'abstractNum').find(a => at(a, 'abstractNumId') === at(kid(num, 'abstractNumId'), 'val'));
       const l = kid(ov, 'lvl') || kids(ab, 'lvl').find(x => at(x, 'ilvl') === lv);
-      return l && { fmt: at(kid(l, 'numFmt'), 'val'), text: at(kid(l, 'lvlText'), 'val') };
+      const so = at(kid(ov, 'startOverride'), 'val');
+      return l && { id, start: Number(so !== null ? so : at(kid(l, 'start'), 'val')), font: at(kid(kid(l, 'rPr'), 'rFonts'), 'ascii'), fmt: at(kid(l, 'numFmt'), 'val'), text: at(kid(l, 'lvlText'), 'val') };
+    }
+    diagramTexts() {
+      return this.parts('diagramData').map(x => all(x, 'pt').map(p => clean(all(p, 't').filter(t => !t.children.length).map(t => t.textContent).join(''))).filter(Boolean));
     }
     commentList() {
       return all(this.comments, 'comment').map(c => {
@@ -346,7 +350,7 @@
           steps: 'Đặt con trỏ ở dòng trống → Insert → SmartArt → Process → Basic Process → OK → nhập chữ vào ba ô.',
           check: d => {
             const lay = d.parts('diagramLayout').some(x => /\/layout\/process1$/.test(at(x.documentElement, 'uniqueId') || ''));
-            const txt = d.parts('diagramData').map(x => all(x, 'pt').map(p => clean(all(p, 't').filter(t => !t.children.length).map(t => t.textContent).join(''))).filter(Boolean));
+            const txt = d.diagramTexts();
             const want = ['Chợ nổi', 'Vườn trái cây', 'Bến Ninh Kiều'];
             return [[txt.length > 0, 'Chưa có SmartArt trong tài liệu.'], [lay, 'SmartArt chưa phải kiểu Basic Process.'],
               [txt.some(t => t.length === 3 && want.every(w => t.some(x => same(x, w)))), 'Ba ô của SmartArt chưa đúng nội dung (hoặc thừa ô).']];
@@ -453,7 +457,7 @@
   ];
 
   async function grade(index, buffer) {
-    const pr = PROJECTS[index], d = await Docx.open(buffer);
+    const PROJECTS = window.MOSWord.PROJECTS, pr = PROJECTS[index], d = await Docx.open(buffer);
     const hit = x => x.marks.filter(m => d.text.includes(m)).length;
     if (hit(pr) < 2) {
       const other = PROJECTS.findIndex(x => hit(x) >= 2);
@@ -467,5 +471,12 @@
     });
   }
 
-  window.MOSWord = { MINUTES: 45, PASS: 700, SKILLS, FILES, PROJECTS, grade };
+  /* Mỗi đề là một mục trong EXAMS; tệp đề khác (vd. thi-thu-mos-word-de-2.js) tự thêm vào đây.
+     use(n) chọn đề đang thi. h là các hàm dùng chung để viết check. */
+  window.MOSWord = {
+    MINUTES: 45, PASS: 700, SKILLS, grade,
+    EXAMS: { 1: { files: FILES, zip: 'ThiThu_MOS_Word_45Phut.zip', projects: PROJECTS } },
+    use(n) { const e = this.EXAMS[n]; this.FILES = e.files; this.ZIP = e.zip; this.PROJECTS = e.projects; },
+    h: { all, kid, kids, at, isOn, up, clean, low, same, near, ptext, cp, ui, missing }
+  };
 })();

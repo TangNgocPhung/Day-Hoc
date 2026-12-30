@@ -109,8 +109,9 @@
 <main id="start" class="sheet">
   <p><a href="../index.html">← Về Góc Học Tập</a></p>
   <div>
-    <h1>Thi thử MOS Word</h1>
+    <h1 id="deTitle">Thi thử MOS Word</h1>
     <p class="muted">Mô phỏng phòng thi MO-110. Em làm trực tiếp trên Microsoft Word, trang này giữ giờ và chấm từng task.</p>
+    <p id="others"></p>
   </div>
   <dl class="facts">
     <div><dt>Thời gian</dt><dd>45 phút</dd></div>
@@ -187,13 +188,18 @@
 <div id="toast" role="status" hidden></div>
 
 <script src="thi-thu-mos-word-45-phut.js"></script>
+<script src="thi-thu-mos-word-de-2.js"></script>
 <script>
 (function () {
   'use strict';
-  const M = window.MOSWord, KEY = 'thi-thu-mos-word-45-phut', GRACE = 3 * 60000;
+  const M = window.MOSWord, asked = new URLSearchParams(location.search).get('de'), DE = M.EXAMS[asked] ? asked : '1';
+  M.use(DE);
+  // Mỗi đề lưu bài riêng nên mở hai đề không lẫn kết quả
+  const KEY = 'thi-thu-mos-word-45-phut' + (DE === '1' ? '' : '-de-' + DE), GRACE = 3 * 60000;
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const hm = t => new Date(t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  document.title = 'Thi thử MOS Word – Đề ' + DE;
   const pageTitle = document.title;
   let S = null, note = {}, tick = null, toastT = null;
 
@@ -204,7 +210,9 @@
   function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; }, 1600); }
 
   /* ----- Bắt đầu ----- */
-  $('zip').href = M.FILES + 'ThiThu_MOS_Word_45Phut.zip';
+  $('zip').href = M.FILES + M.ZIP;
+  $('deTitle').textContent = 'Thi thử MOS Word – Đề ' + DE;
+  $('others').innerHTML = 'Đề khác: ' + Object.keys(M.EXAMS).filter(n => n !== DE).map(n => '<a href="?de=' + n + '">Đề ' + n + '</a>').join(', ');
   $('form').addEventListener('submit', e => {
     e.preventDefault();
     const now = Date.now();
@@ -237,7 +245,7 @@
   /* ----- Vẽ phòng thi ----- */
   function draw() {
     const pr = M.PROJECTS[S.p], sent = S.sent[S.p], prac = S.mode === 'practice';
-    $('xTitle').textContent = 'Project ' + (S.p + 1) + ' / ' + M.PROJECTS.length;
+    $('xTitle').textContent = 'Đề ' + DE + ' · Project ' + (S.p + 1) + ' / ' + M.PROJECTS.length;
     $('projects').innerHTML = M.PROJECTS.map((x, i) => {
       const n = x.tasks.filter((_, j) => S.done[i + '.' + j]).length;
       return '<button data-p="' + i + '"' + (S.sent[i] ? ' class="sent"' : '') + (i === S.p ? ' aria-current="true"' : '') + '>Project ' + (i + 1) + '<span>' + (S.sent[i] ? 'Đã nộp tệp' : n + '/' + x.tasks.length + ' đã làm') + '</span></button>';
@@ -330,7 +338,7 @@
       return '<section class="rp"><h2>Project ' + (i + 1) + ': ' + pr.name + ' (' + n + '/' + pr.tasks.length + ')</h2><ol>' + li + '</ol></section>';
     }).join('');
     const sc = Math.round(ok / all * 1000), pass = sc >= M.PASS, min = Math.max(1, Math.round((S.end - S.start) / 60000));
-    $('result').innerHTML = '<div><h1>Kết quả thi thử MOS Word</h1><p class="muted">' + esc(S.name) + ' · Lớp ' + esc(S.cls) + ' · ' + new Date(S.end).toLocaleString('vi-VN') + (S.mode === 'exam' ? ' · Làm trong ' + min + ' phút' : ' · Chế độ luyện tập') + '</p></div>' +
+    $('result').innerHTML = '<div><h1>Kết quả thi thử MOS Word – Đề ' + DE + '</h1><p class="muted">' + esc(S.name) + ' · Lớp ' + esc(S.cls) + ' · ' + new Date(S.end).toLocaleString('vi-VN') + (S.mode === 'exam' ? ' · Làm trong ' + min + ' phút' : ' · Chế độ luyện tập') + '</p></div>' +
       '<div class="score"><b>' + sc + '</b><span class="v ' + (pass ? 'pass">Đạt' : 'fail">Chưa đạt') + '</span><span>Đúng ' + ok + '/' + all + ' task · Thang 10: ' + (ok / all * 10).toFixed(1).replace('.', ',') + ' · Cần ' + M.PASS + ' điểm để đạt</span></div>' +
       '<table><thead><tr><th>Nhóm kỹ năng MO-110</th><th class="num">Đúng</th><th class="num">Tỉ lệ</th></tr></thead><tbody>' + Object.keys(sk).map(k => '<tr><td>' + M.SKILLS[k] + '</td><td class="num">' + sk[k][0] + '/' + sk[k][1] + '</td><td class="num">' + Math.round(sk[k][0] / sk[k][1] * 100) + '%</td></tr>').join('') + '</tbody></table>' +
       '<div class="row noprint"><button class="btn btn--main" id="pr">In hoặc lưu PDF</button><button class="btn" id="again">Làm lại từ đầu</button><a class="btn" href="../index.html">Về Góc Học Tập</a></div>' + parts;
