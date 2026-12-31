@@ -89,3 +89,17 @@ Cài đặt lần đầu:
 Tệp lưu ở `Nộp bài GIMP Tin học 11 / Bài 25 / 11A4 / NGUYỄN VĂN A - TH 25.1 - 261229-143005.jpg`, chỉ chủ Drive xem được. Có thể đổi tên hoặc di chuyển thư mục vì script nhớ theo mã thư mục. Mỗi lần nộp ghi một dòng vào trang tính `NopBai_GIMP_Tin11` kèm liên kết tới từng tệp, điểm trắc nghiệm và câu trả lời.
 
 Giới hạn: tệp jpg, png, xcf; tối đa 10 MB mỗi tệp, 3 tệp mỗi bài thực hành, 20 lần nộp mỗi bài. Thêm lớp hoặc bài mới: sửa `NOP_BAI.classes`, `NOP_BAI.lessons` (và `CLASSES` trong `nop-bai.js`) rồi triển khai phiên bản mới.
+
+## Lịch sử thi thử MOS Word (cùng file `Code.gs`)
+
+Trang `bai-tap/thi-thu-mos-word-45-phut.html` (Đề 1 và Đề 2) gửi yêu cầu `mosThiThu`, dùng chung URL `/exec` trong `../diem-cong-config.js`. Mỗi lượt làm bài là một dòng trong trang tính `MOS_ThiThu_Word`, cùng bảng tính với sổ điểm cộng.
+
+Cài đặt lần đầu:
+
+1. Dán lại toàn bộ `Code.gs` vào Apps Script và lưu.
+2. Chọn hàm `setupMosThiThu`, bấm **Chạy** và cấp quyền nếu được hỏi. Trang tính `MOS_ThiThu_Word` được tạo.
+3. **Triển khai > Quản lý bản triển khai > (bút chì) > Phiên bản mới > Triển khai.**
+
+Cách đọc: `Trạng thái` là `Đang làm` cho tới khi học sinh bấm Kết thúc hoặc hết giờ, nên dòng `Đang làm` cũ là em đã bỏ dở. `Lần làm` đếm theo họ tên, lớp, đề và chế độ. Cột `Project 1…6` là số task đúng trên 5, hoặc `Chưa nộp`. Không sửa cột `Mã lượt`. Tệp Word của học sinh không được gửi lên.
+
+Thêm đề mới: thêm số đề vào `MOS_THI_THU.exams` rồi triển khai phiên bản mới.

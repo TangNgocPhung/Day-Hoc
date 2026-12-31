@@ -131,6 +131,7 @@ function doPost(e) {
     if (DIEM_CONG_ACTIONS.indexOf(payload.action) !== -1) return jsonResponse_(diemCongPost_(payload));
     if (payload.action === "addPayment") return jsonResponse_(addPayment_(payload));
     if (payload.action === "kttxSubmit") return jsonResponse_(kttxSubmit_(payload));
+    if (payload.action === "mosThiThu") return jsonResponse_(mosThiThu_(payload));
     if (payload.action !== "register") return jsonResponse_({ ok: false, message: "Yêu cầu không hợp lệ." });
     return jsonResponse_(register_(payload));
   } catch (error) {
@@ -1047,4 +1048,106 @@ function nopBaiFolderById_(id) {
     if (/not found|No item with the given ID|không tìm thấy/i.test(String(error && error.message))) return null;
     throw error;
   }
+}
+
+/* =====================================================================
+ * LỊCH SỬ THI THỬ MOS WORD (bai-tap/thi-thu-mos-word-45-phut.html)
+ *
+ * Mỗi lượt làm bài là một dòng trong trang tính MOS_ThiThu_Word, nhận ra nhau
+ * bằng "Mã lượt". Trang gửi yêu cầu "mosThiThu" khi bắt đầu, sau mỗi lần nộp
+ * tệp và khi kết thúc; dòng đã "Đã kết thúc" thì không sửa được nữa. Điểm do
+ * phần này tính từ kết quả từng task. Chỉ ghi, không trả về dữ liệu của ai.
+ *
+ * Lần đầu: chạy hàm setupMosThiThu một lần rồi triển khai phiên bản mới.
+ * ===================================================================== */
+
+var MOS_THI_THU = {
+  sheetName: "MOS_ThiThu_Word",
+  exams: ["1", "2"],
+  projects: 6,
+  tasksPerProject: 5,
+  passScore: 700
+};
+
+var MOS_THI_THU_HEADERS = [
+  "Bắt đầu", "Cập nhật lần cuối", "Lớp", "Họ và tên", "Đề", "Chế độ", "Lần làm", "Trạng thái",
+  "Điểm (thang 1000)", "Điểm (thang 10)", "Kết quả", "Số task đúng", "Thời gian làm (phút)",
+  "Project 1", "Project 2", "Project 3", "Project 4", "Project 5", "Project 6",
+  "Task chưa đúng", "Mã lượt"
+];
+
+function setupMosThiThu() {
+  mosThiThuSheet_();
+  return "Đã sẵn sàng ghi lịch sử vào trang tính " + MOS_THI_THU.sheetName + ".";
+}
+
+function mosThiThuSheet_() {
+  var spreadsheet = dcSpreadsheet_();
+  var sheet = spreadsheet.getSheetByName(MOS_THI_THU.sheetName);
+  if (sheet) return sheet;
+  dcPrepareSheet_(spreadsheet, MOS_THI_THU.sheetName, MOS_THI_THU_HEADERS, "#256f69");
+  sheet = spreadsheet.getSheetByName(MOS_THI_THU.sheetName);
+  sheet.getRange("A:B").setNumberFormat("dd/mm/yyyy hh:mm:ss");
+  sheet.getRange("C:F").setNumberFormat("@");
+  sheet.getRange("T:U").setNumberFormat("@");
+  return sheet;
+}
+
+/** payload.results: 30 ký tự theo thứ tự task, "1" đúng, "0" sai, "-" chưa nộp tệp của project đó. */
+function mosThiThu_(payload) {
+  var id = cleanText_(payload.id, 40);
+  var cls = cleanText_(payload.cls, 10).toUpperCase().replace(/\s/g, "");
+  var name = cleanText_(payload.name, 60).normalize("NFC").toUpperCase();
+  var exam = cleanText_(payload.exam, 5);
+  var results = String(payload.results || "");
+  var total = MOS_THI_THU.projects * MOS_THI_THU.tasksPerProject;
+  if (!/^[a-z0-9-]{16,40}$/i.test(id)) return { ok: false, message: "Mã lượt làm bài không hợp lệ." };
+  if (!cls || !name) return { ok: false, message: "Thiếu họ tên hoặc lớp." };
+  if (MOS_THI_THU.exams.indexOf(exam) === -1) return { ok: false, message: "Đề không hợp lệ." };
+  if (results.length !== total || /[^01-]/.test(results)) return { ok: false, message: "Kết quả không hợp lệ." };
+
+  var mode = payload.mode === "practice" ? "Luyện tập" : "Thi 45 phút";
+  var examLabel = "Đề " + exam;
+  var sheet = mosThiThuSheet_();
+  var rows = dataRows_(sheet);
+  var rowNumber = 0;
+  var attempt = 1;
+  var now = new Date();
+  var start = new Date(Number(payload.start));
+  // Đồng hồ máy học sinh có thể sai: chỉ dùng khi hợp lí.
+  if (!(start.getTime() <= now.getTime() && now.getTime() - start.getTime() < 7 * 86400000)) start = now;
+
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i][20]) === id) {
+      if (String(rows[i][7]) === "Đã kết thúc") return { ok: true, attempt: Number(rows[i][6]) };
+      rowNumber = i + 2;
+      start = rows[i][0];
+      attempt = Number(rows[i][6]);
+      break;
+    }
+    if (String(rows[i][2]) === cls && String(rows[i][3]) === name && String(rows[i][4]) === examLabel && String(rows[i][5]) === mode) attempt++;
+  }
+
+  var correct = results.replace(/[^1]/g, "").length;
+  var score = Math.round(correct / total * 1000);
+  var minutes = Number(payload.minutes);
+  var perProject = [];
+  for (var p = 0; p < MOS_THI_THU.projects; p++) {
+    var part = results.substr(p * MOS_THI_THU.tasksPerProject, MOS_THI_THU.tasksPerProject);
+    perProject.push(part.indexOf("-") !== -1 ? "Chưa nộp" : part.replace(/[^1]/g, "").length);
+  }
+  var done = payload.done === true;
+  var row = [
+    start, now, safeCellText_(cls), safeCellText_(name), examLabel, mode, attempt,
+    done ? "Đã kết thúc" : "Đang làm",
+    score, Math.round(correct / total * 100) / 10,
+    done ? (score >= MOS_THI_THU.passScore ? "Đạt" : "Chưa đạt") : "",
+    correct,
+    minutes >= 0 && minutes < 100000 ? Math.round(minutes * 10) / 10 : ""
+  ].concat(perProject, [safeCellText_(cleanText_(payload.wrong, 1500)), id]);
+
+  if (rowNumber) sheet.getRange(rowNumber, 1, 1, row.length).setValues([row]);
+  else sheet.appendRow(row);
+  SpreadsheetApp.flush();
+  return { ok: true, attempt: attempt };
 }

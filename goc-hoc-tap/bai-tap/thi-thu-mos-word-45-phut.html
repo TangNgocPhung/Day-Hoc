@@ -125,7 +125,7 @@
     <li>Nộp tệp lên đúng project. Em có thể nộp lại nhiều lần, lần nộp cuối được tính.</li>
     <li>Hết 45 phút, em còn 3 phút chỉ để nộp các tệp đã lưu. Project không nộp tệp được 0 điểm.</li>
   </ol>
-  <p class="muted">Cần Word bản cài trên máy tính (2019 trở lên hoặc Microsoft 365). Bài làm được chấm ngay trên máy của em, không gửi đi đâu.</p>
+  <p class="muted">Cần Word bản cài trên máy tính (2019 trở lên hoặc Microsoft 365). Tệp Word được chấm ngay trên máy của em và không gửi đi. Họ tên, lớp và kết quả từng lượt làm, kể cả luyện tập, được lưu vào sổ của cô.</p>
   <form id="form" class="sheet" style="padding:0;margin:0;gap:1rem">
     <div class="fields">
       <label>Họ và tên<input id="fName" autocomplete="name" required maxlength="60"></label>
@@ -187,6 +187,7 @@
 </dialog>
 <div id="toast" role="status" hidden></div>
 
+<script src="../diem-cong-config.js"></script>
 <script src="thi-thu-mos-word-45-phut.js"></script>
 <script src="thi-thu-mos-word-de-2.js"></script>
 <script>
@@ -201,6 +202,7 @@
   const hm = t => new Date(t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
   document.title = 'Thi thử MOS Word – Đề ' + DE;
   const pageTitle = document.title;
+  const SYNC_URL = (window.DIEM_CONG_CONFIG && window.DIEM_CONG_CONFIG.apiUrl) || '';
   let S = null, note = {}, tick = null, toastT = null;
 
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* chế độ riêng tư: vẫn làm bài được, chỉ không khôi phục khi tải lại */ } };
@@ -216,9 +218,10 @@
   $('form').addEventListener('submit', e => {
     e.preventDefault();
     const now = Date.now();
-    S = { mode: e.submitter && e.submitter.value === 'practice' ? 'practice' : 'exam', name: $('fName').value.trim(), cls: $('fClass').value.trim(),
+    S = { id: newId(), mode: e.submitter && e.submitter.value === 'practice' ? 'practice' : 'exam', name: $('fName').value.trim(), cls: $('fClass').value.trim(),
       start: now, deadline: now + M.MINUTES * 60000, p: 0, t: 0, sent: {}, done: {}, flag: {}, end: null };
     note = {}; save(); enter();
+    sync(Math.random() * 15000); // giãn ra để cả lớp bắt đầu cùng lúc không làm nghẽn
   });
 
   function enter() {
@@ -296,7 +299,7 @@
       try { buf = await file.arrayBuffer(); } catch (e) { throw new Error('Không đọc được tệp. Hãy đóng tệp trong Word rồi nộp lại.'); }
       const r = await M.grade(p, buf);
       if (S !== run || S.end) return;
-      S.sent[p] = { file: file.name, at: Date.now(), r }; delete note[p]; save();
+      S.sent[p] = { file: file.name, at: Date.now(), r }; delete note[p]; save(); sync(0);
     } catch (e) { if (S !== run || S.end) return; note[p] = e.message + (S.sent[p] ? ' Tệp nộp trước đó vẫn được giữ.' : ''); }
     draw();
   }
@@ -321,7 +324,8 @@
   function finish() {
     clearInterval(tick); if ($('dlg').open) $('dlg').close();
     if (!S.end) { S.end = S.mode === 'exam' ? Math.min(Date.now(), S.deadline + GRACE) : Date.now(); save(); }
-    document.title = pageTitle; report(); show('result'); scrollTo(0, 0);
+    document.title = pageTitle; report(); show('result'); scrollTo(0, 0); renderSync();
+    if (S.id && !(S.sync && S.sync.done)) sync(Math.random() * 2000);
   }
 
   function report() {
@@ -341,13 +345,65 @@
     $('result').innerHTML = '<div><h1>Kết quả thi thử MOS Word – Đề ' + DE + '</h1><p class="muted">' + esc(S.name) + ' · Lớp ' + esc(S.cls) + ' · ' + new Date(S.end).toLocaleString('vi-VN') + (S.mode === 'exam' ? ' · Làm trong ' + min + ' phút' : ' · Chế độ luyện tập') + '</p></div>' +
       '<div class="score"><b>' + sc + '</b><span class="v ' + (pass ? 'pass">Đạt' : 'fail">Chưa đạt') + '</span><span>Đúng ' + ok + '/' + all + ' task · Thang 10: ' + (ok / all * 10).toFixed(1).replace('.', ',') + ' · Cần ' + M.PASS + ' điểm để đạt</span></div>' +
       '<table><thead><tr><th>Nhóm kỹ năng MO-110</th><th class="num">Đúng</th><th class="num">Tỉ lệ</th></tr></thead><tbody>' + Object.keys(sk).map(k => '<tr><td>' + M.SKILLS[k] + '</td><td class="num">' + sk[k][0] + '/' + sk[k][1] + '</td><td class="num">' + Math.round(sk[k][0] / sk[k][1] * 100) + '%</td></tr>').join('') + '</tbody></table>' +
+      '<div class="row noprint" id="syncBox" hidden><p class="status" id="syncText" role="status"></p><button class="btn" id="syncBtn">Gửi lại</button></div>' +
       '<div class="row noprint"><button class="btn btn--main" id="pr">In hoặc lưu PDF</button><button class="btn" id="again">Làm lại từ đầu</button><a class="btn" href="../index.html">Về Góc Học Tập</a></div>' + parts;
+    $('syncBtn').onclick = () => { tries = 0; sync(0); };
     $('pr').onclick = () => print();
     $('again').onclick = () => {
-      if (!confirm('Xóa kết quả này và làm lại từ đầu?')) return;
+      if (!confirm((unsent() ? 'Kết quả này chưa gửi được cho cô và sẽ mất. ' : '') + 'Xóa kết quả trên máy này và làm lại từ đầu?')) return;
       $('fName').value = S.name; $('fClass').value = S.cls; S = null; localStorage.removeItem(KEY); show('start'); scrollTo(0, 0);
     };
   }
+
+  /* ----- Lưu lịch sử vào Google Sheet của cô (Code.gs, action mosThiThu) -----
+     Mỗi lượt làm có một mã id nên gửi lại nhiều lần vẫn chỉ là một dòng. */
+  let sending = false, again = false, tries = 0, syncT = null;
+  function newId() { return Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join(''); }
+  function unsent() { return !!(S && S.end && S.id && !(S.sync && S.sync.done)); }
+
+  function sync(delay) { clearTimeout(syncT); syncT = setTimeout(send, delay); renderSync(); }
+
+  async function send() {
+    if (!S || !S.id) return;
+    if (sending) { again = true; return; }
+    const run = S, done = !!S.end, wrong = [];
+    const results = M.PROJECTS.map((pr, i) => pr.tasks.map((t, j) => {
+      const s = S.sent[i]; if (!s) return '-';
+      if (!s.r[j].ok) wrong.push('P' + (i + 1) + '.' + (j + 1) + ' ' + t.title);
+      return s.r[j].ok ? '1' : '0';
+    }).join('')).join('');
+    sending = true; renderSync();
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 40000);
+    try {
+      if (!SYNC_URL) throw new Error('chưa cài địa chỉ Google Sheet');
+      const res = await fetch(SYNC_URL, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'mosThiThu', id: run.id, name: run.name, cls: run.cls, exam: DE, mode: run.mode, start: run.start,
+          minutes: ((run.end || Date.now()) - run.start) / 60000, results, wrong: wrong.join('; '), done }) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.message || 'Google Sheet báo lỗi');
+      run.sync = { done, attempt: j.attempt }; tries = 0;
+    } catch (e) {
+      run.sync = { done: false, message: e.name === 'AbortError' ? 'mạng quá chậm' : e.name === 'TypeError' ? 'không kết nối được' : e.message };
+      // Tự gửi lại vài lần, giãn ngẫu nhiên để các máy không dồn cùng lúc
+      if (S === run && !again && tries++ < 5) { clearTimeout(syncT); syncT = setTimeout(send, 4000 + Math.random() * 8000); }
+    }
+    clearTimeout(to); sending = false;
+    if (S === run) save();
+    renderSync();
+    if (again) { again = false; send(); }
+  }
+
+  function renderSync() {
+    const box = $('syncBox'); if (!box || !S || !S.end) return;
+    box.hidden = !S.id;
+    const y = S.sync || {}, wait = !y.done && (sending || !y.message);
+    $('syncText').className = 'status ' + (y.done ? 'ok' : wait ? 'muted' : 'err');
+    $('syncText').textContent = y.done ? 'Đã lưu kết quả vào sổ của cô' + (y.attempt > 1 ? ' (lần làm thứ ' + y.attempt + ')' : '') + '.'
+      : wait ? 'Đang gửi kết quả cho cô…' : 'Chưa gửi được kết quả cho cô (' + y.message + '). Kiểm tra Internet, đừng đóng trang này rồi bấm Gửi lại.';
+    $('syncBtn').hidden = !!y.done || wait;
+  }
+  window.addEventListener('beforeunload', e => { if (unsent()) e.preventDefault(); });
 
   /* ----- Khôi phục khi tải lại trang ----- */
   S = load();
